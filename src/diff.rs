@@ -139,7 +139,7 @@ fn to_poly(e: &Expr) -> EResult<MPoly> {
         Expr::Decimal { int, frac } => {
             let num = Int::from_str_radix(&format!("{int}{frac}"), 10)
                 .map_err(|_| EvalError(format!("invalid decimal literal `{int}.{frac}`")))?;
-            let den = Int::from(10).pow(frac.len() as u32);
+            let den = Int::pow10(frac.len() as u64);
             Ok(MPoly::constant(Rational::new(num, den)))
         }
         Expr::Symbol(s) => {

@@ -4,12 +4,15 @@
 //! **frontend**: it owns the surface language (lexer → parser → evaluator) and
 //! the rendering of results, and delegates every actual computation to
 //! dependency-free pure-Rust engines — today [`puremp`] for exact
-//! arbitrary-precision arithmetic, with more (e.g. `z3rs` for logic/SMT) to slot
-//! in as the language grows.
+//! arbitrary-precision arithmetic and `z3rs` for logic/SMT.
 //!
 //! The single wasm entry point is [`evaluate`]: hand it a line of input, get
 //! back a small JSON object the Vue frontend renders (plain text + TeX, or an
 //! error message).
+
+/// The same numeric engine and mathematical feature set used by the notebook.
+/// Rust clients can use its structured results, certificates and tuning APIs directly.
+pub use puremp;
 
 mod ast;
 mod diff;

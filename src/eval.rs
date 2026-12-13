@@ -3,11 +3,17 @@
 //! via a thread-local — the wasm world is single-threaded, so one cell's output
 //! is available to the next.
 
+mod fields;
+mod linear;
+mod number;
+mod polynomial;
+mod representation;
+
 use core::cell::RefCell;
 use core::cmp::Ordering;
 use std::collections::HashMap;
 
-use puremp::{Complex, Float, Int, Matrix, Rational, RoundingMode, lll_reduce, lll_reduce_delta};
+use puremp::{Complex, Float, Int, Matrix, Rational, RoundingMode};
 
 use crate::ast::{Expr, Op};
 use crate::error::{EResult, EvalError, err};
@@ -104,6 +110,9 @@ pub fn eval(e: &Expr) -> EResult<Value> {
         Expr::Bin(op, a, b) => {
             let a = eval(a)?;
             let b = eval(b)?;
+            if matches!(&a, Value::Field(_) | Value::Ideal(_)) || matches!(&b, Value::Field(_) | Value::Ideal(_)) {
+                return fields::binary(*op, &a, &b);
+            }
             match op {
                 Op::Add => value::add(&a, &b),
                 Op::Sub => value::sub(&a, &b),
@@ -138,6 +147,10 @@ pub fn eval(e: &Expr) -> EResult<Value> {
         // D holds its arguments — the free symbols *are* the variables to
         // differentiate with respect to, not undefined names.
         Expr::Call(head, args) if head == "D" => crate::diff::d_form(args),
+        Expr::Call(head, args) if matches!(head.as_str(),
+            "Factor" | "FactorList" | "CoefficientList" | "FromCoefficientList"
+            | "PolynomialGCD" | "PolynomialQuotientRemainder"
+        ) => polynomial::form(head, args),
         Expr::Call(head, args) => {
             let vs = args.iter().map(eval).collect::<EResult<Vec<_>>>()?;
             call(head, &vs)
@@ -155,7 +168,7 @@ fn decimal_literal(int: &str, frac: &str) -> EResult<Value> {
     let digits = format!("{int}{frac}");
     let num = Int::from_str_radix(&digits, 10)
         .map_err(|_| EvalError(format!("invalid decimal literal `{int}.{frac}`")))?;
-    let den = Int::from(10).pow(frac.len() as u32);
+    let den = Int::pow10(frac.len() as u64);
     Ok(value::from_rational(puremp::Rational::new(num, den)))
 }
 
@@ -219,12 +232,32 @@ fn arity(head: &str, args: &[Value], want: usize) -> EResult<()> {
     }
 }
 
+fn natural(v: &Value) -> EResult<u64> {
+    value::to_u64(&value::as_int(v)?)
+}
+
+/// Check before narrowing to usize (32 bits on the browser target).
+pub(crate) fn bounded(v: &Value, max: u64, label: &str) -> EResult<usize> {
+    let n = natural(v)?;
+    if n > max {
+        return err(format!("{label} must be at most {max}"));
+    }
+    usize::try_from(n).map_err(|_| EvalError(format!("{label} is out of range")))
+}
+
+fn option_text(v: &Value) -> EResult<&str> {
+    match v {
+        Value::Text(s) => Ok(s),
+        _ => err("expected a quoted string"),
+    }
+}
+
+pub(crate) fn int_list(ns: impl IntoIterator<Item = Int>) -> Value {
+    Value::List(ns.into_iter().map(Value::Int).collect())
+}
+
 fn call(head: &str, args: &[Value]) -> EResult<Value> {
     match head {
-        "Factor" => {
-            arity(head, args, 1)?;
-            factor(&value::as_int(&args[0])?)
-        }
         "GCD" => fold_ints(head, args, |a, b| a.gcd(b)),
         "LCM" => fold_ints(head, args, |a, b| a.lcm(b)),
         "Factorial" => {
@@ -233,9 +266,9 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
         }
         "Binomial" => {
             arity(head, args, 2)?;
-            let n = value::to_u64(&value::as_int(&args[0])?)?;
+            let n = value::as_int(&args[0])?;
             let k = value::to_u64(&value::as_int(&args[1])?)?;
-            Ok(Value::Int(Int::binomial(n, k)))
+            Ok(Value::Int(Int::binomial_int(&n, k)))
         }
         "Fibonacci" => {
             arity(head, args, 1)?;
@@ -312,7 +345,26 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
             value::real(x.div(&ln10, WORK_BITS, NEAR))
         }
         // --- number theory (integer arguments) ---
-        "PowerMod" => power_mod(head, args),
+        "CarmichaelLambda" | "PrimitiveRoot" | "PrimitiveRootList" | "InverseTotient"
+        | "TotientQ" | "Jacobsthal" | "JacobsthalPrimorial" | "JacobsthalWitness"
+        | "PerfectSquareQ" | "PerfectPowerQ" | "ProvePrime" | "FactorGNFS"
+        | "BitNot" | "BitCount" => number::unary(head, args),
+        "MultiplicativeOrder" | "KroneckerSymbol" | "HammingDistance" => number::binary(head, args),
+        "IntegerRoot" | "IntegerRootRem" => number::root(head, args),
+        "BitAnd" => fold_ints(head, args, Int::bitand),
+        "BitOr" => fold_ints(head, args, Int::bitor),
+        "BitXor" => fold_ints(head, args, Int::bitxor),
+        "BitGet" | "BitSet" | "BitClear" | "BitFlip" | "BitShiftLeft" | "BitShiftRight"
+        | "BitScan0" | "BitScan1" | "BitRemainder" => number::bit(head, args),
+        "EgyptianFraction" => number::egyptian(args),
+        "IndexCalculus" => number::index_log(args),
+        "PowerMod" | "PowerModSec" => power_mod(head, args),
+        "BaseForm" | "FromDigits" => representation::base(head, args),
+        "IntegerBytes" | "FromIntegerBytes" => representation::bytes(head, args),
+        "DecimalForm" | "DecimalParts" | "TerminatingDecimalQ" => representation::decimal(head, args),
+        "FromDyadicParts" => representation::from_dyadic(args),
+        "DyadicParts" | "BinaryRound" | "MachineNumber" => representation::binary(head, args),
+        "PadicDigits" | "PadicAbs" => representation::padic(head, args),
         "ModularInverse" => {
             arity(head, args, 2)?;
             let m = value::as_int(&args[1])?;
@@ -385,6 +437,9 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
             arity(head, args, 1)?;
             Ok(Value::Int(value::as_int(&args[0])?.next_prime()))
         }
+        "ECAdd" | "ECMultiply" if args.len() == 4 => crate::elliptic::rational(head, args),
+        "ECRank" | "ECRationalPoints" | "ECTorsionQ" | "ECDescent" => crate::elliptic::rational(head, args),
+        "SumOfTwoCubes" | "CubesToPoint" | "PointToCubes" | "QuarticPoints" => crate::elliptic::search(head, args),
         "ECAdd" => crate::elliptic::ec_add(args),
         "ECMultiply" => crate::elliptic::ec_multiply(args),
         "ECOrder" => crate::elliptic::ec_order(args),
@@ -392,6 +447,8 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
         "ECPointQ" => crate::elliptic::ec_point_q(args),
         "ECDiscriminant" => crate::elliptic::ec_discriminant(args),
         "ECjInvariant" => crate::elliptic::ec_j_invariant(args),
+        "RandomBits" => crate::random::random_bits(args),
+        "SeededBits" | "SeededInteger" => crate::random::seeded(head, args),
         "RandomInteger" => crate::random::random_integer(args),
         "RandomReal" => crate::random::random_real(args),
         "RandomChoice" => crate::random::random_choice(args),
@@ -593,6 +650,24 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
             let n = value::to_u64(&value::as_int(&args[0])?)?.min(1024) as usize;
             Ok(matrix_to_value(&Matrix::<Rational>::identity(n)))
         }
+        "NumberField" | "FieldSignature" | "PolynomialDiscriminant" | "FieldDiscriminant"
+        | "IntegralBasis" | "FieldIndex" | "PrimeIdealFactors" | "ClassGroup" | "ClassNumber"
+        | "UnitGroup" | "FundamentalUnit" | "Regulator" => fields::properties(head, args),
+        "FieldNorm" | "FieldTrace" | "FieldCoordinates" | "FieldMatrix" | "FieldMinimalPolynomial"
+        | "FieldCharacteristicPolynomial" | "AlgebraicIntegerQ" | "FieldEmbeddings"
+        | "PrincipalIdeal" | "IdealNorm" => fields::inspect(head, args),
+        "Part" => {
+            if args.len() < 2 { return err("Part needs a list and at least one index"); }
+            let mut current = &args[0];
+            for index in &args[1..] {
+                let Value::List(items) = current else { return err("expected a list at this depth") };
+                let i = bounded(index, items.len() as u64, "index")?;
+                if i == 0 { return err("list indices begin at 1"); }
+                current = &items[i - 1];
+            }
+            Ok(current.clone())
+        }
+        "Power" if matches!(args, [Value::Field(_) | Value::Ideal(_), _]) => fields::binary(Op::Pow, &args[0], &args[1]),
         "Power" => {
             arity(head, args, 2)?;
             value::pow(&args[0], &args[1])
@@ -636,7 +711,12 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
             arity(head, args, 1)?;
             arg(&args[0])
         }
-        "LatticeReduce" => lattice_reduce(head, args),
+        "LatticeReduce" | "LatticeReduceFP" | "LatticeReduceTransform" | "BKZReduce"
+        | "SieveBKZ" | "ShortestVector" | "ClosestVector" => linear::reduce(head, args),
+        "SmithNormalForm" | "HermiteNormalForm" | "SmithDecomposition" | "HermiteDecomposition"
+        | "InvariantFactors" | "IntegerKernel" | "ImageBasis" | "IntegerLinearSolve" => {
+            linear::integer_matrix(head, args)
+        }
         "SMT" => smt(head, args),
         "Numerator" => {
             arity(head, args, 1)?;
@@ -852,6 +932,12 @@ fn power_mod(head: &str, args: &[Value]) -> EResult<Value> {
     let a = value::as_int(&args[0])?;
     let b = value::as_int(&args[1])?;
     let m = value::as_int(&args[2])?;
+    if head == "PowerModSec" {
+        if m.is_even() || !m.is_positive() || b.is_negative() {
+            return err("PowerModSec expects a nonnegative exponent and a positive odd modulus");
+        }
+        return Ok(Value::Int(a.modpow_sec(&b, &m)));
+    }
     if m.is_zero() {
         return err("PowerMod: the modulus must be nonzero");
     }
@@ -877,7 +963,7 @@ fn sign(v: &Value) -> EResult<Value> {
 }
 
 /// Read a `{a, b, …}` list as a vector of integers.
-fn int_vec(v: &Value) -> EResult<Vec<Int>> {
+pub(crate) fn int_vec(v: &Value) -> EResult<Vec<Int>> {
     match v {
         Value::List(xs) => xs.iter().map(value::as_int).collect(),
         _ => err("expected a list of integers, e.g. {1, 2, 3}"),
@@ -1015,38 +1101,6 @@ fn matrix_to_value(m: &Matrix<Rational>) -> Value {
     Value::List(rows)
 }
 
-/// `LatticeReduce[{{...}, ...}]` LLL-reduces an integer lattice basis (rows are
-/// basis vectors), delegating to `puremp`. An optional second argument is the
-/// reduction parameter δ ∈ (1/4, 1] (default 3/4).
-fn lattice_reduce(head: &str, args: &[Value]) -> EResult<Value> {
-    let basis = match args.first() {
-        Some(v) => int_matrix(v)?,
-        None => return err(format!("{head} expects a list of integer vectors")),
-    };
-
-    let reduced = match args.len() {
-        1 => lll_reduce(&basis),
-        2 => {
-            let delta = value::to_rational(&args[1])
-                .map_err(|_| EvalError("LatticeReduce: delta must be a rational".into()))?;
-            let low = Rational::new(Int::from(1), Int::from(4));
-            let high = Rational::from_integer(Int::from(1));
-            if !(delta > low && delta <= high) {
-                return err("LatticeReduce: delta must be in the range (1/4, 1]");
-            }
-            lll_reduce_delta(&basis, &delta)
-        }
-        _ => return err(format!("{head} expects 1 or 2 arguments, got {}", args.len())),
-    };
-
-    Ok(Value::List(
-        reduced
-            .into_iter()
-            .map(|row| Value::List(row.into_iter().map(Value::Int).collect()))
-            .collect(),
-    ))
-}
-
 /// Read a `{{…}, …}` list-of-lists as an integer matrix, checking that it is
 /// non-empty, rectangular, and integer-valued.
 fn int_matrix(v: &Value) -> EResult<Vec<Vec<Int>>> {
@@ -1063,10 +1117,11 @@ fn int_matrix(v: &Value) -> EResult<Vec<Vec<Int>>> {
             Value::List(e) => e,
             _ => return err("each basis vector must be a list, e.g. {1, 2, 3}"),
         };
-        if let Some(first) = out.first() {
-            if entries.len() != first.len() {
-                return err("all basis vectors must have the same length");
-            }
+        if entries.is_empty() {
+            return err("matrix rows must not be empty");
+        }
+        if let Some(first) = out.first() && entries.len() != first.len() {
+            return err("all basis vectors must have the same length");
         }
         out.push(entries.iter().map(value::as_int).collect::<EResult<Vec<_>>>()?);
     }
@@ -1079,16 +1134,7 @@ fn factor(n: &Int) -> EResult<Value> {
     }
     let negative = n.is_negative();
     let magnitude = n.abs();
-    // `factorize` yields prime factors in ascending order, with repetition; a
-    // magnitude of 1 yields none.
-    let primes = magnitude.factorize();
-
-    let mut factors: Vec<(Int, u32)> = Vec::new();
-    for p in primes {
-        match factors.last_mut() {
-            Some((prev, count)) if *prev == p => *count += 1,
-            _ => factors.push((p, 1)),
-        }
-    }
+    let factors = magnitude.factor_exponents().into_iter()
+        .map(|(p, e)| (Value::Int(p), e as usize)).collect();
     Ok(Value::Factored { negative, factors })
 }

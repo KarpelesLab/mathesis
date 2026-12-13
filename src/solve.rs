@@ -196,13 +196,13 @@ fn poly_pow(base: &Poly<Rational>, n: u32) -> Poly<Rational> {
 /// Try to read an expression as a univariate polynomial in `x` over ℚ. Returns
 /// `None` for anything non-polynomial (another variable, `x` in a denominator,
 /// `Sin[x]`, a fractional/variable exponent, …).
-fn expr_to_poly(e: &Expr, x: &str) -> Option<Poly<Rational>> {
+pub(crate) fn expr_to_poly(e: &Expr, x: &str) -> Option<Poly<Rational>> {
     let konst = |r: Rational| Poly::new(vec![r]);
     match e {
         Expr::Int(s) => Some(konst(Rational::from_integer(Int::from_str_radix(s, 10).ok()?))),
         Expr::Decimal { int, frac } => {
             let num = Int::from_str_radix(&format!("{int}{frac}"), 10).ok()?;
-            let den = Int::from(10).pow(frac.len() as u32);
+            let den = Int::pow10(frac.len() as u64);
             Some(konst(Rational::new(num, den)))
         }
         Expr::Symbol(s) if s == x => Some(Poly::new(vec![Rational::ZERO, Rational::ONE])),
@@ -798,7 +798,7 @@ fn parse_decimal(a: &str) -> Option<Value> {
         return None;
     }
     let num = Int::from_str_radix(&format!("{int}{frac}"), 10).ok()?;
-    let den = Int::from(10).pow(frac.len() as u32);
+    let den = Int::pow10(frac.len() as u64);
     Some(value::from_rational(puremp::Rational::new(num, den)))
 }
 

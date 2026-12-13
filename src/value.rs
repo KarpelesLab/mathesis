@@ -54,6 +54,9 @@ pub enum Value {
     /// An exact multivariate polynomial over ℚ (from `D[..]`). Guaranteed
     /// non-constant — a constant collapses to `Int`/`Ratio` (see [`from_mpoly`]).
     Poly(MPoly),
+    /// Exact elements and ideals with their defining field attached.
+    Field(Box<puremp::NumberFieldElement>),
+    Ideal(Box<puremp::Ideal>),
     Bool(bool),
     /// Opaque plain text — a string literal, or verbatim solver output from
     /// `SMT[..]`. Rendered as monospace, never typeset as math.
@@ -71,9 +74,13 @@ pub enum Value {
     /// The full solution set from `Solve` — zero or more assignments, rendered
     /// by the frontend as a table (`truncated` marks a capped enumeration).
     Solutions { rows: Vec<Vec<(String, Value)>>, truncated: bool },
-    /// The result of `Factor[..]`: an optional overall sign and (prime, power)
+    /// The result of `Factor[..]`: an optional overall sign and (factor, power)
     /// pairs, rendered as a product.
-    Factored { negative: bool, factors: Vec<(Int, u32)> },
+    Factored { negative: bool, factors: Vec<(Value, usize)> },
+}
+
+pub(crate) fn integer_matrix(m: &puremp::Matrix<Int>) -> Value {
+    Value::List(m.as_slice().chunks(m.cols()).map(|row| Value::List(row.iter().cloned().map(Value::Int).collect())).collect())
 }
 
 /// A rendered solution set: shared variable list plus one TeX cell per variable
@@ -399,18 +406,12 @@ pub fn as_int(v: &Value) -> EResult<Int> {
     }
 }
 
-/// `Int` → `i64` via its decimal rendering — robust and independent of which
-/// primitive-conversion helpers `puremp` exposes.
 pub fn to_i64(n: &Int) -> EResult<i64> {
-    n.to_string()
-        .parse::<i64>()
-        .map_err(|_| EvalError("integer out of range".into()))
+    n.to_i64().ok_or_else(|| EvalError("integer out of range".into()))
 }
 
 pub fn to_u64(n: &Int) -> EResult<u64> {
-    n.to_string()
-        .parse::<u64>()
-        .map_err(|_| EvalError("expected a non-negative integer in range".into()))
+    n.to_u64().ok_or_else(|| EvalError("expected a non-negative integer in range".into()))
 }
 
 /// Convert any numeric value (exact or real) to a [`Float`] at working precision.
@@ -434,7 +435,9 @@ fn is_inexact(v: &Value) -> bool {
 /// A real value as an `f64` for plotting; `None` for non-real (complex) values.
 pub fn to_f64(v: &Value) -> Option<f64> {
     match v {
-        Value::Int(_) | Value::Ratio(_) | Value::Real(_) | Value::Sym { .. } | Value::Alg(_) => {
+        Value::Int(n) => Some(n.to_f64()),
+        Value::Ratio(r) => Some(r.to_f64()),
+        Value::Real(_) | Value::Sym { .. } | Value::Alg(_) => {
             to_float(v).ok().map(|f| f.to_f64())
         }
         _ => None,
@@ -561,6 +564,7 @@ pub fn div(a: &Value, b: &Value) -> EResult<Value> {
 
 pub fn neg(a: &Value) -> EResult<Value> {
     match a {
+        Value::Field(a) => Ok(Value::Field(Box::new(a.neg()))),
         Value::Poly(p) => Ok(Value::Poly(p.neg())),
         Value::Cplx(c) => Ok(from_complex(c.neg())),
         Value::CplxReal(c) => {
@@ -616,27 +620,27 @@ pub fn pow(base: &Value, exp: &Value) -> EResult<Value> {
     }
 
     // Exact fast path: an exact base raised to an *integer* exponent stays exact.
-    if !is_inexact(base) && !is_inexact(exp) {
-        if let Ok(n) = as_int(exp) {
-            let e = to_i64(&n)?;
-            if let Value::Int(b) = base {
-                if e >= 0 {
-                    let e: u32 =
-                        e.try_into().map_err(|_| EvalError("exponent too large".into()))?;
-                    return Ok(Value::Int(b.pow(e)));
-                }
+    if !is_inexact(base) && let Value::Int(n) = exp {
+        if let Value::Int(b) = base && !n.is_negative() {
+            let e = to_u64(n)?;
+            // puremp accepts u64 exponents. For |b| > 1 even the lower
+            // bound on the result's bit length must fit Int::bit_len.
+            let growth = u64::from(b.bit_len().saturating_sub(1));
+            if growth.saturating_mul(e) >= u64::from(u32::MAX) {
+                return err("integer power is too large to represent");
             }
-            if let Value::Alg(a) = base {
-                return alg_pow(a, e);
-            }
-            let rb = to_rational(base)?;
-            if rb.is_zero() && e < 0 {
-                return err("division by zero (0 raised to a negative power)");
-            }
-            let e: i32 =
-                e.try_into().map_err(|_| EvalError("exponent out of range".into()))?;
-            return Ok(from_rational(rb.pow(e)));
+            return Ok(Value::Int(b.pow(e)));
         }
+        let e = to_i64(n)?;
+        if let Value::Alg(a) = base {
+            return alg_pow(a, e);
+        }
+        let rb = to_rational(base)?;
+        if rb.is_zero() && e < 0 {
+            return err("division by zero (0 raised to a negative power)");
+        }
+        let e: i32 = e.try_into().map_err(|_| EvalError("exponent out of range".into()))?;
+        return Ok(from_rational(rb.pow(e)));
     }
 
     // Real path: a fractional exponent, or a real operand — e.g. 2^(1/2), Pi^2.
@@ -664,6 +668,8 @@ impl Value {
             },
             Value::Cplx(c) => complex_render(c, false),
             Value::CplxReal(c) => complex_render_float(c, false),
+            Value::Field(a) => MPoly::univariate("θ", a.poly().coeffs()).to_text(),
+            Value::Ideal(a) => integer_matrix(a.basis()).to_text(),
             Value::Poly(p) => p.to_text(),
             Value::Graphics(_) => "«graphics»".to_string(),
             Value::Text(s) => s.clone(),
@@ -693,11 +699,8 @@ impl Value {
                     parts.push("-1".to_string());
                 }
                 for (p, e) in factors {
-                    parts.push(if *e == 1 {
-                        p.to_string()
-                    } else {
-                        format!("{p}^{e}")
-                    });
+                    let item = if is_poly(p) { format!("({})", p.to_text()) } else { p.to_text() };
+                    parts.push(if *e == 1 { item } else { format!("{item}^{e}") });
                 }
                 if parts.is_empty() {
                     "1".to_string()
@@ -728,6 +731,8 @@ impl Value {
             },
             Value::Cplx(c) => complex_render(c, true),
             Value::CplxReal(c) => complex_render_float(c, true),
+            Value::Field(a) => MPoly::univariate("\\theta", a.poly().coeffs()).to_tex(),
+            Value::Ideal(a) => integer_matrix(a.basis()).to_tex(),
             Value::Poly(p) => p.to_tex(),
             Value::Graphics(_) => "«graphics»".to_string(),
             // Not typeset — the frontend renders text results as monospace via
@@ -774,11 +779,8 @@ impl Value {
                 let body: Vec<String> = factors
                     .iter()
                     .map(|(p, e)| {
-                        if *e == 1 {
-                            p.to_string()
-                        } else {
-                            format!("{p}^{{{e}}}")
-                        }
+                        let item = if is_poly(p) { format!("\\left({}\\right)", p.to_tex()) } else { p.to_tex() };
+                        if *e == 1 { item } else { format!("{item}^{{{e}}}") }
                     })
                     .collect();
                 if body.is_empty() {
@@ -960,8 +962,5 @@ pub fn real_decimal(f: &Float, digits: u32) -> String {
 /// Format a rational as a decimal string with `digits` fractional places
 /// (rounded), used by `N[..]`.
 pub fn decimal_string(r: &Rational, digits: u32) -> String {
-    let mut s = String::new();
-    // write_decimal only fails if the sink fails; a String never does.
-    let _ = r.write_decimal(&mut s, digits, false);
-    s
+    r.to_decimal_string(digits)
 }

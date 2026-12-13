@@ -1,11 +1,11 @@
 //! Random-number generation.
 //!
-//! Every value here is drawn from the platform CSPRNG via `getrandom` — the Web
+//! Every `Random…` value is drawn from the platform CSPRNG via `getrandom` — the Web
 //! Crypto generator (`crypto.getRandomValues`) in the browser, the OS RNG when
-//! run natively — so all output is cryptographically secure. There is no
-//! seedable/insecure fast path: `Random…` is safe by construction.
+//! run natively — while `Seeded…` calls use isolated MT19937 streams
+//! for reproducible experiments only. They never change the secure source.
 
-use puremp::{Float, Int, Nat, RandomSource};
+use puremp::{Float, Int, MersenneTwister, Nat, RandomSource};
 
 use crate::error::{EResult, err};
 use crate::value::{self, NEAR, Value, WORK_BITS};
@@ -35,11 +35,10 @@ fn count(v: &Value) -> EResult<usize> {
     if n < 0 {
         return err("the count must be non-negative");
     }
-    let n = n as usize;
-    if n > MAX_COUNT {
+    if n > MAX_COUNT as i64 {
         return err(format!("the count is too large (max {MAX_COUNT})"));
     }
-    Ok(n)
+    Ok(n as usize)
 }
 
 /// Collect `k` samples of `f` into a list.
@@ -95,8 +94,12 @@ pub fn random_integer(args: &[Value]) -> EResult<Value> {
 /// A uniform real in `[0, 1)` at full working precision.
 fn unit() -> Float {
     let mag = Int::from(Nat::random_bits(WORK_BITS, &mut Csprng));
-    let denom = Int::from(2).pow(WORK_BITS as u32);
-    Float::from_int(&mag, WORK_BITS, NEAR).div(&Float::from_int(&denom, WORK_BITS, NEAR), WORK_BITS, NEAR)
+    let denom = Int::from(2).pow(WORK_BITS);
+    Float::from_int(&mag, WORK_BITS, NEAR).div(
+        &Float::from_int(&denom, WORK_BITS, NEAR),
+        WORK_BITS,
+        NEAR,
+    )
 }
 
 /// Interpret a real spec: `max` → `[0, max)`; `{min, max}` → `[min, max)`.
@@ -108,7 +111,10 @@ fn real_range(spec: &Value) -> EResult<(Float, Float)> {
             }
             Ok((value::to_float(&items[0])?, value::to_float(&items[1])?))
         }
-        _ => Ok((Float::from_int(&Int::from(0), WORK_BITS, NEAR), value::to_float(spec)?)),
+        _ => Ok((
+            Float::from_int(&Int::from(0), WORK_BITS, NEAR),
+            value::to_float(spec)?,
+        )),
     }
 }
 
@@ -199,4 +205,68 @@ pub fn random_bytes(args: &[Value]) -> EResult<Value> {
 
 fn alloc_bytes(n: usize) -> Vec<u8> {
     vec![0u8; n]
+}
+
+pub fn random_bits(args: &[Value]) -> EResult<Value> {
+    let [bits] = args else {
+        return err("RandomBits expects a bit count");
+    };
+    Ok(Value::Int(Int::random_bits(
+        count(bits)? as u64,
+        &mut Csprng,
+    )))
+}
+
+/// Each call starts its own stream. GMP bounded sampling uses a different
+/// selection algorithm as well as a different seed expansion.
+pub fn seeded(head: &str, args: &[Value]) -> EResult<Value> {
+    let [seed, size, n, options @ ..] = args else {
+        return err(format!(
+            "{head} expects seed, size, count and an optional generator name"
+        ));
+    };
+    let seed = value::as_int(seed)?;
+    let n = count(n)?;
+    let method = match options {
+        [] => "MT19937",
+        [Value::Text(method)] => method.as_str(),
+        _ => return err("expected a generator name"),
+    };
+    let mut rng = match method {
+        "MT19937" => MersenneTwister::new(
+            seed.to_u64()
+                .and_then(|n| u32::try_from(n).ok())
+                .ok_or_else(|| {
+                    crate::error::EvalError("MT19937 requires an unsigned 32-bit seed".into())
+                })?,
+        ),
+        "Python" => MersenneTwister::from_seed(&seed),
+        "GMP" => MersenneTwister::gmp_seeded(&seed),
+        _ => return err("generator must be MT19937, Python or GMP"),
+    };
+    let size = value::as_int(size)?;
+    let bits = if head == "SeededBits" {
+        value::to_u64(&size)?
+    } else {
+        if !size.is_positive() {
+            return err("the exclusive upper bound must be positive");
+        }
+        u64::from(size.bit_len())
+    };
+    if bits > 100_000 || bits * n as u64 > 1 << 24 {
+        return err("requested stream is too large");
+    }
+    repeat(n, || {
+        if head == "SeededBits" {
+            return Ok(Value::Int(Int::random_bits(bits, &mut rng)));
+        }
+        let sample = if method == "GMP" {
+            Int::random_below_gmp(&size, &mut rng)
+        } else {
+            Int::random_below(&size, &mut rng)
+        };
+        sample
+            .map(Value::Int)
+            .ok_or_else(|| crate::error::EvalError("invalid sampling bound".into()))
+    })
 }

@@ -24,6 +24,42 @@ pub struct MPoly {
 }
 
 impl MPoly {
+    pub fn univariate(x: &str, coefficients: &[Rational]) -> Self {
+        let mut p = Self::zero();
+        for (k, c) in coefficients.iter().enumerate() {
+            if !c.is_zero() {
+                let mut term = Monomial::new();
+                if k > 0 {
+                    term.insert(x.to_owned(), k as u32);
+                }
+                p.terms.insert(term, c.clone());
+            }
+        }
+        p
+    }
+
+    /// Convert a nonconstant, single-variable notebook result (including a
+    /// derivative) to puremp's dense polynomial representation.
+    pub fn as_univariate(&self) -> Option<(&str, puremp::Poly<Rational>)> {
+        let x = self.terms.keys().find_map(|m| m.keys().next())?;
+        let mut cs = Vec::new();
+        for (m, c) in &self.terms {
+            if m.keys().any(|v| v != x) {
+                return None;
+            }
+            let degree = m.get(x).copied().unwrap_or(0) as usize;
+            // A sparse input can have a huge degree with only one term.
+            if degree > 1_000_000 {
+                return None;
+            }
+            if cs.len() <= degree {
+                cs.resize(degree + 1, Rational::ZERO);
+            }
+            cs[degree] = c.clone();
+        }
+        Some((x, puremp::Poly::new(cs)))
+    }
+
     pub fn zero() -> Self {
         MPoly { terms: BTreeMap::new() }
     }
