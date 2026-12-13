@@ -234,6 +234,27 @@ test('the number line grows into a plane, then traces a turn in either scroll di
   await page.locator('.board button:not(.caption button)').first().click()
 })
 
+test('a choice splits both ways and changing a prediction or closing a bridge changes the result', async t => {
+  const page = await open(t, 'course/probability/paths/')
+  const branches = page.locator('.branches path')
+  await branches.first().waitFor()
+  const ends = await branches.evaluateAll(paths => paths.map(path => {
+    const end = path.getPointAtLength(path.getTotalLength())
+    return [Math.round(end.x),Math.round(end.y)]
+  }))
+  assert.deepEqual(ends, [[300,64],[300,64]])
+  await page.goto(base+'course/statistics/least-squares/?step=3')
+  const point = page.locator('.board [role=slider]')
+  await point.press('ArrowRight')
+  assert.match(await page.locator('.board svg').first().textContent(), /C\(4.1\) = 50.05/)
+  await page.goto(base+'course/graphs/shortest-path/?step=5')
+  const bridge = page.locator('.hit').nth(3)
+  await bridge.press('Enter')
+  assert.match(await page.locator('.graphs .caption').textContent(), /9 min/)
+  await bridge.press('Enter')
+  assert.match(await page.locator('.graphs .caption').textContent(), /5 min/)
+})
+
 test('shared notebooks, drafts and direct function links stay accessible', async t => {
   const share = Buffer.from(JSON.stringify(['a=6', 'a*7'])).toString('base64url')
   const page = await open(t, '#n=' + share)

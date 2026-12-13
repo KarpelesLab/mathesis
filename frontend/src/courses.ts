@@ -11,6 +11,13 @@ import numbers from './components/learn/boards/numbers'
 import geometry from './components/learn/boards/geometry'
 import trigonometry from './components/learn/boards/trigonometry'
 
+import graphs from './components/learn/boards/graphs'
+import topology from './components/learn/boards/topology'
+import probability from './components/learn/boards/probability'
+import statistics from './components/learn/boards/statistics'
+
+import bayes from './components/learn/boards/bayes'
+
 interface Subject {
   id: string
   title: Text
@@ -28,13 +35,19 @@ export const subjects: Subject[] = [
   {
     id: 'space',
     title: text('Shape & space', 'Formes et espace', '図形と空間'),
-    courses: [geometry, trigonometry],
+    courses: [geometry, trigonometry, topology],
   },
   {
     id: 'waves',
     title: text('Rotations & waves', 'Rotations et ondes', '回転と波'),
     courses: [complex, waves, drawingCourse],
   },
+  {
+    id: 'data',
+    title: text('Chance & data', 'Hasard et données', '確率とデータ'),
+    courses: [probability, statistics, bayes],
+  },
+  { id: 'discrete', title: text('Discrete mathematics', 'Mathématiques discrètes', '離散数学'), courses: [graphs] },
   { id: 'change', title: text('Change', 'Variations', '変化'), courses: [calculus] },
   { id: 'structure', title: text('Linear systems', 'Systèmes linéaires', '線形系'), courses: [linear, matrices] },
 ]

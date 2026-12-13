@@ -8,6 +8,11 @@ const palette: Record<string, string[]> = {
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
   geometry: ['#162a35', '#ffcd83', '#75dfdc'],
   trigonometry: ['#251f3a', '#fb909c', '#e7b1ff'],
+  probability: ['#142439', '#82e3d7', '#6a9bd7'],
+  statistics: ['#231f39', '#ffbe87', '#ff8894'],
+  topology: ['#1d203f', '#99f1da', '#b394f6'],
+  graphs: ['#162a39', '#80e7ca', '#ffe086'],
+  bayes: ['#102f38', '#74efd6', '#ffd184'],
   waves: ['#12253f', '#6fe5d6', '#9b7def'],
   complex: ['#162a39', '#ffe19d', '#fc886d'],
   drawing: ['#301f3e', '#ffb589', '#fe7896'],
@@ -27,6 +32,13 @@ const heart = computed(() =>
     return [x * 4.7, -y * 4.7 - 9].join(',')
   }).join(' '),
 )
+function mobius(v: number) {
+  return Array.from({ length: 180 }, (_, i) => {
+    const a = (2 * Math.PI * i) / 179
+    const r = 92 + v * Math.cos(a / 2)
+    return [r * Math.cos(a), 0.54 * r * Math.sin(a) + 0.84 * v * Math.sin(a / 2)].join(',')
+  }).join(' ')
+}
 </script>
 
 <template>
@@ -210,6 +222,69 @@ const heart = computed(() =>
         stroke-width="3"
       />
       <circle cx="-61" cy="-53.69" r="5" fill="#ffddad" />
+    </g>
+
+    <g v-if="id === 'probability'">
+      <path
+        v-for="i in 63"
+        :key="i"
+        :d="'M' + (i - 32) * 5 + ' 68v' + -134 * Math.exp(-0.006 * (i - 32) ** 2)"
+        stroke="#69cace"
+        stroke-width="3"
+      />
+      <polyline :points="curve((x) => 68 - 134 * Math.exp(-0.00024 * x * x))" stroke="#ffe6b3" stroke-width="2" />
+    </g>
+    <g v-if="id === 'statistics'">
+      <g v-for="i in 45" :key="i" :transform="'translate(' + (i - 23) * 6 + ' ' + -(i - 23) * 2 + ')'">
+        <path
+          :d="'M0 0v' + Math.sin(i * 4) * Math.cos(i * 2) * 46"
+          class="residual"
+          stroke="#ffc197"
+          opacity=".46"
+        />
+        <circle :cy="Math.sin(i * 4) * Math.cos(i * 2) * 46" r="3.75" :fill="i % 2 ? '#ff9287' : '#ffe2b9'" />
+      </g>
+      <path d="M-183 61L183 -61" stroke="#e49cbb" stroke-width="2" />
+    </g>
+    <g v-if="id === 'graphs'">
+      <g v-for="i in 10" :key="i" :transform="'translate(' + pt((i * Math.PI) / 5, 78) + ')'">
+        <path
+          v-for="k in [1, 3, 4]"
+          :key="k"
+          :d="'M0 0L' + pt(((i + k) * Math.PI) / 5, 78).map((v, n) => v - pt((i * Math.PI) / 5, 78)[n])"
+          stroke="#6dd9cf"
+          opacity=".8"
+        />
+        <circle r="5" fill="#ffd888" />
+      </g>
+    </g>
+    <g v-if="id === 'topology'" transform="rotate(-18)">
+      <polyline v-for="n in 25" :key="n" :points="mobius((n - 13) * 2.7)" :opacity="0.35 + 0.024 * n" />
+    </g>
+
+    <g v-if="id === 'bayes'">
+      <g v-for="i in 9" :key="i">
+        <rect
+          v-for="j in 17"
+          :key="j"
+          :x="17 * (j - 9) - 6"
+          :y="17 * (i - 5) - 5"
+          width="12"
+          height="10"
+          rx="2"
+          :fill="j < 6 ? '#efbd75' : '#528098'"
+          stroke="none"
+        />
+        <circle
+          v-for="j in i < 8 ? 5 : 2"
+          :key="'seal' + j"
+          :cx="17 * ((i < 8 ? j : 5 + j * 3) - 9)"
+          :cy="17 * (i - 5)"
+          r="4.2"
+          stroke="#124757"
+          fill="#86fff1"
+        />
+      </g>
     </g>
   </svg>
 </template>

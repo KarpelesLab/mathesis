@@ -9,6 +9,11 @@ import { heart } from '../../drawing'
 import { subjects } from '../../courses'
 
 const boards = {
+  bayes: defineAsyncComponent(() => import('./boards/BayesBoard.vue')),
+  graphs: defineAsyncComponent(() => import('./boards/GraphsBoard.vue')),
+  topology: defineAsyncComponent(() => import('./boards/TopologyBoard.vue')),
+  probability: defineAsyncComponent(() => import('./boards/ProbabilityBoard.vue')),
+  statistics: defineAsyncComponent(() => import('./boards/StatisticsBoard.vue')),
   fractions: defineAsyncComponent(() => import('./boards/FractionsBoard.vue')),
   algebra: defineAsyncComponent(() => import('./boards/AlgebraBoard.vue')),
   numbers: defineAsyncComponent(() => import('./boards/NumbersBoard.vue')),
