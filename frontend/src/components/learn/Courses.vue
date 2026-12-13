@@ -5,10 +5,11 @@ import { hrefFor } from '../../routes'
 import Presentation from './Presentation.vue'
 import { courses } from '../../courses'
 import type { Lang } from '../../i18n'
-import LessonDemo from './LessonDemo.vue'
+import FourierStory from './FourierStory.vue'
+import { heart } from '../../drawing'
 
 const props = defineProps<{ route: string }>()
-const emit = defineEmits<{ insert: [expression: string] }>()
+const emit = defineEmits<{ insert: [expression: string]; sketch: [] }>()
 const { t, locale } = useI18n({ useScope: 'global' })
 const lang = computed(() => locale.value as Lang)
 
@@ -16,8 +17,7 @@ const levels = ['beginner', 'intermediate', 'advanced']
 const query = ref('')
 const level = ref(0)
 const scroller = ref<HTMLElement>()
-const demo = ref<InstanceType<typeof LessonDemo>>()
-const featured = courses[0].lessons[0]
+const feature = computed(() => props.route === heart.route)
 const catalogue = courses.flatMap(course => course.lessons.map((lesson, i) => ({
   course, lesson, level: i+1, url: `#course/${course.id}/${lesson.id}`,
 })))
@@ -60,23 +60,15 @@ function finish() {
 }
 
 watch(() => props.route, () => {
-  demo.value?.pause()
-  if (selected.value || props.route === '#courses') scroller.value?.scrollTo(0, 0)
+  if (feature.value || selected.value || props.route === '#courses') scroller.value?.scrollTo(0, 0)
 })
 </script>
 
 <template>
-  <main ref="scroller" class="learn scroll" :class="{immersive: selected}">
-    <template v-if="!selected">
-      <section class="feature waves">
-        <div>
-          <p class="kicker"><span/>{{ t('learn.featured') }}</p>
-          <h1>{{ featured.title[lang] }}</h1>
-          <p class="explain">{{ t('learn.intro') }}</p>
-          <a :href="hrefFor(catalogue[0].url)" class="primary">{{ t('learn.explore') }} <span>→</span></a>
-        </div>
-        <LessonDemo preview ref="demo" :lesson="featured" v-model="values[featured.id]"/>
-      </section>
+  <main ref="scroller" class="learn scroll" :class="{immersive: selected || feature}">
+    <FourierStory v-if="!selected && (feature || route === '#courses')" :full="feature"
+      @insert="emit('insert', $event)" @sketch="emit('sketch')"/>
+    <template v-if="!selected && !feature">
       <section class="catalogue">
         <div class="browse">
           <div>
@@ -134,7 +126,7 @@ watch(() => props.route, () => {
       </section>
     </template>
 
-    <Presentation v-else :key="selected.url" :class="selected.course.id"
+    <Presentation v-else-if="selected" :key="selected.url" :class="selected.course.id"
       :course="selected.course.title[lang]" :lesson="selected.lesson" :next="next"
       :level="selected.level" :done="completed.has(selected.lesson.id)"
       v-model="values[selected.lesson.id]" @insert="emit('insert',$event)" @solved="finish">
@@ -160,26 +152,6 @@ watch(() => props.route, () => {
 .learn.immersive { padding-bottom: .65rem }
 .learn a { color: inherit; text-decoration: none }
 .learn h1, .learn h2, .learn h3 { margin: 0; font-family: var(--font-serif); font-weight: 600; letter-spacing: -.03em; line-height: 1.08 }
-.feature { display: grid; grid-template-columns: 2fr 3fr; gap: 4.5%; align-items: center; padding: 2.5rem 0 }
-.feature h1 { font-size: clamp(2.7rem,4.7vw,4.2rem); text-wrap: balance; line-height: 1.03 }
-.kicker { color: var(--course); display: flex; align-items: center; gap: .7rem; font: 500 .76rem var(--font-mono); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 1rem }
-.feature .kicker span { display: inline-block; width: .48rem; height: .48rem; background: currentColor; border-radius: 50% }
-.explain { line-height: 1.65; font-size: 1.06rem; color: var(--chalk-dim); margin: 1rem 0 1.7rem; max-width: 40ch }
-.learn .primary {
-  border: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.15rem;
-  background: var(--amber);
-  color: var(--slate);
-  border-radius: .6rem;
-  font: 600 .94rem var(--font-sans);
-  padding: .72rem 1.15rem;
-}
-.primary span { font-size: 1.3rem; line-height: 1 }
-.learn .primary:hover { background: #f7cb78 }
 .catalogue { border-top: 1px solid var(--rule); padding-top: 1.75rem }
 .browse, .browse > div { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap }
 .browse { justify-content: space-between; margin-bottom: 1.25rem }
@@ -226,10 +198,6 @@ h3 svg { width: 38px; color: var(--course); flex: none }
 @media (max-width: 790px) {
   .course-grid, .course-grid:has(.course:nth-child(5)):not(:has(.course:nth-child(6))) { grid-template-columns: 1fr }
   .course-grid:has(.course:nth-child(5)) .course:nth-child(n) { grid-column: auto }
-  .feature { grid-template-columns: 1fr; padding: 1.6rem 0; gap: 1.4rem }
-  .feature h1 { font-size: 2.4rem }
-  .kicker { font-size: .7rem; margin-bottom: .65rem }
-  .explain { font-size: 1rem; margin: .75rem 0 1rem; max-width: none }
   .browse { gap: .75rem }
   .browse > div { gap: .55rem }
   .browse h2 { font-size: 1.65rem }

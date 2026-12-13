@@ -17,9 +17,12 @@ languages. Engine error messages are currently English only.
 
 ## Explore or go straight to work
 
-Open **Courses** (`#courses`) to try the unit circle. Drag its point or press
-Play and follow its height across the sine wave. Search for a topic or pick any
-level. All lessons are open from the start.
+Open [Can circles draw a heart?](https://karpeleslab.github.io/mathesis/explore/fourier-drawing/)
+to follow a pen on one, two, four or eight rotating arms. Drag the pen,
+share a particular step, or choose **Draw your own** to try a sketch.
+
+**Courses** (`#courses`) lets you search for a topic or pick any level.
+All lessons are open from the start.
 
 | Course | Level 1 | Level 2 | Level 3 |
 | --- | --- | --- | --- |

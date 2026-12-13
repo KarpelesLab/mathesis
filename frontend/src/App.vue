@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, shallowReactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { heart } from './drawing'
 import { currentRoute, follow, navigate, presentations } from './routes'
 import type { Lang } from './i18n'
 import Courses from './components/learn/Courses.vue'
@@ -78,7 +79,7 @@ function openLink(event: MouseEvent) {
 
 watch([route, locale], () => {
   const item = presentations.find(p => '#' + p.path.slice(0, -1) === route.value)
-  const title = item?.lesson.title[locale.value as Lang] ?? t(notebook.value ? 'learn.notebook' : reference.value ? 'learn.reference' : 'learn.courses')
+  const title = (route.value === heart.route ? heart : item?.lesson)?.title[locale.value as Lang] ?? t(notebook.value ? 'learn.notebook' : reference.value ? 'learn.reference' : 'learn.courses')
   document.title = title + ' · Mathesis'
 }, { immediate: true })
 
@@ -253,6 +254,17 @@ function insertExample(ex: string) {
   useExample(ex)
 }
 
+function studioResult(expr: string, execute = false) {
+  studio.value = false
+  if (!execute) return insertExample(expr)
+  if (!notebook.value) {
+    navigate('#notebook')
+    changeRoute()
+  }
+  if (busy.value) useExample(expr)
+  else void run(expr)
+}
+
 function onBuilderInsert(expr: string) {
   useExample(expr)
   showBuilder.value = false
@@ -300,7 +312,7 @@ async function shareNotebook() {
       </div>
     </header>
 
-    <Courses v-show="learning" :route="route" @insert="insertExample"/>
+    <Courses v-show="learning" :route="route" @insert="insertExample" @sketch="studio = true"/>
     <DocsPanel v-if="reference" :route="route" @insert="insertExample"/>
 
     <div v-if="openedNotebook" v-show="notebook" class="notebook">
@@ -435,7 +447,7 @@ async function shareNotebook() {
       <div v-if="toast" class="toast">{{ toast }}</div>
     </transition>
 
-    <Studio v-if="studio" @close="studio = false" @insert="studio = false; useExample($event)" @run="studio = false; run($event)" />
+    <Studio v-if="studio" @close="studio = false" @insert="studioResult" @run="studioResult($event,true)" />
     <SolveBuilder v-if="showBuilder" @insert="onBuilderInsert" @close="showBuilder = false" />
 
   </div>

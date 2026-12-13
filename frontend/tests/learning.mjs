@@ -41,6 +41,28 @@ test('explore and filter all levels without completing prerequisites', async t =
   const page = await open(t)
   await screenshot(page, 'courses')
   assert.equal(await page.locator('.lesson-link').count(), 15)
+  await page.locator('a[href$="/explore/fourier-drawing/"]').click()
+  await page.locator('.fourier-story.full').waitFor()
+  await page.reload()
+  await page.locator('.fourier-story.full').waitFor()
+  assert.equal(page.url(), base+'explore/fourier-drawing/')
+  await page.locator('.phase').nth(2).click()
+  assert.equal(await page.locator('figure g > g').count(),4)
+  await page.context().grantPermissions(['clipboard-read','clipboard-write'])
+  await page.locator('.fourier-story .share').click()
+  const link=await page.evaluate(()=>navigator.clipboard.readText())
+  assert.equal(link,base+'explore/fourier-drawing/?arms=4')
+  await page.goto(link)
+  await page.locator('.phase[aria-pressed=true]').waitFor()
+  assert.equal(await page.locator('.phase[aria-pressed=true]').innerText(),'4')
+  await page.locator('.fourier-story .primary').click()
+  await screenshot(page,'fourier-art')
+  await page.locator('.fourier-story .primary').click()
+  await page.locator('.studio .run').click()
+  await page.locator('.visual canvas').waitFor()
+  await page.locator('.sections a[href="#courses"]').click()
+  await page.locator('.lesson-link[href$="/waves/sine/"]').click()
+  await page.locator('.lesson').waitFor()
   await page.getByRole('button', { name: 'Play' }).click()
   await page.waitForFunction(() => document.querySelector('#parameter').value !== '135')
   await page.getByRole('button', { name: 'Pause' }).click()
@@ -49,6 +71,7 @@ test('explore and filter all levels without completing prerequisites', async t =
   const wheel = await page.locator('.wheel').boundingBox()
   await page.mouse.click(wheel.x + wheel.width * 0.52, wheel.y + wheel.height * 0.9)
   assert.equal(await page.locator('#parameter').inputValue(), '270')
+  await page.locator('.crumb a').click()
   await page.locator('.filters select').selectOption('3')
   assert.equal(await page.locator('.lesson-link').count(), 5)
   await page.locator('.filters input').fill('lattice')
@@ -170,9 +193,9 @@ test('narrow screens and locale changes work on all views', async t => {
   const page = await open(t, 'course/calculus/integral/', 360)
   for (const locale of ['en', 'fr', 'ja']) {
     await page.locator('.lang select').selectOption(locale)
-    for (const route of ['course/calculus/integral/', 'course/complex/julia/', 'course/matrices/eigenvectors/', 'course/waves/fourier/', '#courses', '#docs', '#notebook']) {
+    for (const route of ['course/calculus/integral/', 'course/complex/julia/', 'course/matrices/eigenvectors/', 'course/waves/fourier/', 'explore/fourier-drawing/', '#courses', '#docs', '#notebook']) {
       await page.goto(base + route)
-      const selector = { '#courses': '.course-grid', '#docs': '.docs', '#notebook': '.notebook' }[route] || '.lesson'
+      const selector = { 'explore/fourier-drawing/': '.fourier-story.full', '#courses': '.course-grid', '#docs': '.docs', '#notebook': '.notebook' }[route] || '.lesson'
       await page.locator(selector).waitFor()
       assert.equal(await page.locator('html').getAttribute('lang'), locale)
       assert.ok(await page.evaluate(() => {

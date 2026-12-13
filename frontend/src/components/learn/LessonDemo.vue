@@ -8,7 +8,7 @@ import MatrixDiagram from './MatrixDiagram.vue'
 import ComplexDiagram from './ComplexDiagram.vue'
 import JuliaDiagram from './JuliaDiagram.vue'
 
-const props = defineProps<{ lesson: Lesson; preview?: boolean; target?: boolean }>()
+const props = defineProps<{ lesson: Lesson; target?: boolean }>()
 const value = defineModel<number>({ required: true })
 const { locale, t } = useI18n({ useScope: 'global' })
 const lang = computed(() => locale.value as Lang)
@@ -104,7 +104,7 @@ defineExpose({ pause, resetSeed: () => julia.value?.reset() })
 </script>
 
 <template>
-  <div :class="['lab', {preview}]">
+  <div class="lab">
     <div class="readout">
       <output for="parameter" aria-live="off">{{ lesson.readout(value) }}</output>
       <button :aria-label="t('learn.reset')" :title="t('learn.reset')" @click="set(lesson.initial); julia?.reset()">
@@ -117,7 +117,7 @@ defineExpose({ pause, resetSeed: () => julia.value?.reset() })
       <JuliaDiagram v-else-if="lesson.diagram==='julia'" ref="julia" :value="value" :label="lesson.title[lang]"/>
       <LessonGraph v-else :target="target" :id="lesson.id" :label="lesson.title[lang] + ' · ' + lesson.readout(value)" :value="value" @change="set"/>
     </div>
-    <div v-if="!preview" class="touch">
+    <div class="touch">
       <p>{{ lesson.gesture[lang] }}</p>
       <div v-if="lesson.id==='frequency'" class="keys">
         <button v-for="n in 8" :key="n" :aria-pressed="n===value" @click="listenTo(n)">♪ {{ n }}×</button>
@@ -169,16 +169,10 @@ defineExpose({ pause, resetSeed: () => julia.value?.reset() })
   pointer-events: none; content: ''; position: absolute; inset: 0;
   background: radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--course) 10%, transparent), transparent 74%);
 }
-.preview {
-  background: var(--slate-raised);
-  border-radius: 18px;
-  border: 1px solid #30463e;
-}
 .readout, .lab-controls, .touch, .stage { position: relative }
 .readout, .lab-controls { display: flex; align-items: center; gap: 1rem; padding: .8rem 1rem }
 .readout { justify-content: space-between; color: var(--course); padding-bottom: 0 }
 output { font: 500 clamp(.95rem, 1.6vw,1.3rem) var(--font-mono); white-space: pre-wrap; overflow-wrap:anywhere }
-.preview output { font-size: 1rem }
 button {
   border: 0; border-radius: 50%; height: 36px; min-width: 36px;
   display: inline-grid; place-items: center; color: var(--chalk-dim);
@@ -190,7 +184,6 @@ button svg { width: 20px; stroke: currentColor; stroke-width: 2; fill: none; str
 .play { color: var(--slate); background: var(--amber) }
 .play:hover:not(:disabled) { color: var(--slate); background: var(--chalk) }
 .lab-controls { color: var(--chalk-dim); font-size: .95rem; border-top: 1px solid #ffffff12; margin-top: .9rem }
-.preview .lab-controls { margin-top: 0 }
 .counter { display: flex; align-items: center; gap: .25rem; flex: none; color: var(--amber); margin-left: auto }
 .counter button { color: var(--chalk); border: 1px solid var(--rule); font-size: 1.2rem }
 input { width: 6ch; color: var(--amber); background: transparent; border: none; appearance: textfield; font: 500 1rem var(--font-mono); text-align: center; padding: 0 }
@@ -204,8 +197,8 @@ input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance:
 .mix button span { background: currentColor; width: 12px; border-radius: 2px }
 .mix button:last-child { font-size: 1.4rem; align-content: center; color: var(--amber) }
 @media (min-width: 960px) and (max-height: 820px) {
-  .lab:not(.preview) .stage { max-width: 91vh; margin: auto }
-  .lab:not(.preview) .lab-controls { margin-top: .6rem; padding-block: .5rem }
+  .lab .stage { max-width: 91vh; margin: auto }
+  .lab .lab-controls { margin-top: .6rem; padding-block: .5rem }
 }
 @media (max-width: 960px) {
   .touch button { font-size: .78rem; padding: .4rem .55rem }
@@ -214,9 +207,8 @@ input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance:
 }
 @media (max-width: 560px) {
   .readout, .lab-controls { padding: .7rem .3rem; gap: .5rem; font-size: .84rem }
-  .preview .lab-controls, .preview .readout { padding-inline: .8rem }
   .readout { padding-bottom: 0 }
-  output, .preview output, input { font-size: .86rem }
+  output, input { font-size: .86rem }
   .touch { font-size: .84rem }
   .touch > div { gap: .3rem }
 }

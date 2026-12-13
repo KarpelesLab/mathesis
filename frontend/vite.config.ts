@@ -1,11 +1,13 @@
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { courses } from './src/courses'
+import { heart } from './src/drawing'
 
 const base = '/mathesis/'
 const root = 'https://karpeleslab.github.io' + base
 
-const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const escape = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 // GitHub Pages has no SPA rewrites. Emit real documents, including useful
 // metadata for a lesson link before any client-side JavaScript runs.
@@ -17,30 +19,58 @@ function lessonPages(): Plugin {
       const index = bundle['index.html']
       if (index?.type !== 'asset' || typeof index.source !== 'string') this.error('Missing built index.html')
       const urls = [root]
-      for (const course of courses) for (const lesson of course.lessons) {
-        const path = 'course/' + course.id + '/' + lesson.id + '/'
+      const pages = courses.flatMap((course) =>
+        course.lessons.map((lesson) => ({
+          path: 'course/' + course.id + '/' + lesson.id + '/',
+          title: lesson.title,
+          idea: lesson.idea,
+          challenge: lesson.challenge,
+          topic: course.title,
+        })),
+      )
+      for (const lesson of [...pages, heart]) {
+        const path = lesson.path
         const url = root + path
         urls.push(url)
         const title = escape(lesson.title.en + ' · Mathesis')
         const description = escape(lesson.idea.en)
         const source = index.source
           .replace(/<title>.*?<\/title>/, () => '<title>' + title + '</title>')
-          .replace(/((?:name|property)="(?:og:|twitter:)?(title|description)"\s+content=")[^"]*"/g,
-            (_, prefix, key) => prefix + (key === 'title' ? title : description) + '"')
-          .split('"' + root + '"').join('"' + url + '"')
-          .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () =>
-            '<script type="application/ld+json">' + JSON.stringify({
-              '@context': 'https://schema.org', '@type': 'LearningResource', url,
-              name: lesson.title.en, description: lesson.idea.en, teaches: course.title.en,
-              inLanguage: ['en', 'fr', 'ja'], isAccessibleForFree: true,
-            }).replace(/</g, '\\u003c') + '</script>')
-          .replace(/<h1[^>]*>[\s\S]*?<\/ul>/, () => '<h1>' + title + '</h1><p>' + description + '</p><p>' + escape(lesson.challenge.en) + '</p>')
+          .replace(
+            /((?:name|property)="(?:og:|twitter:)?(title|description)"\s+content=")[^"]*"/g,
+            (_, prefix, key) => prefix + (key === 'title' ? title : description) + '"',
+          )
+          .split('"' + root + '"')
+          .join('"' + url + '"')
+          .replace(
+            /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+            () =>
+              '<script type="application/ld+json">' +
+              JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'LearningResource',
+                url,
+                name: lesson.title.en,
+                description: lesson.idea.en,
+                teaches: lesson.topic.en,
+                inLanguage: ['en', 'fr', 'ja'],
+                isAccessibleForFree: true,
+              }).replace(/</g, '\\u003c') +
+              '</script>',
+          )
+          .replace(
+            /<h1[^>]*>[\s\S]*?<\/ul>/,
+            () => '<h1>' + title + '</h1><p>' + description + '</p><p>' + escape(lesson.challenge.en) + '</p>',
+          )
         this.emitFile({ type: 'asset', fileName: path + 'index.html', source })
       }
       this.emitFile({
-        type: 'asset', fileName: 'sitemap.xml',
-        source: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          urls.map(url => '  <url><loc>' + url + '</loc></url>').join('\n') + '\n</urlset>\n',
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source:
+          '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          urls.map((url) => '  <url><loc>' + url + '</loc></url>').join('\n') +
+          '\n</urlset>\n',
       })
     },
   }
