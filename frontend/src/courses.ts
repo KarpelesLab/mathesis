@@ -18,6 +18,12 @@ import statistics from './components/learn/boards/statistics'
 
 import bayes from './components/learn/boards/bayes'
 
+import logic from './components/learn/boards/logic'
+import symmetry from './components/learn/boards/symmetry'
+import dynamics from './components/learn/boards/dynamics'
+import numerics from './components/learn/boards/numerics'
+import optimization from './components/learn/boards/optimization'
+
 interface Subject {
   id: string
   title: Text
@@ -47,8 +53,20 @@ export const subjects: Subject[] = [
     title: text('Chance & data', 'Hasard et données', '確率とデータ'),
     courses: [probability, statistics, bayes],
   },
-  { id: 'discrete', title: text('Discrete mathematics', 'Mathématiques discrètes', '離散数学'), courses: [graphs] },
-  { id: 'change', title: text('Change', 'Variations', '変化'), courses: [calculus] },
-  { id: 'structure', title: text('Linear systems', 'Systèmes linéaires', '線形系'), courses: [linear, matrices] },
+  {
+    id: 'discrete',
+    title: text('Discrete mathematics', 'Mathématiques discrètes', '離散数学'),
+    courses: [logic, graphs, symmetry],
+  },
+  {
+    id: 'change',
+    title: text('Change & approximation', 'Variations et approximation', '変化と近似'),
+    courses: [calculus, dynamics, numerics],
+  },
+  {
+    id: 'structure',
+    title: text('Linear systems', 'Systèmes linéaires', '線形系'),
+    courses: [linear, matrices, optimization],
+  },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

@@ -9,6 +9,11 @@ import { heart } from '../../drawing'
 import { subjects } from '../../courses'
 
 const boards = {
+  logic: defineAsyncComponent(() => import('./boards/LogicBoard.vue')),
+  symmetry: defineAsyncComponent(() => import('./boards/SymmetryBoard.vue')),
+  dynamics: defineAsyncComponent(() => import('./boards/DynamicsBoard.vue')),
+  numerics: defineAsyncComponent(() => import('./boards/NumericsBoard.vue')),
+  optimization: defineAsyncComponent(() => import('./boards/OptimizationBoard.vue')),
   bayes: defineAsyncComponent(() => import('./boards/BayesBoard.vue')),
   graphs: defineAsyncComponent(() => import('./boards/GraphsBoard.vue')),
   topology: defineAsyncComponent(() => import('./boards/TopologyBoard.vue')),
@@ -71,6 +76,8 @@ const pad = (n: number) => String(n).padStart(2, '0')
 const url = (id: string) =>
   hrefFor(props.course.id === 'drawing' ? heart.route : '#course/' + props.course.id + '/' + id)
 let anchors: number[] = []
+let measuredWidth = 0,
+  measuredHeight = 0
 let frame = 0,
   before = 0,
   clock = 0,
@@ -84,6 +91,8 @@ let ready = false
 function measure() {
   if (!props.visible || !root.value || !prose.value || !plate.value) return
   const el = root.value
+  measuredWidth = el.clientWidth
+  measuredHeight = el.clientHeight
   el.style.setProperty('--reader-height', el.clientHeight + 'px')
   el.style.setProperty('--reader-width', Math.max(180, el.clientHeight - 78) * 1.2 + 'px')
   const top = el.getBoundingClientRect().top
@@ -91,22 +100,35 @@ function measure() {
   const focus = cover + (el.clientHeight - cover) * 0.5
   // Typesetting and web fonts can change the height of earlier chapters.
   // Keep the current passage under the same point on the screen.
-  const previous = anchors[index.value]
+  const i = index.value
+  const restore = anchors.length > 0 && i > 0
   anchors = Array.from(prose.value.querySelectorAll<HTMLElement>('.passage'), (node) => {
     const rect = node.getBoundingClientRect()
     return rect.top - top + el.scrollTop + Math.min(rect.height / 2, (el.clientHeight - cover) * 0.52) - focus
   })
-  if (index.value && previous !== undefined) el.scrollTop += anchors[index.value] - previous
+  if (restore) {
+    // A shorter document may already have clamped scrollTop. Restore from
+    // the last observed position between paragraphs, not that clamped value.
+    const delta = progress.value - 0.5
+    const neighbor = anchors[i + Math.sign(delta)] ?? anchors[i]
+    el.scrollTop = anchors[i] + delta * Math.abs(neighbor - anchors[i])
+  }
   read()
 }
 function read() {
   if (!props.visible || !anchors.length || !root.value) return
+  // A resize can dispatch scroll before ResizeObserver supplies new anchors.
+  if (root.value.clientWidth !== measuredWidth || root.value.clientHeight !== measuredHeight) return
   const y = root.value.scrollTop
-  if (replaying.value) replaying.value = false
   let i = 0
   while (i < anchors.length - 1 && y >= (anchors[i] + anchors[i + 1]) / 2) i++
   const distance = (y < anchors[i] ? anchors[i] - anchors[i - 1] : anchors[i + 1] - anchors[i]) || 1
   const local = Math.max(0, Math.min(1, 0.5 + (y - anchors[i]) / distance))
+  // A font or formula can trigger another measurement during replay.
+  // Only a move through the lesson should take control of the board again.
+  if (replaying.value && (index.value !== i || Math.abs(progress.value - local) > 0.004)) {
+    replaying.value = false
+  }
   const part = (i + local - 0.5) / (anchors.length - 1)
   fraction.value = Math.min(1, Math.max(0, part))
   if (index.value !== i) {
@@ -141,7 +163,11 @@ function openChapter() {
   jump(Math.max(0, start) + offset, false)
 }
 function tick(now: number) {
-  if (before && !document.hidden) clock += Math.min(0.08, (now - before) / 1000)
+  if (before && !document.hidden) {
+    const elapsed = (now - before) / 1000
+    // A two-second construction must finish on time even on a slow device.
+    clock += replaying.value ? elapsed : Math.min(0.08, elapsed)
+  }
   before = now
   time.value = clock
   if (replaying.value && clock >= 2) replaying.value = false
@@ -153,6 +179,8 @@ function run() {
   if (props.visible && (replaying.value || (automatic.value && !paused.value))) frame = requestAnimationFrame(tick)
 }
 function restart() {
+  // Finish at the paragraph's key frame, even after stopping mid-scroll.
+  jump(index.value, false)
   clock = 0
   time.value = 0
   replaying.value = true

@@ -27,20 +27,27 @@ to undo a construction or use the arrows to step through the course. Diagrams
 respect reduced motion. You can pause continuous motion, replay individual
 constructions and open editable examples in the notebook.
 
-**Courses** (`#courses`) lets you search for a topic or pick any level.
-Every chapter is open from the start.
+**Courses** (`#courses`) groups the collection into seven paths. Read a row
+from left to right or open any chapter directly. You can filter by subject,
+level and search terms together. There are no prerequisites.
 
-| Course | Beginner | Intermediate | Advanced |
+| Subject | Start here | Continue | Go further |
 | --- | --- | --- | --- |
-| [Complex numbers](https://karpeleslab.github.io/mathesis/course/complex/) | Rotation | Roots of unity | Julia sets |
-| [Waves and sound](https://karpeleslab.github.io/mathesis/course/waves/) | Circle and sine | Frequency and pitch | Fourier series |
-| [Calculus](https://karpeleslab.github.io/mathesis/course/calculus/) | Reading a slope | The derivative | Area by midpoint sums |
-| [Linear algebra](https://karpeleslab.github.io/mathesis/course/linear/) | Adding vectors | The determinant | [Shortest lattice vector](https://karpeleslab.github.io/mathesis/course/linear/lattice/?step=3) |
-| [Matrix transformations](https://karpeleslab.github.io/mathesis/course/matrices/) | Shearing a square | Eigenvectors | Singular values |
+| Numbers and algebra | [Fractions and infinity](https://karpeleslab.github.io/mathesis/course/fractions/) | [Algebra](https://karpeleslab.github.io/mathesis/course/algebra/) | [Number theory](https://karpeleslab.github.io/mathesis/course/numbers/) |
+| Shape and space | [Geometry](https://karpeleslab.github.io/mathesis/course/geometry/) | [Trigonometry](https://karpeleslab.github.io/mathesis/course/trigonometry/) | [Topology](https://karpeleslab.github.io/mathesis/course/topology/) |
+| Rotations and waves | [Complex numbers](https://karpeleslab.github.io/mathesis/course/complex/) | [Waves and sound](https://karpeleslab.github.io/mathesis/course/waves/) | [Fourier drawing](https://karpeleslab.github.io/mathesis/explore/fourier-drawing/) |
+| Chance and data | [Probability](https://karpeleslab.github.io/mathesis/course/probability/) | [Statistics](https://karpeleslab.github.io/mathesis/course/statistics/) | [Bayesian inference](https://karpeleslab.github.io/mathesis/course/bayes/) |
+| Discrete mathematics | [Sets and logic](https://karpeleslab.github.io/mathesis/course/logic/) | [Graph theory](https://karpeleslab.github.io/mathesis/course/graphs/) | [Symmetry and groups](https://karpeleslab.github.io/mathesis/course/symmetry/) |
+| Change and approximation | [Calculus](https://karpeleslab.github.io/mathesis/course/calculus/) | [Differential equations](https://karpeleslab.github.io/mathesis/course/dynamics/) | [Numerical methods](https://karpeleslab.github.io/mathesis/course/numerics/) |
+| Linear systems | [Linear algebra](https://karpeleslab.github.io/mathesis/course/linear/) | [Matrix transformations](https://karpeleslab.github.io/mathesis/course/matrices/) | [Optimization](https://karpeleslab.github.io/mathesis/course/optimization/) |
 
-[Can circles draw a heart?](https://karpeleslab.github.io/mathesis/explore/fourier-drawing/)
-follows a pen on one, two, four and eight rotating arms. Drag the pen,
-share a particular step, or choose **Draw your own** to try a sketch.
+A few places to jump in directly
+
+- [Rearrange four triangles](https://karpeleslab.github.io/mathesis/course/geometry/pythagoras/) to see why the squares of two sides add up to the square of the hypotenuse.
+- [Turn a Möbius strip](https://karpeleslab.github.io/mathesis/course/topology/mobius/) to follow its single side.
+- [Close a bridge](https://karpeleslab.github.io/mathesis/course/graphs/shortest-path/?step=5) to change the fastest route between islands.
+- [Read a clue backwards](https://karpeleslab.github.io/mathesis/course/bayes/conditional/) by gathering just the envelopes with a seal.
+- [Follow a pen on eight rotating arms](https://karpeleslab.github.io/mathesis/explore/fourier-drawing/?arms=8), then choose **Draw your own** to try a sketch.
 
 The build emits an HTML document with the text of each course and chapter,
 plus a sitemap for GitHub Pages. Older links such as `#course/linear/lattice`

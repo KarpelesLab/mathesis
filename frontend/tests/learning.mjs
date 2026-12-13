@@ -89,13 +89,13 @@ test('explore all levels, follow the heart and share the construction', async t 
   const page = await open(t)
   await page.locator('canvas').waitFor()
   await screenshot(page, 'courses')
-  const count=await page.locator('.entry').count()
-  assert.ok(count>=11)
-  assert.equal(await page.locator('.topic').count(), (count-1)*3+1)
+  const count = await page.locator('.entry').count()
+  assert.ok(count >= 11)
+  assert.equal(await page.locator('.topic').count(), (count - 1) * 3 + 1)
   await page.locator('.subjects button').nth(1).click()
-  assert.equal(await page.locator('.branch').count(),1)
-  assert.equal(await page.locator('.entry').count(),3)
-  await screenshot(page,'numbers-index')
+  assert.equal(await page.locator('.branch').count(), 1)
+  assert.equal(await page.locator('.entry').count(), 3)
+  await screenshot(page, 'numbers-index')
   await page.locator('.subjects button').first().click()
   await page.locator('.entry[href$="/explore/fourier-drawing/"]').click()
   await page.locator('.drawing').waitFor()
@@ -114,7 +114,7 @@ test('explore all levels, follow the heart and share the construction', async t 
   await page.locator('.visual canvas').waitFor()
   await page.locator('.sections a[href="#courses"]').click()
   await page.locator('.filter select').selectOption('3')
-  assert.equal(await page.locator('.topic').count(), count-1)
+  assert.equal(await page.locator('.topic').count(), count - 1)
   await page.locator('.filter input').fill('lattice')
   assert.equal(await page.locator('.topic').count(), 1)
   await page.locator('.topic').click()
@@ -128,8 +128,20 @@ test('explore all levels, follow the heart and share the construction', async t 
 test('each course and chapter has a document, a board and runnable examples', async t => {
   const page = await open(t)
   const courses = await page.locator('.entry').evaluateAll(nodes => nodes.map(a => a.href))
+  const directory = await page
+    .locator('.topic,.entry')
+    .evaluateAll(nodes => [...new Set(nodes.map(a => a.pathname))].sort())
+  const sitemap = await page.evaluate(async () => {
+    const xml = await fetch('sitemap.xml').then(response => response.text())
+    return Array.from(
+      new DOMParser().parseFromString(xml, 'text/xml').querySelectorAll('loc'),
+      node => new URL(node.textContent).pathname,
+    ).sort()
+  })
+  assert.deepEqual(sitemap, [new URL(base).pathname, ...directory])
+  assert.equal(directory.length, (courses.length - 1) * 4 + 1)
   for (const course of courses) {
-    t.diagnostic('Checked '+new URL(course).pathname)
+    t.diagnostic('Checked ' + new URL(course).pathname)
     const response = await page.goto(course)
     assert.equal(response.status(), 200)
     await page.locator('.board svg').first().waitFor()
@@ -153,10 +165,9 @@ test('each course and chapter has a document, a board and runnable examples', as
       const last = Number(await page.locator('.passage:has(.example)').nth(i).getAttribute('data-index'))
       for (let index = Number(start); index <= last; index++) {
         await center(page, index)
-        const art=await page.locator('.board div.frame').innerHTML()
-        assert.doesNotMatch(art, /NaN|Infinity|undefined/,id+' step '+index)
-        if (process.env.SCREENSHOTS)
-          await screenshot(page, id + '-' + (index - start))
+        const art = await page.locator('.board div.frame').innerHTML()
+        assert.doesNotMatch(art, /NaN|Infinity|undefined/, id + ' step ' + index)
+        if (process.env.SCREENSHOTS) await screenshot(page, id + '-' + (index - start))
       }
       assert.equal(await page.locator('.katex-error').count(), 0)
       await page.locator('.example').nth(i).click()
@@ -238,21 +249,70 @@ test('a choice splits both ways and changing a prediction or closing a bridge ch
   const page = await open(t, 'course/probability/paths/')
   const branches = page.locator('.branches path')
   await branches.first().waitFor()
-  const ends = await branches.evaluateAll(paths => paths.map(path => {
-    const end = path.getPointAtLength(path.getTotalLength())
-    return [Math.round(end.x),Math.round(end.y)]
-  }))
-  assert.deepEqual(ends, [[300,64],[300,64]])
-  await page.goto(base+'course/statistics/least-squares/?step=3')
+  const ends = await branches.evaluateAll(paths =>
+    paths.map(path => {
+      const end = path.getPointAtLength(path.getTotalLength())
+      return [Math.round(end.x), Math.round(end.y)]
+    }),
+  )
+  assert.deepEqual(ends, [
+    [300, 64],
+    [300, 64],
+  ])
+  await page.goto(base + 'course/statistics/least-squares/?step=3')
   const point = page.locator('.board [role=slider]')
   await point.press('ArrowRight')
   assert.match(await page.locator('.board svg').first().textContent(), /C\(4.1\) = 50.05/)
-  await page.goto(base+'course/graphs/shortest-path/?step=5')
+  await page.goto(base + 'course/graphs/shortest-path/?step=5')
   const bridge = page.locator('.hit').nth(3)
   await bridge.press('Enter')
   assert.match(await page.locator('.graphs .caption').textContent(), /9 min/)
   await bridge.press('Enter')
   assert.match(await page.locator('.graphs .caption').textContent(), /5 min/)
+})
+
+test('quantifier order, group composition and the next course link work from deep links', async t => {
+  const page = await open(t, 'course/logic/quantifiers/?step=3')
+  const choices = page.locator('.logic [role=button]')
+  await choices.first().waitFor()
+  assert.equal(await choices.count(), 12)
+  assert.match(await page.locator('.logic').textContent(), /True.*True/s)
+  await choices.nth(1).click()
+  assert.match(await page.locator('.logic').textContent(), /True.*False/s)
+  await page.locator('.continue').click()
+  await page.locator('.board[data-lesson=networks]').waitFor()
+  assert.equal(page.url(), base + 'course/graphs/')
+  await page.goto(base + 'course/symmetry/group/?step=2')
+  const cells = page.locator('.board .composition[role=button]')
+  await cells.first().waitFor()
+  assert.equal(await cells.count(), 36)
+  const positions = await cells.evaluateAll(nodes =>
+    nodes.map(node => {
+      const { left, top } = node.getBoundingClientRect()
+      return [left, top].join(',')
+    }),
+  )
+  assert.equal(new Set(positions).size, 36)
+  await cells.nth(12).click()
+  assert.equal(await cells.nth(12).getAttribute('aria-pressed'), 'true')
+  await cells.nth(8).press('Enter')
+  assert.equal(await cells.nth(8).getAttribute('aria-pressed'), 'true')
+  assert.equal(await page.locator('.board .composition[aria-pressed=true]').count(), 1)
+  await page.setViewportSize({ width: 390, height: 760 })
+  await cells.nth(31).click()
+  assert.equal(await cells.nth(31).getAttribute('aria-pressed'), 'true')
+  await screenshot(page, 'phone-symmetry')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(base + 'course/topology/mobius/?step=3')
+  const surface = page.locator('.board svg.topology')
+  await surface.waitFor()
+  const before = await surface.innerHTML()
+  const drag = surface.locator('[tabindex="0"]')
+  await drag.press('ArrowRight')
+  assert.notEqual(await surface.innerHTML(), before)
+  await drag.press('Home')
+  assert.ok(before === (await surface.innerHTML()))
+  await screenshot(page, 'phone-topology')
 })
 
 test('shared notebooks, drafts and direct function links stay accessible', async t => {

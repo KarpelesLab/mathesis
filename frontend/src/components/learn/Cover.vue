@@ -13,6 +13,11 @@ const palette: Record<string, string[]> = {
   topology: ['#1d203f', '#99f1da', '#b394f6'],
   graphs: ['#162a39', '#80e7ca', '#ffe086'],
   bayes: ['#102f38', '#74efd6', '#ffd184'],
+  logic: ['#162642', '#8ef0db', '#f9c481'],
+  symmetry: ['#301c3d', '#ff8c91', '#ffda88'],
+  dynamics: ['#12313c', '#86f3d8', '#6db9e0'],
+  numerics: ['#262545', '#ffc572', '#b792ed'],
+  optimization: ['#152940', '#fbe682', '#56ead9'],
   waves: ['#12253f', '#6fe5d6', '#9b7def'],
   complex: ['#162a39', '#ffe19d', '#fc886d'],
   drawing: ['#301f3e', '#ffb589', '#fe7896'],
@@ -285,6 +290,52 @@ function mobius(v: number) {
           fill="#86fff1"
         />
       </g>
+    </g>
+
+    <g v-if="id === 'logic'">
+      <circle v-for="i in 8" :key="i" :cx="-34" :r="28 + 5 * i" stroke="#74e0dc" opacity=".76" />
+      <circle v-for="i in 8" :key="i" :cx="34" :r="28 + 5 * i" stroke="#ffc583" opacity=".76" />
+      <path d="M0 -58.89 A68 68 0 0 1 0 58.89 A68 68 0 0 1 0 -58.89" fill="#92f5db4d" />
+    </g>
+    <g v-if="id === 'symmetry'">
+      <g v-for="i in 6" :key="i" :transform="'rotate(' + i * 60 + ')'">
+        <path
+          v-for="j in 6"
+          :key="j"
+          :transform="'scale(' + (1 - j * 0.083) + ')'"
+          d="M0 0L-29 -49L0 -79L29 -49Z"
+          stroke-width="1.2"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'dynamics'">
+      <polyline
+        v-for="i in 19"
+        :key="i"
+        :points="curve((x) => 77 - (0.22 + i * 0.25) * Math.exp(x / 39))"
+        stroke-width="1.5"
+      />
+    </g>
+    <g v-if="id === 'numerics'">
+      <path
+        v-for="i of 10"
+        :key="i"
+        :d="'M' + -168 / 1.55 ** (i - 1) + ' ' + (16 * i - 88) + 'h' + 336 / 1.55 ** (i - 1)"
+        :stroke="i % 2 ? '#ffcd85' : '#ba9ffa'"
+        stroke-width="9"
+      />
+      <path d="M0 -80V83" stroke="#d3ceff" stroke-dasharray="4 3" />
+    </g>
+    <g v-if="id === 'optimization'">
+      <path d="M-80 60V-60H0L80 0V60Z" fill="#65efcb44" stroke-width="2" />
+      <path
+        v-for="i in 23"
+        :key="i"
+        :d="'M' + (16 * i - 252) + ' -90l128 180'"
+        stroke="#ffcd79"
+        :opacity="0.22 + 0.02 * i"
+      />
+      <circle cx="80" r="6" fill="#ffcf8e" />
     </g>
   </svg>
 </template>
