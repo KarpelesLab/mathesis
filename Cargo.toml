@@ -39,3 +39,7 @@ opt-level = "s"   # optimize for size — this ships to the browser
 lto = true
 codegen-units = 1
 panic = "abort"
+
+[package.metadata.wasm-pack.profile.release]
+# The binding glue may use both a function table and an externref table.
+wasm-opt = ["-O", "--enable-reference-types"]

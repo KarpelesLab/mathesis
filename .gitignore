@@ -1,6 +1,5 @@
 # Rust
 /target
-Cargo.lock
 
 # wasm-pack output (generated in CI, imported by the frontend)
 /frontend/src/pkg
