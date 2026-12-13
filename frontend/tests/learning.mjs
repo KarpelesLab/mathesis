@@ -1,0 +1,185 @@
+// Run after building the wasm package and installing Chromium with Playwright.
+import assert from 'node:assert/strict'
+import { after, before, test } from 'node:test'
+import { chromium } from 'playwright'
+import { preview } from 'vite'
+
+let server, browser, base
+before(async () => {
+  server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+  base = server.resolvedUrls.local[0]
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+})
+
+after(async () => {
+  await browser?.close()
+  server?.httpServer.close()
+})
+
+async function open(t, route = '', width = 1440) {
+  const page = await browser.newPage({ viewport: { width, height: 960 }, locale: 'en-US' })
+  page.setDefaultTimeout(6000)
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  t.after(async () => {
+    await page.close()
+    assert.deepEqual(errors, [])
+  })
+  await page.goto(base + route)
+  await page.locator('main:visible').first().waitFor()
+  return page
+}
+
+async function screenshot(page, name) {
+  if (process.env.SCREENSHOTS) {
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ animations: 'disabled', path: process.env.SCREENSHOTS + '/' + name + '.png' })
+  }
+}
+
+test('explore and filter all levels without completing prerequisites', async t => {
+  const page = await open(t)
+  await screenshot(page, 'courses')
+  assert.equal(await page.locator('.lesson-link').count(), 9)
+  await page.getByRole('button', { name: 'Play' }).click()
+  await page.waitForFunction(() => document.querySelector('#parameter').value !== '135')
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await page.getByRole('button', { name: 'Reset' }).click()
+  assert.equal(await page.locator('#parameter').inputValue(), '135')
+  const wheel = await page.locator('.wheel').boundingBox()
+  await page.mouse.click(wheel.x + wheel.width * 0.52, wheel.y + wheel.height * 0.9)
+  assert.equal(await page.locator('#parameter').inputValue(), '270')
+  await page.locator('.filters select').selectOption('3')
+  assert.equal(await page.locator('.lesson-link').count(), 3)
+  await page.locator('.filters input').fill('lattice')
+  assert.equal(await page.locator('.lesson-link').count(), 1)
+  await page.locator('.lesson-link').click()
+  await page.locator('.lesson').waitFor()
+  assert.ok(page.url().endsWith('#course/linear/lattice'))
+  await screenshot(page, 'lattice')
+  await page.locator('.references a[href="#docs/ShortestVector"]').click()
+  await page.locator('.fn[aria-current]').waitFor()
+  await page.reload()
+  await page.locator('.fn[aria-current]').waitFor()
+  assert.equal(await page.locator('.fn[aria-current]').getAttribute('id'), 'docs/ShortestVector')
+  assert.ok(await page.locator('.fn[aria-current]').evaluate(el => {
+    const rect = el.getBoundingClientRect()
+    return rect.top >= 0 && rect.bottom <= innerHeight
+  }))
+  await screenshot(page, 'shortest-vector-docs')
+  await page.setViewportSize({ width: 1024, height: 540 })
+  await page.locator('.docs-grid nav a').last().click()
+  await page.locator('.docs-cat[aria-current]').waitFor()
+  await page.locator('.docs-cat[aria-current] .fn-chip').first().click()
+  await page.locator('.cm-content').waitFor()
+  assert.ok((await page.locator('.cm-content').innerText()).trim().length > 0)
+})
+
+test('every lesson has feedback, persistent progress and a runnable expression', async t => {
+  const page = await open(t)
+  const solutions = {
+    'waves/sine': 270, 'waves/frequency': 4, 'waves/fourier': 8,
+    'calculus/slope': 4, 'calculus/derivative': -1.5, 'calculus/integral': 10,
+    'linear/vectors': -3, 'linear/determinant': -2, 'linear/lattice': -1,
+  }
+  for (const [lesson, answer] of Object.entries(solutions)) {
+    await page.goto(base + '#course/' + lesson)
+    await page.locator('.task .primary').click()
+    assert.match(await page.locator('.feedback').innerText(), /Try again/, lesson)
+    await page.locator('#parameter').fill(String(answer))
+    await page.locator('.task .primary').click()
+    assert.match(await page.locator('.feedback').innerText(), /Exactly!/, lesson)
+    await screenshot(page, lesson.replace('/', '-'))
+    const expr = await page.locator('.try-notebook code').innerText()
+    await page.locator('.try-notebook').click()
+    await page.locator('.run').click()
+    const cell = page.locator('.cell').last()
+    await cell.locator('.result > :not(.pending)').first().waitFor()
+    assert.equal(await cell.locator('.source').innerText(), expr)
+    assert.equal(await cell.locator('.error').count(), 0, lesson + ': ' + await cell.innerText())
+    await page.goBack()
+    await page.locator('.task').waitFor()
+    assert.equal(Number(await page.locator('#parameter').inputValue()), answer, lesson)
+  }
+  await page.reload()
+  await page.locator('.sections a[href="#courses"]').click()
+  assert.equal(await page.locator('.progress').innerText(), '9 of 9 completed')
+})
+
+test('shared notebooks, drafts and direct function links stay accessible', async t => {
+  const share = Buffer.from(JSON.stringify(['a=6', 'a*7'])).toString('base64url')
+  const page = await open(t, '#n=' + share)
+  await page.locator('.cell:nth-child(2) .katex').first().waitFor()
+  assert.match(await page.locator('.cell:nth-child(2) .result').innerText(), /42/)
+  await page.locator('.cm-content').pressSequentially('a*8')
+  await page.locator('a[href="#docs"]').first().click()
+  await page.locator('.docs-search input').fill('Det[')
+  await page.locator('a[href="#docs/Det"]').click()
+  await page.locator('.fn[aria-current]').waitFor()
+  await screenshot(page, 'docs')
+  await page.locator('a[href="#notebook"]').first().click()
+  await page.locator('.cm-content').waitFor()
+  assert.equal(await page.locator('.cm-content').innerText(), 'a*8')
+  await page.locator('.cm-content').press('Enter')
+  await page.locator('.cell:nth-child(3) .result > :not(.pending)').first().waitFor()
+  assert.match(await page.locator('.cell:nth-child(3) .result').innerText(), /48/)
+  await screenshot(page, 'notebook')
+})
+
+test('narrow screens and locale changes work on all views', async t => {
+  const page = await open(t, '#course/calculus/integral', 360)
+  for (const locale of ['en', 'fr', 'ja']) {
+    await page.locator('.lang select').selectOption(locale)
+    for (const route of ['#course/calculus/integral', '#courses', '#docs', '#notebook']) {
+      await page.goto(base + route)
+      const selector = { '#courses': '.course-grid', '#docs': '.docs', '#notebook': '.notebook' }[route] || '.task'
+      await page.locator(selector).waitFor()
+      assert.equal(await page.locator('html').getAttribute('lang'), locale)
+      assert.ok(await page.evaluate(() => {
+        const elements = [document.documentElement, document.querySelector('main:not([style*="display: none"])')]
+        return elements.every(el => el.scrollWidth <= el.clientWidth + 1)
+      }), locale + ' ' + route)
+      await screenshot(page, locale + route.replaceAll('/', '-'))
+    }
+  }
+})
+
+test('each reference example evaluates in the shipped engine and renders', async t => {
+  const page = await open(t, '#docs')
+  await page.locator('.fn').first().waitFor()
+  const functions = await page.locator('.fn').evaluateAll(nodes => nodes.map(node => ({
+    id: node.id,
+    examples: [...node.querySelectorAll('.fn-chip')].map(button => button.textContent.trim()),
+  })))
+  assert.equal(new Set(functions.map(fn => fn.id)).size, functions.length)
+  const { readFileSync } = await import('node:fs')
+  const { initSync, evaluate } = await import('../src/pkg/mathesis.js')
+  const { default: katex } = await import('katex')
+  initSync({ module: readFileSync(new URL('../src/pkg/mathesis_bg.wasm', import.meta.url)) })
+  let count = 0
+  for (const { id, examples } of functions) {
+    assert.ok(examples.length, id)
+    for (const input of examples) {
+      const result = JSON.parse(evaluate(input))
+      assert.ok(result.ok, input + ' → ' + result.error)
+      if (result.tex) katex.renderToString(result.tex, { strict: false, throwOnError: true })
+      count++
+    }
+  }
+  t.diagnostic(`Checked ${count} examples across ${functions.length} reference entries`)
+})
+
+test('advanced users can complete and run a new function directly', async t => {
+  const page = await open(t, '#notebook')
+  const editor = page.locator('.cm-content')
+  await editor.pressSequentially('FieldNor')
+  const item = page.locator('.cm-completionLabel').filter({ hasText: 'FieldNorm' })
+  await item.waitFor()
+  await item.click()
+  assert.equal(await editor.innerText(), 'FieldNorm[]')
+  await page.locator('.sig-desc').waitFor()
+  await editor.pressSequentially('1+NumberField[{-5,0,1}]')
+  await page.locator('.run').click()
+  await page.locator('.result .katex').waitFor()
+  assert.match(await page.locator('.result').innerText(), /[−-]4/)
+})

@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "wasm": "cd .. && wasm-pack build --target web --out-dir frontend/src/pkg --release"
+    "wasm": "cd .. && wasm-pack build --target web --out-dir frontend/src/pkg --release",
+    "test:ui": "vue-tsc --noEmit && vite build && node --test tests/*.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.18.3",
@@ -23,7 +24,9 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
+    "playwright": "^1.66.0",
     "typescript": "^5.6.3",
-    "vite": "^6.0.3"
+    "vite": "^6.0.3",
+    "vue-tsc": "^3.4.1"
   }
 }

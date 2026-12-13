@@ -1,6 +1,6 @@
 # Mathesis
 
-**A Mathematica-style computational notebook that runs entirely in your browser.**
+**Interactive mathematics courses and an exact computational notebook in your browser.**
 
 Mathesis is a free, client-side mathematics workbench: type an expression in
 Wolfram-style syntax and get an *exact* answer, computed on your own machine with
@@ -11,9 +11,33 @@ WebAssembly, and wrapped in a Vue 3 notebook UI.
 > GitHub Actions).
 
 The interface is available in **English, French, and Japanese** (switch from the
-header; it follows your browser by default), and a built-in **Docs** panel
+header; it follows your browser by default), and the searchable **Reference**
 documents every function with syntax and runnable examples in all three
 languages. Engine error messages are currently English only.
+
+## Explore or go straight to work
+
+Open **Courses** (`#courses`) to try the unit circle. Drag its point or press
+Play and follow its height across the sine wave. Search for a topic or pick any
+level. All lessons are open from the start.
+
+| Course | Level 1 | Level 2 | Level 3 |
+| --- | --- | --- | --- |
+| Waves and oscillations | Circle and sine | Frequency and pitch | Fourier series |
+| Calculus | Reading a slope | The derivative | Area by midpoint sums |
+| Linear algebra | Adding vectors | The determinant | Shortest lattice vector |
+
+Each lesson has a live diagram, a challenge with feedback and an editable
+notebook example. Completed lessons are saved in local browser storage when
+available. The URL of each lesson, such as `#course/linear/lattice`, works
+independently of progress.
+
+Open **Notebook** (`#notebook`) to start calculating immediately. Press Enter
+to run, Shift+Enter for a new line, or click a previous expression to reuse it.
+The draft and results stay in place while you explore other views in the tab.
+Open **Reference** (`#docs`) to search functions, click a signature to bookmark
+it (for example `#docs/ShortestVector`), or choose an example to edit and run.
+The same catalogue powers completion and signature help in the editor.
 
 ## The name
 
@@ -33,9 +57,80 @@ adequate crate exists to hold it.
 Engines:
 
 - [`puremp`](https://github.com/KarpelesLab/puremp) — exact arbitrary-precision
-  integers, rationals, and more. Powers today's numeric tower.
+  integers, rationals, floats, polynomials, lattices and algebraic number fields.
 - [`z3rs`](https://github.com/KarpelesLab/z3rs) — a pure-Rust Z3 port
-  (SMT / logic). To be wired in as the language grows to solving and constraints.
+  for solving constraints, optimization and logic.
+
+## Exploring puremp 0.3.4
+
+The notebook and z3rs share one puremp dependency. Rust applications can
+also import the mathematical APIs through `mathesis::puremp`, including
+structured proof certificates and algorithm-specific options. The browser
+uses the stable Rust mathematical features, without native CLI, C ABI, thread
+or nightly SIMD requirements.
+
+| Try in the notebook | What to look for |
+| --- | --- |
+| `EgyptianFraction[4/13]` | The three fractions 1/4, 1/18 and 1/468 add up to 4/13. Try the optional methods `"Short"` and `"Shortest"`. |
+| `MultiplicativeOrder[PrimitiveRoot[17], 17]` | The generator visits all 16 nonzero residues before returning to 1. |
+| `Factor[x^4-1]` and `FactorList[x^4-1, x, 5]` | The quadratic factor over the rationals splits further modulo 5. |
+| `MachineNumber[1/10, 32] - 1/10` | The exact rounding error of a 32-bit floating-point number. |
+| `FromDigits[BaseForm[12345/7, 62], 62]` | Rational numbers round-trip exactly through bases from 2 to 62. |
+| `IntegerLinearSolve[{{2,3}},{1}]` | One integer solution of 2x + 3y = 1. `IntegerKernel[{{2,3}}]` gives the directions to the others. |
+| `ShortestVector[{{3,1},{2,2}}]` | Subtracting the two long rows gives a vector of length √2. Its negative is equally short. |
+| `ECRank[-2,0]` and `ECRationalPoints[-2,0,5]` | Compare a certified rank with a bounded search for points of infinite order. |
+| `SeededInteger[42, 100, 5, "GMP"]` | Reproduce the same five draws without changing the platform random source. |
+
+### Number fields across notebook cells
+
+Run these expressions in order. The first defines θ with θ² = 5. The second
+constructs the golden ratio. `FieldMinimalPolynomial` returns the coefficients
+of x² − x − 1, constant term first.
+
+```text
+t = NumberField[{-5, 0, 1}]
+gold = (1 + t)/2
+FieldMinimalPolynomial[gold]
+FieldNorm[gold]
+AlgebraicIntegerQ[gold]
+IntegralBasis[t]
+IdealNorm[PrincipalIdeal[1 + t]]
+```
+
+Field elements keep their defining field through arithmetic, including when
+the displayed result is rational. `FieldCoordinates` extracts the coefficients.
+`FieldDiscriminant` uses the maximal order, while `PolynomialDiscriminant`
+uses the monic defining polynomial. `PrimeIdealFactors` returns rows of
+`{ideal, ramification index, residue degree, norm}`. Ideals support sums,
+products, nonnegative powers, equality and inclusion. Use `Part[list, i, …]`
+to extract list entries by one-based index. `ClassGroup` and `ClassNumber`
+support an explicit `"Buchmann"` method for quadratics. Fundamental units are
+available for real quadratic fields.
+
+### Methods and limits
+
+- `ProvePrime` checks puremp's certificate. An unsuccessful proof attempt
+  reports an error. `FactorGNFS` attempts a split into two factors.
+  `DiscreteLog` picks its own algorithm and `IndexCalculus` can reuse one
+  precomputation for several targets.
+- `ECOrder` chooses a point-counting method automatically. Supply `"Naive"`,
+  `"Schoof"` or `"SEA"` to compare methods. Omit the prime argument to
+  `ECAdd` and `ECMultiply` for rational points. A failed `SumOfTwoCubes`
+  search leaves the question open.
+- `HermiteDecomposition` gives {H,U} with H = U·A and `SmithDecomposition`
+  gives {U,D,V} with D = U·A·V. Lattices use **row** vectors. The certified
+  floating-point LLL routines handle dependent generators. For
+  `LatticeReduceTransform`, U·A has zero rows first and the reduced basis
+  below them. `BKZReduce` uses enumeration and `SieveBKZ` uses a heuristic
+  sieve. `ShortestVector` is exact by default. Its optional `"Sieve"` mode
+  gives a candidate and `"Certified"` verifies the optimum by enumeration.
+- `BinaryRound`, `MachineNumber` and `FromDyadicParts` return exact fractions.
+  `DecimalForm` formats a terminating decimal or rounds to significant digits.
+  Use a quoted decimal with `DecimalParts` to preserve trailing zeros.
+  Bit positions start at zero and signed bytes use two’s complement.
+- The reference includes syntax and runnable examples in English, French and
+  Japanese. Computation errors are currently in English.
+
 
 ## What works today
 
@@ -101,9 +196,10 @@ Builtins (all delegating to `puremp`):
   `ECMultiply[2,2,17,19,{5,1}]` → `{}`.
 - **Randomness** — `RandomInteger[{min, max}]`, `RandomReal[{min, max}]`,
   `RandomChoice[list]`, `RandomPrime[max]`, and `RandomBytes[n]` (hex). A
-  trailing count returns a list. **Every value is cryptographically secure** —
-  drawn from the platform CSPRNG (`crypto.getRandomValues` in the browser, the
-  OS RNG natively); there is no insecure/seedable fast path.
+  trailing count on supported forms returns a list. These and `RandomBits`
+  use the platform CSPRNG. `SeededBits` and `SeededInteger` start a separate,
+  predictable MT19937 stream per call for reproducible experiments. Keep
+  secrets out of notebooks and shared URLs.
 - **Constants & transcendentals** — `Pi`, `E`, `EulerGamma`, `Catalan`; `Exp`,
   `Log` (`Log[x]` natural, `Log[b, x]` base `b`), `Log2`, `Log10`; `Sin`, `Cos`,
   `Tan`, `ArcSin`, `ArcCos`, `ArcTan` (`ArcTan[x, y]` = atan2); `Sinh`, `Cosh`,
@@ -127,7 +223,7 @@ Builtins (all delegating to `puremp`):
   `Det[D[{…}, {{x, y, z}}]]` is an exact Jacobian determinant. Only polynomial
   expressions are supported for now (no `Sin`, `Exp`, … — a temporary stand-in
   until a symbolic engine crate exists to delegate to). The showcase example in
-  the Docs panel is the map from Alpöge's 2026 counterexample to the
+  the Reference is the map from Alpöge's 2026 counterexample to the
   [Jacobian conjecture](https://en.wikipedia.org/wiki/Jacobian_conjecture):
   Mathesis verifies exactly that its Jacobian determinant is the constant `-2`,
   even though the map is not injective (`F(1, 0, 2) = F(0, 6, -142)`).
@@ -200,7 +296,9 @@ Cargo.toml            # the wasm engine crate (Rust)
 src/                  # lexer → parser → evaluator, delegating math to puremp
   lexer.rs  parser.rs  ast.rs  value.rs  eval.rs  lib.rs
 frontend/             # Vue 3 + Vite notebook UI
-  src/App.vue         # the notebook
+  src/App.vue         # navigation and notebook
+  src/courses.ts      # translated lessons, challenges and notebook examples
+  src/docs.ts         # searchable reference and editor completions
   src/components/     # Editor (CodeMirror) + MathOutput (KaTeX)
   src/engine.ts       # loads the wasm module
 .github/workflows/    # build wasm + frontend, deploy to Pages
@@ -208,9 +306,9 @@ frontend/             # Vue 3 + Vite notebook UI
 
 ## Building
 
-Everything is built in CI (see `.github/workflows/pages.yml`); no build tooling
-needs to be installed to hack on the sources. To build locally you need Rust with
-the `wasm32-unknown-unknown` target, [`wasm-pack`], and Node:
+CI builds the site using `.github/workflows/pages.yml`. To build locally use
+Rust 1.95 or later with the `wasm32-unknown-unknown` target, [`wasm-pack`],
+and Node 20 or later.
 
 ```sh
 # 1. Compile the Rust engine to wasm (outputs to frontend/src/pkg/)
@@ -227,6 +325,17 @@ Rust tests for the engine run without any wasm tooling:
 ```sh
 cargo test
 ```
+
+After building the Wasm package and installing the frontend dependencies,
+run the Vue type check, production build and Chromium tests from `frontend/`.
+The tests also evaluate the reference examples and check KaTeX rendering.
+
+```sh
+npx playwright install chromium
+npm run test:ui
+```
+
+Set `CHROMIUM_PATH` to use a local Chromium executable instead.
 
 [`wasm-pack`]: https://rustwasm.github.io/wasm-pack/
 

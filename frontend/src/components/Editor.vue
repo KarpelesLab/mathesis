@@ -21,7 +21,7 @@ import type { Lang } from '../i18n'
 const { locale } = useI18n({ useScope: 'global' })
 const getLang = () => locale.value as Lang
 
-const props = defineProps<{ placeholder?: string }>()
+const props = defineProps<{ placeholder?: string; busy: boolean }>()
 const emit = defineEmits<{
   (e: 'submit', value: string): void
   (e: 'history', dir: -1 | 1): void
@@ -155,6 +155,7 @@ function reset() {
 }
 
 function submit(): boolean {
+  if (props.busy) return true
   const text = currentText().trim()
   if (text.length === 0) return true
   emit('submit', text)
@@ -246,6 +247,7 @@ function setText(text: string) {
 
 defineExpose({
   focus: () => view?.focus(),
+  submit,
   setText,
 })
 </script>

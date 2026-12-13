@@ -11,7 +11,8 @@ const STORAGE_KEY = 'mathesis.lang'
 
 /** Chosen language, from localStorage or the browser, falling back to English. */
 export function initialLang(): Lang {
-  const saved = localStorage.getItem(STORAGE_KEY)
+  let saved: string | null = null
+  try { saved = localStorage.getItem(STORAGE_KEY) } catch { /* storage disabled */ }
   if (saved === 'en' || saved === 'fr' || saved === 'ja') return saved
   const nav = (navigator.language || 'en').toLowerCase()
   if (nav.startsWith('fr')) return 'fr'
@@ -20,15 +21,25 @@ export function initialLang(): Lang {
 }
 
 export function saveLang(lang: Lang) {
-  localStorage.setItem(STORAGE_KEY, lang)
+  try { localStorage.setItem(STORAGE_KEY, lang) } catch { /* use session language */ }
 }
 
 // UI chrome + the getting-started guide. Per-function documentation lives in
 // docs.ts (it is data, keyed by the same language codes).
 const messages = {
   en: {
+    learn: {
+      courses: 'Courses', notebook: 'Notebook', reference: 'Reference', title: 'Explore courses',
+      featured: 'Interactive lesson', explore: 'Explore lesson', play: 'Play', pause: 'Pause', reset: 'Reset',
+      all: 'All levels', level: 'Level {n}', beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced',
+      completed: '{done} of {total} completed', done: 'Completed', search: 'Search lessons', empty: 'No matching lessons.',
+      task: 'Try it', check: 'Check answer', again: 'Try again', success: 'Exactly!', next: 'Next lesson',
+      open: 'Open in notebook', run: 'Run', fresh: 'New notebook', reuse: 'Reuse this input', shortcut: 'New line',
+      intro: 'Move the point around a circle. Watch its height trace a wave, one angle at a time.',
+      jump: 'Jump to a function',
+    },
     tagline: 'exact mathematics, in your browser',
-    nav: { docs: 'Docs', share: 'Share', source: 'source', home: 'Mathesis — start a fresh sheet', lang: 'Language', shareLine: 'Share this line', del: 'Delete this line' },
+    nav: { docs: 'Docs', share: 'Share', source: 'source', home: 'Mathesis — courses', lang: 'Language', shareLine: 'Share this line', del: 'Delete this line' },
     hero: {
       eyebrow: 'exact by construction',
       approx: 'a calculator rounds to',
@@ -90,8 +101,18 @@ const messages = {
   },
 
   fr: {
+    learn: {
+      courses: 'Cours', notebook: 'Carnet', reference: 'Référence', title: 'Explorer les cours',
+      featured: 'Leçon interactive', explore: 'Explorer la leçon', play: 'Lire', pause: 'Pause', reset: 'Réinitialiser',
+      all: 'Tous niveaux', level: 'Niveau {n}', beginner: 'Débutant', intermediate: 'Intermédiaire', advanced: 'Avancé',
+      completed: '{done} sur {total} terminées', done: 'Terminée', search: 'Chercher une leçon', empty: 'Aucune leçon trouvée.',
+      task: 'À vous', check: 'Vérifier', again: 'Réessayez', success: 'Bravo !', next: 'Leçon suivante',
+      open: 'Ouvrir dans le carnet', run: 'Exécuter', fresh: 'Nouveau carnet', reuse: 'Réutiliser cette entrée', shortcut: 'Nouvelle ligne',
+      intro: 'Déplacez le point sur un cercle. Sa hauteur dessine une onde, angle après angle.',
+      jump: 'Accéder à une fonction',
+    },
     tagline: 'des mathématiques exactes, dans votre navigateur',
-    nav: { docs: 'Docs', share: 'Partager', source: 'source', home: 'Mathesis — nouvelle feuille', lang: 'Langue', shareLine: 'Partager cette ligne', del: 'Supprimer cette ligne' },
+    nav: { docs: 'Docs', share: 'Partager', source: 'source', home: 'Mathesis — cours', lang: 'Langue', shareLine: 'Partager cette ligne', del: 'Supprimer cette ligne' },
     hero: {
       eyebrow: 'exact par construction',
       approx: 'une calculatrice arrondit à',
@@ -154,8 +175,18 @@ const messages = {
   },
 
   ja: {
+    learn: {
+      courses: 'コース', notebook: 'ノート', reference: '関数一覧', title: 'コースを探す',
+      featured: '体験レッスン', explore: 'レッスンを開く', play: '再生', pause: '一時停止', reset: 'リセット',
+      all: '全レベル', level: 'レベル {n}', beginner: '初級', intermediate: '中級', advanced: '上級',
+      completed: '{total} 件中 {done} 件完了', done: '完了', search: 'レッスンを検索', empty: '該当するレッスンはありません。',
+      task: 'やってみよう', check: '答え合わせ', again: 'もう一度', success: '正解！', next: '次のレッスン',
+      open: 'ノートで開く', run: '実行', fresh: '新しいノート', reuse: 'この入力を再利用', shortcut: '改行',
+      intro: '円の上で点を動かしてみましょう。角度が変わると、点の高さが波を描きます。',
+      jump: '関数を探す',
+    },
     tagline: '正確な数学を、ブラウザーで',
-    nav: { docs: 'ドキュメント', share: '共有', source: 'ソース', home: 'Mathesis — 新しいシート', lang: '言語', shareLine: 'この行を共有', del: 'この行を削除' },
+    nav: { docs: 'ドキュメント', share: '共有', source: 'ソース', home: 'Mathesis — コース', lang: '言語', shareLine: 'この行を共有', del: 'この行を削除' },
     hero: {
       eyebrow: '厳密性を第一に',
       approx: '電卓が丸めると',

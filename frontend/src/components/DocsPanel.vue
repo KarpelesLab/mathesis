@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { CATEGORIES } from '../docs'
 import type { Lang } from '../i18n'
 
-const emit = defineEmits<{ (e: 'close'): void; (e: 'insert', ex: string): void }>()
+const props = defineProps<{ route: string }>()
+const emit = defineEmits<{ insert: [expression: string] }>()
 const { t, tm, locale } = useI18n({ useScope: 'global' })
 
 const query = ref('')
+const search = ref<HTMLInputElement>()
+const body = ref<HTMLElement>()
 const lang = computed(() => locale.value as Lang)
 
 const filtered = computed(() => {
@@ -25,21 +28,33 @@ const filtered = computed(() => {
 })
 
 const guide = computed(() => tm('guide') as unknown as { h: string; p: string }[])
+
+// A real anchor for every function and category lets users bookmark or link
+// directly into the reference, including when loaded from a collapsed search.
+watch(() => props.route, async (route) => {
+  query.value = ''
+  await nextTick()
+  if (route === '#docs') {
+    search.value?.focus()
+    body.value?.scrollTo(0, 0)
+  } else {
+    document.getElementById(route.slice(1))?.scrollIntoView()
+  }
+}, { immediate: true })
 </script>
 
 <template>
-  <div class="docs-overlay" @click.self="emit('close')">
-    <aside class="docs" role="dialog" aria-modal="true" :aria-label="t('docs.title')">
-      <header class="docs-head">
-        <h2>{{ t('docs.title') }} <span class="tf">∴</span></h2>
-        <button class="docs-close" :aria-label="t('docs.close')" @click="emit('close')">✕</button>
-      </header>
-
-      <div class="docs-search">
-        <input v-model="query" type="search" :placeholder="t('docs.search')" />
-      </div>
-
-      <div class="docs-body">
+  <main class="docs">
+    <div class="docs-search">
+      <h2>{{ t('docs.title') }}</h2>
+      <input ref="search" v-model="query" type="search" :placeholder="t('docs.search')" :aria-label="t('docs.search')" @input="body?.scrollTo(0,0)"/>
+    </div>
+    <div class="docs-grid">
+      <nav :aria-label="t('docs.title')">
+        <a href="#docs" @click="query = ''; body?.scrollTo(0,0)">{{ t('docs.guide') }}</a>
+        <a v-for="cat in CATEGORIES" :key="cat.id" :href="'#docs/'+cat.id" @click="query = ''">{{ cat.title[lang] }}</a>
+      </nav>
+      <div ref="body" class="docs-body">
         <section v-if="!query" class="guide">
           <h3>{{ t('docs.guide') }}</h3>
           <div v-for="(g, i) in guide" :key="i" class="guide-item">
@@ -50,17 +65,19 @@ const guide = computed(() => tm('guide') as unknown as { h: string; p: string }[
 
         <p v-if="filtered.length === 0" class="docs-empty">{{ t('docs.empty') }}</p>
 
-        <section v-for="cat in filtered" :key="cat.id" class="docs-cat">
+        <section v-for="cat in filtered" :key="cat.id" class="docs-cat" :id="'docs/'+cat.id"
+          :aria-current="route === '#docs/'+cat.id ? 'location' : undefined">
           <h3>{{ cat.title[lang] }}</h3>
-          <div v-for="fn in cat.fns" :key="fn.name" class="fn">
-            <code class="fn-syntax">{{ fn.syntax }}</code>
+          <div v-for="fn in cat.fns" :key="fn.name" :id="'docs/'+fn.name" class="fn"
+            :aria-current="route === '#docs/'+fn.name ? 'location' : undefined">
+            <a class="fn-syntax" :href="'#docs/'+fn.name">{{ fn.syntax }} <span aria-hidden="true">#</span></a>
             <p class="fn-desc">{{ fn.desc[lang] }}</p>
             <div class="fn-ex">
               <button
                 v-for="ex in fn.examples"
                 :key="ex"
                 class="fn-chip"
-                :title="t('docs.insert')"
+                :title="t('learn.open')"
                 @click="emit('insert', ex)"
               >
                 {{ ex }}
@@ -69,6 +86,6 @@ const guide = computed(() => tm('guide') as unknown as { h: string; p: string }[
           </div>
         </section>
       </div>
-    </aside>
-  </div>
+    </div>
+  </main>
 </template>

@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Editor from './components/Editor.vue'
-import MathOutput from './components/MathOutput.vue'
+import Courses from './components/learn/Courses.vue'
 import Graphics from './components/Graphics.vue'
-import Solutions from './components/Solutions.vue'
 import SolveBuilder from './components/SolveBuilder.vue'
 import DocsPanel from './components/DocsPanel.vue'
 import LangSwitch from './components/LangSwitch.vue'
@@ -22,6 +20,12 @@ import {
   singleShareUrl,
   type ShareOutcome,
 } from './share'
+
+// The course catalogue needs neither CodeMirror nor KaTeX. Load them
+// independently when the notebook or its first typeset result is shown.
+const Editor = defineAsyncComponent(() => import('./components/Editor.vue'))
+const MathOutput = defineAsyncComponent(() => import('./components/MathOutput.vue'))
+const Solutions = defineAsyncComponent(() => import('./components/Solutions.vue'))
 
 interface Entry {
   n: number
@@ -42,7 +46,25 @@ const entries = ref<Entry[]>([])
 const counter = ref(0)
 const version = ref('')
 const busy = ref(false)
-const showDocs = ref(false)
+// Fragment routes also work under the GitHub Pages base path. Keep the
+// notebook mounted after the first visit so its draft and worker session live on.
+const shared = parseShareUrl()
+const route = ref(location.hash || '#courses')
+const notebook = computed(() => route.value === '#notebook' || /^#(n|c)=/.test(route.value))
+const openedNotebook = ref(notebook.value)
+const reference = computed(() => route.value === '#docs' || route.value.startsWith('#docs/'))
+const learning = computed(() => !notebook.value && !reference.value)
+
+function changeRoute() {
+  route.value = location.hash || '#courses'
+}
+
+watch(notebook, async (visible) => {
+  if (!visible) return
+  openedNotebook.value = true
+  await nextTick()
+  editor.value?.focus()
+})
 const showBuilder = ref(false)
 const editor = ref<InstanceType<typeof Editor> | null>(null)
 const scroller = ref<HTMLElement | null>(null)
@@ -67,22 +89,31 @@ const examples = [
   'Fibonacci[100]',
   'Solve[x + y == 4 && x >= 0 && y >= 0, {x, y}]',
   'LatticeReduce[{{1, 1, 1}, {-1, 0, 2}, {3, 5, 6}}]',
+  'ShortestVector[{{3, 1}, {2, 2}}]',
 ]
 
-onMounted(async () => {
+onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', changeRoute)
+  clearTimeout(toastTimer)
+})
+
+onMounted(() => window.addEventListener('hashchange', changeRoute))
+
+// Only download and initialize the WASM engine when entering a notebook.
+watch(openedNotebook, async (opened) => {
+  if (!opened) return
   try {
     version.value = await engineVersion()
   } catch {
     version.value = ''
   }
   // Replay a shared computation/notebook if the URL carries one.
-  const shared = parseShareUrl()
   if (shared?.single) {
     await run(shared.single)
   } else if (shared?.notebook) {
     for (const input of shared.notebook) await run(input)
   }
-})
+}, { immediate: true })
 
 // A result whose plain text is this long or longer is not fed to KaTeX — the
 // DOM/typesetting cost of a multi-thousand-digit number would itself freeze the
@@ -161,13 +192,19 @@ function browseHistory(dir: -1 | 1) {
   editor.value?.setText(text)
 }
 
-function useExample(ex: string) {
-  editor.value?.setText(ex)
+// A lesson can open the notebook before the editor has finished loading.
+let pendingInput: string | undefined
+function useExample(input: string) {
+  if (editor.value) editor.value.setText(input)
+  else pendingInput = input
 }
 
-function reuse(input: string) {
-  editor.value?.setText(input)
-}
+watch(editor, (mounted) => {
+  if (mounted && pendingInput !== undefined) {
+    mounted.setText(pendingInput)
+    pendingInput = undefined
+  }
+}, { flush: 'post' })
 
 function flash(outcome: ShareOutcome) {
   const key: Record<ShareOutcome, string> = {
@@ -183,12 +220,13 @@ function flash(outcome: ShareOutcome) {
 }
 
 function insertExample(ex: string) {
-  editor.value?.setText(ex)
-  showDocs.value = false
+  location.hash = '#notebook'
+  changeRoute()
+  useExample(ex)
 }
 
 function onBuilderInsert(expr: string) {
-  editor.value?.setText(expr)
+  useExample(expr)
   showBuilder.value = false
 }
 
@@ -208,12 +246,39 @@ async function shareNotebook() {
 <template>
   <div class="app">
     <header class="topbar">
-      <a class="brand" href="./" :title="t('nav.home')">
-        <span class="mark">∴</span>
+      <a class="brand" href="#courses" :title="t('nav.home')">
+        <svg viewBox="0 0 32 32" class="mark" aria-hidden="true">
+          <circle cx="16" cy="7" r="4.8"/><circle cx="6" cy="24" r="4.8"/><circle cx="26" cy="24" r="4.8"/>
+        </svg>
         <span class="wordmark">Mathesis</span>
       </a>
+      <nav class="sections">
+        <a href="#courses" :aria-current="learning ? 'page' : undefined">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg>
+          {{ t('learn.courses') }}
+        </a>
+        <a href="#notebook" :aria-current="notebook ? 'page' : undefined">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>
+          {{ t('learn.notebook') }}
+        </a>
+        <a href="#docs" :aria-current="reference ? 'page' : undefined">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          {{ t('learn.reference') }}
+        </a>
+      </nav>
       <div class="actions">
-        <button class="repo docs-btn" @click="showDocs = true">{{ t('nav.docs') }}</button>
+        <LangSwitch />
+        <a class="repo" href="https://github.com/KarpelesLab/mathesis" target="_blank" rel="noopener" :title="t('nav.source')">GitHub ↗</a>
+      </div>
+    </header>
+
+    <Courses v-show="learning" :route="route" @insert="insertExample"/>
+    <DocsPanel v-if="reference" :route="route" @insert="insertExample"/>
+
+    <div v-if="openedNotebook" v-show="notebook" class="notebook">
+      <div class="tools">
+        <a class="repo" href="#notebook" target="_blank" rel="noopener">{{ t('learn.fresh') }} ＋</a>
+        <button class="repo" @click="showBuilder = true">{{ t('builder.open') }}</button>
         <button
           class="share-nb"
           :disabled="entries.length === 0"
@@ -227,13 +292,7 @@ async function shareNotebook() {
           </svg>
           {{ t('nav.share') }}
         </button>
-        <LangSwitch />
-        <a class="repo" href="https://github.com/KarpelesLab/mathesis" target="_blank" rel="noopener">
-          {{ t('nav.source') }} ↗
-        </a>
       </div>
-    </header>
-
     <main ref="scroller" class="scroll">
       <section v-if="entries.length === 0" class="hero">
         <p class="eyebrow">{{ t('hero.eyebrow') }}</p>
@@ -279,7 +338,7 @@ async function shareNotebook() {
           </div>
           <div class="io in">
             <span class="gutter idx">{{ entry.n }}</span>
-            <button class="source" :title="'Reuse this input'" @click="reuse(entry.input)">
+            <button class="source" :title="t('learn.reuse')" @click="useExample(entry.input)">
               {{ entry.input }}
             </button>
           </div>
@@ -324,25 +383,29 @@ async function shareNotebook() {
         <span class="gutter tf live" :title="'In[' + (counter + 1) + ']'">∴</span>
         <Editor
           ref="editor"
+          :busy="busy"
           :placeholder="t('composer.placeholder')"
           @submit="run"
           @history="browseHistory"
           @open-builder="showBuilder = true"
         />
-        <span class="hint">{{ busy ? '…' : '↵' }}</span>
+        <button class="run" :disabled="!busy && !editor" @click="busy ? stop() : editor?.submit()">
+          {{ busy ? t('composer.stop') : t('learn.run') + ' ↵' }}
+        </button>
+      </div>
+      <div class="shortcuts">
+        <span><kbd>Shift + Enter</kbd> {{ t('learn.shortcut') }}</span>
+        <a href="#docs">{{ t('learn.jump') }} →</a>
+        <span v-if="version">{{ t('version') }} v{{ version }}</span>
       </div>
     </footer>
+    </div>
 
     <transition name="toast">
       <div v-if="toast" class="toast">{{ toast }}</div>
     </transition>
 
-    <transition name="docs">
-      <DocsPanel v-if="showDocs" @close="showDocs = false" @insert="insertExample" />
-    </transition>
-
     <SolveBuilder v-if="showBuilder" @insert="onBuilderInsert" @close="showBuilder = false" />
 
-    <div class="version" v-if="version">{{ t('version') }} v{{ version }}</div>
   </div>
 </template>
