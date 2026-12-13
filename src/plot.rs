@@ -3,6 +3,8 @@
 //! frontend draws. Per-point errors and complex/non-finite values become gaps
 //! (`null`) rather than failing the whole plot.
 
+mod scene;
+
 use puremp::Float;
 
 use crate::ast::Expr;
@@ -16,7 +18,7 @@ pub fn plot_form(head: &str, args: &[Expr]) -> EResult<Value> {
     match head {
         "Plot" => plot2d(args),
         "Plot3D" => plot3d(args),
-        _ => err(format!("unknown plot form `{head}`")),
+        _ => scene::scene(head, args),
     }
 }
 

@@ -288,11 +288,47 @@ Builtins (all delegating to `puremp`):
     terminating: a work budget yields `unknown`, never a hang.
   - The relational/logical operators also work standalone: `2 < 3` → `True`.
 
+## Make a visualization
+
+Open **Notebook → Visualize**. Draw a continuous outline, then choose **Run**.
+Mathesis samples 96 equally spaced points along the closed path. The real
+and imaginary parts of each sample are its x and y coordinates. puremp’s
+FFT turns the sequence into rotating arrows, sorted by radius. Press play
+and compare the traced path with the original points. **All** uses every
+frequency, so the tip returns to every sample, up to numerical precision.
+
+The menu also has six editable starting points. Try these directly in cells.
+
+```text
+Manipulate[VectorPlot[{-y-a*x,x-a*y},{x,-4,4},{y,-3,3}],{a,0.2,-1,1,0.05}]
+ContourPlot[(x^2-1)^2 + 2*y^2,{x,-1.6,1.6},{y,-1,1}]
+ParametricPlot[{Cos[3*t],Sin[4*t]},{t,0,2*Pi}]
+Manipulate[PolarPlot[Cos[k*t],{t,0,2*Pi}],{k,5,1,12,1}]
+Manipulate[Graphics[{Circle[{0,0},1],Arrow[{{0,0},{Cos[t],Sin[t]}}],Point[{Cos[t],Sin[t]}]},{x,-2,2},{y,-1.5,1.5}],{t,1,0,6.28,0.01}]
+```
+
+- Touch the vector field to trace the streamline through that point. Set
+  a to zero to get circles, then try positive and negative values.
+- Touch the contour map to follow a line of equal height. On a curve,
+  select the point to inspect or animate the trace.
+- `Graphics` accepts `Point`, `Circle`, `Text`, `Arrow`, `Line` and `Polygon`.
+  `Manipulate` adds up to six controls of the form
+  `{name, start, min, max, step}`. It also works with `Plot` and `Plot3D`.
+- Live plots use real browser numbers for display. Their formulas support
+  arithmetic, powers, trigonometric and hyperbolic functions, Exp, Log, Sqrt,
+  Abs, Floor and Ceiling. The worker resolves numeric constants once. Dragging
+  a control leaves session variables unchanged.
+
 ## Sharing
 
-Every computation and the whole notebook are shareable as a self-contained link.
+A lesson’s Share button copies its permanent URL. In a notebook, share one
+visualization or the entire notebook. For an expression that refers to a variable
+or `%` from a previous cell, share the notebook to include the preceding inputs.
 The inputs are encoded into the URL hash (`#c=…` for one computation, `#n=…` for
 a notebook) — no server is involved — and opening the link replays them locally.
+Optional `&v=…` data preserves parameters, the selected point, trace position,
+circle count, and 3D camera. Recipients can continue exploring. The link
+contains the inputs, so avoid sharing private data.
 Use the **Share** button in the header for the whole notebook, or hover a cell
 for its own share button. On supported devices this opens the native share sheet
 (`navigator.share`); otherwise the link is copied to the clipboard.

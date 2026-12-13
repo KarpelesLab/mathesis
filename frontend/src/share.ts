@@ -5,7 +5,10 @@
 //   #c=<base64url(expr)>              a single computation
 //   #n=<base64url(JSON string[])>     an ordered notebook of inputs
 
+import type { View } from './scene'
+
 export interface Shared {
+  views?: View[]
   single?: string
   notebook?: string[]
 }
@@ -34,12 +37,37 @@ function baseUrl(): string {
   return window.location.origin + import.meta.env.BASE_URL
 }
 
-export function singleShareUrl(expr: string): string {
-  return `${baseUrl()}#c=${toB64Url(expr)}`
+// Optional per-cell display state. Inputs remain in the original wire format
+// so old readers can still execute a new link. Only store numerical choices.
+function settings(views: View[]) {
+  if (!views.some(v => Object.keys(v).length)) return ''
+  return '&v=' + toB64Url(JSON.stringify(views))
 }
 
-export function notebookShareUrl(inputs: string[]): string {
-  return `${baseUrl()}#n=${toB64Url(JSON.stringify(inputs))}`
+function readViews(encoded: string | null): View[] {
+  if (!encoded) return []
+  try {
+    const views = JSON.parse(fromB64Url(encoded))
+    if (!Array.isArray(views)) return []
+    return views.map(v => {
+      const view: View = {}
+      const numbers = (x: unknown, n: number) => Array.isArray(x) && x.length === n && x.every(Number.isFinite)
+      if (numbers(v?.probe, 2)) view.probe = v.probe
+      if (numbers(v?.camera, 3)) view.camera = v.camera
+      if (Array.isArray(v?.parameters) && v.parameters.length <= 6 && v.parameters.every(Number.isFinite)) view.parameters = v.parameters
+      if (Number.isInteger(v?.detail)) view.detail = v.detail
+      if (Number.isFinite(v?.phase) && v.phase >= 0 && v.phase <= 1) view.phase = v.phase
+      return view
+    })
+  } catch { return [] }
+}
+
+export function singleShareUrl(expr: string, view: View = {}): string {
+  return `${baseUrl()}#c=${toB64Url(expr)}${settings([view])}`
+}
+
+export function notebookShareUrl(inputs: string[], views: View[] = []): string {
+  return `${baseUrl()}#n=${toB64Url(JSON.stringify(inputs))}${settings(views)}`
 }
 
 /** Read a shared computation/notebook from the current URL hash, if any. */
@@ -48,10 +76,11 @@ export function parseShareUrl(): Shared | null {
   if (!hash) return null
   const params = new URLSearchParams(hash)
 
+  const views = readViews(params.get('v'))
   const c = params.get('c')
   if (c) {
     try {
-      return { single: fromB64Url(c) }
+      return { views, single: fromB64Url(c) }
     } catch {
       return null
     }
@@ -62,7 +91,7 @@ export function parseShareUrl(): Shared | null {
     try {
       const parsed = JSON.parse(fromB64Url(n))
       if (Array.isArray(parsed) && parsed.every((x) => typeof x === 'string')) {
-        return { notebook: parsed as string[] }
+        return { views, notebook: parsed as string[] }
       }
     } catch {
       return null

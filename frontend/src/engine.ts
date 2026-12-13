@@ -1,3 +1,4 @@
+import type { Drawing, Scene } from './scene'
 // Main-thread client for the Mathesis engine, which runs in a Web Worker (see
 // worker.ts). This keeps the UI responsive and — crucially — makes computations
 // interruptible: a runaway calculation is stopped by terminating the worker,
@@ -33,6 +34,7 @@ export interface Solutions {
 }
 
 export type Graphics =
+  | Scene | Drawing
   | { kind: 'plot2d'; var: string; xmin: number; xmax: number; series: { points: [number, number | null][] }[] }
   | { kind: 'plot3d'; xmin: number; xmax: number; ymin: number; ymax: number; z: (number | null)[][] }
 

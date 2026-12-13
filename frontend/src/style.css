@@ -1226,3 +1226,11 @@ kbd {
     scroll-behavior: auto !important;
   }
 }
+
+.tools .visualize { color:var(--amber); border-color:#735e39 }
+.tools .visualize + button.repo { margin-left:0 }
+.cell:has(.visual) .source { max-height:4.6em; overflow:auto; display:block; width:100% }
+@media (max-width:600px) {
+  .cell:has(.visual) .io.out { grid-template-columns:minmax(0,1fr) }
+  .cell:has(.visual) .io.out .gutter { display:none }
+}

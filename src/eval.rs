@@ -143,7 +143,8 @@ pub fn eval(e: &Expr) -> EResult<Value> {
         }
         // Plot forms hold their arguments — the expression is sampled over a
         // range with the plot variable bound, not evaluated up front.
-        Expr::Call(head, args) if matches!(head.as_str(), "Plot" | "Plot3D") => {
+        Expr::Call(head, args) if matches!(head.as_str(), "Plot" | "Plot3D" | "ParametricPlot" | "PolarPlot"
+            | "ContourPlot" | "VectorPlot" | "Graphics" | "Manipulate") => {
             crate::plot::plot_form(head, args)
         }
         Expr::Call(head, args) if matches!(head.as_str(), "NIntegrate" | "ODESolve") => {
@@ -268,6 +269,7 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
         "QRDecomposition" | "SingularValueDecomposition" | "SymmetricEigensystem" => analysis::linear(head, args),
         "SimplexMaximize" | "UnitConvert" | "SparseEntries" => analysis::exact(head, args),
         "Fourier" | "InverseFourier" | "ListConvolve" => analysis::transform(head, args),
+        "FourierDrawing" => analysis::drawing(args),
         "GCD" => fold_ints(head, args, |a, b| a.gcd(b)),
         "LCM" => fold_ints(head, args, |a, b| a.lcm(b)),
         "Factorial" => {

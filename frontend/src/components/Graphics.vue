@@ -2,7 +2,8 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Graphics } from '../engine'
 
-const props = defineProps<{ data: Graphics }>()
+const props = defineProps<{ data: Graphics; camera?: [number,number,number] }>()
+const emit = defineEmits<{camera:[view: [number,number,number]]}>()
 
 const COLORS = ['#e7b85c', '#4fd6e0', '#e19a90', '#8fb8c9']
 
@@ -133,9 +134,9 @@ const tip2dStyle = computed(() => {
 
 /* ------------------------------------------------------------------ 3D ---- */
 const canvas = ref<HTMLCanvasElement | null>(null)
-let yaw = -0.6
-let pitch = 0.5
-let zoom = 1
+let yaw = props.camera?.[0] ?? -0.6
+let pitch = Math.max(.08,Math.min(1.5,props.camera?.[1] ?? .5))
+let zoom = Math.max(.4,Math.min(4,props.camera?.[2] ?? 1))
 let dragging = false
 let lastX = 0
 let lastY = 0
@@ -280,6 +281,7 @@ function onMove3d(e: PointerEvent) {
   hover3d.value = best ? { x: best.x, y: best.y, z: best.z, px: best.sx, py: best.sy } : null
 }
 function onUp3d() {
+  if (dragging) emit('camera', [yaw, pitch, zoom])
   dragging = false
 }
 function onLeave3d() {
@@ -288,6 +290,7 @@ function onLeave3d() {
 function onWheel3d(e: WheelEvent) {
   e.preventDefault()
   zoom = Math.max(0.4, Math.min(4, zoom * (e.deltaY < 0 ? 1.1 : 0.9)))
+  emit('camera', [yaw, pitch, zoom])
   draw3d()
 }
 const tip3dStyle = computed(() => {
@@ -304,6 +307,13 @@ onMounted(() => {
   }
 })
 onBeforeUnmount(() => ro?.disconnect())
+watch(() => props.camera, (camera) => {
+  if (camera) return
+  yaw = -0.6
+  pitch = 0.5
+  zoom = 1
+  draw3d()
+})
 watch(() => props.data, draw3d)
 </script>
 

@@ -1,7 +1,7 @@
 //! Numerical and exact tools added in puremp 0.3.5. Approximate matrix and
 //! transform entries stay numeric, so a transform can be inverted in another cell.
 
-use puremp::{Float, Int, LpResult, Matrix, Quantity, SparseMatrix, Unit};
+use puremp::{Complex, Float, Int, LpResult, Matrix, Quantity, SparseMatrix, Unit};
 
 use super::{arity, bounded, eval, eval_bound, option_text, rat_matrix, rat_vec};
 use crate::ast::Expr;
@@ -229,4 +229,42 @@ pub(super) fn solve(head: &str, args: &[Expr]) -> EResult<Value> {
     )
     .map_err(problem)?;
     Ok(Value::Real(result.value[0].clone()))
+}
+
+/// A closed, periodically sampled sketch is a complex signal x + i y.
+/// Keep both the points and the normalized Fourier coefficients so the
+/// viewer can reconstruct every intermediate approximation without more FFTs.
+pub(super) fn drawing(args: &[Value]) -> EResult<Value> {
+    arity("FourierDrawing", args, 1)?;
+    let points = list(&args[0])?;
+    if !(3..=2048).contains(&points.len()) {
+        return err("use between 3 and 2048 ordered points");
+    }
+    let samples = points
+        .iter()
+        .map(|v| {
+            let [x, y] = list(v)? else {
+                return err("each point must be {x, y}");
+            };
+            Ok(Complex::new(to_float(x)?, to_float(y)?))
+        })
+        .collect::<EResult<Vec<_>>>()?;
+    let coeffs = puremp::fft(&samples, BITS).map_err(problem)?;
+    let pairs = |xs: &[Complex<Float>], scale: f64| {
+        xs.iter()
+            .map(|z| {
+                let (x, y) = (z.re.to_f64() / scale, z.im.to_f64() / scale);
+                if !(x.is_finite() && y.is_finite()) {
+                    return err("coordinates too large to display");
+                }
+                Ok(format!("[{x},{y}]"))
+            })
+            .collect::<EResult<Vec<_>>>()
+            .map(|v| v.join(","))
+    };
+    Ok(Value::Graphics(format!(
+        r#"{{"kind":"drawing","points":[{}],"coeffs":[{}]}}"#,
+        pairs(&samples, 1.)?,
+        pairs(&coeffs, points.len() as f64)?
+    )))
 }

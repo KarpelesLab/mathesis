@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, shallowReactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { currentRoute, follow, navigate, presentations } from './routes'
 import type { Lang } from './i18n'
 import Courses from './components/learn/Courses.vue'
-import Graphics from './components/Graphics.vue'
+import type { View } from './scene'
 import SolveBuilder from './components/SolveBuilder.vue'
 import DocsPanel from './components/DocsPanel.vue'
 import LangSwitch from './components/LangSwitch.vue'
@@ -25,12 +25,15 @@ import {
 
 // The course catalogue needs neither CodeMirror nor KaTeX. Load them
 // independently when the notebook or its first typeset result is shown.
+const Studio = defineAsyncComponent(() => import('./components/visual/Studio.vue'))
+const Visual = defineAsyncComponent(() => import('./components/visual/Visual.vue'))
 const Editor = defineAsyncComponent(() => import('./components/Editor.vue'))
 const MathOutput = defineAsyncComponent(() => import('./components/MathOutput.vue'))
 const Solutions = defineAsyncComponent(() => import('./components/Solutions.vue'))
 
 interface Entry {
   n: number
+  view: View
   input: string
   /** null while the computation is in flight. */
   result: EvalResult | null
@@ -44,11 +47,14 @@ const SLOW_NOTICE_MS = 5000
 
 const { t, locale } = useI18n({ useScope: 'global' })
 
-const entries = ref<Entry[]>([])
+// Graphics payloads can contain thousands of points. Replace results and views
+// as a whole, without recursively proxying each point and formula.
+const entries = shallowReactive<Entry[]>([])
 const counter = ref(0)
 const version = ref('')
 const busy = ref(false)
 // Keep the notebook mounted after the first visit so its draft and worker session live on.
+const initialHash = location.hash
 const shared = parseShareUrl()
 const route = ref(currentRoute())
 const notebook = computed(() => route.value === '#notebook' || /^#(n|c)=/.test(route.value))
@@ -57,6 +63,12 @@ const reference = computed(() => route.value === '#docs' || route.value.startsWi
 const learning = computed(() => !notebook.value && !reference.value)
 
 function changeRoute() {
+  // Pasting another shared URL on this same document only changes the hash.
+  // Replay it in a fresh worker, just as opening it in a new tab would.
+  if (location.hash !== initialHash && /^#(n|c)=/.test(location.hash) && parseShareUrl()) {
+    location.reload()
+    return
+  }
   route.value = currentRoute()
 }
 
@@ -77,6 +89,7 @@ watch(notebook, async (visible) => {
   editor.value?.focus()
 })
 const showBuilder = ref(false)
+const studio = ref(false)
 const editor = ref<InstanceType<typeof Editor> | null>(null)
 const scroller = ref<HTMLElement | null>(null)
 const toast = ref('')
@@ -124,9 +137,9 @@ watch(openedNotebook, async (opened) => {
   }
   // Replay a shared computation/notebook if the URL carries one.
   if (shared?.single) {
-    await run(shared.single)
+    await run(shared.single, shared.views?.[0])
   } else if (shared?.notebook) {
-    for (const input of shared.notebook) await run(input)
+    for (const [i, input] of shared.notebook.entries()) await run(input, shared.views?.[i])
   }
 }, { immediate: true })
 
@@ -140,7 +153,7 @@ async function scrollToBottom() {
   scroller.value?.scrollTo({ top: scroller.value.scrollHeight, behavior: 'smooth' })
 }
 
-async function run(input: string) {
+async function run(input: string, view: View = {}) {
   if (busy.value) return
   busy.value = true
 
@@ -148,14 +161,14 @@ async function run(input: string) {
   // so a long-running calculation is visible (and stoppable) as it runs.
   counter.value += 1
   const n = counter.value
-  entries.value.push({ n, input, result: null, pending: true })
-  historyPos.value = entries.value.length
+  entries.push(shallowReactive<Entry>({ n, input, view, result: null, pending: true }))
+  historyPos.value = entries.length
   await scrollToBottom()
 
   // Resolve the cell by its stable id, not its index — it may have been deleted
   // (or reordered) while the computation was in flight.
   const settle = (result: EvalResult) => {
-    const cell = entries.value.find((e) => e.n === n)
+    const cell = entries.find((e) => e.n === n)
     if (cell) {
       cell.result = result
       cell.pending = false
@@ -165,7 +178,7 @@ async function run(input: string) {
   // No wall-clock limit — a long computation runs until it finishes or the user
   // stops it. After a few seconds we surface a notice pointing at Stop.
   const slowTimer = setTimeout(() => {
-    const cell = entries.value.find((e) => e.n === n)
+    const cell = entries.find((e) => e.n === n)
     if (cell?.pending) cell.slow = true
   }, SLOW_NOTICE_MS)
 
@@ -186,8 +199,8 @@ function stop() {
 }
 
 function deleteCell(entry: Entry) {
-  const i = entries.value.findIndex((e) => e.n === entry.n)
-  if (i >= 0) entries.value.splice(i, 1)
+  const i = entries.findIndex((e) => e.n === entry.n)
+  if (i >= 0) entries.splice(i, 1)
 }
 
 function isHuge(r: EvalResult | null): boolean {
@@ -199,11 +212,11 @@ function preview(text: string): string {
 }
 
 function browseHistory(dir: -1 | 1) {
-  if (entries.value.length === 0) return
+  if (entries.length === 0) return
   let pos = historyPos.value + dir
-  pos = Math.max(0, Math.min(entries.value.length, pos))
+  pos = Math.max(0, Math.min(entries.length, pos))
   historyPos.value = pos
-  const text = pos === entries.value.length ? '' : entries.value[pos].input
+  const text = pos === entries.length ? '' : entries[pos].input
   editor.value?.setText(text)
 }
 
@@ -246,15 +259,15 @@ function onBuilderInsert(expr: string) {
 }
 
 async function shareCell(entry: Entry) {
-  const url = singleShareUrl(entry.input)
-  const preview = entry.result?.ok ? `${entry.input} = ${entry.result.text}` : entry.input
+  const url = singleShareUrl(entry.input, entry.view)
+  const preview = entry.result?.graphics ? t('visual.open') : entry.result?.ok ? `${entry.input} = ${entry.result.text}` : entry.input
   flash(await shareLink(url, 'Mathesis computation', preview))
 }
 
 async function shareNotebook() {
-  if (entries.value.length === 0) return
-  const url = notebookShareUrl(entries.value.map((e) => e.input))
-  flash(await shareLink(url, 'Mathesis notebook', `A Mathesis notebook of ${entries.value.length} computation(s)`))
+  if (entries.length === 0) return
+  const url = notebookShareUrl(entries.map((e) => e.input), entries.map((e) => e.view))
+  flash(await shareLink(url, 'Mathesis notebook', `A Mathesis notebook of ${entries.length} computation(s)`))
 }
 </script>
 
@@ -293,6 +306,7 @@ async function shareNotebook() {
     <div v-if="openedNotebook" v-show="notebook" class="notebook">
       <div class="tools">
         <a class="repo" href="#notebook" target="_blank" rel="noopener">{{ t('learn.fresh') }} ＋</a>
+        <button class="repo visualize" :disabled="busy" @click="studio = true">{{ t('visual.open') }}</button>
         <button class="repo" @click="showBuilder = true">{{ t('builder.open') }}</button>
         <button
           class="share-nb"
@@ -368,7 +382,8 @@ async function shareNotebook() {
                 </button>
               </span>
               <template v-else-if="entry.result">
-                <Graphics v-if="entry.result.graphics" :data="entry.result.graphics" />
+                <Visual v-if="entry.result.graphics" :data="entry.result.graphics" v-model="entry.view"
+                  :visible="notebook" @share="shareCell(entry)" />
                 <Solutions v-else-if="entry.result.solutions" :data="entry.result.solutions" />
                 <div v-else-if="isHuge(entry.result)" class="huge">
                   <code>{{ preview(entry.result.text!) }}</code>
@@ -420,6 +435,7 @@ async function shareNotebook() {
       <div v-if="toast" class="toast">{{ toast }}</div>
     </transition>
 
+    <Studio v-if="studio" @close="studio = false" @insert="studio = false; useExample($event)" @run="studio = false; run($event)" />
     <SolveBuilder v-if="showBuilder" @insert="onBuilderInsert" @close="showBuilder = false" />
 
   </div>

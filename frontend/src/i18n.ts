@@ -28,6 +28,13 @@ export function saveLang(lang: Lang) {
 // docs.ts (it is data, keyed by the same language codes).
 const messages = {
   en: {
+    visual: {
+      open: 'Visualize', close: 'Close', expand: 'Full screen', circles: 'Rotating circles', time: 'Trace', all: 'All',
+      epicycles: 'Each circle adds one frequency. Add circles to bring the moving tip closer to the dots.',
+      trace: 'Touch the curve to move the point or press play.',
+      VectorPlot: 'Tap anywhere to trace the path of a particle following these arrows.',
+      ContourPlot: 'Touch the map to follow a line of equal height.',
+    },
     learn: {
       courses: 'Courses', notebook: 'Notebook', reference: 'Reference', title: 'Explore courses',
       featured: 'Interactive lesson', explore: 'Explore lesson', play: 'Play', pause: 'Pause', reset: 'Reset',
@@ -101,6 +108,13 @@ const messages = {
   },
 
   fr: {
+    visual: {
+      open: 'Visualiser', close: 'Fermer', expand: 'Plein écran', circles: 'Cercles en rotation', time: 'Tracé', all: 'Tous',
+      epicycles: 'Chaque cercle ajoute une fréquence. Ajoutez des cercles pour rapprocher la pointe des points.',
+      trace: 'Touchez la courbe pour déplacer le point ou lancez la lecture.',
+      VectorPlot: 'Touchez le champ pour tracer la trajectoire d’une particule qui suit ces flèches.',
+      ContourPlot: 'Touchez la carte pour suivre une ligne de même altitude.',
+    },
     learn: {
       courses: 'Cours', notebook: 'Carnet', reference: 'Référence', title: 'Explorer les cours',
       featured: 'Leçon interactive', explore: 'Explorer la leçon', play: 'Lire', pause: 'Pause', reset: 'Réinitialiser',
@@ -175,6 +189,13 @@ const messages = {
   },
 
   ja: {
+    visual: {
+      open: '可視化', close: '閉じる', expand: '全画面', circles: '回転する円', time: '軌跡', all: 'すべて',
+      epicycles: '円を 1 つ加えると周波数が 1 つ増えます。円を増やすと先端が点に近づきます。',
+      trace: '曲線に触れて点を動かすか再生します。',
+      VectorPlot: '任意の場所に触れて、矢印に従う粒子の軌跡を描きます。',
+      ContourPlot: '地図に触れて同じ高さの線をたどります。',
+    },
     learn: {
       courses: 'コース', notebook: 'ノート', reference: '関数一覧', title: 'コースを探す',
       featured: '体験レッスン', explore: 'レッスンを開く', play: '再生', pause: '一時停止', reset: 'リセット',

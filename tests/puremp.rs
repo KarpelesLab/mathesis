@@ -318,3 +318,27 @@ fn exact_and_numerical_methods() {
         "PolynomialReduce[x,{0},{x}]",
     ]);
 }
+
+#[test]
+fn live_diagrams_keep_bindings_local() {
+    check("a=42", "42");
+    let s = evaluate("Manipulate[ParametricPlot[{Sin[t],a*Cos[t]},{t,0,2*Pi}],{a,1,0,2,0.1}]");
+    assert!(
+        s.contains(r#""plot":"ParametricPlot""#) && s.contains(r#""initial":1"#),
+        "{s}"
+    );
+    check("a", "42");
+    let s = evaluate(r#"Graphics[{Text["<&>",{0,0}],Line[{{0,0},{1,1}}]},{x,-2,2},{y,-2,2}]"#);
+    assert!(s.contains(r#""label":"<&>""#), "{s}");
+    let s = evaluate("FourierDrawing[{{1,0},{0,1},{-1,0},{0,-1}}]");
+    assert!(s.contains(r#""coeffs":[[0,0],[1,0],[0,0],[0,0]]"#), "{s}");
+    rejects(&[
+        "VectorPlot[x,{x,0,1},{y,0,1}]",
+        "Manipulate[Plot[x,{x,0,1}],{x,1,0,2,0.5}]",
+        "Manipulate[Plot[x,{x,0,1}],{n,1,0,2,0}]",
+        "ContourPlot[x,{x,0,1},{x,0,1}]",
+        "Graphics[{Point[{1} ]},{x,0,2},{y,0,2}]",
+        "FourierDrawing[{{1,1}}]",
+        "PolarPlot[unknown[t],{t,0,2}]",
+    ]);
+}
