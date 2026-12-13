@@ -61,7 +61,19 @@ Engines:
 - [`z3rs`](https://github.com/KarpelesLab/z3rs) — a pure-Rust Z3 port
   for solving constraints, optimization and logic.
 
-## Exploring puremp 0.3.4
+## Exploring puremp 0.3.5
+
+Try `Fourier[{1,I,-1,-I}]` to isolate one frequency, or use
+`InverseFourier[%]` to recover the samples. `QRDecomposition`,
+`SingularValueDecomposition` and `SymmetricEigensystem` accept real
+matrices. These numerical transforms default to 128 bits.
+
+`TaylorCoefficients[Sin[x],{x,0,5}]` gives exact coefficients. For a
+numerical integral, try `NIntegrate[x^2,{x,0,1}]`. For an initial-value
+problem, `ODESolve[y,{t,0,1},{y,1}]` estimates the endpoint of y′ = y.
+Both solvers use empirical error estimates. The reference also covers
+exact unit conversion, simplex optimization, sparse entries, Gröbner bases,
+and multivariate reduction and substitution.
 
 The notebook and z3rs share one puremp dependency. Rust applications can
 also import the mathematical APIs through `mathesis::puremp`, including

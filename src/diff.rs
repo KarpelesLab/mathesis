@@ -131,7 +131,7 @@ fn const_index(e: &Expr) -> Option<u32> {
 
 /// Read an expression as a multivariate polynomial. Bound session variables
 /// substitute their exact values; free symbols become polynomial variables.
-fn to_poly(e: &Expr) -> EResult<MPoly> {
+pub(crate) fn to_poly(e: &Expr) -> EResult<MPoly> {
     match e {
         Expr::Int(s) => Ok(MPoly::constant(Rational::from_integer(
             Int::from_str_radix(s, 10).map_err(|_| EvalError(format!("invalid integer literal `{s}`")))?,

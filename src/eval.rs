@@ -3,11 +3,13 @@
 //! via a thread-local — the wasm world is single-threaded, so one cell's output
 //! is available to the next.
 
+mod analysis;
 mod fields;
 mod linear;
 mod number;
 mod polynomial;
 mod representation;
+mod series;
 
 use core::cell::RefCell;
 use core::cmp::Ordering;
@@ -144,6 +146,11 @@ pub fn eval(e: &Expr) -> EResult<Value> {
         Expr::Call(head, args) if matches!(head.as_str(), "Plot" | "Plot3D") => {
             crate::plot::plot_form(head, args)
         }
+        Expr::Call(head, args) if matches!(head.as_str(), "NIntegrate" | "ODESolve") => {
+            analysis::solve(head, args)
+        }
+        Expr::Call(head, args) if matches!(head.as_str(), "TaylorCoefficients" | "DerivativeAt") => series::form(head, args),
+        Expr::Call(head, args) if matches!(head.as_str(), "GroebnerBasis" | "PolynomialReduce" | "PolynomialSubstitute") => polynomial::multivariate(head, args),
         // D holds its arguments — the free symbols *are* the variables to
         // differentiate with respect to, not undefined names.
         Expr::Call(head, args) if head == "D" => crate::diff::d_form(args),
@@ -258,6 +265,9 @@ pub(crate) fn int_list(ns: impl IntoIterator<Item = Int>) -> Value {
 
 fn call(head: &str, args: &[Value]) -> EResult<Value> {
     match head {
+        "QRDecomposition" | "SingularValueDecomposition" | "SymmetricEigensystem" => analysis::linear(head, args),
+        "SimplexMaximize" | "UnitConvert" | "SparseEntries" => analysis::exact(head, args),
+        "Fourier" | "InverseFourier" | "ListConvolve" => analysis::transform(head, args),
         "GCD" => fold_ints(head, args, |a, b| a.gcd(b)),
         "LCM" => fold_ints(head, args, |a, b| a.lcm(b)),
         "Factorial" => {
@@ -361,7 +371,7 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
         "PowerMod" | "PowerModSec" => power_mod(head, args),
         "BaseForm" | "FromDigits" => representation::base(head, args),
         "IntegerBytes" | "FromIntegerBytes" => representation::bytes(head, args),
-        "DecimalForm" | "DecimalParts" | "TerminatingDecimalQ" => representation::decimal(head, args),
+        "ScientificForm" | "EngineeringForm" | "DecimalForm" | "DecimalParts" | "TerminatingDecimalQ" => representation::decimal(head, args),
         "FromDyadicParts" => representation::from_dyadic(args),
         "DyadicParts" | "BinaryRound" | "MachineNumber" => representation::binary(head, args),
         "PadicDigits" | "PadicAbs" => representation::padic(head, args),

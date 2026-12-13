@@ -270,3 +270,51 @@ fn elliptic_curves() {
         "CubesToPoint[5,{1,2}]",
     ]);
 }
+
+#[test]
+fn transforms_and_decompositions() {
+    check("Fourier[{1,I,-1,-I}]", "{0, 4, 0, 0}");
+    check("InverseFourier[{0,4,0,0}]", "{1, I, -1, -I}");
+    check("ListConvolve[{1,2,3},{1,1}]", "{1, 3, 5, 3}");
+    check("Part[SymmetricEigensystem[{{2,1},{1,2}}],1]", "{1, 3}");
+    check(
+        "Part[SingularValueDecomposition[{{1,1.5},{0,1}}],2]",
+        "{2, 0.5}",
+    );
+    check(
+        "Part[QRDecomposition[{{1,0},{0,2}}],2]",
+        "{{-1, 0}, {0, -2}}",
+    );
+    rejects(&[
+        "SingularValueDecomposition[{{}}]",
+        "QRDecomposition[{{1},{2,3}}]",
+        "Fourier[{1},0]",
+        "SymmetricEigensystem[{{1,1},{0,1}}]",
+    ]);
+}
+
+#[test]
+fn exact_and_numerical_methods() {
+    check("NIntegrate[x^2,{x,0,1}]", "0.3333333333333333");
+    check("ODESolve[y,{t,0,1},{y,1}]", "2.718281828459045");
+    check("UnitConvert[90,\"km/h\",\"m/s\"]", "25");
+    check("SparseEntries[{{0,3},{1/2,0}}]", "{{1, 2, 3}, {2, 1, 1/2}}");
+    check("SimplexMaximize[{3,2},{{1,1},{1,0}},{4,2}]", "{10, {2, 2}}");
+    check(
+        "TaylorCoefficients[Sin[x],{x,0,5}]",
+        "{0, 1, 0, -1/6, 0, 1/120}",
+    );
+    check("DerivativeAt[Exp[x],{x,0,4}]", "1");
+    check("GroebnerBasis[{x-y,y^2-1},{x,y}]", "{x - y, -1 + y^2}");
+    check("PolynomialReduce[x^2+y,{x},{x,y}]", "{{x}, y}");
+    check("PolynomialSubstitute[x^2-y,x,y+1]", "1 + y + y^2");
+    rejects(&[
+        "UnitConvert[3,\"m\",\"s\"]",
+        "SimplexMaximize[{1},{{1,2}},{5}]",
+        "NIntegrate[1/x,{x,0,1}]",
+        "ODESolve[x,{x,0,1},{x,1}]",
+        "DerivativeAt[1/x,{x,0,3}]",
+        "GroebnerBasis[{x+y},{x}]",
+        "PolynomialReduce[x,{0},{x}]",
+    ]);
+}

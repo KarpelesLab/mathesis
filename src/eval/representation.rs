@@ -162,7 +162,11 @@ pub(super) fn decimal(head: &str, args: &[Value]) -> EResult<Value> {
             ));
         }
     };
-    if head == "DecimalParts" {
+    if head == "ScientificForm" {
+        Ok(Value::Text(d.to_scientific_string()))
+    } else if head == "EngineeringForm" {
+        Ok(Value::Text(d.to_engineering_string()))
+    } else if head == "DecimalParts" {
         Ok(int_list([
             d.coefficient().clone(),
             Int::from(d.exponent()),

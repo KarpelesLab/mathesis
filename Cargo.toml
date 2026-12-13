@@ -15,10 +15,12 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 # Mathesis is a *frontend*: it owns the language (lexer/parser/evaluator) and the
 # rendering, and delegates the actual arithmetic to pure-Rust engines.
-puremp = { version = "0.3.4", default-features = false, features = [
+puremp = { version = "0.3.5", default-features = false, features = [
     "rational", "float", "dyadic", "padic", "decimal", "complex", "poly",
     "interval", "ball", "matrix", "lattice", "identify", "algebraic", "dlog",
     "primality", "galois", "elliptic", "numberfield", "gnfs",
+    "sparse", "multivariate", "simplex", "numerics", "fft", "units", "symbolic",
+    "series", "linalg",
 ] }
 
 # z3rs supplies the SMT/theorem-proving engine (a pure-Rust Z3 port). `no_std`

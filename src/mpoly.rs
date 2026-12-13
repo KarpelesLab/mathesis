@@ -2,11 +2,8 @@
 //! `D[..]` (derivatives, gradients, Jacobians) and `Det` over polynomial
 //! entries.
 //!
-//! Like everything mathematical in Mathesis this is a *temporary stand-in*: it
-//! lives here only until `puremp` (which today has univariate `Poly`) grows a
-//! multivariate polynomial type to delegate to. The representation is the
-//! simplest correct one — a sparse map from monomials to nonzero rational
-//! coefficients — which is plenty for notebook-sized expressions.
+//! Named display terms preserve notebook ordering. For multivariate operations
+//! with a specified monomial order, convert to puremp’s coordinate form.
 
 use std::collections::BTreeMap;
 
@@ -250,5 +247,58 @@ fn rational_string(r: &Rational, tex: bool) -> String {
         Some(n) => n.to_string(),
         None if tex => format!("\\frac{{{}}}{{{}}}", r.numerator(), r.denominator()),
         None => format!("{}/{}", r.numerator(), r.denominator()),
+    }
+}
+
+// Convert between the notebook's named display terms and puremp's ordered
+// coordinates. The variable order is significant for Gröbner reduction.
+impl MPoly {
+    pub fn multi(&self, names: &[String]) -> crate::error::EResult<puremp::MultiPoly<Rational>> {
+        if self
+            .terms
+            .keys()
+            .any(|term| term.keys().any(|x| !names.contains(x)))
+        {
+            return crate::error::err("the variable list must include every free variable");
+        }
+        Ok(puremp::MultiPoly::new(
+            names.len().max(1),
+            self.terms.iter().map(|(term, c)| {
+                let mut powers = vec![0; names.len().max(1)];
+                for (slot, name) in powers.iter_mut().zip(names) {
+                    *slot = term.get(name).copied().unwrap_or(0) as usize;
+                }
+                (powers, c.clone())
+            }),
+        ))
+    }
+
+    pub fn named(&self) -> crate::error::EResult<puremp::Expr> {
+        let mut names: Vec<_> = self.terms.keys().flat_map(|m| m.keys().cloned()).collect();
+        names.sort();
+        names.dedup();
+        let p = self.multi(&names)?;
+        puremp::Expr::from_polynomial(names, p).map_err(|e| crate::error::EvalError(e.to_string()))
+    }
+
+    pub fn from_multi(
+        names: &[String],
+        p: &puremp::MultiPoly<Rational>,
+    ) -> crate::error::EResult<Self> {
+        let mut result = Self::zero();
+        for (powers, c) in p.terms() {
+            let mut m = Monomial::new();
+            for (x, &k) in names.iter().zip(powers) {
+                if k > 0 {
+                    m.insert(
+                        x.clone(),
+                        u32::try_from(k)
+                            .map_err(|_| crate::error::EvalError("degree too large".into()))?,
+                    );
+                }
+            }
+            result.terms.insert(m, c.clone());
+        }
+        Ok(result)
     }
 }

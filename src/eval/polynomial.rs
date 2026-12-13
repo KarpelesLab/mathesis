@@ -145,3 +145,70 @@ pub(super) fn form(head: &str, args: &[Expr]) -> EResult<Value> {
         )),
     }
 }
+
+pub(super) fn multivariate(head: &str, args: &[Expr]) -> EResult<Value> {
+    use puremp::{MonomialOrder as Order, MultiPoly};
+    let read = |e| crate::diff::to_poly(e);
+    if head == "PolynomialSubstitute" {
+        let [expr, var, replacement] = args else {
+            return err("expected a polynomial, variable and substitution");
+        };
+        let result = read(expr)?
+            .named()?
+            .substitute(variable(var)?, &read(replacement)?.named()?);
+        return Ok(from_mpoly(MPoly::from_multi(
+            result.variables(),
+            result.polynomial(),
+        )?));
+    }
+    let (target, rest) = if head == "PolynomialReduce" {
+        let Some((p, tail)) = args.split_first() else {
+            return err("expected a polynomial to reduce");
+        };
+        (Some(p), tail)
+    } else {
+        (None, args)
+    };
+    let [Expr::List(polys), Expr::List(vars), options @ ..] = rest else {
+        return err("expected a list of polynomials and a list of variables");
+    };
+    let names = vars
+        .iter()
+        .map(|x| variable(x).map(String::from))
+        .collect::<EResult<Vec<_>>>()?;
+    if names.is_empty()
+        || names
+            .iter()
+            .enumerate()
+            .any(|(i, x)| names[..i].contains(x))
+    {
+        return err("list each variable exactly once");
+    }
+    let order = match options {
+        [] => Order::Lex,
+        [Expr::Str(s)] if s == "Lex" => Order::Lex,
+        [Expr::Str(s)] if s == "GrLex" => Order::GrLex,
+        [Expr::Str(s)] if s == "GrevLex" => Order::GrevLex,
+        _ => return err("order must be Lex, GrLex or GrevLex"),
+    };
+    let generators = polys
+        .iter()
+        .map(|e| read(e)?.multi(&names))
+        .collect::<EResult<Vec<_>>>()?;
+    let output = |p: &MultiPoly<Rational>| MPoly::from_multi(&names, p).map(from_mpoly);
+    let row = |ps: &[MultiPoly<Rational>]| {
+        ps.iter()
+            .map(output)
+            .collect::<EResult<Vec<_>>>()
+            .map(Value::List)
+    };
+    if let Some(target) = target {
+        if generators.iter().any(MultiPoly::is_zero) {
+            return err("cannot divide by the zero polynomial");
+        }
+        let (q, r) = read(target)?.multi(&names)?.div_rem(&generators, order);
+        Ok(Value::List(vec![row(&q)?, output(&r)?]))
+    } else {
+        row(&puremp::groebner_basis(&generators, order))
+    }
+}
