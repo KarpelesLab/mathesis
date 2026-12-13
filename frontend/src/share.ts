@@ -31,7 +31,7 @@ function fromB64Url(s: string): string {
 // --- build & parse ----------------------------------------------------------
 
 function baseUrl(): string {
-  return window.location.origin + window.location.pathname
+  return window.location.origin + import.meta.env.BASE_URL
 }
 
 export function singleShareUrl(expr: string): string {

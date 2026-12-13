@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { currentRoute, follow, navigate, presentations } from './routes'
+import type { Lang } from './i18n'
 import Courses from './components/learn/Courses.vue'
 import Graphics from './components/Graphics.vue'
 import SolveBuilder from './components/SolveBuilder.vue'
@@ -40,24 +42,33 @@ interface Entry {
 /** How long a computation runs before we surface the "taking a while" notice. */
 const SLOW_NOTICE_MS = 5000
 
-const { t } = useI18n({ useScope: 'global' })
+const { t, locale } = useI18n({ useScope: 'global' })
 
 const entries = ref<Entry[]>([])
 const counter = ref(0)
 const version = ref('')
 const busy = ref(false)
-// Fragment routes also work under the GitHub Pages base path. Keep the
-// notebook mounted after the first visit so its draft and worker session live on.
+// Keep the notebook mounted after the first visit so its draft and worker session live on.
 const shared = parseShareUrl()
-const route = ref(location.hash || '#courses')
+const route = ref(currentRoute())
 const notebook = computed(() => route.value === '#notebook' || /^#(n|c)=/.test(route.value))
 const openedNotebook = ref(notebook.value)
 const reference = computed(() => route.value === '#docs' || route.value.startsWith('#docs/'))
 const learning = computed(() => !notebook.value && !reference.value)
 
 function changeRoute() {
-  route.value = location.hash || '#courses'
+  route.value = currentRoute()
 }
+
+function openLink(event: MouseEvent) {
+  if (follow(event)) changeRoute()
+}
+
+watch([route, locale], () => {
+  const item = presentations.find(p => '#' + p.path.slice(0, -1) === route.value)
+  const title = item?.lesson.title[locale.value as Lang] ?? t(notebook.value ? 'learn.notebook' : reference.value ? 'learn.reference' : 'learn.courses')
+  document.title = title + ' · Mathesis'
+}, { immediate: true })
 
 watch(notebook, async (visible) => {
   if (!visible) return
@@ -94,10 +105,14 @@ const examples = [
 
 onBeforeUnmount(() => {
   window.removeEventListener('hashchange', changeRoute)
+  window.removeEventListener('popstate', changeRoute)
   clearTimeout(toastTimer)
 })
 
-onMounted(() => window.addEventListener('hashchange', changeRoute))
+onMounted(() => {
+  window.addEventListener('hashchange', changeRoute)
+  window.addEventListener('popstate', changeRoute)
+})
 
 // Only download and initialize the WASM engine when entering a notebook.
 watch(openedNotebook, async (opened) => {
@@ -220,7 +235,7 @@ function flash(outcome: ShareOutcome) {
 }
 
 function insertExample(ex: string) {
-  location.hash = '#notebook'
+  navigate('#notebook')
   changeRoute()
   useExample(ex)
 }
@@ -244,7 +259,7 @@ async function shareNotebook() {
 </script>
 
 <template>
-  <div class="app">
+  <div class="app" @click="openLink">
     <header class="topbar">
       <a class="brand" href="#courses" :title="t('nav.home')">
         <svg viewBox="0 0 32 32" class="mark" aria-hidden="true">

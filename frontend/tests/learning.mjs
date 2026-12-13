@@ -40,7 +40,7 @@ async function screenshot(page, name) {
 test('explore and filter all levels without completing prerequisites', async t => {
   const page = await open(t)
   await screenshot(page, 'courses')
-  assert.equal(await page.locator('.lesson-link').count(), 9)
+  assert.equal(await page.locator('.lesson-link').count(), 15)
   await page.getByRole('button', { name: 'Play' }).click()
   await page.waitForFunction(() => document.querySelector('#parameter').value !== '135')
   await page.getByRole('button', { name: 'Pause' }).click()
@@ -50,12 +50,12 @@ test('explore and filter all levels without completing prerequisites', async t =
   await page.mouse.click(wheel.x + wheel.width * 0.52, wheel.y + wheel.height * 0.9)
   assert.equal(await page.locator('#parameter').inputValue(), '270')
   await page.locator('.filters select').selectOption('3')
-  assert.equal(await page.locator('.lesson-link').count(), 3)
+  assert.equal(await page.locator('.lesson-link').count(), 5)
   await page.locator('.filters input').fill('lattice')
   assert.equal(await page.locator('.lesson-link').count(), 1)
   await page.locator('.lesson-link').click()
   await page.locator('.lesson').waitFor()
-  assert.ok(page.url().endsWith('#course/linear/lattice'))
+  assert.ok(page.url().endsWith('/mathesis/course/linear/lattice/'))
   await screenshot(page, 'lattice')
   await page.locator('.references a[href="#docs/ShortestVector"]').click()
   await page.locator('.fn[aria-current]').waitFor()
@@ -81,15 +81,26 @@ test('every lesson has feedback, persistent progress and a runnable expression',
     'waves/sine': 270, 'waves/frequency': 4, 'waves/fourier': 8,
     'calculus/slope': 4, 'calculus/derivative': -1.5, 'calculus/integral': 10,
     'linear/vectors': -3, 'linear/determinant': -2, 'linear/lattice': -1,
+    'matrices/shear': 1.5, 'matrices/eigenvectors': 45, 'matrices/svd': 1.5,
+    'complex/rotation': 3, 'complex/roots': 8, 'complex/julia': -1,
   }
   for (const [lesson, answer] of Object.entries(solutions)) {
-    await page.goto(base + '#course/' + lesson)
-    await page.locator('.task .primary').click()
+    const url = base + 'course/' + lesson + '/'
+    const response = await page.goto(url)
+    assert.equal(response.status(), 200)
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://karpeleslab.github.io/mathesis/course/' + lesson + '/')
+    await page.locator('.lesson').waitFor()
+    await screenshot(page, 'start-' + lesson.replace('/', '-'))
+    await page.locator('.actions-row .primary').click()
+    await page.locator('.check').click()
     assert.match(await page.locator('.feedback').innerText(), /Try again/, lesson)
     await page.locator('#parameter').fill(String(answer))
-    await page.locator('.task .primary').click()
+    await page.locator('#parameter').press('Enter')
+    await page.locator('.check').click()
     assert.match(await page.locator('.feedback').innerText(), /Exactly!/, lesson)
     await screenshot(page, lesson.replace('/', '-'))
+    await page.locator('.steps button').last().click()
+    assert.match(await page.locator('.steps [aria-current]').innerText(), /Explanation/)
     const expr = await page.locator('.try-notebook code').innerText()
     await page.locator('.try-notebook').click()
     await page.locator('.run').click()
@@ -98,12 +109,41 @@ test('every lesson has feedback, persistent progress and a runnable expression',
     assert.equal(await cell.locator('.source').innerText(), expr)
     assert.equal(await cell.locator('.error').count(), 0, lesson + ': ' + await cell.innerText())
     await page.goBack()
-    await page.locator('.task').waitFor()
+    await page.locator('.lesson').waitFor()
+    assert.equal(page.url(), url)
     assert.equal(Number(await page.locator('#parameter').inputValue()), answer, lesson)
   }
   await page.reload()
   await page.locator('.sections a[href="#courses"]').click()
-  assert.equal(await page.locator('.progress').innerText(), '9 of 9 completed')
+  assert.equal(await page.locator('.progress').innerText(), '15 of 15 completed')
+})
+
+test('the diagrams can be manipulated directly and explanations are open', async t => {
+  const page = await open(t, 'course/matrices/eigenvectors/')
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.locator('button.share').click()
+  await page.locator('.toast').waitFor()
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), base + 'course/matrices/eigenvectors/')
+  const surface = await page.locator('.matrix .drag').boundingBox()
+  await page.mouse.click(surface.x + surface.width * .75, surface.y + surface.height * .25)
+  assert.equal(await page.locator('#parameter').inputValue(), '45')
+  await page.locator('.siblings a').last().click()
+  await page.locator('.steps button').last().click()
+  assert.equal(await page.locator('#parameter').inputValue(), '1.5')
+  await page.locator('.crumb a').click()
+  assert.match(await page.locator('.progress').innerText(), /^0 of/)
+  await page.locator('a[href$="/complex/julia/"]').click()
+  await page.locator('.julia canvas').click({position: {x:15,y:15}})
+  assert.match(await page.locator('.orbit').innerText(), /∞/)
+  await page.locator('.orbit button').click()
+  assert.doesNotMatch(await page.locator('.orbit').innerText(), /∞/)
+  await page.goto(base + 'course/waves/frequency/')
+  await page.locator('.keys button').last().click()
+  assert.equal(await page.locator('#parameter').inputValue(), '8')
+  await page.locator('.siblings a').last().click()
+  await page.locator('.mix button').nth(6).click()
+  await page.locator('.mix button').last().click()
+  assert.equal(await page.locator('#parameter').inputValue(), '7')
 })
 
 test('shared notebooks, drafts and direct function links stay accessible', async t => {
@@ -127,12 +167,12 @@ test('shared notebooks, drafts and direct function links stay accessible', async
 })
 
 test('narrow screens and locale changes work on all views', async t => {
-  const page = await open(t, '#course/calculus/integral', 360)
+  const page = await open(t, 'course/calculus/integral/', 360)
   for (const locale of ['en', 'fr', 'ja']) {
     await page.locator('.lang select').selectOption(locale)
-    for (const route of ['#course/calculus/integral', '#courses', '#docs', '#notebook']) {
+    for (const route of ['course/calculus/integral/', 'course/complex/julia/', 'course/matrices/eigenvectors/', 'course/waves/fourier/', '#courses', '#docs', '#notebook']) {
       await page.goto(base + route)
-      const selector = { '#courses': '.course-grid', '#docs': '.docs', '#notebook': '.notebook' }[route] || '.task'
+      const selector = { '#courses': '.course-grid', '#docs': '.docs', '#notebook': '.notebook' }[route] || '.lesson'
       await page.locator(selector).waitFor()
       assert.equal(await page.locator('html').getAttribute('lang'), locale)
       assert.ok(await page.evaluate(() => {

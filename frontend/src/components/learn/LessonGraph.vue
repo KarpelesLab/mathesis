@@ -2,8 +2,8 @@
 import { computed } from 'vue'
 import { fourier, radians } from '../../courses'
 
-const props = defineProps<{ id: string; value: number; label: string }>()
-const emit = defineEmits<{ angle: [degrees: number] }>()
+const props = defineProps<{ id: string; value: number; label: string; target?: boolean }>()
+const emit = defineEmits<{ change: [value: number] }>()
 
 // Drag anywhere on the wheel. Give quarter turns a generous touch target.
 // The range input remains available for precise values and keyboard control.
@@ -18,7 +18,22 @@ function turn(event: PointerEvent) {
   const degrees = Math.round(Math.atan2(y, x) * 180 / Math.PI)
   const quarter = Math.round(degrees / 90) * 90
   const rounded = Math.abs(degrees - quarter) < 5 ? quarter : degrees
-  emit('angle', (rounded + 360) % 360)
+  emit('change', (rounded + 360) % 360)
+}
+
+// Convert pointer positions to the graph's own coordinates. LessonDemo
+// snaps values to the lesson's step and range for both touch and keyboard.
+function drag(event: PointerEvent) {
+  const handle = event.currentTarget as SVGGraphicsElement
+  if (event.type === 'pointerdown') handle.setPointerCapture(event.pointerId)
+  if (!handle.hasPointerCapture(event.pointerId)) return
+  const {x,y} = new DOMPoint(event.clientX,event.clientY).matrixTransform(handle.getScreenCTM()!.inverse())
+  switch (props.id) {
+    case 'slope': emit('change', (225-y)/30); break
+    case 'derivative': emit('change', (x-300)/95); break
+    case 'vectors': emit('change', (x-144)/48); break
+    case 'determinant': emit('change', -y/35); break
+  }
 }
 
 function trace(fn: (x: number) => number, from: number, to: number, scale: number, start: number, half: number) {
@@ -85,6 +100,7 @@ for (let x = -11; x <= 16; x++) {
       <line :x1="xGraph" :x2="xGraph" y1="131" :y2="height" class="arm"/>
       <circle cx="112" cy="131" r="3" fill="var(--chalk)"/>
       <circle v-for="x in [xCircle, xGraph]" :key="x" :cx="x" :cy="height" r="6.5" class="point"/>
+      <circle v-if="target" class="goal" cx="112" cy="207" r="13"/>
       <circle cx="112" cy="131" r="95" class="wheel" @pointerdown="turn" @pointermove="turn"/>
     </g>
 
@@ -102,6 +118,7 @@ for (let x = -11; x <= 16; x++) {
 
     <g v-else-if="id === 'slope'">
       <path class="axis" d="M90 20V225H540"/>
+      <circle v-if="target" cx="510" cy="105" r="15" class="goal"/>
       <path class="guide" d="M90 165H510 M90 105H510 M90 45H510 M230 45V225 M370 45V225 M510 45V225"/>
       <g v-for="i in 4" :key="i">
         <text x="54" :y="230-(i-1)*60">{{ (i-1)*6 }} m</text>
@@ -109,7 +126,15 @@ for (let x = -11; x <= 16; x++) {
       </g>
       <path :d="`M90 225 H510 V${225-value*30}`" class="projection"/>
       <line x1="90" y1="225" x2="510" :y2="225-value*30" class="main"/>
-      <circle cx="510" :cy="225-value*30" r="6" class="point"/>
+      <g :transform="`translate(510,${225-value*30})`">
+        <g class="bike" transform="translate(-12,-13)">
+          <circle cx="-12" cy="1" r="8"/><circle cx="12" cy="1" r="8"/>
+          <path d="M-12 1L-5 -10L0 1Z M-5 -10H8L0 1 M12 1L6 -15H11 M-6 -13H-2 M-2 -19L-6 -12L1 -8V-2 M-2 -19L7 -15"/>
+          <circle cx="0" cy="-23" r="3"/>
+        </g>
+        <circle r="6" class="point"/>
+      </g>
+      <rect x="475" width="80" height="245" class="wheel" @pointerdown="drag" @pointermove="drag"/>
     </g>
     <g v-else-if="id === 'derivative'">
       <path class="axis" d="M54 205H550 M300 20V256"/>
@@ -119,10 +144,18 @@ for (let x = -11; x <= 16; x++) {
       <text x="275" y="130">2</text>
       <text x="565" y="210">x</text>
       <path class="main" d="M100.5 28.6 Q300 381.4 499.5 28.6"/>
+      <g v-if="target">
+        <line class="goal" x1="104.3" y1="47.8" x2="210.7" y2="182.2"/>
+      </g>
       <g :transform="`translate(${300 + value*95} ${205-40*value*value})`">
         <line x1="-68" :y1="68*80*value/95" x2="68" :y2="-68*80*value/95" class="arm"/>
+        <g class="bike" :transform="`rotate(${-Math.atan(80*value/95)*180/Math.PI})`">
+          <path d="M-34 -16L-26 -11H26L34 -16" stroke-width="5"/>
+          <circle cx="-18" cy="-5" r="5"/><circle cx="18" cy="-5" r="5"/>
+        </g>
         <circle r="6" class="point"/>
       </g>
+      <rect x="66" width="468" height="244" class="wheel" @pointerdown="drag" @pointermove="drag"/>
     </g>
     <g v-else-if="id === 'integral'">
       <path class="axis" d="M90 18V225H540"/>
@@ -153,16 +186,27 @@ for (let x = -11; x <= 16; x++) {
         <line class="sum" :x2="144+48*value" y2="-144" marker-end="url(#tip)"/>
         <text class="backed" x="72" y="2">A</text>
         <text class="backed" :x="164+24*value" y="-100">B</text>
+        <circle v-if="target" cx="0" cy="-144" r="14" class="goal"/>
+        <circle :cx="144+48*value" cy="-144" r="6" class="point"/>
+        <rect x="-120" y="-180" width="440" height="72" class="wheel" @pointerdown="drag" @pointermove="drag"/>
       </g>
       <g v-else-if="id === 'determinant'">
+        <path v-if="target" class="goal" d="M0 0 H105 L140 70 H35 Z"/>
         <path class="main" d="M0 0H105" marker-end="url(#tip)"/>
         <line class="arm" x2="35" :y2="-35*value" marker-end="url(#tip)"/>
         <text x="82" :y="value >= 0 ? 22 : -12">A</text>
         <text x="24" :y="-35*value + (value >= 0 ? -10 : 20)">B</text>
+        <circle cx="140" :cy="-35*value" r="7" class="point"/>
+        <rect x="15" y="-130" width="155" height="260" class="wheel" @pointerdown="drag" @pointermove="drag"/>
       </g>
       <g v-else>
+        <circle v-if="target" r="42" class="goal"/>
+        <g v-for="n in 6" :key="n" :transform="`translate(${63+42*(n-4)} ${-21-42*(n-4)})`" class="pick" @click="emit('change',n-4)">
+          <circle r="22" fill="transparent"/>
+          <circle r="7" class="target"/>
+        </g>
         <path class="main" d="M0 0L63 -21" marker-end="url(#tip)"/>
-        <line class="arm" x1="63" y1="-21" :x2="63+42*value" :y2="-21-42*value"/>
+        <line class="arm" pointer-events="none" x1="63" y1="-21" :x2="63+42*value" :y2="-21-42*value"/>
         <line class="sum" :x2="63+42*value" :y2="-21-42*value"/>
         <circle :cx="63+42*value" :cy="-21-42*value" r="6" class="point"/>
         <text class="backed" x="133" y="30">A{{ value > 0 ? ' + ' : value < 0 ? ' − ' : '' }}{{ Math.abs(value) > 1 ? Math.abs(value) : '' }}{{ value === 0 ? '' : 'B' }}</text>
@@ -173,9 +217,14 @@ for (let x = -11; x <= 16; x++) {
 </template>
 
 <style scoped>
+.goal { fill: none; stroke: var(--chalk); stroke-dasharray: 4 4; stroke-width: 2; pointer-events: none }
 .diagram { display: block; width: 100%; overflow: hidden }
 .wheel { cursor: grab; touch-action: none; fill: transparent }
 .wheel:active { cursor: grabbing }
+.bike { stroke: var(--amber); stroke-width: 2; stroke-linecap: round; fill: var(--slate) }
+.pick { cursor: pointer }
+.pick:hover .target { fill: var(--amber) }
+.target { fill: var(--slate-raised); stroke: var(--course); stroke-width: 3 }
 .diagram text { font: 15px var(--font-mono); fill: var(--chalk-dim); text-anchor: middle }
 .axis, .guide, .grid, .track, .main, .arm, .projection, .sum {
   vector-effect: non-scaling-stroke;

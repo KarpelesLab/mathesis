@@ -26,11 +26,17 @@ level. All lessons are open from the start.
 | Waves and oscillations | Circle and sine | Frequency and pitch | Fourier series |
 | Calculus | Reading a slope | The derivative | Area by midpoint sums |
 | Linear algebra | Adding vectors | The determinant | Shortest lattice vector |
+| Matrix transformations | Shearing a square | Eigenvectors | Singular values |
+| Complex numbers | Rotation | Roots | Julia sets |
 
-Each lesson has a live diagram, a challenge with feedback and an editable
-notebook example. Completed lessons are saved in local browser storage when
-available. The URL of each lesson, such as `#course/linear/lattice`, works
-independently of progress.
+Each lesson opens as a full-page presentation. Explore a question, try a
+challenge or go straight to the explanation. Try the editable notebook
+example to continue with the same mathematics. Completed lessons are saved in local browser storage when
+available. Every presentation has a permanent path, such as
+[Julia sets](https://karpeleslab.github.io/mathesis/course/complex/julia/) or
+[shortest lattice vectors](https://karpeleslab.github.io/mathesis/course/linear/lattice/).
+The build emits an HTML document per lesson and a sitemap for GitHub Pages.
+Older links such as `#course/linear/lattice` still work.
 
 Open **Notebook** (`#notebook`) to start calculating immediately. Press Enter
 to run, Shift+Enter for a new line, or click a previous expression to reuse it.
