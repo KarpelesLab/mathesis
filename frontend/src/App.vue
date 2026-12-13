@@ -58,6 +58,7 @@ const busy = ref(false)
 const initialHash = location.hash
 const shared = parseShareUrl()
 const route = ref(currentRoute())
+const query = ref(location.search)
 const notebook = computed(() => route.value === '#notebook' || /^#(n|c)=/.test(route.value))
 const openedNotebook = ref(notebook.value)
 const reference = computed(() => route.value === '#docs' || route.value.startsWith('#docs/'))
@@ -71,6 +72,7 @@ function changeRoute() {
     return
   }
   route.value = currentRoute()
+  query.value = location.search
 }
 
 function openLink(event: MouseEvent) {
@@ -79,7 +81,7 @@ function openLink(event: MouseEvent) {
 
 watch([route, locale], () => {
   const item = presentations.find(p => '#' + p.path.slice(0, -1) === route.value)
-  const title = (route.value === heart.route ? heart : item?.lesson)?.title[locale.value as Lang] ?? t(notebook.value ? 'learn.notebook' : reference.value ? 'learn.reference' : 'learn.courses')
+  const title = (route.value === heart.route ? heart : item?.lesson ?? item?.course)?.title[locale.value as Lang] ?? t(notebook.value ? 'learn.notebook' : reference.value ? 'learn.reference' : 'learn.courses')
   document.title = title + ' · Mathesis'
 }, { immediate: true })
 
@@ -284,7 +286,7 @@ async function shareNotebook() {
 </script>
 
 <template>
-  <div class="app" @click="openLink">
+  <div class="app" :class="{learning}" @click="openLink">
     <header class="topbar">
       <a class="brand" href="#courses" :title="t('nav.home')">
         <svg viewBox="0 0 32 32" class="mark" aria-hidden="true">
@@ -312,7 +314,7 @@ async function shareNotebook() {
       </div>
     </header>
 
-    <Courses v-show="learning" :route="route" @insert="insertExample" @sketch="studio = true"/>
+    <Courses v-show="learning" :route="route" :search="query" @insert="insertExample" @sketch="studio = true"/>
     <DocsPanel v-if="reference" :route="route" @insert="insertExample"/>
 
     <div v-if="openedNotebook" v-show="notebook" class="notebook">

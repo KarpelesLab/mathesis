@@ -3,13 +3,14 @@ import { heart } from './drawing'
 
 // Keep the original fragment names as view IDs so older bookmarks still open.
 // Each presentation also has its own HTML document in the Pages build.
-export const presentations = courses.flatMap((course) =>
-  course.lessons.map((lesson) => ({
+export const presentations = courses.flatMap((course) => [
+  { path: 'course/' + course.id + '/', course, lesson: undefined },
+  ...course.lessons.map((lesson) => ({
     path: 'course/' + course.id + '/' + lesson.id + '/',
     course,
     lesson,
   })),
-)
+])
 
 const base = import.meta.env.BASE_URL
 
@@ -17,7 +18,7 @@ export function hrefFor(route: string): string {
   if (route === heart.route) return base + heart.path
   if (route.startsWith('#course/')) {
     const [, id, lesson] = route.split('/')
-    const item = presentations.find((p) => p.course.id === id && (!lesson || p.lesson.id === lesson))
+    const item = presentations.find((p) => p.course.id === id && p.lesson?.id === lesson)
     if (item) return base + item.path
   }
   return base + route

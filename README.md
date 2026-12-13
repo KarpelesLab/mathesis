@@ -17,29 +17,34 @@ languages. Engine error messages are currently English only.
 
 ## Explore or go straight to work
 
-Open [Can circles draw a heart?](https://karpeleslab.github.io/mathesis/explore/fourier-drawing/)
-to follow a pen on one, two, four or eight rotating arms. Drag the pen,
-share a particular step, or choose **Draw your own** to try a sketch.
+Start with [a number line](https://karpeleslab.github.io/mathesis/course/complex/).
+Scroll to grow a second axis through zero, watch an arrow turn as you multiply
+by *i*, then see why its tip traces a circle. The same circle becomes the
+boundary of a [Julia set](https://karpeleslab.github.io/mathesis/course/complex/julia/).
+
+The drawing stays beside the explanation, or above it on a phone. Scroll back
+to undo a construction or use the arrows to step through the course. Diagrams
+respect reduced motion. You can pause continuous motion, replay individual
+constructions and open editable examples in the notebook.
 
 **Courses** (`#courses`) lets you search for a topic or pick any level.
-All lessons are open from the start.
+Every chapter is open from the start.
 
-| Course | Level 1 | Level 2 | Level 3 |
+| Course | Beginner | Intermediate | Advanced |
 | --- | --- | --- | --- |
-| Waves and oscillations | Circle and sine | Frequency and pitch | Fourier series |
-| Calculus | Reading a slope | The derivative | Area by midpoint sums |
-| Linear algebra | Adding vectors | The determinant | Shortest lattice vector |
-| Matrix transformations | Shearing a square | Eigenvectors | Singular values |
-| Complex numbers | Rotation | Roots | Julia sets |
+| [Complex numbers](https://karpeleslab.github.io/mathesis/course/complex/) | Rotation | Roots of unity | Julia sets |
+| [Waves and sound](https://karpeleslab.github.io/mathesis/course/waves/) | Circle and sine | Frequency and pitch | Fourier series |
+| [Calculus](https://karpeleslab.github.io/mathesis/course/calculus/) | Reading a slope | The derivative | Area by midpoint sums |
+| [Linear algebra](https://karpeleslab.github.io/mathesis/course/linear/) | Adding vectors | The determinant | [Shortest lattice vector](https://karpeleslab.github.io/mathesis/course/linear/lattice/?step=3) |
+| [Matrix transformations](https://karpeleslab.github.io/mathesis/course/matrices/) | Shearing a square | Eigenvectors | Singular values |
 
-Each lesson opens as a full-page presentation. Explore a question, try a
-challenge or go straight to the explanation. Try the editable notebook
-example to continue with the same mathematics. Completed lessons are saved in local browser storage when
-available. Every presentation has a permanent path, such as
-[Julia sets](https://karpeleslab.github.io/mathesis/course/complex/julia/) or
-[shortest lattice vectors](https://karpeleslab.github.io/mathesis/course/linear/lattice/).
-The build emits an HTML document per lesson and a sitemap for GitHub Pages.
-Older links such as `#course/linear/lattice` still work.
+[Can circles draw a heart?](https://karpeleslab.github.io/mathesis/explore/fourier-drawing/)
+follows a pen on one, two, four and eight rotating arms. Drag the pen,
+share a particular step, or choose **Draw your own** to try a sketch.
+
+The build emits an HTML document with the text of each course and chapter,
+plus a sitemap for GitHub Pages. Older links such as `#course/linear/lattice`
+still work.
 
 Open **Notebook** (`#notebook`) to start calculating immediately. Press Enter
 to run, Shift+Enter for a new line, or click a previous expression to reuse it.
@@ -324,7 +329,7 @@ Manipulate[Graphics[{Circle[{0,0},1],Arrow[{{0,0},{Cos[t],Sin[t]}}],Point[{Cos[t
 
 ## Sharing
 
-A lesson’s Share button copies its permanent URL. In a notebook, share one
+A course’s Share button links to the current illustrated step. In a notebook, share one
 visualization or the entire notebook. For an expression that refers to a variable
 or `%` from a previous cell, share the notebook to include the preceding inputs.
 The inputs are encoded into the URL hash (`#c=…` for one computation, `#n=…` for
@@ -354,7 +359,8 @@ src/                  # lexer → parser → evaluator, delegating math to purem
   lexer.rs  parser.rs  ast.rs  value.rs  eval.rs  lib.rs
 frontend/             # Vue 3 + Vite notebook UI
   src/App.vue         # navigation and notebook
-  src/courses.ts      # translated lessons, challenges and notebook examples
+  src/courses.ts      # course directory
+  src/components/learn/boards/ # diagrams, translated explanations and examples
   src/docs.ts         # searchable reference and editor completions
   src/components/     # Editor (CodeMirror) + MathOutput (KaTeX)
   src/engine.ts       # loads the wasm module

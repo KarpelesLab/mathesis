@@ -1,212 +1,346 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { hrefFor } from '../../routes'
-import Presentation from './Presentation.vue'
 import { courses } from '../../courses'
+import { text, type Course } from '../../courseTypes'
 import type { Lang } from '../../i18n'
-import FourierStory from './FourierStory.vue'
-import { heart } from '../../drawing'
+import { heart, drawingCourse } from '../../drawing'
+import Reader from './Reader.vue'
+import Cover from './Cover.vue'
+import { renderJulia } from './boards/julia'
 
-const props = defineProps<{ route: string }>()
+const props = defineProps<{ route: string; search: string }>()
 const emit = defineEmits<{ insert: [expression: string]; sketch: [] }>()
 const { t, locale } = useI18n({ useScope: 'global' })
 const lang = computed(() => locale.value as Lang)
+const active = shallowRef<Course>()
+const chapter = ref<string>()
+const target = ref('')
+const visible = computed(() => props.route === heart.route || props.route.startsWith('#course/'))
+watch(
+  [() => props.route, () => props.search],
+  ([route, params]) => {
+    // Keep reading position when someone opens a related function or example.
+    if (route === '#courses') active.value = undefined
+    else if (visible.value) {
+      const [, id, name] = route.split('/')
+      active.value = route === heart.route ? drawingCourse : courses.find((c) => c.id === id)
+      chapter.value = name
+      target.value = params
+    }
+  },
+  { immediate: true },
+)
 
 const levels = ['beginner', 'intermediate', 'advanced']
 const query = ref('')
 const level = ref(0)
-const scroller = ref<HTMLElement>()
-const feature = computed(() => props.route === heart.route)
-const catalogue = courses.flatMap(course => course.lessons.map((lesson, i) => ({
-  course, lesson, level: i+1, url: `#course/${course.id}/${lesson.id}`,
-})))
-const selected = computed(() => catalogue.find(item =>
-  item.url === props.route || (item.level === 1 && props.route === '#course/' + item.course.id),
-))
-const next = computed(() => {
-  const item = selected.value
-  if (!item || item.level === item.course.lessons.length) return '#courses'
-  return catalogue[catalogue.indexOf(item) + 1].url
-})
-
+const all = [...courses, drawingCourse]
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
-  return courses.map(course => ({
-    ...course,
-    items: catalogue.filter(item =>
-      item.course === course &&
-      (!level.value || item.level === level.value) &&
-      (!q || [course.title[lang.value], item.lesson.title[lang.value], item.lesson.idea[lang.value],
-        item.lesson.expression(item.lesson.initial)].some(text => text.toLowerCase().includes(q))),
-    ),
-  })).filter(course => course.items.length)
+  return all
+    .map((course) => ({
+      course,
+      items: course.lessons
+        .map((lesson, i) => ({
+          lesson,
+          level: i + 1,
+          href: hrefFor(course.id === 'drawing' ? heart.route : '#course/' + course.id + '/' + lesson.id),
+        }))
+        .filter(
+          ({ lesson, level: l }) =>
+            (!level.value || level.value === l) &&
+            (!q ||
+              [
+                course.title[lang.value],
+                lesson.title[lang.value],
+                lesson.expression,
+                ...lesson.references,
+                ...lesson.steps.flatMap((step) => [step.heading[lang.value], step.body[lang.value]]),
+              ].some((s) => s.toLowerCase().includes(q))),
+        ),
+    }))
+    .filter((c) => c.items.length)
 })
-
-// Keep each experiment in place when visiting the notebook or another lesson.
-const values = ref(Object.fromEntries(catalogue.map(({ lesson }) => [lesson.id, lesson.initial])))
-const progressKey = 'mathesis.completed'
-const completed = ref(new Set<string>())
-try {
-  const saved = JSON.parse(localStorage.getItem(progressKey) ?? '[]')
-  if (Array.isArray(saved)) {
-    for (const item of catalogue) if (saved.includes(item.lesson.id)) completed.value.add(item.lesson.id)
-  }
-} catch { /* Storage may be unavailable. Keep progress in memory. */ }
-
-function finish() {
-  completed.value.add(selected.value!.lesson.id)
-  try { localStorage.setItem(progressKey, JSON.stringify([...completed.value])) } catch { /* session only */ }
-}
-
-watch(() => props.route, () => {
-  if (feature.value || selected.value || props.route === '#courses') scroller.value?.scrollTo(0, 0)
+const cover = ref<HTMLCanvasElement>()
+watch(cover, (el) => {
+  if (el) renderJulia(el, 1, 0, 0, 3.6, 1344)
 })
+const headline = text('From a line to a fractal', 'D’une droite à une fractale', '数直線からフラクタルへ')
+const intro = text(
+  'Start at zero. Watch a line grow into a plane, see how multiplying by i turns an arrow, then follow that arrow into a Julia set.',
+  'Partez de zéro. Regardez une droite devenir un plan, puis une multiplication par i faire tourner une flèche. Suivez-la jusqu’à un ensemble de Julia.',
+  'ゼロから始めましょう。数直線が平面に広がり、i を掛けると矢印が回ります。その先にはジュリア集合が待っています。',
+)
+const start = text('Start with the line', 'Commencer par la droite', '数直線から始める')
+const jump = text('Jump to the fractal', 'Voir la fractale', 'フラクタルへ')
 </script>
-
 <template>
-  <main ref="scroller" class="learn scroll" :class="{immersive: selected || feature}">
-    <FourierStory v-if="!selected && (feature || route === '#courses')" :full="feature"
-      @insert="emit('insert', $event)" @sketch="emit('sketch')"/>
-    <template v-if="!selected && !feature">
-      <section class="catalogue">
-        <div class="browse">
-          <div>
-            <h2>{{ t('learn.title') }}</h2>
-            <span class="progress">{{ t('learn.completed', {done: completed.size, total: catalogue.length}) }}</span>
-          </div>
-          <div class="filters">
-            <label class="lookup">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-              <input v-model="query" type="search" :placeholder="t('learn.search')" :aria-label="t('learn.search')">
-            </label>
-            <select v-model="level" :aria-label="t('learn.all')">
-              <option :value="0">{{ t('learn.all') }}</option>
-              <option v-for="(key,i) in levels" :key="key" :value="i+1">{{ t('learn.level',{n:i+1}) }} · {{ t('learn.'+key) }}</option>
-            </select>
-          </div>
+  <Reader
+    v-if="active"
+    :key="active.id"
+    :course="active"
+    :chapter="chapter"
+    :query="target"
+    :visible="visible"
+    @insert="emit('insert', $event)"
+    @sketch="emit('sketch')"
+  />
+  <main v-else class="catalogue scroll">
+    <section class="feature">
+      <canvas v-if="route === '#courses'" ref="cover" aria-hidden="true" />
+      <div class="pitch">
+        <div class="overline"><span></span>{{ courses[0].title[lang] }}</div>
+        <h1>{{ headline[lang] }}</h1>
+        <p>{{ intro[lang] }}</p>
+        <div class="intro-links">
+          <a class="start" :href="hrefFor('#course/complex')">{{ start[lang] }} <span>→</span></a>
+          <a :href="hrefFor('#course/complex/julia')">{{ jump[lang] }} ↗</a>
         </div>
-        <div class="course-grid">
-          <section v-for="course in filtered" :key="course.id" :class="['course',course.id]">
-            <h3>
-              <a :href="hrefFor('#course/'+course.id)">
-                <svg viewBox="0 0 40 40" aria-hidden="true">
-                  <g v-if="course.id==='waves'">
-                    <path d="M1 20Q10  -8 20 20T39 20"/>
-                    <path opacity=".5" d="M1 26Q10 -2 20 26T39 26"/>
-                  </g>
-                  <g v-else-if="course.id==='calculus'">
-                    <path d="M3 4Q19 66 37 4"/><path d="M16 37L37 10"/>
-                  </g>
-                  <g v-else-if="course.id==='complex'">
-                    <circle cx="20" cy="20" r="15"/><path d="M20 20L9 10M20 20L30 9M1 20H39M20 1V39"/>
-                    <circle cx="30" cy="9" r="3" fill="currentColor"/>
-                  </g>
-                  <g v-else-if="course.id==='matrices'">
-                    <path d="M2 32H26L38 8H14Z M8 20H32M14 32L26 8"/>
-                  </g>
-                  <g v-else>
-                    <path d="M5 12L21 3L36 12V29L21 37L5 29ZM5 12L21 21L36 12M21 21V37"/>
-                  </g>
-                </svg>
-                {{ course.title[lang] }}
-              </a>
-            </h3>
-            <a v-for="entry in course.items" :key="entry.url" class="lesson-link" :href="hrefFor(entry.url)">
-              <span class="level">{{ t('learn.level',{n:entry.level}) }}</span>
-              <span>{{ entry.lesson.title[lang] }}</span>
-              <span v-if="completed.has(entry.lesson.id)" class="tick" :title="t('learn.done')">
-                ✓<span class="sr-only">{{ t('learn.done') }}</span>
-              </span>
-              <span v-else aria-hidden="true">→</span>
-            </a>
-          </section>
-        </div>
-        <p v-if="!filtered.length" class="empty">{{ t('learn.empty') }} <button @click="query='';level=0">{{ t('learn.reset') }}</button></p>
-      </section>
-    </template>
-
-    <Presentation v-else-if="selected" :key="selected.url" :class="selected.course.id"
-      :course="selected.course.title[lang]" :lesson="selected.lesson" :next="next"
-      :level="selected.level" :done="completed.has(selected.lesson.id)"
-      v-model="values[selected.lesson.id]" @insert="emit('insert',$event)" @solved="finish">
-      <nav class="siblings" :aria-label="selected.course.title[lang]">
-        <a v-for="entry in catalogue.filter(e=>e.course===selected!.course)" :key="entry.url" :href="hrefFor(entry.url)"
-          :aria-current="entry === selected ? 'page' : undefined">
-          <span class="level">{{ t('learn.level',{n:entry.level}) }} {{ completed.has(entry.lesson.id) ? '✓' : '' }}</span>
-          {{ entry.lesson.title[lang] }}
+      </div>
+    </section>
+    <header>
+      <h2>{{ t('learn.title') }}</h2>
+      <div class="filter">
+        <input type="search" v-model="query" :placeholder="t('learn.search')" :aria-label="t('learn.search')" />
+        <select v-model="level" :aria-label="t('learn.all')">
+          <option :value="0">{{ t('learn.all') }}</option>
+          <option v-for="(key, i) of levels" :key="key" :value="i + 1">{{ t('learn.' + key) }}</option>
+        </select>
+      </div>
+    </header>
+    <section class="course-grid">
+      <article v-for="{ course, items } in filtered" :key="course.id">
+        <a
+          class="entry"
+          :href="
+            query || level ? items[0].href : hrefFor(course.id === 'drawing' ? heart.route : '#course/' + course.id)
+          "
+        >
+          <Cover :id="course.id" />
+          <h3>{{ course.title[lang] }} <span>↗</span></h3>
         </a>
-      </nav>
-    </Presentation>
+        <a class="topic" v-for="item of items" :key="item.lesson.id" :href="item.href">
+          <span>{{ item.lesson.title[lang] }}</span>
+          <small>{{ t('learn.' + levels[item.level - 1]) }}</small>
+        </a>
+      </article>
+    </section>
+    <p v-if="!filtered.length">{{ t('learn.empty') }}</p>
   </main>
 </template>
 
 <style scoped>
-.learn { padding: 0 .25rem 3rem }
-.waves { --course: #7bdcc0 }
-.calculus { --course: #f1ad77 }
-.linear { --course: #c0acf4 }
-.matrices { --course: #84cafa }
-.complex { --course: #ff9ca9 }
-:global(.app:has(.learn.immersive)) { max-width: 1630px; padding-inline: clamp(1rem,4.5vw,5rem) }
-.learn.immersive { padding-bottom: .65rem }
-.learn a { color: inherit; text-decoration: none }
-.learn h1, .learn h2, .learn h3 { margin: 0; font-family: var(--font-serif); font-weight: 600; letter-spacing: -.03em; line-height: 1.08 }
-.catalogue { border-top: 1px solid var(--rule); padding-top: 1.75rem }
-.browse, .browse > div { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap }
-.browse { justify-content: space-between; margin-bottom: 1.25rem }
-.browse > .filters { gap: .6rem }
-.browse h2 { font-size: 2rem }
-.progress { color: var(--dust); font: .8rem var(--font-mono) }
-.lookup { position: relative }
-.lookup svg, h3 svg { stroke: currentColor; stroke-width: 2; fill: none; stroke-linejoin: round; stroke-linecap: round }
-.lookup svg { width: 1rem; position: absolute; top: .74rem; left: .8rem; color: var(--dust) }
-.browse input, .browse select {
-  font: .9rem var(--font-sans);
-  min-height: 2.5rem;
-  background: var(--slate-raised);
+.catalogue {
+  padding: 0 0.4rem 3rem 0;
+}
+.feature {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(24rem, 36vw, 34rem);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+}
+.feature canvas {
+  position: absolute;
+  right: -6%;
+  z-index: -1;
+  width: 72%;
+  mask-image: linear-gradient(to right, transparent 0%, black 39%, black 85%, transparent 100%);
+  transform: rotate(-10deg);
+}
+.pitch {
+  padding: 3rem 0.2rem;
+  width: 55%;
+  max-width: 43rem;
+}
+.overline {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-transform: uppercase;
+  font: 0.82rem var(--font-mono);
+  letter-spacing: 0.12em;
+  color: #80e4d4;
+}
+.overline span {
+  width: 1.8rem;
+  height: 1px;
+  background: currentColor;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(3rem, 5.8vw, 6.2rem);
+  line-height: 1;
+  margin: 1.1rem 0;
+}
+p {
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.65;
+  color: #c8d6df;
+  max-width: 42ch;
+  margin: 0;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.intro-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.96rem;
+  flex-wrap: wrap;
+  margin-top: 1.8rem;
+}
+.start {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--amber);
+  color: #08131f;
+  font-weight: 600;
+  border-radius: 2rem;
+}
+.start:hover {
+  background: #ffe7be;
+}
+.start span {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+header {
+  margin: 2rem 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+.filter {
+  display: flex;
+  gap: 0.5rem;
+}
+input,
+select {
+  font: inherit;
+  font-size: 0.92rem;
+  min-width: 0;
+  color: #deecee;
+  border: 1px solid #365066;
+  background: #0f2030;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.65rem;
+}
+input::placeholder {
+  color: #a5b8c5;
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.8rem 1.6rem;
+}
+.cover {
+  border-radius: 1rem;
+}
+h3 {
+  font-size: clamp(1.58rem, 2.25vw, 2.18rem);
+  line-height: 1.15;
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+h3 span {
+  font: 1.15rem var(--font-sans);
+  color: var(--amber);
+}
+.entry:hover h3,
+.topic:hover,
+.intro-links a + a:hover {
+  color: var(--amber);
+}
+.topic {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule);
   color: var(--chalk-dim);
-  border: 1px solid var(--rule);
-  border-radius: .55rem;
-  padding: .4rem .65rem;
+  font-size: 0.95rem;
 }
-.browse input { width: 14rem; padding-left: 2.25rem }
-.browse input::placeholder { color: var(--dust) }
-.browse select { cursor: pointer }
-.course-grid, .siblings { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.25rem }
-.course-grid:has(.course:nth-child(5)):not(:has(.course:nth-child(6))) { grid-template-columns: repeat(6,minmax(0,1fr)) }
-.course-grid:has(.course:nth-child(5)) .course { grid-column: span 2 }
-.course-grid:has(.course:nth-child(5)) .course:nth-child(n+4) { grid-column: span 3 }
-.course { background: var(--slate-raised); border: 1px solid var(--rule); padding: 0 1.25rem .35rem; border-radius: 1rem }
-h3 a { display: flex; align-items: center; gap: .85rem; min-height: 5rem; font-size: 1.55rem }
-h3 svg { width: 38px; color: var(--course); flex: none }
-.lesson-link { display: grid; grid-template-columns: auto 1fr auto; align-items: center; border-top: 1px solid var(--rule); gap: .8rem; padding: .95rem 0; font-size: .92rem }
-.lesson-link > span:last-child { font-size: 1.1rem; color: var(--dust); line-height: 1 }
-.level { font: 500 .73rem var(--font-mono); color: var(--course); white-space: nowrap }
-.learn .lesson-link:hover, .lesson-link:hover > span:last-child, .lesson-link > .tick:last-child, h3 a:hover, .siblings a:hover { color: var(--course) }
-.empty button { color: var(--amber); border: 0; background: transparent; cursor: pointer; font-size: inherit }
-.siblings a { display: grid; gap: .4rem; font-size: .94rem; padding: 1rem .15rem; border-top: 2px solid var(--rule) }
-.siblings [aria-current] { border-color: var(--course) }
-@media (max-width: 980px) {
-  .course-grid { gap: .8rem }
-  .course { padding: 0 .85rem .3rem }
-  .lesson-link { font-size: .86rem; gap: .55rem }
-  h3 a { font-size: 1.35rem; gap: .55rem }
-  h3 svg { width: 32px }
-
+small {
+  font-size: 0.75rem;
+  color: var(--dust);
 }
-@media (max-width: 790px) {
-  .course-grid, .course-grid:has(.course:nth-child(5)):not(:has(.course:nth-child(6))) { grid-template-columns: 1fr }
-  .course-grid:has(.course:nth-child(5)) .course:nth-child(n) { grid-column: auto }
-  .browse { gap: .75rem }
-  .browse > div { gap: .55rem }
-  .browse h2 { font-size: 1.65rem }
-  .progress { font-size: .72rem }
-  .filters, .browse input { width: 100%; min-width: 0 }
-  .filters > * { flex: 1; min-width: 0 }
-  .browse input, .browse select { font-size: .8rem }
-  h3 a { min-height: 4rem }
-  .siblings { grid-template-columns: 1fr; gap: 0 }
-  .siblings a { display: flex; align-items: center; gap: 1rem }
+@media (max-width: 1030px) {
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .intro-links {
+    gap: 1rem;
+    font-size: 0.89rem;
+  }
+}
+@media (max-width: 720px) {
+  .catalogue {
+    padding-right: 0;
+  }
+  .pitch {
+    width: 100%;
+    padding: 12.5rem 0.4rem 1.5rem;
+  }
+  .feature canvas {
+    width: 120%;
+    right: -10%;
+    top: calc(6rem - 50vw);
+    mask-image: radial-gradient(ellipse 56% 34%, black 32%, transparent 98%);
+    transform: rotate(-18deg);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 10vw, 3.4rem);
+    margin: 0.75rem 0;
+  }
+  .filter {
+    width: 100%;
+  }
+  input {
+    flex: 1;
+  }
+  header {
+    margin: 1.3rem 0 1rem;
+    gap: 0.7rem;
+  }
+  .start {
+    gap: 0.45rem;
+    padding: 0.7rem 0.95rem;
+  }
+  .intro-links {
+    margin-top: 1.2rem;
+    gap: 0.9rem;
+    font-size: 0.86rem;
+  }
+}
+@media (max-width: 600px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
 }
 </style>

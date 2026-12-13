@@ -1234,3 +1234,23 @@ kbd {
   .cell:has(.visual) .io.out { grid-template-columns:minmax(0,1fr) }
   .cell:has(.visual) .io.out .gutter { display:none }
 }
+
+/* Full-width illustrated courses have a quieter ground behind the diagrams. */
+body:has(.app.learning) {background:#08131f}
+.app.learning {
+  max-width: 1480px;
+  padding-inline:clamp(1.5rem,4vw,4rem);
+  --slate: #08131f;
+  --slate-raised: #102234;
+  --slate-hi: #172f43;
+  --chalk: #faf6e9;
+  --chalk-dim: #c2d1dc;
+  --dust: #9eb5c5;
+  --rule: #25394b;
+  --amber: #ffd08a;
+}
+@media(max-width:850px) {
+  .app.learning{padding-inline:.8rem}
+  .learning .topbar{padding-top:.25rem;gap:0}
+  .learning .sections a{padding:.55rem 0}
+}

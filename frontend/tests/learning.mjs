@@ -37,136 +37,191 @@ async function screenshot(page, name) {
   }
 }
 
-test('explore and filter all levels without completing prerequisites', async t => {
+async function center(page, index) {
+  await page
+    .locator('.passage')
+    .nth(index)
+    .evaluate(node => {
+      node.scrollIntoView({ block: 'center' })
+      return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    })
+  await page.locator('.passage.active[data-index="' + index + '"]').waitFor()
+}
+
+test('short phone screens keep shared steps in view after typesetting and resizing', async t => {
+  const page = await open(t, 'course/complex/rotation/?step=5', 360)
+  await page.setViewportSize({ width: 360, height: 690 })
+  for (const [url, step] of [
+    ['complex/rotation', 5],
+    ['complex/julia', 4],
+    ['calculus/integral', 2],
+    ['linear/lattice', 3],
+  ]) {
+    await page.goto(base + 'course/' + url + '/?step=' + step)
+    await page.locator('.board svg').first().waitFor()
+    await page.locator('.katex').first().waitFor()
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    })
+    const reading = await page.evaluate(() => {
+      const board = document.querySelector('.board')
+      const frame = board.querySelector('.frame').getBoundingClientRect()
+      const diagram = board.querySelector('svg').getBoundingClientRect()
+      const body = document.querySelector('.active .body').getBoundingClientRect()
+      return {
+        step: Number(board.dataset.step) + 1,
+        lesson: board.dataset.lesson,
+        fits:
+          diagram.left >= frame.left - 1 && diagram.right <= frame.right + 1 && diagram.bottom <= frame.bottom + 1,
+        visible: body.top < innerHeight && body.bottom > board.getBoundingClientRect().bottom,
+      }
+    })
+    assert.deepEqual(reading, { step, lesson: url.split('/')[1], fits: true, visible: true }, url)
+    await screenshot(page, 'phone-' + url.split('/')[1])
+  }
+  await page.locator('.chapter-menu').selectOption('vectors')
+  await page.locator('.board[data-lesson="vectors"]').waitFor()
+  assert.equal(page.url(), base + 'course/linear/vectors/')
+})
+
+test('explore all levels, follow the heart and share the construction', async t => {
   const page = await open(t)
+  await page.locator('canvas').waitFor()
   await screenshot(page, 'courses')
-  assert.equal(await page.locator('.lesson-link').count(), 15)
-  await page.locator('a[href$="/explore/fourier-drawing/"]').click()
-  await page.locator('.fourier-story.full').waitFor()
-  await page.reload()
-  await page.locator('.fourier-story.full').waitFor()
-  assert.equal(page.url(), base+'explore/fourier-drawing/')
-  await page.locator('.phase').nth(2).click()
-  assert.equal(await page.locator('figure g > g').count(),4)
-  await page.context().grantPermissions(['clipboard-read','clipboard-write'])
-  await page.locator('.fourier-story .share').click()
-  const link=await page.evaluate(()=>navigator.clipboard.readText())
-  assert.equal(link,base+'explore/fourier-drawing/?arms=4')
+  assert.equal(await page.locator('.topic').count(), 16)
+  await page.locator('.entry[href$="/explore/fourier-drawing/"]').click()
+  await page.locator('.drawing').waitFor()
+  await center(page, 2)
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.locator('.reader .share').click()
+  const link = await page.evaluate(() => navigator.clipboard.readText())
+  assert.equal(link, base + 'explore/fourier-drawing/?arms=4')
   await page.goto(link)
-  await page.locator('.phase[aria-pressed=true]').waitFor()
-  assert.equal(await page.locator('.phase[aria-pressed=true]').innerText(),'4')
-  await page.locator('.fourier-story .primary').click()
-  await screenshot(page,'fourier-art')
-  await page.locator('.fourier-story .primary').click()
+  await page.locator('.board[data-step="2"] svg.drawing').waitFor()
+  assert.equal(await page.locator('.drawing line').count(), 4)
+  await center(page, 3)
+  await screenshot(page, 'fourier-art')
+  await page.locator('.own').click()
   await page.locator('.studio .run').click()
   await page.locator('.visual canvas').waitFor()
   await page.locator('.sections a[href="#courses"]').click()
-  await page.locator('.lesson-link[href$="/waves/sine/"]').click()
-  await page.locator('.lesson').waitFor()
-  await page.getByRole('button', { name: 'Play' }).click()
-  await page.waitForFunction(() => document.querySelector('#parameter').value !== '135')
-  await page.getByRole('button', { name: 'Pause' }).click()
-  await page.getByRole('button', { name: 'Reset' }).click()
-  assert.equal(await page.locator('#parameter').inputValue(), '135')
-  const wheel = await page.locator('.wheel').boundingBox()
-  await page.mouse.click(wheel.x + wheel.width * 0.52, wheel.y + wheel.height * 0.9)
-  assert.equal(await page.locator('#parameter').inputValue(), '270')
-  await page.locator('.crumb a').click()
-  await page.locator('.filters select').selectOption('3')
-  assert.equal(await page.locator('.lesson-link').count(), 5)
-  await page.locator('.filters input').fill('lattice')
-  assert.equal(await page.locator('.lesson-link').count(), 1)
-  await page.locator('.lesson-link').click()
-  await page.locator('.lesson').waitFor()
-  assert.ok(page.url().endsWith('/mathesis/course/linear/lattice/'))
-  await screenshot(page, 'lattice')
-  await page.locator('.references a[href="#docs/ShortestVector"]').click()
-  await page.locator('.fn[aria-current]').waitFor()
-  await page.reload()
-  await page.locator('.fn[aria-current]').waitFor()
-  assert.equal(await page.locator('.fn[aria-current]').getAttribute('id'), 'docs/ShortestVector')
-  assert.ok(await page.locator('.fn[aria-current]').evaluate(el => {
-    const rect = el.getBoundingClientRect()
-    return rect.top >= 0 && rect.bottom <= innerHeight
-  }))
-  await screenshot(page, 'shortest-vector-docs')
-  await page.setViewportSize({ width: 1024, height: 540 })
-  await page.locator('.docs-grid nav a').last().click()
-  await page.locator('.docs-cat[aria-current]').waitFor()
-  await page.locator('.docs-cat[aria-current] .fn-chip').first().click()
-  await page.locator('.cm-content').waitFor()
-  assert.ok((await page.locator('.cm-content').innerText()).trim().length > 0)
+  await page.locator('.filter select').selectOption('3')
+  assert.equal(await page.locator('.topic').count(), 5)
+  await page.locator('.filter input').fill('lattice')
+  assert.equal(await page.locator('.topic').count(), 1)
+  await page.locator('.topic').click()
+  await page.locator('.board[data-lesson="lattice"] svg').waitFor()
+  assert.equal(page.url(), base + 'course/linear/lattice/')
+  await page.goto(base + '#course/linear/lattice')
+  await page.locator('.reader').waitFor()
+  assert.equal(page.url(), base + 'course/linear/lattice/')
 })
 
-test('every lesson has feedback, persistent progress and a runnable expression', async t => {
+test('each course and chapter has a document, a board and runnable examples', async t => {
   const page = await open(t)
-  const solutions = {
-    'waves/sine': 270, 'waves/frequency': 4, 'waves/fourier': 8,
-    'calculus/slope': 4, 'calculus/derivative': -1.5, 'calculus/integral': 10,
-    'linear/vectors': -3, 'linear/determinant': -2, 'linear/lattice': -1,
-    'matrices/shear': 1.5, 'matrices/eigenvectors': 45, 'matrices/svd': 1.5,
-    'complex/rotation': 3, 'complex/roots': 8, 'complex/julia': -1,
-  }
-  for (const [lesson, answer] of Object.entries(solutions)) {
-    const url = base + 'course/' + lesson + '/'
-    const response = await page.goto(url)
+  const courses = await page.locator('.entry').evaluateAll(nodes => nodes.map(a => a.href))
+  for (const course of courses) {
+    const response = await page.goto(course)
     assert.equal(response.status(), 200)
-    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://karpeleslab.github.io/mathesis/course/' + lesson + '/')
-    await page.locator('.lesson').waitFor()
-    await screenshot(page, 'start-' + lesson.replace('/', '-'))
-    await page.locator('.actions-row .primary').click()
-    await page.locator('.check').click()
-    assert.match(await page.locator('.feedback').innerText(), /Try again/, lesson)
-    await page.locator('#parameter').fill(String(answer))
-    await page.locator('#parameter').press('Enter')
-    await page.locator('.check').click()
-    assert.match(await page.locator('.feedback').innerText(), /Exactly!/, lesson)
-    await screenshot(page, lesson.replace('/', '-'))
-    await page.locator('.steps button').last().click()
-    assert.match(await page.locator('.steps [aria-current]').innerText(), /Explanation/)
-    const expr = await page.locator('.try-notebook code').innerText()
-    await page.locator('.try-notebook').click()
-    await page.locator('.run').click()
-    const cell = page.locator('.cell').last()
-    await cell.locator('.result > :not(.pending)').first().waitFor()
-    assert.equal(await cell.locator('.source').innerText(), expr)
-    assert.equal(await cell.locator('.error').count(), 0, lesson + ': ' + await cell.innerText())
-    await page.goBack()
-    await page.locator('.lesson').waitFor()
-    assert.equal(page.url(), url)
-    assert.equal(Number(await page.locator('#parameter').inputValue()), answer, lesson)
+    await page.locator('.board svg').first().waitFor()
+    assert.equal(await page.locator('.board').getAttribute('data-step'), '0')
+    const chapters = await page.locator('.contents a').evaluateAll(nodes => nodes.map(a => a.href))
+    for (const [i, url] of chapters.entries()) {
+      const response = await page.goto(url)
+      assert.equal(response.status(), 200)
+      assert.equal(
+        await page.locator('link[rel=canonical]').getAttribute('href'),
+        'https://karpeleslab.github.io' + new URL(url).pathname,
+      )
+      const id = course.endsWith('drawing/') ? 'drawing' : url.split('/').at(-2)
+      await page
+        .locator('.board[data-lesson="' + id + '"][data-step="0"] svg')
+        .first()
+        .waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      await screenshot(page, 'chapter-' + id)
+      const start = await page.locator('.passage.active').getAttribute('data-index')
+      const last = Number(await page.locator('.passage:has(.example)').nth(i).getAttribute('data-index'))
+      for (let index = Number(start); index <= last; index++) {
+        await center(page, index)
+        if (['lattice', 'svd', 'julia', 'fourier', 'integral', 'rotation'].includes(id))
+          await screenshot(page, id + '-' + (index - start))
+      }
+      assert.equal(await page.locator('.katex-error').count(), 0)
+      await page.locator('.example').nth(i).click()
+      await page.locator('.run').click()
+      const cell = page.locator('.cell').last()
+      await cell.locator('.result > :not(.pending)').first().waitFor()
+      assert.equal(await cell.locator('.error').count(), 0, id + ' ' + (await cell.innerText()))
+      await page.goBack()
+      await page.locator('.passage.active[data-index="' + last + '"]').waitFor()
+    }
   }
-  await page.reload()
-  await page.locator('.sections a[href="#courses"]').click()
-  assert.equal(await page.locator('.progress').innerText(), '15 of 15 completed')
 })
 
-test('the diagrams can be manipulated directly and explanations are open', async t => {
-  const page = await open(t, 'course/matrices/eigenvectors/')
+test('the number line grows into a plane, then traces a turn in either scroll direction', async t => {
+  const page = await open(t)
+  await page.locator('.start').click()
+  assert.equal(page.url(), base + 'course/complex/')
+  const axis = page.locator('.imaginary-axis')
+  await axis.waitFor()
+  assert.equal(await axis.getAttribute('opacity'), '0')
+  await center(page, 2)
+  assert.equal(await axis.getAttribute('opacity'), '0')
+  const bounds = await page.locator('.real-axis').boundingBox()
+  const grow = await page
+    .locator('.passage')
+    .nth(3)
+    .evaluate(node => {
+      const root = document.querySelector('.reading')
+      root.scrollTop +=
+        node.getBoundingClientRect().top -
+        root.getBoundingClientRect().top +
+        node.offsetHeight * 0.22 -
+        root.clientHeight / 2
+      return new Promise(resolve =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() =>
+            resolve(Number(document.querySelector('.imaginary-axis').getAttribute('opacity'))),
+          ),
+        ),
+      )
+    })
+  assert.ok(grow > 0 && grow < 1)
+  assert.deepEqual(await page.locator('.real-axis').boundingBox(), bounds)
+  await center(page, 3)
+  assert.equal(await axis.getAttribute('opacity'), '1')
+  assert.equal(await page.locator('.unit-circle').count(), 0)
+  const zero = page.locator('.angle-zero')
+  assert.ok(Number(await zero.getAttribute('x')) > 0)
+  await center(page, 4)
+  assert.equal(await page.locator('.accent').textContent(), '90°')
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-  await page.locator('button.share').click()
-  await page.locator('.toast').waitFor()
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), base + 'course/matrices/eigenvectors/')
-  const surface = await page.locator('.matrix .drag').boundingBox()
-  await page.mouse.click(surface.x + surface.width * .75, surface.y + surface.height * .25)
-  assert.equal(await page.locator('#parameter').inputValue(), '45')
-  await page.locator('.siblings a').last().click()
-  await page.locator('.steps button').last().click()
-  assert.equal(await page.locator('#parameter').inputValue(), '1.5')
-  await page.locator('.crumb a').click()
-  assert.match(await page.locator('.progress').innerText(), /^0 of/)
-  await page.locator('a[href$="/complex/julia/"]').click()
-  await page.locator('.julia canvas').click({position: {x:15,y:15}})
-  assert.match(await page.locator('.orbit').innerText(), /∞/)
-  await page.locator('.orbit button').click()
-  assert.doesNotMatch(await page.locator('.orbit').innerText(), /∞/)
-  await page.goto(base + 'course/waves/frequency/')
-  await page.locator('.keys button').last().click()
-  assert.equal(await page.locator('#parameter').inputValue(), '8')
-  await page.locator('.siblings a').last().click()
-  await page.locator('.mix button').nth(6).click()
-  await page.locator('.mix button').last().click()
-  assert.equal(await page.locator('#parameter').inputValue(), '7')
+  await page.locator('.reader .share').click()
+  const link = await page.evaluate(() => navigator.clipboard.readText())
+  assert.equal(link, base + 'course/complex/rotation/?step=5')
+  await center(page, 6)
+  await page.locator('.unit-circle').waitFor()
+  await center(page, 0)
+  assert.equal(await axis.getAttribute('opacity'), '0')
+  assert.equal(await page.locator('.unit-circle').count(), 0)
+  await page.goto(link)
+  await page.locator('.board[data-step="4"] svg').waitFor()
+  await page.locator('.replay').click()
+  await page.waitForFunction(() => document.querySelector('.accent')?.textContent === '90°')
+  await page.locator('.contents a').last().click()
+  await page.locator('.board[data-lesson="julia"]').waitFor()
+  await center(page, 14)
+  await page.locator('.zoom button').last().click()
+  assert.equal(await page.locator('.zoom span').innerText(), '×2')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(base + 'course/linear/lattice/?step=3')
+  await page.locator('.board .rotate').waitFor()
+  await page.locator('.board .rotate').press('ArrowLeft')
+  await page.locator('.pause[aria-label="Play"]').waitFor()
+  await page.goto(base + 'course/waves/frequency/?step=2')
+  await page.locator('.board button:not(.caption button)').first().click()
 })
 
 test('shared notebooks, drafts and direct function links stay accessible', async t => {
@@ -193,9 +248,9 @@ test('narrow screens and locale changes work on all views', async t => {
   const page = await open(t, 'course/calculus/integral/', 360)
   for (const locale of ['en', 'fr', 'ja']) {
     await page.locator('.lang select').selectOption(locale)
-    for (const route of ['course/calculus/integral/', 'course/complex/julia/', 'course/matrices/eigenvectors/', 'course/waves/fourier/', 'explore/fourier-drawing/', '#courses', '#docs', '#notebook']) {
+    for (const route of ['course/complex/', 'course/calculus/integral/', 'course/complex/julia/', 'course/matrices/eigenvectors/', 'course/waves/fourier/', 'explore/fourier-drawing/', '#courses', '#docs', '#notebook']) {
       await page.goto(base + route)
-      const selector = { 'explore/fourier-drawing/': '.fourier-story.full', '#courses': '.course-grid', '#docs': '.docs', '#notebook': '.notebook' }[route] || '.lesson'
+      const selector = { '#courses': '.course-grid', '#docs': '.docs', '#notebook': '.notebook' }[route] || '.board svg'
       await page.locator(selector).waitFor()
       assert.equal(await page.locator('html').getAttribute('lang'), locale)
       assert.ok(await page.evaluate(() => {

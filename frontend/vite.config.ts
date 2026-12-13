@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { courses } from './src/courses'
-import { heart } from './src/drawing'
+import { heart, drawingCourse } from './src/drawing'
 
 const base = '/mathesis/'
 const root = 'https://karpeleslab.github.io' + base
@@ -19,16 +19,23 @@ function lessonPages(): Plugin {
       const index = bundle['index.html']
       if (index?.type !== 'asset' || typeof index.source !== 'string') this.error('Missing built index.html')
       const urls = [root]
-      const pages = courses.flatMap((course) =>
-        course.lessons.map((lesson) => ({
+      const pages = courses.flatMap((course) => [
+        {
+          path: 'course/' + course.id + '/',
+          title: course.title,
+          idea: course.subtitle,
+          topic: course.title,
+          lessons: course.lessons,
+        },
+        ...course.lessons.map((lesson) => ({
           path: 'course/' + course.id + '/' + lesson.id + '/',
           title: lesson.title,
-          idea: lesson.idea,
-          challenge: lesson.challenge,
+          idea: lesson.steps[0].body,
           topic: course.title,
+          lessons: [lesson],
         })),
-      )
-      for (const lesson of [...pages, heart]) {
+      ])
+      for (const lesson of [...pages, { ...heart, lessons: drawingCourse.lessons }]) {
         const path = lesson.path
         const url = root + path
         urls.push(url)
@@ -60,7 +67,23 @@ function lessonPages(): Plugin {
           )
           .replace(
             /<h1[^>]*>[\s\S]*?<\/ul>/,
-            () => '<h1>' + title + '</h1><p>' + description + '</p><p>' + escape(lesson.challenge.en) + '</p>',
+            () =>
+              '<h1>' +
+              title +
+              '</h1>' +
+              lesson.lessons
+                .map(
+                  ({ title, steps }) =>
+                    '<h2>' +
+                    escape(title.en) +
+                    '</h2>' +
+                    steps
+                      .map(
+                        ({ heading, body }) => '<h3>' + escape(heading.en) + '</h3><p>' + escape(body.en) + '</p>',
+                      )
+                      .join(''),
+                )
+                .join(''),
           )
         this.emitFile({ type: 'asset', fileName: path + 'index.html', source })
       }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { text } from '../../courses'
+import { text } from '../../courseTypes'
 import type { Lang } from '../../i18n'
 import type { Point } from '../../scene'
 
