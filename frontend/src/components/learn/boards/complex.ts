@@ -137,6 +137,7 @@ export default {
       expression: '{0, -4/5 + 39*I/250, (-4/5 + 39*I/250)^2 - 4/5 + 39*I/250}',
       steps: [
         {
+          animated: true,
           heading: t('Square the same point again', 'Répéter le carré', '二乗を繰り返す'),
           body: t(
             'Squaring doubles the angle and squares the length. Start just inside the circle, at distance 0.8. The next distances are 0.64 and 0.4096. The point spirals inward. Just outside, at 1.2, the distances grow to 1.44, then 2.0736, then far beyond the board.',

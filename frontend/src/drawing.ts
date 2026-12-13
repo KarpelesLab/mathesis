@@ -81,7 +81,7 @@ export const drawingCourse: Course = {
       title: heart.title,
       expression: 'ParametricPlot[{16*Sin[t]^3,13*Cos[t]-5*Cos[2*t]-2*Cos[3*t]-Cos[4*t]},{t,0,2*Pi}]',
       references: ['FourierDrawing', 'Fourier'],
-      steps: names.map((heading, i) => ({ heading, body: stories[i] })),
+      steps: names.map((heading, i) => ({ animated: true, heading, body: stories[i] })),
     },
   ],
 }

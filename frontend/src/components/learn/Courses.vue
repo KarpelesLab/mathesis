@@ -2,7 +2,7 @@
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { hrefFor } from '../../routes'
-import { courses } from '../../courses'
+import { courses, subjects } from '../../courses'
 import { text, type Course } from '../../courseTypes'
 import type { Lang } from '../../i18n'
 import { heart, drawingCourse } from '../../drawing'
@@ -36,32 +36,40 @@ watch(
 const levels = ['beginner', 'intermediate', 'advanced']
 const query = ref('')
 const level = ref(0)
-const all = [...courses, drawingCourse]
+const subject = ref('')
+const anySubject = text('All subjects', 'Toutes les matières', 'すべての分野')
+const featured = courses.find((c) => c.id === 'complex')!
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
-  return all
-    .map((course) => ({
-      course,
-      items: course.lessons
-        .map((lesson, i) => ({
-          lesson,
-          level: i + 1,
-          href: hrefFor(course.id === 'drawing' ? heart.route : '#course/' + course.id + '/' + lesson.id),
+  return subjects
+    .filter((s) => !subject.value || s.id === subject.value)
+    .map((s) => ({
+      ...s,
+      matches: s.courses
+        .map((course) => ({
+          course,
+          items: course.lessons
+            .map((lesson, i) => ({
+              lesson,
+              level: i + 1,
+              href: hrefFor(course.id === 'drawing' ? heart.route : '#course/' + course.id + '/' + lesson.id),
+            }))
+            .filter(
+              ({ lesson, level: l }) =>
+                (!level.value || level.value === l) &&
+                (!q ||
+                  [
+                    course.title[lang.value],
+                    lesson.title[lang.value],
+                    lesson.expression,
+                    ...lesson.references,
+                    ...lesson.steps.flatMap((step) => [step.heading[lang.value], step.body[lang.value]]),
+                  ].some((s) => s.toLowerCase().includes(q))),
+            ),
         }))
-        .filter(
-          ({ lesson, level: l }) =>
-            (!level.value || level.value === l) &&
-            (!q ||
-              [
-                course.title[lang.value],
-                lesson.title[lang.value],
-                lesson.expression,
-                ...lesson.references,
-                ...lesson.steps.flatMap((step) => [step.heading[lang.value], step.body[lang.value]]),
-              ].some((s) => s.toLowerCase().includes(q))),
-        ),
+        .filter((c) => c.items.length),
     }))
-    .filter((c) => c.items.length)
+    .filter((s) => s.matches.length)
 })
 const cover = ref<HTMLCanvasElement>()
 watch(cover, (el) => {
@@ -91,7 +99,7 @@ const jump = text('Jump to the fractal', 'Voir la fractale', 'フラクタルへ
     <section class="feature">
       <canvas v-if="route === '#courses'" ref="cover" aria-hidden="true" />
       <div class="pitch">
-        <div class="overline"><span></span>{{ courses[0].title[lang] }}</div>
+        <div class="overline"><span></span>{{ featured.title[lang] }}</div>
         <h1>{{ headline[lang] }}</h1>
         <p>{{ intro[lang] }}</p>
         <div class="intro-links">
@@ -110,22 +118,38 @@ const jump = text('Jump to the fractal', 'Voir la fractale', 'フラクタルへ
         </select>
       </div>
     </header>
-    <section class="course-grid">
-      <article v-for="{ course, items } in filtered" :key="course.id">
-        <a
-          class="entry"
-          :href="
-            query || level ? items[0].href : hrefFor(course.id === 'drawing' ? heart.route : '#course/' + course.id)
-          "
-        >
-          <Cover :id="course.id" />
-          <h3>{{ course.title[lang] }} <span>↗</span></h3>
-        </a>
-        <a class="topic" v-for="item of items" :key="item.lesson.id" :href="item.href">
-          <span>{{ item.lesson.title[lang] }}</span>
-          <small>{{ t('learn.' + levels[item.level - 1]) }}</small>
-        </a>
-      </article>
+    <nav class="subjects" :aria-label="anySubject[lang]">
+      <button :aria-pressed="!subject" @click="subject = ''">{{ anySubject[lang] }}</button>
+      <button
+        v-for="branch of subjects"
+        :key="branch.id"
+        :aria-pressed="branch.id === subject"
+        @click="subject = branch.id"
+      >
+        {{ branch.title[lang] }}
+      </button>
+    </nav>
+    <section class="branch" v-for="branch in filtered" :key="branch.id" :data-subject="branch.id">
+      <h2>{{ branch.title[lang] }}</h2>
+      <div class="course-grid">
+        <article v-for="{ course, items } in branch.matches" :key="course.id">
+          <a
+            class="entry"
+            :href="
+              query || level
+                ? items[0].href
+                : hrefFor(course.id === 'drawing' ? heart.route : '#course/' + course.id)
+            "
+          >
+            <Cover :id="course.id" />
+            <h3>{{ course.title[lang] }} <span>↗</span></h3>
+          </a>
+          <a class="topic" v-for="item of items" :key="item.lesson.id" :href="item.href">
+            <span>{{ item.lesson.title[lang] }}</span>
+            <small>{{ t('learn.' + levels[item.level - 1]) }}</small>
+          </a>
+        </article>
+      </div>
     </section>
     <p v-if="!filtered.length">{{ t('learn.empty') }}</p>
   </main>
@@ -249,6 +273,49 @@ select {
 }
 input::placeholder {
   color: #a5b8c5;
+}
+.subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2.2rem;
+}
+.subjects button {
+  background: none;
+  border: 1px solid #365066;
+  color: var(--chalk-dim);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.87rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 2rem;
+}
+.subjects button:hover {
+  border-color: #80e4d4;
+}
+.subjects button[aria-pressed='true'] {
+  background: #80e4d4;
+  color: #08131f;
+  border-color: #80e4d4;
+}
+.branch {
+  margin-bottom: 3rem;
+}
+.branch h2 {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  color: #8be5db;
+  font: 0.85rem var(--font-mono);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+.branch h2:after {
+  content: '';
+  height: 1px;
+  background: var(--rule);
+  flex: 1;
 }
 .course-grid {
   display: grid;

@@ -16,6 +16,7 @@ export default {
       expression: 'Plot[Sin[x],{x,0,2*Pi}]',
       steps: [
         {
+          animated: true,
           heading: t('A light on the rim', 'Une lampe sur la jante', '車輪の縁の光'),
           body: t(
             'Put one small light on a wheel and turn it steadily. Start on the right, at the height of the axle. Count the angle from there, going counterclockwise. A quarter turn takes the light to the top.',
@@ -24,6 +25,7 @@ export default {
           ),
         },
         {
+          animated: true,
           heading: t('Keep only the height', 'Ne garder que la hauteur', '高さだけ残す'),
           body: t(
             'Imagine watching through a narrow slit. The light now seems to bob up and down. Measure its height from the axle, using the wheel’s radius as one unit. That signed height is what sine means.',
@@ -33,6 +35,7 @@ export default {
           formula: '\\sin(0^\\circ)=0,\\quad\\sin(90^\\circ)=1',
         },
         {
+          animated: true,
           heading: t('Leave a trail', 'Laisser une trace', '軌跡を残す'),
           body: t(
             'Let a strip of paper pass under the moving light. Each instant leaves its height on the paper. The horizontal distance records elapsed time. One turn writes a complete wave, including the dip below the axle.',
@@ -49,6 +52,7 @@ export default {
       expression: 'Plot[{Sin[t], Sin[2*t]},{t,0,2*Pi}]',
       steps: [
         {
+          animated: true,
           heading: t('Make the wheel turn faster', 'Accélérer la roue', '速く回す'),
           body: t(
             'Keep the paper moving at the same speed, but let a second wheel turn twice as fast. Its light travels just as high. Look at the space between the peaks. Two waves now fit where one used to be.',
@@ -57,6 +61,7 @@ export default {
           ),
         },
         {
+          animated: true,
           heading: t('From motion to air pressure', 'Du mouvement à la pression', '動きから気圧へ'),
           body: t(
             'A speaker moves air back and forth. Each wave now records a rise and fall in air pressure. The number of complete cycles per second is called frequency, measured in hertz. Listen to 220 cycles per second. The drawing runs much more slowly so we can see the motion.',
@@ -66,6 +71,7 @@ export default {
           formula: 'f=220\\,\\mathrm{Hz}',
         },
         {
+          animated: true,
           heading: t('An octave is a doubling', 'Une octave double la fréquence', '周波数が 2 倍で 1 オクターブ'),
           body: t(
             'Listen to 440 hertz. We hear the higher note as an octave above the lower one. Every second peak of the fast wave repeats at the same point in the slow wave’s cycle.',
@@ -83,6 +89,7 @@ export default {
       expression: 'Plot[(4/Pi)*(Sin[x]+Sin[3*x]/3+Sin[5*x]/5+Sin[7*x]/7),{x,0,2*Pi}]',
       steps: [
         {
+          animated: true,
           heading: t('Add the heights', 'Additionner les hauteurs', '高さを足す'),
           body: t(
             'Keep the low note. Add a wave three times as fast and one third as tall. At each moment add the two heights, counting downward as negative. When one wave rises and the other falls they can cancel. The top of the sum begins to flatten.',
@@ -92,6 +99,7 @@ export default {
           formula: '\\sin t+\\tfrac13\\sin(3t)',
         },
         {
+          animated: true,
           heading: t('Give the note a new color', 'Changer le timbre', '音色を変える'),
           body: t(
             'Add the fifth, seventh and ninth multiples in the same way. These faster vibrations are called harmonics. They change the shape of each cycle, so a note can sound brighter even when its main frequency stays the same.',
@@ -100,6 +108,7 @@ export default {
           ),
         },
         {
+          animated: true,
           heading: t('A square wave made of curves', 'Un signal carré fait de courbes', '滑らかな波で四角をつくる'),
           body: t(
             'Keep adding odd multiples with smaller amplitudes. After scaling the result by 4/π, the plateaus approach +1 and −1. The ripples crowd into the edges. Their overshoot near a jump persists. This is the Gibbs phenomenon.',

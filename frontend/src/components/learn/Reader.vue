@@ -6,8 +6,14 @@ import { text, type Course } from '../../courseTypes'
 import { hrefFor } from '../../routes'
 import { shareLink } from '../../share'
 import { heart } from '../../drawing'
+import { subjects } from '../../courses'
 
 const boards = {
+  fractions: defineAsyncComponent(() => import('./boards/FractionsBoard.vue')),
+  algebra: defineAsyncComponent(() => import('./boards/AlgebraBoard.vue')),
+  numbers: defineAsyncComponent(() => import('./boards/NumbersBoard.vue')),
+  geometry: defineAsyncComponent(() => import('./boards/GeometryBoard.vue')),
+  trigonometry: defineAsyncComponent(() => import('./boards/TrigonometryBoard.vue')),
   complex: defineAsyncComponent(() => import('./boards/ComplexBoard.vue')),
   waves: defineAsyncComponent(() => import('./boards/WavesBoard.vue')),
   matrices: defineAsyncComponent(() => import('./boards/MatrixBoard.vue')),
@@ -15,6 +21,12 @@ const boards = {
   linear: defineAsyncComponent(() => import('./boards/LinearBoard.vue')),
   drawing: defineAsyncComponent(() => import('./boards/DrawingBoard.vue')),
 }
+const more = text('Continue with', 'Poursuivre avec', '続けて読む')
+const related = computed(() => {
+  const list = subjects.flatMap((subject) => subject.courses)
+  const i = list.findIndex((c) => c.id === props.course.id)
+  return list[(i + 1) % list.length]
+})
 const MathOutput = defineAsyncComponent(() => import('../MathOutput.vue'))
 const props = defineProps<{ course: Course; chapter?: string; query: string; visible: boolean }>()
 const emit = defineEmits<{ insert: [expr: string]; sketch: [] }>()
@@ -37,13 +49,7 @@ const paused = ref(reduced.value)
 const feedback = ref('')
 const replay = text('Replay this step', 'Revoir cette étape', 'このステップを再生')
 const replaying = ref(false)
-const automatic = computed(() => {
-  const { lesson, i } = row.value
-  if (props.course.id === 'complex') return lesson.id === 'julia' && i === 0
-  if (props.course.id === 'matrices') return (lesson.id === 'shear' && i === 0) || (lesson.id === 'svd' && i === 2)
-  if (props.course.id === 'linear') return lesson.id === 'lattice' && (i === 2 || i === 3)
-  return true
-})
+const automatic = computed(() => row.value.item.animated)
 const canReplay = computed(() => !automatic.value && (index.value > 0 || props.course.id === 'complex'))
 const boardProgress = computed(() => (replaying.value ? Math.min(0.5, time.value * 0.25) : progress.value))
 
@@ -287,6 +293,11 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </section>
+        <a class="continue" :href="hrefFor(related.id === 'drawing' ? heart.route : '#course/' + related.id)">
+          <span>{{ more[lang] }}</span>
+          <strong>{{ related.title[lang] }} →</strong>
+          {{ related.subtitle[lang] }}
+        </a>
         <a class="end" href="#courses">← {{ t('learn.title') }}</a>
       </article>
     </div>
@@ -486,6 +497,26 @@ h1 + h2 {
   gap: 0.8rem;
   margin-top: 2rem;
   letter-spacing: 0;
+}
+.continue {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 1.3rem 2rem;
+  border-top: 1px solid #34455a;
+  padding: 1.5rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #b4cdda;
+}
+.continue span {
+  font: 0.82rem var(--font-mono);
+}
+.continue strong {
+  font: 500 1.6rem/1.2 var(--font-serif);
+  color: var(--teal);
+}
+.continue:hover strong {
+  color: var(--amber);
 }
 .end {
   display: inline-block;

@@ -16,6 +16,7 @@ export default {
       expression: 'Plot[{t^3, 4*t}, {t, 0, 2}]',
       steps: [
         {
+          animated: true,
           heading: t('Eight metres of track', 'Huit mètres de piste', '8 メートルのレール'),
           body: t(
             'A marble starts at rest. A motor drives it faster and faster along a straight rail. In two seconds it travels eight metres. The marks on the rail tell us where it is, but how fast is it moving?',
@@ -29,6 +30,7 @@ export default {
           ),
         },
         {
+          animated: true,
           heading: t('Turn the clock into a line', 'Le temps devient un axe', '時間を横軸にする'),
           body: t(
             'Move right as time passes. Move up as the marble goes farther. The curve records its position x at each time t. It is a record of motion on a straight rail, so the marble never actually climbs that curve.',
@@ -43,6 +45,7 @@ export default {
           ),
         },
         {
+          animated: true,
           heading: t('A straight line gives an average', 'Une droite donne la moyenne', '直線から平均を読む'),
           body: t(
             'Join the start and finish. The dashed triangle shows a rise of eight metres over a run of two seconds. Dividing the rise by the run gives the slope of the line. Here that slope is the average speed.',
@@ -52,6 +55,7 @@ export default {
           formula: '\\frac{8\\,\\mathrm{m}}{2\\,\\mathrm{s}}=4\\,\\mathrm{m/s}',
         },
         {
+          animated: true,
           heading: t('One second, then another', 'Une seconde, puis une autre', '前半の 1 秒と後半の 1 秒'),
           body: t(
             'After one second the marble has covered just one metre. In the next second it travels seven more. The two straight segments show why a single average hides so much. The steeper segment belongs to the faster part of the trip.',
@@ -74,6 +78,7 @@ export default {
       expression: 'D[t^3, t]',
       steps: [
         {
+          animated: true,
           heading: t('Keep one point still', 'Gardons un point fixe', '一つの点を固定する'),
           body: t(
             'The marble’s position in metres is the cube of the time in seconds. Pin the first dot at one second. Put a second dot a little later. The line through two points of a curve is called a secant. Its slope gives the average speed between them.',
@@ -88,6 +93,7 @@ export default {
           formula: '\\frac{x(1+h)-x(1)}{h}',
         },
         {
+          animated: true,
           heading: t('Bring the dots together', 'Rapprocher les points', '2 点を近づける'),
           body: t(
             'With half a second between the dots the average drops to 4.75 metres per second. With a tenth of a second it drops to 3.31. Shorter intervals give us a closer look at what is happening right at one second.',
@@ -97,6 +103,7 @@ export default {
           formula: '\\frac{1.1^3-1}{0.1}=3.31',
         },
         {
+          animated: true,
           heading: t('A tangent emerges', 'La tangente apparaît', '接線が現れる'),
           body: t(
             'Expand the cube and cancel the common factor h while the gap is still positive. Two terms shrink to zero as the dots meet. The slope approaches 3. The line it settles on is the tangent, and its slope is the derivative at one second.',
@@ -111,6 +118,7 @@ export default {
           ),
         },
         {
+          animated: true,
           heading: t('A speedometer for every moment', 'Une vitesse à chaque instant', 'どの瞬間にも速度計を'),
           body: t(
             'Repeat the same calculation at any time t. The average is 3t² + 3th + h². As h shrinks, only 3t² remains. This is the velocity v. The moving tangent measures it continuously, from rest to twelve metres per second.',
@@ -128,6 +136,7 @@ export default {
       expression: 'NIntegrate[3*t^2, {t, 0, 2}]',
       steps: [
         {
+          animated: true,
           heading: t('Turn speed into distance', 'De la vitesse à la distance', '速さを距離に変える'),
           body: t(
             'Now the vertical axis shows speed. At 1.5 seconds the marble moves at 6.75 metres per second. If it kept that speed for one second, it would go 6.75 metres. That distance is the area of the highlighted rectangle.',
@@ -142,6 +151,7 @@ export default {
           ),
         },
         {
+          animated: true,
           heading: t('Sample the middle', 'Observer le milieu', '真ん中の速さを使う'),
           body: t(
             'The speed keeps changing. Use the speed at the middle of each second as a stand-in for that whole second. Adding the two rectangles estimates the distance. It falls short because this curve bends upward.',
@@ -151,6 +161,7 @@ export default {
           formula: '0.75+6.75=7.5\\,\\mathrm{m}',
         },
         {
+          animated: true,
           heading: t('Slice more finely', 'Affiner les tranches', 'もっと細かく分ける'),
           body: t(
             'Split each rectangle in two and sample the new midpoints. Four strips give 7.875 metres. Eight give 7.96875. Each time the widths halve, the error here drops to a quarter. The number approached as the strips get arbitrarily thin is the integral.',
@@ -165,6 +176,7 @@ export default {
           ),
         },
         {
+          animated: true,
           heading: t('The journey comes back', 'Le trajet réapparaît', '元の動きが戻ってくる'),
           body: t(
             'Stop the shaded region at any time. Its area gives the distance travelled so far. A tiny extra slice adds the current speed times a tiny extra time. So the rate at which the area grows is the speed itself. This is the fundamental theorem of calculus in motion.',

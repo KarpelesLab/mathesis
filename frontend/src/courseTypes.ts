@@ -19,6 +19,8 @@ export interface Lesson {
 }
 
 export interface Step {
+  /** Run the board clock while this step is visible. */
+  animated?: boolean
   heading: Text
   body: Text
   formula?: string

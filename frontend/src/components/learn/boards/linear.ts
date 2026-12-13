@@ -150,6 +150,7 @@ export default {
           formula: 'm a+n b',
         },
         {
+          animated: true,
           heading: t('A third move lifts the floor', 'Un troisième pas en hauteur', '三つ目の移動で空間へ'),
           body: t(
             'Give the robot a lift that travels exactly two units straight up or down. The same floor repeats at every even height. This is a three-dimensional lattice. Points that look close in a flat picture can now be on different floors.',
@@ -164,6 +165,7 @@ export default {
           formula: 'c=(0,0,2)',
         },
         {
+          animated: true,
           heading: t('Two long moves nearly cancel', 'Deux grands pas se compensent', '長い二歩が打ち消し合う'),
           body: t(
             'Take move a and then reverse b. The robot lands just one unit right and one down from home. The straight-line distance is the diagonal of a unit square. We care about the final displacement, even though the robot took a detour.',

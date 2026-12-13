@@ -16,6 +16,7 @@ export default {
       expression: 'Det[{{1,3/2},{0,1}}]',
       steps: [
         {
+          animated: true,
           heading: t('A stack of thin strips', 'Une pile de bandes fines', '細い帯を重ねる'),
           body: t(
             'Think of a square as many thin horizontal strips. Leave the bottom one in place. Slide each higher strip a little farther to the right. The straight sides start to lean.',
@@ -119,6 +120,7 @@ export default {
           formula: '\\sigma_1=2,\\quad\\sigma_2=\\tfrac12',
         },
         {
+          animated: true,
           heading: t('Turn, stretch, turn', 'Tourner, étirer, tourner', '回転、伸縮、回転'),
           body: t(
             'Find the starting directions of those two tips. Rotate them onto the horizontal and vertical axes. Double one length and halve the other. A final rotation puts the ellipse in place. This three-part recipe is the singular value decomposition, or SVD. It works on every point of the grid.',

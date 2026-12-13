@@ -89,7 +89,14 @@ test('explore all levels, follow the heart and share the construction', async t 
   const page = await open(t)
   await page.locator('canvas').waitFor()
   await screenshot(page, 'courses')
-  assert.equal(await page.locator('.topic').count(), 16)
+  const count=await page.locator('.entry').count()
+  assert.ok(count>=11)
+  assert.equal(await page.locator('.topic').count(), (count-1)*3+1)
+  await page.locator('.subjects button').nth(1).click()
+  assert.equal(await page.locator('.branch').count(),1)
+  assert.equal(await page.locator('.entry').count(),3)
+  await screenshot(page,'numbers-index')
+  await page.locator('.subjects button').first().click()
   await page.locator('.entry[href$="/explore/fourier-drawing/"]').click()
   await page.locator('.drawing').waitFor()
   await center(page, 2)
@@ -107,7 +114,7 @@ test('explore all levels, follow the heart and share the construction', async t 
   await page.locator('.visual canvas').waitFor()
   await page.locator('.sections a[href="#courses"]').click()
   await page.locator('.filter select').selectOption('3')
-  assert.equal(await page.locator('.topic').count(), 5)
+  assert.equal(await page.locator('.topic').count(), count-1)
   await page.locator('.filter input').fill('lattice')
   assert.equal(await page.locator('.topic').count(), 1)
   await page.locator('.topic').click()
@@ -122,6 +129,7 @@ test('each course and chapter has a document, a board and runnable examples', as
   const page = await open(t)
   const courses = await page.locator('.entry').evaluateAll(nodes => nodes.map(a => a.href))
   for (const course of courses) {
+    t.diagnostic('Checked '+new URL(course).pathname)
     const response = await page.goto(course)
     assert.equal(response.status(), 200)
     await page.locator('.board svg').first().waitFor()
@@ -145,7 +153,9 @@ test('each course and chapter has a document, a board and runnable examples', as
       const last = Number(await page.locator('.passage:has(.example)').nth(i).getAttribute('data-index'))
       for (let index = Number(start); index <= last; index++) {
         await center(page, index)
-        if (['lattice', 'svd', 'julia', 'fourier', 'integral', 'rotation'].includes(id))
+        const art=await page.locator('.board div.frame').innerHTML()
+        assert.doesNotMatch(art, /NaN|Infinity|undefined/,id+' step '+index)
+        if (process.env.SCREENSHOTS)
           await screenshot(page, id + '-' + (index - start))
       }
       assert.equal(await page.locator('.katex-error').count(), 0)
@@ -250,7 +260,7 @@ test('narrow screens and locale changes work on all views', async t => {
     await page.locator('.lang select').selectOption(locale)
     for (const route of ['course/complex/', 'course/calculus/integral/', 'course/complex/julia/', 'course/matrices/eigenvectors/', 'course/waves/fourier/', 'explore/fourier-drawing/', '#courses', '#docs', '#notebook']) {
       await page.goto(base + route)
-      const selector = { '#courses': '.course-grid', '#docs': '.docs', '#notebook': '.notebook' }[route] || '.board svg'
+      const selector = { '#courses': '.catalogue', '#docs': '.docs', '#notebook': '.notebook' }[route] || '.board svg'
       await page.locator(selector).waitFor()
       assert.equal(await page.locator('html').getAttribute('lang'), locale)
       assert.ok(await page.evaluate(() => {

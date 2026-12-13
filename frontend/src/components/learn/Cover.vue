@@ -3,6 +3,11 @@ import { computed } from 'vue'
 import { joints } from '../../drawing'
 const props = defineProps<{ id: string }>()
 const palette: Record<string, string[]> = {
+  fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
+  numbers: ['#1d2143', '#6adacc', '#b393ff'],
+  algebra: ['#2a2039', '#f9be82', '#ee8094'],
+  geometry: ['#162a35', '#ffcd83', '#75dfdc'],
+  trigonometry: ['#251f3a', '#fb909c', '#e7b1ff'],
   waves: ['#12253f', '#6fe5d6', '#9b7def'],
   complex: ['#162a39', '#ffe19d', '#fc886d'],
   drawing: ['#301f3e', '#ffb589', '#fe7896'],
@@ -139,6 +144,72 @@ const heart = computed(() =>
         :opacity="n * 0.073"
       />
       <polygon :points="heart" stroke-width="2.5" />
+    </g>
+
+    <g v-if="id === 'fractions'" transform="translate(-76 -76)">
+      <g
+        v-for="n in 7"
+        :key="n"
+        :transform="
+          'translate(' +
+          (152 - 152 * 0.5 ** (n - 1)) +
+          ' ' +
+          (152 - 152 * 0.5 ** (n - 1)) +
+          ') scale(' +
+          0.5 ** (n - 1) +
+          ')'
+        "
+        vector-effect="non-scaling-stroke"
+      >
+        <path d="M0 0H76V152H0Z" fill="#8de1d8" fill-opacity=".26" stroke-width="2" />
+        <path d="M76 0H152V76H76Z" fill="#ffbf7a" fill-opacity=".38" stroke-width="2" />
+        <path d="M0 152Q0 0 152 0" stroke="#ffedbd" stroke-width="2" />
+      </g>
+    </g>
+    <g v-if="id === 'algebra'">
+      <polyline
+        v-for="i in 31"
+        :key="i"
+        :points="curve((x) => 62 - (x - (i - 16) * 6) ** 2 / 65)"
+        stroke-width="1.2"
+        :opacity="0.36 + i / 54"
+      />
+      <path d="M-160 2H160" stroke="#ffe19c" stroke-width="2" />
+      <circle v-for="d in [-1, 1]" :key="d" :cx="d * 62.45" cy="2" r="5" fill="#ffe19c" />
+    </g>
+    <g v-if="id === 'numbers'">
+      <path
+        v-for="i in 79"
+        :key="i"
+        :d="'M' + pt((2 * Math.PI * i) / 79, 78) + 'L' + pt((2 * Math.PI * i * 11) / 79, 78)"
+        stroke-width=".9"
+      />
+      <circle r="78" />
+    </g>
+    <g v-if="id === 'geometry'" transform="scale(.96)">
+      <path
+        v-for="i in 12"
+        :key="i"
+        :transform="'rotate(' + 90 * i + ') scale(' + 0.87 ** Math.floor((i - 1) / 4) + ')'"
+        d="M-80 -80H80L-80 -14Z"
+        fill="#69d5d1"
+        fill-opacity=".09"
+      />
+      <path d="M-80 -14L14 -80L80 14L-14 80Z" stroke-width="3" fill="#ffc07f" fill-opacity=".22" />
+    </g>
+    <g v-if="id === 'trigonometry'">
+      <circle cx="-92" r="62" />
+      <path d="M-154 0H183 M-92 -62V62 M-61 -53.69H-30" stroke="#cebad5" />
+      <path d="M-92 0L-61 -53.69V0Z" stroke="#ffc270" stroke-width="2" fill="#ffc27033" />
+      <polyline
+        :points="
+          Array.from({ length: 200 }, (_, j) =>
+            [j - 30, -62 * Math.sin(Math.PI / 3 - (j * Math.PI) / 90)].join(','),
+          ).join(' ')
+        "
+        stroke-width="3"
+      />
+      <circle cx="-61" cy="-53.69" r="5" fill="#ffddad" />
     </g>
   </svg>
 </template>

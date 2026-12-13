@@ -1,0 +1,56 @@
+/* Shared chalk colours and lettering. SVG coordinates use a 600 × 500 board. */
+svg {
+  --mint: #7ce5d5;
+  --sun: #ffd183;
+  --rose: #ff958d;
+  --iris: #b9a5ff;
+  --sky: #74c7f9;
+  --pale: #edf7fb;
+  --muted: #9ab9ce;
+  --ink: #0a1929;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+text {
+  fill: var(--pale);
+  font: 500 22px var(--font-mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.small {
+  font-size: 18px;
+  fill: var(--muted);
+}
+.large {
+  font-size: 30px;
+}
+.mint {
+  fill: var(--mint);
+}
+.sun {
+  fill: var(--sun);
+}
+.rose {
+  fill: var(--rose);
+}
+.iris {
+  fill: var(--iris);
+}
+.dark {
+  fill: var(--ink);
+}
+.guide {
+  stroke: #54718b;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 6;
+}
+.line {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.halo {
+  paint-order: stroke;
+  stroke: var(--ink);
+  stroke-width: 6;
+}
