@@ -102,6 +102,11 @@ export default {
             'La première série donne huit fois le nombre deux sur douze tirages. La graine 43 le donne cinq fois. Même une règle uniforme peut produire une série déséquilibrée. Notons la graine, la méthode, les bornes et la taille pour que chacun puisse revoir la même série.',
             '最初の 12 回では 2 が 8 回、シード 43 では 5 回出ます。一様に選んでも標本は偏ることがあります。シード、方式、範囲、回数を記録すれば、他の人も同じ結果を確かめられます。',
           ),
+          note: t(
+            'In Rust, the optional rand adapter lets you supply a generator to puremp. To replay a draw, keep the generator type as well as the seed.',
+            'En Rust, l’option rand permet de fournir un générateur à puremp. Pour reproduire un tirage, gardez le type de générateur avec la graine.',
+            'Rust では rand 機能で puremp に生成器を渡せます。再現にはシードと生成器の種類を記録しましょう。',
+          ),
           formula: 'N_2(42)=8,\\qquad N_2(43)=5',
         },
         {

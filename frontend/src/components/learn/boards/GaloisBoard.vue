@@ -13,8 +13,15 @@ const places = [
   [463, 352],
 ]
 const phase = computed(() => (p.reduced ? 0 : p.time * 0.44))
-const moving = computed(() => (s.value >= 7.5 ? Math.cos(Math.PI * phase.value) : 1))
-const vertex = (i: number) => [300 + (places[i][0] - 300) * moving.value, places[i][1]]
+// Keep the two conjugates readable as they trade places.
+const vertex = (i: number) => {
+  const [x, y] = places[i]
+  if (s.value < 7.5) return [x, y]
+  const angle = Math.PI * phase.value
+  if (i === 0) return [300, 202]
+  if (i === 1) return [300, 101]
+  return [300 + (x - 300) * Math.cos(angle), 336 + Math.sign(x - 300) * 55 * Math.sin(angle)]
+}
 const at = computed(() => (s.value < 6 ? Math.floor(phase.value) % 3 : 0))
 const switches = computed(() => (s.value < 0.5 ? [Math.floor(phase.value) % 2] : [0, 1, 2, 3]))
 const caption = computed(() => ['1 × α = α', 'α × α = 1 + α', '(1 + α) × α = 1'][at.value])

@@ -72,7 +72,7 @@ const direction = computed(() => angles.value * Math.atan(0.2) - Math.atan(1 / 2
       <g v-else>
         <g v-for="i in 8" :key="i">
           <path :d="'M' + (13 + i * 66) + ' 146V333'" class="guide" />
-          <text :x="13 + i * 66" y="358" class="small">10{{i===1 ? '' : '⁻'}}{{ '⁰¹²³⁴⁵⁶⁷'[i - 1] }}</text>
+          <text :x="13 + i * 66" y="358" class="small">10{{ i === 1 ? '' : '⁻' }}{{ '⁰¹²³⁴⁵⁶⁷'[i - 1] }}</text>
         </g>
         <g v-for="(v, i) in [3, 22 / 7, 355 / 113]" :key="i" :transform="'translate(0 ' + (150 + i * 78) + ')'">
           <path :d="'M79 0H' + tick(v)" stroke="var(--mint)" stroke-width="5" />
