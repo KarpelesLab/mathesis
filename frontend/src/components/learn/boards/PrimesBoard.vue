@@ -98,6 +98,10 @@ function dotX(i: number, d: number) {
       <path d="M112 18V420 M53 69H525" class="line" />
       <path d="M145 96L487 396" stroke="var(--mint)" stroke-width="33" opacity="0.19" />
       <path d="M145 96L487 396" class="guide" />
+      <g :opacity="1 - frame.diagonal" stroke="var(--sun)" stroke-width="31">
+        <path d="M430 88V246H133" :opacity="0.15 + 0.07 * frame.wave" />
+        <path d="M316 88V346H133" :opacity="0.15 - 0.07 * frame.wave" />
+      </g>
       <g v-for="c in cells" :key="c.n" :transform="'translate(' + c.x + ' ' + c.y + ')'">
         <rect
           v-if="c.a * c.b === 35"
@@ -108,6 +112,7 @@ function dotX(i: number, d: number) {
           rx="9"
           stroke="var(--sun)"
           fill="#ffd18326"
+          :fill-opacity="0.6 + (c.a === 5 ? 0.4 : -0.4) * frame.wave"
           :opacity="1 - frame.diagonal"
           stroke-width="2"
         />
@@ -119,15 +124,6 @@ function dotX(i: number, d: number) {
           {{ c.a * c.b }}
         </text>
       </g>
-      <path d="M430 64V246H112" stroke="var(--sun)" stroke-width="2" :opacity="0.7 * (1 - frame.diagonal)" />
-      <path d="M316 64V346H112" stroke="var(--sun)" stroke-width="2" :opacity="0.7 * (1 - frame.diagonal)" />
-      <circle
-        :cx="373 + 57 * frame.wave"
-        :cy="296 - 50 * frame.wave"
-        r="6"
-        fill="var(--sun)"
-        :opacity="p.reduced ? 0 : 1 - frame.diagonal"
-      />
       <g :opacity="frame.diagonal">
         <path d="M459 421V371H517V421Z" fill="#ff958d35" stroke="var(--rose)" stroke-width="2" />
         <rect x="406" y="324" width="48" height="44" rx="6" stroke="var(--mint)" stroke-width="3" />

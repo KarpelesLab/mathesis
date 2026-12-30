@@ -143,7 +143,7 @@ const moving = computed(() => {
       />
       <g v-for="(y, n) in [1, 1, 2, 6]" :key="n">
         <circle :cx="dotX(n)" :cy="dotY(y)" r="7" class="sun" />
-        <text :x="dotX(n)" :y="dotY(y) - 28">{{ n }}! = {{ y }}</text>
+        <text class="halo" :x="dotX(n) - (n === 2 ? 36 : 0)" :y="dotY(y) - 28">{{ n }}! = {{ y }}</text>
         <text :x="dotX(n)" y="415" class="small">{{ n }}</text>
       </g>
       <line :x1="dotX(0.5)" :x2="dotX(0.5)" y1="263" y2="383" class="guide" />
