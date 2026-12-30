@@ -3,6 +3,9 @@ import { computed } from 'vue'
 import { joints } from '../../drawing'
 const props = defineProps<{ id: string }>()
 const palette: Record<string, string[]> = {
+  integers: ['#122b3b', '#7ef2d2', '#ffc875'],
+  binary: ['#21203e', '#fcbb82', '#91aaff'],
+  decimal: ['#1d2838', '#6eead2', '#ff9879'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -336,6 +339,52 @@ function mobius(v: number) {
         :opacity="0.22 + 0.02 * i"
       />
       <circle cx="80" r="6" fill="#ffcf8e" />
+    </g>
+    <g v-if="id === 'integers'">
+      <g transform="scale(1 .76) rotate(30)">
+        <g v-for="i in 7" :key="i">
+          <path
+            v-for="j in 7"
+            :key="j"
+            d="M-12 -7 0 -14 12 -7V7L0 14 -12 7Z M-12 -7 0 0 12 -7 M0 0V14"
+            :transform="'translate(' + ((i - 4) * 27 + (j - 4) * 13.5) + ' ' + (j - 4) * 24 + ')'"
+            :fill="(i + j) % 3 ? colors[1] : colors[2]"
+            :fill-opacity="((i + 2 * j) % 4) * 0.2"
+            :stroke="(i + j) % 3 ? colors[1] : colors[2]"
+          />
+        </g>
+      </g>
+    </g>
+    <g v-if="id === 'binary'">
+      <g v-for="k in 6" :key="k" :transform="'translate(-144 ' + (23 * k - 81) + ')'">
+        <rect
+          v-for="j in 2 ** (k - 1)"
+          :key="j"
+          :x="((j - 1) * 288) / 2 ** (k - 1)"
+          :width="288 / 2 ** (k - 1) - 3"
+          height="16"
+          rx="3"
+          :fill="gradient"
+          :opacity="j % 2 ? 0.85 : 0.25"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'decimal'">
+      <g v-for="k in 10" :key="k" :transform="'translate(0 ' + (14 * k - 76) + ') skewX(-22)'">
+        <rect
+          v-for="j in 10"
+          :key="j"
+          :x="(j - 5.5) * 18 - 7"
+          y="-5"
+          width="14"
+          height="10"
+          rx="2"
+          :stroke="k < 7 ? colors[1] : colors[2]"
+          :fill="k < 7 ? colors[1] : colors[2]"
+          :opacity="k === 7 && j <= 5 ? 0.96 : 0.6"
+          :fill-opacity="k > 7 || (k === 7 && j > 5) ? 0.08 : 0.9"
+        />
+      </g>
     </g>
   </svg>
 </template>

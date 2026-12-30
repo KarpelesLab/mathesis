@@ -24,6 +24,10 @@ import dynamics from './components/learn/boards/dynamics'
 import numerics from './components/learn/boards/numerics'
 import optimization from './components/learn/boards/optimization'
 
+import integers from './components/learn/boards/integers'
+import binary from './components/learn/boards/binary'
+import decimal from './components/learn/boards/decimal'
+
 interface Subject {
   id: string
   title: Text
@@ -67,6 +71,11 @@ export const subjects: Subject[] = [
     id: 'structure',
     title: text('Linear systems', 'Systèmes linéaires', '線形系'),
     courses: [linear, matrices, optimization],
+  },
+  {
+    id: 'formats',
+    title: text('How numbers are stored', 'Écrire les nombres', '数の表し方'),
+    courses: [integers, binary, decimal],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

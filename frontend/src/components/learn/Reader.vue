@@ -9,6 +9,9 @@ import { heart } from '../../drawing'
 import { subjects } from '../../courses'
 
 const boards = {
+  integers: defineAsyncComponent(() => import('./boards/IntegersBoard.vue')),
+  binary: defineAsyncComponent(() => import('./boards/BinaryBoard.vue')),
+  decimal: defineAsyncComponent(() => import('./boards/DecimalBoard.vue')),
   logic: defineAsyncComponent(() => import('./boards/LogicBoard.vue')),
   symmetry: defineAsyncComponent(() => import('./boards/SymmetryBoard.vue')),
   dynamics: defineAsyncComponent(() => import('./boards/DynamicsBoard.vue')),
@@ -243,8 +246,7 @@ onBeforeUnmount(() => {
           :aria-current="row.n === j ? 'location' : undefined"
           @click="chapter === lesson.id && jump(rows.findIndex((r) => r.lesson.id === lesson.id))"
         >
-          <span>{{ pad(j + 1) }}</span
-          >{{ lesson.title[lang] }}
+          <span>{{ pad(j + 1) }}</span>{{ lesson.title[lang] }}
         </a>
       </div>
       <select class="chapter-menu" :aria-label="chapterName[lang]" :value="row.lesson.id" @change="selectChapter">
