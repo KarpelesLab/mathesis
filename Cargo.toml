@@ -12,6 +12,17 @@ categories = ["mathematics", "wasm"]
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+# Optional host integrations for consumers of mathesis::puremp. The browser
+# uses the arithmetic features below without requiring native threads or a C ABI.
+[features]
+std = ["puremp/std"]
+parallel = ["std", "puremp/parallel"]
+parallel-pool = ["parallel", "puremp/parallel-pool"]
+num-traits = ["puremp/num-traits"]
+rand = ["puremp/rand"]
+serde = ["puremp/serde"]
+ffi = ["std", "puremp/ffi"]
+
 [dependencies]
 # Mathesis is a *frontend*: it owns the language (lexer/parser/evaluator) and the
 # rendering, and delegates the actual arithmetic to pure-Rust engines.
