@@ -3,6 +3,7 @@
 // data (keyed by the same language codes as i18n.ts).
 import { entry, t, type Category } from './docsEntry'
 import { certifiedDocs } from './docsCertified'
+import { precisionDocs, moreConstants } from './docsPrecision'
 export type { Category, FnDoc } from './docsEntry'
 
 export const CATEGORIES: Category[] = [
@@ -14,6 +15,7 @@ export const CATEGORIES: Category[] = [
       { name: 'E', syntax: 'E', examples: ['E', 'N[E, 40]'], desc: t("Euler's number e ≈ 2.71828.", "Le nombre d'Euler e ≈ 2,71828.", '自然対数の底 e ≈ 2.71828。') },
       { name: 'EulerGamma', syntax: 'EulerGamma', examples: ['N[EulerGamma, 30]'], desc: t('The Euler–Mascheroni constant γ ≈ 0.57722.', "La constante d'Euler–Mascheroni γ ≈ 0,57722.", 'オイラー・マスケローニ定数 γ ≈ 0.57722。') },
       { name: 'Catalan', syntax: 'Catalan', examples: ['N[Catalan, 30]'], desc: t("Catalan's constant ≈ 0.91597.", 'La constante de Catalan ≈ 0,91597.', 'カタラン定数 ≈ 0.91597。') },
+      ...moreConstants,
       { name: 'I', syntax: 'I', examples: ['I', 'I^2', '(1 + I)^2'], desc: t('The imaginary unit, I² = −1.', "L'unité imaginaire, I² = −1.", '虚数単位。I² = −1。') },
     ],
   },
@@ -713,6 +715,7 @@ export const CATEGORIES: Category[] = [
     ],
   },
   ...certifiedDocs,
+  ...precisionDocs,
   {
     id: 'solving',
     title: t('Solving & logic', 'Résolution et logique', '求解・論理'),

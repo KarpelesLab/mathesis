@@ -74,3 +74,16 @@ fn invalid_domains() {
         assert!(evaluate(input).starts_with(r#"{"ok":false,"#), "{input}");
     }
 }
+
+#[test]
+fn searchable_registry_matches_engine() {
+    let signatures = RealFunction::ALL
+        .iter()
+        .map(|f| format!("{}({})\n", f.name(), f.parameters().join(", ")))
+        .collect::<String>();
+    assert_eq!(
+        include_str!("../frontend/src/realSignatures.txt"),
+        signatures,
+        "run cargo run --quiet --example real_signatures > frontend/src/realSignatures.txt"
+    );
+}

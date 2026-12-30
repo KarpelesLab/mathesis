@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import signatures from '../realSignatures.txt?raw'
 import { CATEGORIES } from '../docs'
 import type { Lang } from '../i18n'
 
@@ -13,6 +14,25 @@ const search = ref<HTMLInputElement>()
 const body = ref<HTMLElement>()
 const lang = computed(() => locale.value as Lang)
 
+const operations = signatures.trim().split('\n').sort()
+const term = computed(() => query.value.trim().toLowerCase())
+const matching = computed(() => operations.filter((s) => s.split('(')[0].includes(term.value)))
+const options = computed(() => matching.value.length ? matching.value : operations)
+const selected = ref('lerp(x, y, t)')
+const signature = computed(() => options.value.includes(selected.value) ? selected.value : options.value[0])
+const example = computed(() => {
+  const [name, params] = signature.value.slice(0, -1).split('(')
+  const inputs = params ? params.split(', ').map((p) => {
+    if (name === 'lambert_wm1') return '-1/4'
+    if (name === 'log1mexp') return '-1'
+    if (p === 'd') return name === 'pow_ratio' ? '3' : '-4'
+    if (p === 's' || p === 'n' || name === 'acosh') return '2'
+    if (p === 'y' || p === 'b') return '3/2'
+    return '1/2'
+  }) : []
+  return 'RealFunction["' + name + '", {' + inputs.join(', ') + '}]'
+})
+
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
   if (!q) return CATEGORIES
@@ -20,6 +40,7 @@ const filtered = computed(() => {
     ...c,
     fns: c.fns.filter(
       (f) =>
+        (f.name === 'RealFunction' && matching.value.length > 0) ||
         f.name.toLowerCase().includes(q) ||
         f.syntax.toLowerCase().includes(q) ||
         f.desc[lang.value].toLowerCase().includes(q),
@@ -72,6 +93,12 @@ watch(() => props.route, async (route) => {
             :aria-current="route === '#docs/'+fn.name ? 'location' : undefined">
             <a class="fn-syntax" :href="'#docs/'+fn.name">{{ fn.syntax }} <span aria-hidden="true">#</span></a>
             <p class="fn-desc">{{ fn.desc[lang] }}</p>
+            <div v-if="fn.name === 'RealFunction'" class="operation">
+              <select :value="signature" aria-label="RealFunction" @change="selected = ($event.target as HTMLSelectElement).value">
+                <option v-for="op in options" :key="op">{{ op }}</option>
+              </select>
+              <button class="fn-chip" :title="t('learn.open')" @click="emit('insert', example)">{{ example }}</button>
+            </div>
             <div class="fn-ex">
               <button
                 v-for="ex in fn.examples"
@@ -89,3 +116,20 @@ watch(() => props.route, async (route) => {
     </div>
   </main>
 </template>
+
+<style scoped>
+.operation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.operation select {
+  font: 13px var(--font-mono);
+  color: inherit;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+}
+</style>
