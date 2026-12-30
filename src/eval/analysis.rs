@@ -92,6 +92,42 @@ pub(super) fn exact(head: &str, args: &[Value]) -> EResult<Value> {
                 |_| EvalError("units have different dimensions".into()),
             )?))
         }
+        "FromSparseEntries" => {
+            arity(head, args, 3)?;
+            let rows = bounded(&args[0], 65536, "rows")?;
+            let cols = bounded(&args[1], 65536, "columns")?;
+            if rows == 0 || cols == 0 || rows > 65536 / cols {
+                return err("use positive dimensions with at most 65536 cells");
+            }
+            let Value::List(entries) = &args[2] else {
+                return err("expected a list of {row, column, value} entries");
+            };
+            let index = |v, max| {
+                bounded(v, max, "index")?.checked_sub(1)
+                    .ok_or_else(|| EvalError("indices start at 1".into()))
+            };
+            let mut triples = Vec::with_capacity(entries.len());
+            for entry in entries {
+                let [i, j, c] = list(entry)? else {
+                    return err("expected {row, column, value}");
+                };
+                triples.push((index(i, rows as u64)?, index(j, cols as u64)?, to_rational(c)?));
+            }
+            let a = SparseMatrix::try_new(rows, cols, triples)
+                .ok_or_else(|| EvalError("entry outside the matrix".into()))?;
+            Ok(super::matrix_to_value(&a.to_dense()))
+        }
+        "SparseDot" => {
+            arity(head, args, 2)?;
+            let a = SparseMatrix::from_dense(&rat_matrix(&args[0])?);
+            let b = SparseMatrix::from_dense(&rat_matrix(&args[1])?);
+            if a.rows().saturating_mul(b.cols()) > 65536 {
+                return err("product exceeds 65536 cells");
+            }
+            let product = a.try_mul(&b)
+                .ok_or_else(|| EvalError("matrix dimensions do not match".into()))?;
+            Ok(super::matrix_to_value(&product.to_dense()))
+        }
         "SparseEntries" => {
             arity(head, args, 1)?;
             let a = SparseMatrix::from_dense(&rat_matrix(&args[0])?);

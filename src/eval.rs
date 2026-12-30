@@ -164,7 +164,8 @@ pub fn eval(e: &Expr) -> EResult<Value> {
             analysis::solve(head, args)
         }
         Expr::Call(head, args) if matches!(head.as_str(), "TaylorCoefficients" | "DerivativeAt") => series::form(head, args),
-        Expr::Call(head, args) if matches!(head.as_str(), "GroebnerBasis" | "PolynomialReduce" | "PolynomialSubstitute") => polynomial::multivariate(head, args),
+        Expr::Call(head, args) if matches!(head.as_str(), "GroebnerBasis" | "PolynomialReduce" | "PolynomialSubstitute"
+            | "Expand" | "PolynomialIdentityQ" | "PolynomialDivideExact") => polynomial::multivariate(head, args),
         // D holds its arguments — the free symbols *are* the variables to
         // differentiate with respect to, not undefined names.
         Expr::Call(head, args) if head == "D" => crate::diff::d_form(args),
@@ -241,7 +242,7 @@ fn factorial(v: &Value) -> EResult<Value> {
 
 // --- builtin functions ------------------------------------------------------
 
-fn arity(head: &str, args: &[Value], want: usize) -> EResult<()> {
+fn arity<T>(head: &str, args: &[T], want: usize) -> EResult<()> {
     if args.len() == want {
         Ok(())
     } else {
@@ -286,7 +287,7 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
         | "VerifyMachin" | "RealFunctions" | "RealFunction" => real::call(head, args),
         "BallInterval" | "IntervalBall" => enclosures::convert(head, args),
         "QRDecomposition" | "SingularValueDecomposition" | "SymmetricEigensystem" => analysis::linear(head, args),
-        "SimplexMaximize" | "UnitConvert" | "SparseEntries" => analysis::exact(head, args),
+        "SimplexMaximize" | "UnitConvert" | "SparseEntries" | "FromSparseEntries" | "SparseDot" => analysis::exact(head, args),
         "Fourier" | "InverseFourier" | "ListConvolve" => analysis::transform(head, args),
         "FourierDrawing" => analysis::drawing(args),
         "PolynomialRoots" | "RealRootIntervals" | "ComplexRootDisks" => certified::polynomial_roots(head, args),

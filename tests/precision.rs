@@ -87,3 +87,26 @@ fn searchable_registry_matches_engine() {
         "run cargo run --quiet --example real_signatures > frontend/src/realSignatures.txt"
     );
 }
+
+#[test]
+fn sparse_and_symbolic_operations() {
+    check(
+        "FromSparseEntries[2,2,{{1,2,1/2},{1,2,1/2}}]",
+        "{{0, 1}, {0, 0}}",
+    );
+    check("FromSparseEntries[1,2,{}]", "{{0, 0}}");
+    check("SparseDot[{{0,2,0},{0,0,1}},{{0},{3},{4}}]", "{{6}, {4}}");
+    check("PolynomialIdentityQ[(x-y)*(x+y),x^2-y^2]", "True");
+    check("PolynomialIdentityQ[x-x+y,y]", "True");
+    check("PolynomialIdentityQ[x+y,x-y]", "False");
+    check("PolynomialDivideExact[x^2-y^2,x-y]", "x + y");
+    check("Expand[(x+1)^2]", "1 + 2 x + x^2");
+    for input in [
+        "PolynomialDivideExact[x,y]",
+        "FromSparseEntries[2,2,{{2,0,3}}]",
+        "FromSparseEntries[65536,65536,{}]",
+        "SparseDot[{{1}},{{1},{2}}]",
+    ] {
+        assert!(evaluate(input).starts_with(r#"{"ok":false,"#), "{input}");
+    }
+}

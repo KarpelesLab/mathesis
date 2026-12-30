@@ -47,8 +47,8 @@ export default {
     {
       id: 'division',
       title: t('Divide with the coefficients', 'Diviser avec les coefficients', '係数だけで割る'),
-      references: ['PolynomialQuotientRemainder', 'FactorList'],
-      expression: '{PolynomialQuotientRemainder[x^3+2*x+3,x+1,x],FactorList[x^3+2*x+3,x]}',
+      references: ['PolynomialQuotientRemainder', 'PolynomialDivideExact', 'FactorList'],
+      expression: '{PolynomialQuotientRemainder[x^3+2*x+3,x+1,x],PolynomialDivideExact[x^3+2*x+3,x+1],FactorList[x^3+2*x+3,x]}',
       steps: [
         {
           heading: t('Test a possible factor', 'Essayer un facteur', '因数の候補を試す'),

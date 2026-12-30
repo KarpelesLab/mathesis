@@ -52,7 +52,7 @@ export const enginePaths: Record<string, Path> = {
   sparse: math('sparse', 'SparseEntries'),
   stats: math('distributions', 'NormalCDF'),
   std: host('bridges'),
-  symbolic: math('calculus', 'D'),
+  symbolic: math('multivariate', 'PolynomialSubstitute'),
   units: math('units', 'UnitConvert'),
   wire: math('wire', 'WireBytes'),
 }

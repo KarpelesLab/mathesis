@@ -11,7 +11,7 @@ export default {
     {
       id: 'constraints',
       title: t('One garden, two rules', 'Un jardin, deux règles', '一つの庭、二つの条件'),
-      references: ['PolynomialSubstitute'],
+      references: ['PolynomialSubstitute', 'Expand', 'PolynomialIdentityQ'],
       expression: 'PolynomialSubstitute[x*y-6,x,5-y]',
       steps: [
         {

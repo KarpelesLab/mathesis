@@ -149,6 +149,25 @@ pub(super) fn form(head: &str, args: &[Expr]) -> EResult<Value> {
 pub(super) fn multivariate(head: &str, args: &[Expr]) -> EResult<Value> {
     use puremp::{MonomialOrder as Order, MultiPoly};
     let read = |e| crate::diff::to_poly(e);
+    if head == "Expand" {
+        super::arity(head, args, 1)?;
+        return Ok(from_mpoly(read(&args[0])?));
+    }
+    if matches!(head, "PolynomialIdentityQ" | "PolynomialDivideExact") {
+        super::arity(head, args, 2)?;
+        let a = read(&args[0])?.named()?;
+        let b = read(&args[1])?.named()?;
+        if head == "PolynomialIdentityQ" {
+            return Ok(Value::Bool(a == b));
+        }
+        let quotient = a.div_exact(&b).map_err(|_| {
+            EvalError("need a nonzero divisor and a zero polynomial remainder".into())
+        })?;
+        return Ok(from_mpoly(MPoly::from_multi(
+            quotient.variables(),
+            quotient.polynomial(),
+        )?));
+    }
     if head == "PolynomialSubstitute" {
         let [expr, var, replacement] = args else {
             return err("expected a polynomial, variable and substitution");

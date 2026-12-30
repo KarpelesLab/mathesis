@@ -14,7 +14,7 @@ export default {
     {
       id: 'entries',
       title: t('A map in a grid', 'Une carte dans une grille', '路線図を表にする'),
-      references: ['SparseEntries'],
+      references: ['SparseEntries', 'FromSparseEntries'],
       expression: `SparseEntries[${matrix}]`,
       steps: [
         {
@@ -84,8 +84,8 @@ export default {
     {
       id: 'multiply',
       title: t('When a square fills up', 'Quand le carré se remplit', '二乗すると埋まるマス'),
-      references: ['SparseEntries', 'Dot'],
-      expression: `{SparseEntries[Dot[${matrix},${matrix}]],Dot[${matrix},Dot[${matrix},${fromB}]]}`,
+      references: ['SparseEntries', 'SparseDot'],
+      expression: `{SparseEntries[SparseDot[${matrix},${matrix}]],SparseDot[${matrix},SparseDot[${matrix},${fromB}]]}`,
       steps: [
         {
           heading: t('Change the departure', 'Changer le départ', '出発駅を変える'),
