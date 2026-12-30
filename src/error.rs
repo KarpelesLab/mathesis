@@ -19,3 +19,9 @@ pub type EResult<T> = Result<T, EvalError>;
 pub fn err<T>(msg: impl Into<String>) -> EResult<T> {
     Err(EvalError(msg.into()))
 }
+
+impl From<puremp::Error> for EvalError {
+    fn from(error: puremp::Error) -> Self {
+        EvalError(error.to_string())
+    }
+}

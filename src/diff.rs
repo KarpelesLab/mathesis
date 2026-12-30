@@ -115,7 +115,7 @@ fn diff_var(s: &str) -> EResult<String> {
 }
 
 fn is_constant_name(s: &str) -> bool {
-    matches!(s, "Pi" | "E" | "I" | "True" | "False" | "EulerGamma" | "Catalan")
+    crate::eval::reserved(s)
 }
 
 /// The value of a small constant non-negative integer literal.

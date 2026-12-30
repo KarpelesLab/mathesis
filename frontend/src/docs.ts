@@ -1,27 +1,9 @@
 // The documentation catalogue: every builtin, grouped by category, with syntax,
 // runnable examples, and a one-line description per language. Descriptions are
 // data (keyed by the same language codes as i18n.ts).
-import type { Lang } from './i18n'
-
-export interface FnDoc {
-  name: string
-  syntax: string
-  examples: string[]
-  desc: Record<Lang, string>
-}
-export interface Category {
-  id: string
-  title: Record<Lang, string>
-  fns: FnDoc[]
-}
-
-const t = (en: string, fr: string, ja: string): Record<Lang, string> => ({ en, fr, ja })
-
-// Derive the lookup key from the signature so the reference, links and
-// editor completions all use the same spelling.
-function entry(syntax: string, examples: string[], en: string, fr: string, ja: string): FnDoc {
-  return { name: syntax.split('[', 1)[0], syntax, examples, desc: t(en, fr, ja) }
-}
+import { entry, t, type Category } from './docsEntry'
+import { certifiedDocs } from './docsCertified'
+export type { Category, FnDoc } from './docsEntry'
 
 export const CATEGORIES: Category[] = [
   {
@@ -730,6 +712,7 @@ export const CATEGORIES: Category[] = [
         "実二次体など基本単数が既知のとき単数基準を近似。"),
     ],
   },
+  ...certifiedDocs,
   {
     id: 'solving',
     title: t('Solving & logic', 'Résolution et logique', '求解・論理'),

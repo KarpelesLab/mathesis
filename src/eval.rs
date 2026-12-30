@@ -4,12 +4,17 @@
 //! is available to the next.
 
 mod analysis;
+mod certified;
+mod enclosures;
+mod extensions;
+mod real;
 mod fields;
 mod linear;
 mod number;
 mod polynomial;
 mod representation;
 mod series;
+mod wire;
 
 use core::cell::RefCell;
 use core::cmp::Ordering;
@@ -47,7 +52,9 @@ thread_local! {
 }
 
 /// Built-in names that may not be reassigned.
-const RESERVED: &[&str] = &["Pi", "E", "I", "True", "False", "EulerGamma", "Catalan"];
+pub(crate) fn reserved(name: &str) -> bool {
+    matches!(name, "Pi" | "E" | "I" | "True" | "False" | "EulerGamma" | "Catalan") || real::constant(name).is_some()
+}
 
 fn global_get(name: &str) -> Option<Value> {
     GLOBALS.with(|g| g.borrow().get(name).cloned())
@@ -57,7 +64,7 @@ fn global_get(name: &str) -> Option<Value> {
 /// live for the worker's lifetime (cleared on a page reload / fresh sheet, like
 /// `%`).
 fn assign(name: &str, value: Value) -> EResult<Value> {
-    if RESERVED.contains(&name) {
+    if reserved(name) {
         return err(format!("`{name}` is a built-in constant and cannot be reassigned"));
     }
     GLOBALS.with(|g| g.borrow_mut().insert(name.to_string(), value.clone()));
@@ -147,6 +154,10 @@ pub fn eval(e: &Expr) -> EResult<Value> {
             | "ContourPlot" | "VectorPlot" | "Graphics" | "Manipulate") => {
             crate::plot::plot_form(head, args)
         }
+        Expr::Call(head, args) if matches!(head.as_str(), "BallBounds" | "IntervalBounds") => enclosures::form(head, args),
+        Expr::Call(head, args) if matches!(head.as_str(), "CertifiedIntegral" | "SimpsonIntegral" | "GaussIntegral") => {
+            certified::integrate(head, args)
+        }
         Expr::Call(head, args) if matches!(head.as_str(), "NIntegrate" | "ODESolve") => {
             analysis::solve(head, args)
         }
@@ -213,7 +224,7 @@ fn symbol(name: &str) -> EResult<Value> {
             tex: "C".into(),
             val: Float::catalan(WORK_BITS, NEAR),
         }),
-        _ => err(format!("undefined symbol `{name}`")),
+        _ => real::symbol(name),
     }
 }
 
@@ -266,10 +277,18 @@ pub(crate) fn int_list(ns: impl IntoIterator<Item = Int>) -> Value {
 
 fn call(head: &str, args: &[Value]) -> EResult<Value> {
     match head {
+        "GFModulus" | "GFReduce" | "GFFrobenius" | "GFInverse" | "GFPower"
+        | "GFAdd" | "GFSubtract" | "GFMultiply" | "GFDivide" => extensions::field(head, args),
+        "AlgebraicRoot" | "RealRadical" | "PolynomialSign" | "AlgebraicValue" => extensions::algebraic(head, args),
+        "PiDigits" | "PiHexDigits" | "PiHexBlock" | "BestFraction" | "FractionError"
+        | "VerifyMachin" | "RealFunctions" | "RealFunction" => real::call(head, args),
+        "BallInterval" | "IntervalBall" => enclosures::convert(head, args),
         "QRDecomposition" | "SingularValueDecomposition" | "SymmetricEigensystem" => analysis::linear(head, args),
         "SimplexMaximize" | "UnitConvert" | "SparseEntries" => analysis::exact(head, args),
         "Fourier" | "InverseFourier" | "ListConvolve" => analysis::transform(head, args),
         "FourierDrawing" => analysis::drawing(args),
+        "PolynomialRoots" | "RealRootIntervals" | "ComplexRootDisks" => certified::polynomial_roots(head, args),
+        "WireBytes" | "FromWireBytes" => wire::call(head, args),
         "GCD" => fold_ints(head, args, |a, b| a.gcd(b)),
         "LCM" => fold_ints(head, args, |a, b| a.lcm(b)),
         "Factorial" => {

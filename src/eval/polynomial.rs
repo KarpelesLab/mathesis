@@ -16,7 +16,7 @@ pub(super) fn coefficients(p: &Poly<Rational>) -> Value {
 
 fn variable(e: &Expr) -> EResult<&str> {
     match e {
-        Expr::Symbol(x) if !super::RESERVED.contains(&x.as_str()) => Ok(x),
+        Expr::Symbol(x) if !super::reserved(x) => Ok(x),
         _ => err("expected an indeterminate such as x"),
     }
 }

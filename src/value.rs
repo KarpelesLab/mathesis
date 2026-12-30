@@ -143,7 +143,7 @@ fn is_alg(v: &Value) -> bool {
 }
 
 /// Lift an exact real value to an algebraic number (for mixed arithmetic).
-fn as_alg(v: &Value) -> EResult<Algebraic> {
+pub(crate) fn as_alg(v: &Value) -> EResult<Algebraic> {
     match v {
         Value::Int(n) => Ok(Algebraic::from_int(n.clone())),
         Value::Ratio(r) => Ok(Algebraic::from_rational(r.clone())),
@@ -152,7 +152,7 @@ fn as_alg(v: &Value) -> EResult<Algebraic> {
     }
 }
 
-/// An algebraic base raised to an integer power, by repeated multiplication.
+/// An algebraic base raised to an integer power, within its defining field.
 fn alg_pow(a: &Algebraic, e: i64) -> EResult<Value> {
     if e == 0 {
         return Ok(Value::Int(Int::from(1)));
@@ -161,10 +161,7 @@ fn alg_pow(a: &Algebraic, e: i64) -> EResult<Value> {
     if n > 4096 {
         return err("exponent too large for an algebraic base");
     }
-    let mut acc = Algebraic::from_int(Int::from(1));
-    for _ in 0..n {
-        acc = acc.mul(a);
-    }
+    let mut acc = a.pow(n as u32);
     if e < 0 {
         if acc.signum() == 0 {
             return err("division by zero (0 raised to a negative power)");

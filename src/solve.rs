@@ -454,7 +454,7 @@ fn is_bool_expr(e: &Expr) -> bool {
 fn infer(e: &Expr, exp: Kind, sorts: &mut BTreeMap<String, Kind>) {
     match e {
         Expr::Symbol(s) => {
-            if !matches!(s.as_str(), "True" | "False" | "Pi" | "E" | "I" | "EulerGamma" | "Catalan") {
+            if !crate::eval::reserved(s) {
                 mark(sorts, s, exp);
             }
         }
@@ -569,7 +569,7 @@ fn translate(e: &Expr, vars: &mut BTreeSet<String>) -> EResult<String> {
         Expr::Symbol(s) => match s.as_str() {
             "True" => Ok("true".to_string()),
             "False" => Ok("false".to_string()),
-            "Pi" | "E" | "I" | "EulerGamma" | "Catalan" => err(format!(
+            _ if crate::eval::reserved(s) => err(format!(
                 "`{s}` cannot appear in an SMT constraint — only variables and rational numbers"
             )),
             _ => {
