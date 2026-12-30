@@ -40,6 +40,10 @@ import primes from './components/learn/boards/primes'
 import padic from './components/learn/boards/padic'
 import lfunctions from './components/learn/boards/lfunctions'
 
+import units from './components/learn/boards/units'
+import sparse from './components/learn/boards/sparse'
+import constants from './components/learn/boards/constants'
+
 interface Subject {
   id: string
   title: Text
@@ -103,6 +107,11 @@ export const subjects: Subject[] = [
     id: 'patterns',
     title: text('Patterns in the integers', 'Motifs dans les entiers', '整数の規則性'),
     courses: [primes, padic, lfunctions],
+  },
+  {
+    id: 'modelling',
+    title: text('Tools for modelling', 'Outils de modélisation', 'モデル化の道具'),
+    courses: [units, sparse, constants],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

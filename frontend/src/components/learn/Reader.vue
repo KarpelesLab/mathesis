@@ -9,6 +9,9 @@ import { heart } from '../../drawing'
 import { subjects } from '../../courses'
 
 const boards = {
+  units: defineAsyncComponent(() => import('./boards/UnitsBoard.vue')),
+  sparse: defineAsyncComponent(() => import('./boards/SparseBoard.vue')),
+  constants: defineAsyncComponent(() => import('./boards/ConstantsBoard.vue')),
   primes: defineAsyncComponent(() => import('./boards/PrimesBoard.vue')),
   padic: defineAsyncComponent(() => import('./boards/PadicBoard.vue')),
   lfunctions: defineAsyncComponent(() => import('./boards/LfunctionsBoard.vue')),

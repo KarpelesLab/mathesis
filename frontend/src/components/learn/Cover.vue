@@ -15,6 +15,9 @@ const palette: Record<string, string[]> = {
   primes: ['#172938', '#6fe3d4', '#ffd076'],
   padic: ['#241e3c', '#fbb385', '#b293fd'],
   lfunctions: ['#152943', '#7debd9', '#a688ff'],
+  units: ['#112c3d', '#66e1de', '#ffc77c'],
+  sparse: ['#261e38', '#f59e8f', '#a99efc'],
+  constants: ['#182942', '#ffda86', '#61e7dd'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -502,6 +505,52 @@ function mobius(v: number) {
           :opacity="0.35 + (0.6 * n) / 36"
         />
         <path d="M-126 -72V72M126 -72V72" stroke-width="4" />
+      </g>
+    </g>
+    <g v-if="id === 'units'">
+      <g v-for="j in 3" :key="j" :transform="'translate(' + (j * 21 - 42) + ' ' + (j * 32 - 64) + ') rotate(-12)'">
+        <rect x="-124" y="-12" width="248" height="24" rx="5" :fill="gradient" fill-opacity=".16" />
+        <path
+          v-for="i in 31"
+          :key="i"
+          :d="'M' + (i - 16) * 7.5 + ' -12v' + ((i - 1) % 5 ? 7 : 16)"
+          stroke-width="2"
+          :stroke="colors[(j % 2) + 1]"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'sparse'">
+      <g v-for="i in 9" :key="i" :transform="'translate(' + (i - 5) * 19 + ' 0) skewX(-16)'">
+        <rect
+          v-for="j in 9"
+          :key="j"
+          x="-7"
+          :y="(j - 5) * 17 - 7"
+          width="14"
+          height="14"
+          rx="3"
+          :stroke="colors[2]"
+          :stroke-opacity="0.36"
+          :fill="colors[(i % 2) + 1]"
+          :fill-opacity="i === j || j === ((i * 4) % 9) + 1 ? 0.9 : 0.025"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'constants'">
+      <g transform="translate(-4 -6)">
+        <path d="M-157 58H157" stroke-width="2" />
+        <circle v-for="n in 17" :key="n" :cx="(n - 9) * 12.5" cy="8" r="50" :opacity="0.22 + (0.72 * n) / 17" />
+        <polyline
+          :points="
+            Array.from({ length: 101 }, (_, i) =>
+              [-157 + 3.14 * i - 50 * Math.sin((Math.PI * i) / 50), 8 + 50 * Math.cos((Math.PI * i) / 50)].join(
+                ',',
+              ),
+            ).join(' ')
+          "
+          stroke-width="3"
+          :stroke="colors[1]"
+        />
       </g>
     </g>
   </svg>
