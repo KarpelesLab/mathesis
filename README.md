@@ -27,9 +27,11 @@ to undo a construction or use the arrows to step through the course. Diagrams
 respect reduced motion. You can pause continuous motion, replay individual
 constructions and open editable examples in the notebook.
 
-**Courses** (`#courses`) groups the collection into seven paths. Read a row
+**Courses** (`#courses`) groups 48 courses into 16 paths. Read a row
 from left to right or open any chapter directly. You can filter by subject,
-level and search terms together. There are no prerequisites.
+level and search terms together. There are no prerequisites. Open **Find a
+course by puremp feature** to choose a three-level path or jump to a notebook
+function. The reference links back to worked examples.
 
 | Subject | Start here | Continue | Go further |
 | --- | --- | --- | --- |
@@ -40,6 +42,15 @@ level and search terms together. There are no prerequisites.
 | Discrete mathematics | [Sets and logic](https://karpeleslab.github.io/mathesis/course/logic/) | [Graph theory](https://karpeleslab.github.io/mathesis/course/graphs/) | [Symmetry and groups](https://karpeleslab.github.io/mathesis/course/symmetry/) |
 | Change and approximation | [Calculus](https://karpeleslab.github.io/mathesis/course/calculus/) | [Differential equations](https://karpeleslab.github.io/mathesis/course/dynamics/) | [Numerical methods](https://karpeleslab.github.io/mathesis/course/numerics/) |
 | Linear systems | [Linear algebra](https://karpeleslab.github.io/mathesis/course/linear/) | [Matrix transformations](https://karpeleslab.github.io/mathesis/course/matrices/) | [Optimization](https://karpeleslab.github.io/mathesis/course/optimization/) |
+| How numbers are stored | [Integers](https://karpeleslab.github.io/mathesis/course/integers/) | [Binary fractions](https://karpeleslab.github.io/mathesis/course/binary/) | [Decimal rounding](https://karpeleslab.github.io/mathesis/course/decimal/) |
+| Proof and precision | [Intervals and balls](https://karpeleslab.github.io/mathesis/course/bounds/) | [Polynomial roots](https://karpeleslab.github.io/mathesis/course/roots/) | [Certified integration](https://karpeleslab.github.io/mathesis/course/integral/) |
+| Beyond ordinary arithmetic | [Finite fields](https://karpeleslab.github.io/mathesis/course/galois/) | [Number fields](https://karpeleslab.github.io/mathesis/course/numberfields/) | [Elliptic curves](https://karpeleslab.github.io/mathesis/course/elliptic/) |
+| Patterns in the integers | [Prime numbers](https://karpeleslab.github.io/mathesis/course/primes/) | [p-adic distance](https://karpeleslab.github.io/mathesis/course/padic/) | [Dirichlet series and L-functions](https://karpeleslab.github.io/mathesis/course/lfunctions/) |
+| Tools for modelling | [Units](https://karpeleslab.github.io/mathesis/course/units/) | [Sparse matrices](https://karpeleslab.github.io/mathesis/course/sparse/) | [Approximating π](https://karpeleslab.github.io/mathesis/course/constants/) |
+| Learning from samples | [Sampling](https://karpeleslab.github.io/mathesis/course/sampling/) | [Distributions](https://karpeleslab.github.io/mathesis/course/distributions/) | [Fitting a model](https://karpeleslab.github.io/mathesis/course/fitting/) |
+| Equations and expansions | [Polynomial systems](https://karpeleslab.github.io/mathesis/course/multivariate/) | [Taylor series](https://karpeleslab.github.io/mathesis/course/series/) | [Special functions](https://karpeleslab.github.io/mathesis/course/special/) |
+| Computing and data exchange | [Wire format](https://karpeleslab.github.io/mathesis/course/wire/) | [Exact data exchange](https://karpeleslab.github.io/mathesis/course/bridges/) | [Parallel computation](https://karpeleslab.github.io/mathesis/course/parallel/) |
+| From sums to products | [Polynomial arithmetic](https://karpeleslab.github.io/mathesis/course/polynomials/) | [Exact algebraic numbers](https://karpeleslab.github.io/mathesis/course/exact/) | [Convolution](https://karpeleslab.github.io/mathesis/course/convolution/) |
 
 A few places to jump in directly
 
@@ -84,6 +95,29 @@ Engines:
 
 ## Exploring puremp 0.3.14
 
+| Notebook example | What to look for |
+| --- | --- |
+| `NormalSF[0,1,9]` | The small probability beyond nine standard deviations, evaluated directly. |
+| `CertifiedIntegral[x^2,{x,0,1},8]` | Two rational endpoints enclosing the area 1/3. |
+| `ComplexRootDisks[{1,0,1},10]` | Separate disks around the two square roots of −1. |
+| `DirichletConvolve[{1,1,1,1},{1,1,1,1}]` | Counts of the divisors of 1 through 4. |
+| `FromWireBytes[WireBytes[2^53+1]]` | A round trip preserving the last bit of a large integer. |
+| `GFMultiply[2,{1,1,1},{0,1},{1,1}]` | Two elements of a four-element field multiply to one. |
+| `BestFraction["pi",113]` | The fraction 355/113. Check the sign of its error with `FractionError["pi",113]`. |
+| `IntervalBounds[4-(x-2)^2,{x,1,3}]` | Compare with `IntervalBounds[x*(4-x),{x,1,3}]` to see how repeated variables can widen a bound. |
+
+The [real-function picker](https://karpeleslab.github.io/mathesis/#docs/RealFunction)
+offers a runnable example for every operation in `puremp::RealFunction::ALL`.
+Search by a name such as `airy` or `beta` or run `RealFunctions["airy"]` in a cell.
+For example, `RealFunction["airy_ai",{0},128]` requests a 128-bit result.
+Constants take an empty argument list. The notebook caps output precision
+for this command at 1024 bits.
+
+`CertifiedIntegral` uses interval bounds for supported elementary expressions.
+`SimpsonIntegral` and `GaussIntegral` use exact polynomial derivatives and
+currently require rational polynomials. Root and polynomial commands that
+take coefficient lists expect the constant term first.
+
 Try `Fourier[{1,I,-1,-I}]` to isolate one frequency, or use
 `InverseFourier[%]` to recover the samples. `QRDecomposition`,
 `SingularValueDecomposition` and `SymmetricEigensystem` accept real
@@ -101,6 +135,33 @@ also import the mathematical APIs through `mathesis::puremp`, including
 structured proof certificates and algorithm-specific options. The browser
 uses the stable Rust mathematical features, without native CLI, C ABI, thread
 or nightly SIMD requirements.
+
+### Rust integrations and coverage
+
+`frontend/src/enginePaths.ts` maps each Cargo flag to a notebook function and
+course, a host integration, or an existing API without a guided course. The
+feature audit checks this map against the locked Cargo dependency graph.
+Courses cover mathematical ideas and selected operations. The Rust re-export
+provides the full typed API, including methods without notebook syntax. The
+existing `dlog` and `gnfs` integrations have no guided courses.
+
+Use `cargo test --locked --all-features` to exercise the optional stable host
+build. Mathesis forwards `std`, `serde`, `rand`, `num-traits`, `ffi`, `parallel`
+and `parallel-pool`. The upstream `cli` flag builds puremp’s separate calculator.
+Nightly consumers can opt into `puremp/simd` with Cargo dependency feature
+syntax. The web build uses its own explicit feature list.
+
+When bumping the dependency, regenerate the real-function catalogue and run
+the coverage tests. The full browser suite below verifies the generated
+examples against the WebAssembly build.
+
+```sh
+cargo run --locked --quiet --example real_signatures > frontend/src/realSignatures.txt
+cargo test --locked
+(cd frontend && node --test tests/coverage.mjs)
+```
+
+### More notebook examples
 
 | Try in the notebook | What to look for |
 | --- | --- |
