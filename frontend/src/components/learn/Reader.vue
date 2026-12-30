@@ -9,6 +9,12 @@ import { heart } from '../../drawing'
 import { subjects } from '../../courses'
 
 const boards = {
+  multivariate: defineAsyncComponent(() => import('./boards/MultivariateBoard.vue')),
+  series: defineAsyncComponent(() => import('./boards/SeriesBoard.vue')),
+  special: defineAsyncComponent(() => import('./boards/SpecialBoard.vue')),
+  sampling: defineAsyncComponent(() => import('./boards/SamplingBoard.vue')),
+  distributions: defineAsyncComponent(() => import('./boards/DistributionsBoard.vue')),
+  fitting: defineAsyncComponent(() => import('./boards/FittingBoard.vue')),
   units: defineAsyncComponent(() => import('./boards/UnitsBoard.vue')),
   sparse: defineAsyncComponent(() => import('./boards/SparseBoard.vue')),
   constants: defineAsyncComponent(() => import('./boards/ConstantsBoard.vue')),

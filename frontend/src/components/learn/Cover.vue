@@ -18,6 +18,12 @@ const palette: Record<string, string[]> = {
   units: ['#112c3d', '#66e1de', '#ffc77c'],
   sparse: ['#261e38', '#f59e8f', '#a99efc'],
   constants: ['#182942', '#ffda86', '#61e7dd'],
+  sampling: ['#152d38', '#6eedd5', '#f7c880'],
+  distributions: ['#241b38', '#fe998c', '#feca84'],
+  fitting: ['#162844', '#80e4ca', '#b99bff'],
+  multivariate: ['#17263b', '#78eed9', '#f97886'],
+  series: ['#222341', '#b391ff', '#ffd47e'],
+  special: ['#12293a', '#7ce3d4', '#86baff'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -550,6 +556,72 @@ function mobius(v: number) {
           "
           stroke-width="3"
           :stroke="colors[1]"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'sampling'">
+      <g
+        v-for="i in 71"
+        :key="i"
+        :transform="'rotate(' + i * 137.508 + ') translate(0 ' + Math.sqrt(i) * 9.7 + ')'"
+      >
+        <circle
+          :r="i % 5 ? 4 : 6"
+          :fill="colors[i % 5 ? 1 : 2]"
+          :fill-opacity="i % 5 ? 0.38 : 1"
+          :stroke="colors[i % 5 ? 1 : 2]"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'distributions'">
+      <polyline
+        v-for="k in 17"
+        :key="k"
+        :points="curve((x) => 60 - 137 * Math.exp(-((x + 46 - k * 5) ** 2) / (1250 + 250 * k)))"
+        :stroke-width="k === 9 ? 3 : 1"
+        :opacity="k === 9 ? 1 : 0.54"
+      />
+    </g>
+    <g v-if="id === 'fitting'">
+      <polyline v-for="k in 14" :key="k" :points="curve((x) => x * (k * 0.04 - 0.53))" opacity=".29" />
+      <path d="M-158 51 158 -51" stroke-width="2" />
+      <circle
+        v-for="n in 55"
+        :key="n"
+        :cx="(n - 28) * 5"
+        :cy="-(n - 28) * 1.6 + Math.sin(n * 3.7) * 26 + Math.cos(n * 8) * 9"
+        r="3.8"
+        :fill="colors[(n % 2) + 1]"
+      />
+    </g>
+    <g v-if="id === 'multivariate'">
+      <ellipse rx="106" ry="63" :stroke="colors[1]" stroke-width="3" />
+      <path
+        v-for="n in 13"
+        :key="n"
+        :d="'M-149 ' + (112 - n * 6) + 'l298 -148'"
+        :stroke="colors[2]"
+        :opacity="n === 6 ? 1 : 0.3"
+      />
+      <circle v-for="n of [-1, 1]" :key="n" :cx="n * 81.3" :cy="-40.5 * n" r="5" fill="#ffdb92" />
+    </g>
+    <g v-if="id === 'series'">
+      <polyline
+        v-for="n in 18"
+        :key="n"
+        :points="curve((x) => -60 * ((1 - n / 18) * x * 0.023 + (n / 18) * Math.sin(x * 0.023)))"
+        :opacity="n === 18 ? 1 : 0.32"
+        :stroke-width="n === 18 ? 3 : 1"
+      />
+    </g>
+    <g v-if="id === 'special'">
+      <g v-for="n in 23" :key="n">
+        <ellipse
+          :rx="n * 5.6"
+          :cy="54 - 111 * Math.exp(-0.008 * n * n)"
+          :ry="n * 1.2"
+          :stroke="colors[(n % 2) + 1]"
+          :opacity="1 - 0.017 * n"
         />
       </g>
     </g>

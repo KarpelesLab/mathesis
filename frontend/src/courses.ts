@@ -44,6 +44,14 @@ import units from './components/learn/boards/units'
 import sparse from './components/learn/boards/sparse'
 import constants from './components/learn/boards/constants'
 
+import sampling from './components/learn/boards/sampling'
+import distributions from './components/learn/boards/distributions'
+import fitting from './components/learn/boards/fitting'
+
+import multivariate from './components/learn/boards/multivariate'
+import series from './components/learn/boards/series'
+import special from './components/learn/boards/special'
+
 interface Subject {
   id: string
   title: Text
@@ -112,6 +120,16 @@ export const subjects: Subject[] = [
     id: 'modelling',
     title: text('Tools for modelling', 'Outils de modélisation', 'モデル化の道具'),
     courses: [units, sparse, constants],
+  },
+  {
+    id: 'inference',
+    title: text('Learning from samples', 'Apprendre des échantillons', '標本から学ぶ'),
+    courses: [sampling, distributions, fitting],
+  },
+  {
+    id: 'expansions',
+    title: text('Equations & expansions', 'Équations et développements', '方程式と展開'),
+    courses: [multivariate, series, special],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)
