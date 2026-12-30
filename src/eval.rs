@@ -9,6 +9,7 @@ mod enclosures;
 mod extensions;
 mod real;
 mod fields;
+mod lfunctions;
 mod linear;
 mod number;
 mod polynomial;
@@ -288,6 +289,17 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
         "Fourier" | "InverseFourier" | "ListConvolve" => analysis::transform(head, args),
         "FourierDrawing" => analysis::drawing(args),
         "PolynomialRoots" | "RealRootIntervals" | "ComplexRootDisks" => certified::polynomial_roots(head, args),
+        "DirichletConvolve" | "DirichletInverse" | "DirichletPower" | "DirichletTwist" | "DirichletPartialSums"
+        | "DirichletLogCoefficients" | "DirichletMultiplicativeQ" | "DirichletSum" => lfunctions::series(head, args),
+        "DirichletL" | "DirichletLDerivative" | "DirichletLogDerivative" | "CompletedDirichletL"
+        | "CompletedDirichletLDerivative" | "CompletedZeta" | "CompletedZetaDerivative" | "GammaR" | "GammaC"
+        | "PeriodicDirichletL" | "RegularizedDirichletL" | "QuadraticZeta" | "QuadraticZetaDerivative" | "QuadraticXi"
+            => lfunctions::analytic(head, args),
+        "QuadraticCharacter" | "QuadraticZetaCoefficients" | "EulerCoefficients" | "EulerPowerSums"
+            => lfunctions::coefficients(head, args),
+        "MertensM" | "EulerPhiSum" | "DivisorSigmaSum" | "PowerFreeCount" => lfunctions::summatory(head, args),
+        "QExpansion" | "HeckeMatrix" | "RamanujanTau" | "RamanujanTauList" | "DiscriminantL"
+            => lfunctions::modular(head, args),
         "WireBytes" | "FromWireBytes" => wire::call(head, args),
         "GCD" => fold_ints(head, args, |a, b| a.gcd(b)),
         "LCM" => fold_ints(head, args, |a, b| a.lcm(b)),
@@ -333,6 +345,7 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
         "Exp" => transcendental(head, args, Float::exp, |c| c.exp()),
         "Erf" => real_unary(head, args, Float::erf),
         "Erfc" => real_unary(head, args, Float::erfc),
+        "Zeta" if matches!(args, [v] if is_cplx(v)) => lfunctions::analytic(head,args),
         "Zeta" => real_unary(head, args, Float::zeta),
         "Gamma" => real_unary(head, args, Float::gamma),
         "LogGamma" => real_unary(head, args, Float::ln_gamma),

@@ -2,6 +2,7 @@
 // runnable examples, and a one-line description per language. Descriptions are
 // data (keyed by the same language codes as i18n.ts).
 import { entry, t, type Category } from './docsEntry'
+import { lfunctionsDocs } from './docsLfunctions'
 import { certifiedDocs } from './docsCertified'
 import { precisionDocs, moreConstants } from './docsPrecision'
 export type { Category, FnDoc } from './docsEntry'
@@ -190,7 +191,7 @@ export const CATEGORIES: Category[] = [
       { name: 'ArcTanh', syntax: 'ArcTanh[x]', examples: ['ArcTanh[1/2]'], desc: t('Inverse hyperbolic tangent.', 'Argument tangente hyperbolique.', '逆双曲線正接。') },
       { name: 'Erf', syntax: 'Erf[x]', examples: ['Erf[1]'], desc: t('The error function.', "La fonction d'erreur.", '誤差関数。') },
       { name: 'Erfc', syntax: 'Erfc[x]', examples: ['Erfc[1]'], desc: t('The complementary error function, 1 − Erf[x].', "La fonction d'erreur complémentaire, 1 − Erf[x].", '相補誤差関数（1 − Erf[x]）。') },
-      { name: 'Zeta', syntax: 'Zeta[s]', examples: ['Zeta[2]', 'Zeta[4]'], desc: t('The Riemann zeta function.', 'La fonction zêta de Riemann.', 'リーマンゼータ関数。') },
+      { name: 'Zeta', syntax: 'Zeta[s]', examples: ['Zeta[2]', 'Zeta[4]', 'Zeta[2+I]'], desc: t('The Riemann zeta function.', 'La fonction zêta de Riemann.', 'リーマンゼータ関数。') },
       { name: 'Gamma', syntax: 'Gamma[x]', examples: ['Gamma[5]', 'N[Gamma[1/2], 20]'], desc: t('The gamma function (Gamma[n] = (n−1)!).', 'La fonction gamma (Gamma[n] = (n−1)!).', 'ガンマ関数（Gamma[n] = (n−1)!）。') },
       { name: 'LogGamma', syntax: 'LogGamma[x]', examples: ['LogGamma[10]'], desc: t('The logarithm of the gamma function.', 'Le logarithme de la fonction gamma.', 'ガンマ関数の対数。') },
       { name: 'BesselJ', syntax: 'BesselJ[n, x]', examples: ['N[BesselJ[0, 1], 15]'], desc: t('The Bessel function of the first kind, order n.', 'La fonction de Bessel de première espèce, ordre n.', '第一種ベッセル関数（次数 n）。') },
@@ -715,6 +716,7 @@ export const CATEGORIES: Category[] = [
     ],
   },
   ...certifiedDocs,
+  ...lfunctionsDocs,
   ...precisionDocs,
   {
     id: 'solving',
