@@ -25,9 +25,15 @@ const example = computed(() => {
   const inputs = params ? params.split(', ').map((p) => {
     if (name === 'lambert_wm1') return '-1/4'
     if (name === 'log1mexp') return '-1'
+    // Avoid the pole at tan(π/2). Integer shapes also keep inverse
+    // distribution examples quick enough for the browser.
+    if (name === 'tanpi' || (p === 'x' && name.endsWith('_inv'))) return '1/4'
+    if (p === 'a') return '1'
+    if (p === 'b') return '2'
+    if (p === 'c') return '3'
     if (p === 'd') return name === 'pow_ratio' ? '3' : '-4'
     if (p === 's' || p === 'n' || name === 'acosh') return '2'
-    if (p === 'y' || p === 'b') return '3/2'
+    if (p === 'y') return '3/2'
     return '1/2'
   }) : []
   return 'RealFunction["' + name + '", {' + inputs.join(', ') + '}]'
