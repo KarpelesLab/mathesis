@@ -6,6 +6,8 @@ import { courses, subjects } from '../../courses'
 import { text, type Course } from '../../courseTypes'
 import type { Lang } from '../../i18n'
 import { heart, drawingCourse } from '../../drawing'
+import FeatureIndex from './FeatureIndex.vue'
+import { featuresOf } from '../../enginePaths'
 import Reader from './Reader.vue'
 import Cover from './Cover.vue'
 import { renderJulia } from './boards/julia'
@@ -60,6 +62,7 @@ const filtered = computed(() => {
                 (!q ||
                   [
                     course.title[lang.value],
+                    ...featuresOf(course.id),
                     lesson.title[lang.value],
                     lesson.expression,
                     ...lesson.references,
@@ -129,6 +132,7 @@ const jump = text('Jump to the fractal', 'Voir la fractale', 'フラクタルへ
         {{ branch.title[lang] }}
       </button>
     </nav>
+    <FeatureIndex />
     <section class="branch" v-for="branch in filtered" :key="branch.id" :data-subject="branch.id">
       <h2>{{ branch.title[lang] }}</h2>
       <div class="course-grid">

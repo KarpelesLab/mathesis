@@ -2,6 +2,9 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import signatures from '../realSignatures.txt?raw'
+import {courses} from '../courses'
+import {enginePaths} from '../enginePaths'
+import {hrefFor} from '../routes'
 import { CATEGORIES } from '../docs'
 import type { Lang } from '../i18n'
 
@@ -13,6 +16,21 @@ const query = ref('')
 const search = ref<HTMLInputElement>()
 const body = ref<HTMLElement>()
 const lang = computed(() => locale.value as Lang)
+
+// Link the reference back to the first worked example, keeping direct
+// entry points for experienced readers who arrive via a function name.
+const lessons = new Map<string, { id: string; title: typeof courses[number]['title'] }>()
+for (const course of courses) {
+  for (const lesson of course.lessons) {
+    for (const name of lesson.references) {
+      if (!lessons.has(name)) lessons.set(name, { id: course.id + '/' + lesson.id, title: lesson.title })
+    }
+  }
+}
+for (const { reference, course } of Object.values(enginePaths)) {
+  const entry = courses.find(c => c.id === course)
+  if (entry && reference && !lessons.has(reference)) lessons.set(reference, entry)
+}
 
 const operations = signatures.trim().split('\n').sort()
 const term = computed(() => query.value.trim().toLowerCase())
@@ -99,6 +117,7 @@ watch(() => props.route, async (route) => {
             :aria-current="route === '#docs/'+fn.name ? 'location' : undefined">
             <a class="fn-syntax" :href="'#docs/'+fn.name">{{ fn.syntax }} <span aria-hidden="true">#</span></a>
             <p class="fn-desc">{{ fn.desc[lang] }}</p>
+            <a v-if="lessons.has(fn.name)" class="worked-example" :href="hrefFor('#course/'+lessons.get(fn.name)!.id)">{{ lessons.get(fn.name)!.title[lang] }} ↗</a>
             <div v-if="fn.name === 'RealFunction'" class="operation">
               <select :value="signature" aria-label="RealFunction" @change="selected = ($event.target as HTMLSelectElement).value">
                 <option v-for="op in options" :key="op">{{ op }}</option>
@@ -124,6 +143,8 @@ watch(() => props.route, async (route) => {
 </template>
 
 <style scoped>
+.worked-example { display:inline-block; margin:0 0 .65rem; font-size:.91rem; text-decoration:none; color:var(--amber) }
+.worked-example:hover { text-decoration: underline }
 .operation {
   display: flex;
   flex-wrap: wrap;
@@ -133,7 +154,9 @@ watch(() => props.route, async (route) => {
 }
 .operation select {
   font: 13px var(--font-mono);
-  color: inherit;
+  color: var(--chalk);
+  background: var(--slate-raised);
+  border: 1px solid var(--rule);
   max-width: 100%;
   padding: 6px;
   border-radius: 6px;
