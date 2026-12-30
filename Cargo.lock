@@ -101,9 +101,9 @@ dependencies = [
 
 [[package]]
 name = "puremp"
-version = "0.3.5"
+version = "0.3.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9b6eaf039d90ffc8414697e2c1de24d9f931c677b43b4c50fd17a4ba9613853d"
+checksum = "3698413782ae565394ef2ea001b69eee4d4e8cd3236f00c3eb02d81df8e11c6f"
 
 [[package]]
 name = "quote"

@@ -82,7 +82,7 @@ Engines:
 - [`z3rs`](https://github.com/KarpelesLab/z3rs) — a pure-Rust Z3 port
   for solving constraints, optimization and logic.
 
-## Exploring puremp 0.3.5
+## Exploring puremp 0.3.14
 
 Try `Fourier[{1,I,-1,-I}]` to isolate one frequency, or use
 `InverseFourier[%]` to recover the samples. `QRDecomposition`,
