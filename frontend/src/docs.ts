@@ -61,7 +61,7 @@ export const CATEGORIES: Category[] = [
       { name: 'Radical', syntax: 'Radical[n]', examples: ['Radical[360]'], desc: t('Product of the distinct prime factors.', 'Produit des facteurs premiers distincts.', '相異なる素因数の積（根基）。') },
       { name: 'GCD', syntax: 'GCD[a, b, …]', examples: ['GCD[462, 1071]'], desc: t('Greatest common divisor.', 'Plus grand commun diviseur (PGCD).', '最大公約数。') },
       { name: 'LCM', syntax: 'LCM[a, b, …]', examples: ['LCM[4, 6, 9]'], desc: t('Least common multiple.', 'Plus petit commun multiple (PPCM).', '最小公倍数。') },
-      { name: 'PrimeQ', syntax: 'PrimeQ[n]', examples: ['PrimeQ[97]', 'PrimeQ[2^61 - 1]'], desc: t('True if n is prime.', 'Vrai si n est premier.', 'n が素数なら True。') },
+      { name: 'PrimeQ', syntax: 'PrimeQ[n]', examples: ['PrimeQ[97]', 'PrimeQ[2^61 - 1]'], desc: t('Baillie–PSW probable-prime test. Use ProvePrime to check a certificate.', 'Test de primalité probable de Baillie–PSW. Utilisez ProvePrime pour vérifier un certificat.', 'Baillie–PSW 法で素数らしさを判定。証明書の検証には ProvePrime を使用。') },
       { name: 'NextPrime', syntax: 'NextPrime[n]', examples: ['NextPrime[100]'], desc: t('Smallest prime greater than n.', 'Plus petit premier supérieur à n.', 'n より大きい最小の素数。') },
       { name: 'PreviousPrime', syntax: 'PreviousPrime[n]', examples: ['PreviousPrime[100]'], desc: t('Largest prime less than n.', 'Plus grand premier inférieur à n.', 'n より小さい最大の素数。') },
       { name: 'Factorial', syntax: 'Factorial[n]  ·  n!', examples: ['20!', 'Factorial[10]'], desc: t('n! = 1·2···n.', 'n! = 1·2···n.', '階乗 n! = 1·2···n。') },
