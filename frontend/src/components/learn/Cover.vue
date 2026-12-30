@@ -6,6 +6,9 @@ const palette: Record<string, string[]> = {
   integers: ['#122b3b', '#7ef2d2', '#ffc875'],
   binary: ['#21203e', '#fcbb82', '#91aaff'],
   decimal: ['#1d2838', '#6eead2', '#ff9879'],
+  bounds: ['#122b38', '#7ce7d6', '#ffc971'],
+  roots: ['#261c3d', '#fca17d', '#9d8ffa'],
+  integral: ['#142a40', '#5ce4d2', '#c398ff'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -385,6 +388,40 @@ function mobius(v: number) {
           :fill-opacity="k > 7 || (k === 7 && j > 5) ? 0.08 : 0.9"
         />
       </g>
+    </g>
+    <g v-if="id === 'bounds'">
+      <g transform="rotate(-14)">
+        <g v-for="k in 7" :key="k">
+          <rect :x="-148 + k * 14" :y="k * 18 - 77" :width="296 - k * 28" height="9" rx="4" :fill="gradient" />
+          <circle :cx="-148 + k * 14" :cy="k * 18 - 72.5" r="5" :fill="colors[1]" />
+          <circle :cx="148 - k * 14" :cy="k * 18 - 72.5" r="5" :fill="colors[2]" />
+        </g>
+        <path d="M0 -75V75" stroke="white" stroke-dasharray="2 4" />
+      </g>
+    </g>
+    <g v-if="id === 'roots'">
+      <g v-for="k in 17" :key="k">
+        <polyline
+          :points="curve((x) => 0.000074 * x * (x - 94) * (x + 94) + (k - 9) * 6)"
+          stroke-width="1.2"
+          :opacity="k === 9 ? 1 : 0.38"
+        />
+      </g>
+      <path d="M-155 0H155" />
+      <circle v-for="i of [-94, 0, 94]" :key="i" :cx="i" r="6.5" fill="#ffd278" />
+    </g>
+    <g v-if="id === 'integral'">
+      <g v-for="i in 30" :key="i">
+        <rect
+          :x="-155 + i * 10"
+          :y="25 - 79 * Math.cos(i * 0.143 - 1.43)"
+          width="8"
+          :height="37 + 79 * Math.cos(i * 0.143 - 1.43) > 0 ? 37 + 79 * Math.cos(i * 0.143 - 1.43) : 0"
+          :fill="gradient"
+          :opacity="0.45 + (0.5 * i) / 30"
+        />
+      </g>
+      <polyline :points="curve((x) => 25 - 79 * Math.cos((x + 151) * 0.0143 - 1.43))" stroke-width="3" />
     </g>
   </svg>
 </template>

@@ -28,6 +28,10 @@ import integers from './components/learn/boards/integers'
 import binary from './components/learn/boards/binary'
 import decimal from './components/learn/boards/decimal'
 
+import bounds from './components/learn/boards/bounds'
+import roots from './components/learn/boards/roots'
+import integral from './components/learn/boards/integral'
+
 interface Subject {
   id: string
   title: Text
@@ -76,6 +80,11 @@ export const subjects: Subject[] = [
     id: 'formats',
     title: text('How numbers are stored', 'Écrire les nombres', '数の表し方'),
     courses: [integers, binary, decimal],
+  },
+  {
+    id: 'certified',
+    title: text('Proof & precision', 'Preuves et précision', '証明と精度'),
+    courses: [bounds, roots, integral],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)
