@@ -36,6 +36,10 @@ import galois from './components/learn/boards/galois'
 import numberfields from './components/learn/boards/numberfields'
 import elliptic from './components/learn/boards/elliptic'
 
+import primes from './components/learn/boards/primes'
+import padic from './components/learn/boards/padic'
+import lfunctions from './components/learn/boards/lfunctions'
+
 interface Subject {
   id: string
   title: Text
@@ -94,6 +98,11 @@ export const subjects: Subject[] = [
     id: 'extensions',
     title: text('Beyond ordinary arithmetic', 'Au-delà de l’arithmétique usuelle', '数の世界を広げる'),
     courses: [galois, numberfields, elliptic],
+  },
+  {
+    id: 'patterns',
+    title: text('Patterns in the integers', 'Motifs dans les entiers', '整数の規則性'),
+    courses: [primes, padic, lfunctions],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

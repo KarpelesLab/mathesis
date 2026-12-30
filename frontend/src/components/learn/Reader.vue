@@ -9,6 +9,9 @@ import { heart } from '../../drawing'
 import { subjects } from '../../courses'
 
 const boards = {
+  primes: defineAsyncComponent(() => import('./boards/PrimesBoard.vue')),
+  padic: defineAsyncComponent(() => import('./boards/PadicBoard.vue')),
+  lfunctions: defineAsyncComponent(() => import('./boards/LfunctionsBoard.vue')),
   galois: defineAsyncComponent(() => import('./boards/GaloisBoard.vue')),
   numberfields: defineAsyncComponent(() => import('./boards/NumberfieldsBoard.vue')),
   elliptic: defineAsyncComponent(() => import('./boards/EllipticBoard.vue')),

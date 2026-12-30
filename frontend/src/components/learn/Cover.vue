@@ -12,6 +12,9 @@ const palette: Record<string, string[]> = {
   galois: ['#16283a', '#66dfce', '#ffc373'],
   numberfields: ['#232141', '#b897ff', '#83eed2'],
   elliptic: ['#212039', '#f9b462', '#f78eaa'],
+  primes: ['#172938', '#6fe3d4', '#ffd076'],
+  padic: ['#241e3c', '#fbb385', '#b293fd'],
+  lfunctions: ['#152943', '#7debd9', '#a688ff'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -461,6 +464,44 @@ function mobius(v: number) {
         />
         <path d="M-123 53 154 -67" stroke="#96e8ea" stroke-width="1.6" />
         <circle v-for="i of [-1, 0, 2]" :key="i" :cx="60 * i" :cy="-26 * i" r="4.5" fill="#fbe7b4" />
+      </g>
+    </g>
+    <g v-if="id === 'primes'">
+      <g v-for="i in 10" :key="i" :transform="'translate(' + (i - 5.5) * 24 + ' 0)'">
+        <circle
+          v-for="j in 6"
+          :key="j"
+          :cy="(j - 3.5) * 24"
+          :r="[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59].includes((j - 1) * 10 + i) ? 8 : 2"
+          :fill="j % 2 ? colors[1] : colors[2]"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'padic'">
+      <g v-for="a in 3" :key="a" :transform="'rotate(' + a * 120 + ') translate(0 -44)'">
+        <circle r="37" :stroke="colors[2]" />
+        <g v-for="b in 3" :key="b" :transform="'rotate(' + 120 * b + ') translate(0 -19)'">
+          <circle r="16" :stroke="colors[1]" />
+          <circle
+            v-for="c in 3"
+            :key="c"
+            :transform="'rotate(' + 120 * c + ') translate(0 -8)'"
+            r="6"
+            :fill="gradient"
+          />
+        </g>
+      </g>
+    </g>
+    <g v-if="id === 'lfunctions'">
+      <g transform="rotate(-13)">
+        <path
+          v-for="n in 36"
+          :key="n"
+          :d="'M-125 ' + (n * 4 - 74) + ' Q0 ' + (n * 3 - 100) + ' 125 ' + (70 - ((n * 7) % 36) * 4)"
+          stroke-width="1"
+          :opacity="0.35 + (0.6 * n) / 36"
+        />
+        <path d="M-126 -72V72M126 -72V72" stroke-width="4" />
       </g>
     </g>
   </svg>
