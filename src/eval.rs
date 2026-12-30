@@ -15,6 +15,7 @@ mod number;
 mod polynomial;
 mod representation;
 mod series;
+mod stats;
 mod wire;
 
 use core::cell::RefCell;
@@ -300,6 +301,17 @@ fn call(head: &str, args: &[Value]) -> EResult<Value> {
         "MertensM" | "EulerPhiSum" | "DivisorSigmaSum" | "PowerFreeCount" => lfunctions::summatory(head, args),
         "QExpansion" | "HeckeMatrix" | "RamanujanTau" | "RamanujanTauList" | "DiscriminantL"
             => lfunctions::modular(head, args),
+        "Mean" | "Median" | "Quantile" | "Variance" | "SampleVariance" | "StandardDeviation"
+        | "SampleStandardDeviation" | "Covariance" | "SampleCovariance" | "Correlation"
+        | "LinearRegression" | "RunningMoments" | "RunningCovariance" => stats::describe(head, args),
+        "MultipleLinearRegression" | "LogisticRegression" => stats::regress(head, args),
+        "TTest" | "WelchTTest" | "ChiSquareTest" | "KolmogorovSmirnovTest" | "AndersonDarlingTest"
+            => stats::test(head, args),
+        "ConfidenceInterval" => stats::interval(args),
+        "ConjugatePosterior" => stats::posterior(args),
+        "Distribution" | "NormalPDF" | "NormalCDF" | "NormalSF" | "NormalQuantile" | "NormalISF"
+            => stats::distribution(head, args),
+        "DistributionFit" => stats::fit(args),
         "WireBytes" | "FromWireBytes" => wire::call(head, args),
         "GCD" => fold_ints(head, args, |a, b| a.gcd(b)),
         "LCM" => fold_ints(head, args, |a, b| a.lcm(b)),

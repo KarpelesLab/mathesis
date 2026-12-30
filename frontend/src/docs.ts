@@ -3,6 +3,7 @@
 // data (keyed by the same language codes as i18n.ts).
 import { entry, t, type Category } from './docsEntry'
 import { lfunctionsDocs } from './docsLfunctions'
+import { statsDocs } from './docsStats'
 import { certifiedDocs } from './docsCertified'
 import { precisionDocs, moreConstants } from './docsPrecision'
 export type { Category, FnDoc } from './docsEntry'
@@ -717,6 +718,7 @@ export const CATEGORIES: Category[] = [
   },
   ...certifiedDocs,
   ...lfunctionsDocs,
+  ...statsDocs,
   ...precisionDocs,
   {
     id: 'solving',
