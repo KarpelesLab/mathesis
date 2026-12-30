@@ -60,6 +60,13 @@ import polynomials from './components/learn/boards/polynomials'
 import exact from './components/learn/boards/exact'
 import convolution from './components/learn/boards/convolution'
 
+import headphones from './components/learn/boards/headphones'
+import printing from './components/learn/boards/printing'
+import umbrella from './components/learn/boards/umbrella'
+import bakery from './components/learn/boards/bakery'
+import sorting from './components/learn/boards/sorting'
+import pixels from './components/learn/boards/pixels'
+
 interface Subject {
   id: string
   title: Text
@@ -69,6 +76,11 @@ interface Subject {
 // Each row is also a suggested path. The Fourier drawing keeps its original
 // /explore/ URL while the other courses have chapter documents of their own.
 export const subjects: Subject[] = [
+  {
+    id: 'everyday',
+    title: text('Maths in everyday life', 'Les maths du quotidien', '暮らしの中の数学'),
+    courses: [headphones, printing, umbrella, bakery, sorting, pixels],
+  },
   {
     id: 'foundations',
     title: text('Numbers & algebra', 'Nombres et algèbre', '数と代数'),
@@ -151,3 +163,9 @@ export const subjects: Subject[] = [
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)
+
+// Keep the everyday examples and their more abstract counterparts connected
+// in both directions without changing the chapters of the original courses.
+export function connections(course: Course) {
+  return courses.filter((c) => course.applicationOf?.includes(c.id) || c.applicationOf?.includes(course.id))
+}

@@ -7,6 +7,8 @@ export interface Course {
   id: string
   title: Text
   subtitle: Text
+  /** Beginner case studies link to the underlying concept courses. */
+  applicationOf?: string[]
   lessons: Lesson[]
 }
 

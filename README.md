@@ -27,7 +27,21 @@ to undo a construction or use the arrows to step through the course. Diagrams
 respect reduced motion. You can pause continuous motion, replay individual
 constructions and open editable examples in the notebook.
 
-**Courses** (`#courses`) groups 48 courses into 16 paths. Read a row
+**Maths in everyday life** starts with six practical questions. All 18 chapters
+are available under **Beginner**. At the end of a story, follow **The maths
+behind it** to see the general idea. The concept courses link back to the
+stories through **See it in everyday life**.
+
+| Start with a question | Follow the idea |
+| --- | --- |
+| [How can headphones silence a train hum?](https://karpeleslab.github.io/mathesis/course/headphones/) | Wave cancellation, timing and complex numbers |
+| [How can a printer keep the moon round?](https://karpeleslab.github.io/mathesis/course/printing/) | Proportions, scaling and matrix transformations |
+| [Should I pack an umbrella?](https://karpeleslab.github.io/mathesis/course/umbrella/) | Conditional probability and the cost of a decision |
+| [Which trays should a bakery put in the oven?](https://karpeleslab.github.io/mathesis/course/bakery/) | Resource constraints and linear optimization |
+| [Which belt takes my parcel?](https://karpeleslab.github.io/mathesis/course/sorting/) | Binary labels, remainders and 2-adic distance |
+| [Can a picture travel lighter?](https://karpeleslab.github.io/mathesis/course/pixels/) | Matrix rank, compression and singular values |
+
+**Courses** (`#courses`) also includes the 48 courses in the 16 paths below. Read a row
 from left to right or open any chapter directly. You can filter by subject,
 level and search terms together. There are no prerequisites. Open **Find a
 course by puremp feature** to choose a three-level path or jump to a notebook

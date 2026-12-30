@@ -42,6 +42,10 @@ test('every locked puremp feature has a known scope, with working paths for ever
   const catalogue = subjects.flatMap((s) => s.courses)
   const chapters = catalogue.flatMap((c) => c.lessons)
   for (const course of catalogue) {
+    for (const id of course.applicationOf ?? []) {
+      const concept = courses.find((c) => c.id === id)
+      assert.ok(concept && !concept.applicationOf, course.id + ' links to a missing concept ' + id)
+    }
     assert.equal(new Set(course.lessons.map((l) => l.id)).size, course.lessons.length, course.id)
     for (const lesson of course.lessons) {
       assert.ok(lesson.steps.length >= 3, course.id + '/' + lesson.id)

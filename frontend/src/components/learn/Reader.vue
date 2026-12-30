@@ -6,9 +6,15 @@ import { text, type Course } from '../../courseTypes'
 import { hrefFor } from '../../routes'
 import { shareLink } from '../../share'
 import { heart } from '../../drawing'
-import { subjects } from '../../courses'
+import { connections, subjects } from '../../courses'
 
 const boards = {
+  headphones: defineAsyncComponent(() => import('./boards/HeadphonesBoard.vue')),
+  printing: defineAsyncComponent(() => import('./boards/PrintingBoard.vue')),
+  umbrella: defineAsyncComponent(() => import('./boards/UmbrellaBoard.vue')),
+  bakery: defineAsyncComponent(() => import('./boards/BakeryBoard.vue')),
+  sorting: defineAsyncComponent(() => import('./boards/SortingBoard.vue')),
+  pixels: defineAsyncComponent(() => import('./boards/PixelsBoard.vue')),
   polynomials: defineAsyncComponent(() => import('./boards/PolynomialsBoard.vue')),
   exact: defineAsyncComponent(() => import('./boards/ExactBoard.vue')),
   convolution: defineAsyncComponent(() => import('./boards/ConvolutionBoard.vue')),
@@ -58,6 +64,9 @@ const boards = {
   linear: defineAsyncComponent(() => import('./boards/LinearBoard.vue')),
   drawing: defineAsyncComponent(() => import('./boards/DrawingBoard.vue')),
 }
+const behind = text('The maths behind it', 'Les maths derrière cet exemple', '背景にある数学')
+const inUse = text('See it in everyday life', 'Dans la vie quotidienne', '暮らしの中で見る')
+const linked = computed(() => connections(props.course))
 const more = text('Continue with', 'Poursuivre avec', '続けて読む')
 const related = computed(() => {
   const list = subjects.flatMap((subject) => subject.courses)
@@ -352,6 +361,10 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </section>
+        <div class="connections" v-if="linked.length">
+          <span>{{ (course.applicationOf ? behind : inUse)[lang] }}</span>
+          <a v-for="c in linked" :key="c.id" :href="hrefFor('#course/' + c.id)">{{ c.title[lang] }} ↗</a>
+        </div>
         <a class="continue" :href="hrefFor(related.id === 'drawing' ? heart.route : '#course/' + related.id)">
           <span>{{ more[lang] }}</span>
           <strong>{{ related.title[lang] }} →</strong>
@@ -556,6 +569,22 @@ h1 + h2 {
   gap: 0.8rem;
   margin-top: 2rem;
   letter-spacing: 0;
+}
+.connections {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0 1.3rem 1.75rem;
+}
+.connections span {
+  font: 0.85rem var(--font-mono);
+  color: var(--chalk-dim);
+}
+.connections a {
+  color: var(--amber);
+  font: 500 1.28rem/1.25 var(--font-serif);
+}
+.connections a:hover {
+  text-decoration: underline;
 }
 .continue {
   display: grid;

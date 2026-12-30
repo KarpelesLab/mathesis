@@ -2,7 +2,7 @@
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { hrefFor } from '../../routes'
-import { courses, subjects } from '../../courses'
+import { connections, courses, subjects } from '../../courses'
 import { text, type Course } from '../../courseTypes'
 import type { Lang } from '../../i18n'
 import { heart, drawingCourse } from '../../drawing'
@@ -53,7 +53,7 @@ const filtered = computed(() => {
           items: course.lessons
             .map((lesson, i) => ({
               lesson,
-              level: i + 1,
+              level: course.applicationOf ? 1 : i + 1,
               href: hrefFor(course.id === 'drawing' ? heart.route : '#course/' + course.id + '/' + lesson.id),
             }))
             .filter(
@@ -62,6 +62,8 @@ const filtered = computed(() => {
                 (!q ||
                   [
                     course.title[lang.value],
+                    course.subtitle[lang.value],
+                    ...(course.applicationOf ? connections(course).map((c) => c.title[lang.value]) : []),
                     ...featuresOf(course.id),
                     lesson.title[lang.value],
                     lesson.expression,
@@ -136,7 +138,11 @@ const jump = text('Jump to the fractal', 'Voir la fractale', 'フラクタルへ
     <section class="branch" v-for="branch in filtered" :key="branch.id" :data-subject="branch.id">
       <h2>{{ branch.title[lang] }}</h2>
       <div class="course-grid">
-        <article v-for="{ course, items } in branch.matches" :key="course.id">
+        <article
+          v-for="{ course, items } in branch.matches"
+          :key="course.id"
+          :data-application="course.applicationOf ? course.id : undefined"
+        >
           <a
             class="entry"
             :href="
@@ -147,6 +153,7 @@ const jump = text('Jump to the fractal', 'Voir la fractale', 'フラクタルへ
           >
             <Cover :id="course.id" />
             <h3>{{ course.title[lang] }} <span>↗</span></h3>
+            <p class="problem" v-if="course.applicationOf">{{ course.subtitle[lang] }}</p>
           </a>
           <a class="topic" v-for="item of items" :key="item.lesson.id" :href="item.href">
             <span>{{ item.lesson.title[lang] }}</span>
@@ -340,6 +347,19 @@ h3 {
 h3 span {
   font: 1.15rem var(--font-sans);
   color: var(--amber);
+}
+article[data-application] {
+  display: flex;
+  flex-direction: column;
+}
+article[data-application] .entry {
+  flex: 1;
+}
+.problem {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--chalk-dim);
+  margin: -0.2rem 0 1.15rem;
 }
 .entry:hover h3,
 .topic:hover,

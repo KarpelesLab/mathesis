@@ -30,6 +30,12 @@ const palette: Record<string, string[]> = {
   polynomials: ['#172b35', '#88f1d2', '#f7be71'],
   exact: ['#231d3c', '#ffad88', '#ad8df7'],
   convolution: ['#162843', '#73e4ef', '#fcbe82'],
+  headphones: ['#1c2042', '#88edd4', '#b78aff'],
+  printing: ['#152942', '#ffd17c', '#80ebdd'],
+  umbrella: ['#122c40', '#6cc3e9', '#ffcd84'],
+  bakery: ['#2a2138', '#ffc67e', '#ff9785'],
+  sorting: ['#162c35', '#6bebce', '#f4c779'],
+  pixels: ['#1e1f3f', '#957cff', '#ffcc86'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -726,6 +732,110 @@ function mobius(v: number) {
           :d="'M' + (i - 20) * 7 + ' 22 v' + Math.exp(-((i - 23) ** 2) / 52) * (30 + 18 * Math.cos((i - 10) * 2.7))"
           :stroke="colors[2]"
           stroke-width="4"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'headphones'">
+      <path d="M-71 22V-9a71 69 0 0 1 142 0V22" :stroke="gradient" stroke-width="11" />
+      <g v-for="side in [-1, 1]" :key="side" :transform="'scale(' + side + ' 1)'">
+        <rect
+          x="49"
+          y="-9"
+          width="32"
+          height="73"
+          rx="14"
+          transform="rotate(11 65 27)"
+          :fill="colors[1]"
+          stroke-width="5"
+        />
+        <path
+          v-for="n in 4"
+          :key="n"
+          :d="'M' + (91 + 12 * n) + ' ' + (21 - n * 11) + ' q' + 9 * n + ' ' + n * 11 + ' 0 ' + 22 * n"
+          stroke-width="2.5"
+          :opacity="1.1 - 0.19 * n"
+          :stroke="colors[2]"
+        />
+      </g>
+      <polyline :points="curve((x) => (x > 45 || x < -45 ? 22 : 22 + 17 * Math.sin(x * 0.14)))" stroke-width="2" />
+    </g>
+    <g v-if="id === 'printing'">
+      <g transform="rotate(-12)">
+        <rect x="-62" y="-78" width="124" height="156" fill="#ffd6a2" stroke-width="0" />
+        <rect x="-50" y="-65" width="100" height="129" :fill="colors[0]" />
+        <circle cx="16" cy="-30" r="22" :fill="colors[1]" />
+        <path d="M-43 13 H37L23 28H-32Z M-23 1 H20V10H-23Z M-13 -10H4V-2H-13Z" :fill="colors[2]" />
+        <path
+          v-for="n of 4"
+          :key="n"
+          :d="'M-47 ' + (28 + n * 7) + ' q12 -5 24 0t24 0t24 0t22 0'"
+          :stroke="colors[2]"
+          stroke-width="2"
+        />
+      </g>
+      <path
+        v-for="i in [-1, 1]"
+        :key="i"
+        :d="'M' + i * 95 + ' -75V75M' + i * 102 + ' -70h' + 14 * i + 'M' + i * 102 + ' 70h' + 14 * i"
+        stroke-dasharray="2 4"
+      />
+    </g>
+    <g v-if="id === 'umbrella'">
+      <path
+        v-for="i in 50"
+        :key="i"
+        :d="'M' + (((i * 39) % 320) - 160) + ' ' + (((i * 67) % 174) - 97) + 'l-9 17'"
+        :stroke="colors[1]"
+        stroke-width="2"
+        opacity=".6"
+      />
+      <g transform="rotate(14)">
+        <path d="M0 -70V53a15 15 0 0 0 30 0" stroke="#deefff" stroke-width="5" />
+        <path
+          d="M-90 6C-80 -87 80 -87 90 6Q68 -10 45 6Q22 -10 0 6Q-22 -10 -45 6Q-68 -10 -90 6Z"
+          :fill="colors[2]"
+        />
+        <path d="M-45 6Q-30 -64 0 -64Q30 -64 45 6Q22 -10 0 6Q-22 -10 -45 6" fill="#f0885e" />
+      </g>
+    </g>
+    <g v-if="id === 'bakery'">
+      <g transform="rotate(-12)">
+        <rect x="-125" y="-61" width="250" height="122" rx="17" stroke-width="3" />
+        <g v-for="n in 4" :key="n" :transform="'translate(' + (n - 2.5) * 57 + ' 0)'">
+          <rect x="-22" y="-47" width="44" height="94" rx="22" :fill="gradient" />
+          <path
+            d="M-12 -17L12 -29 M-12 4L12 -8 M-12 25 12 13"
+            stroke="#ae5640"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+        </g>
+      </g>
+    </g>
+    <g v-if="id === 'sorting'">
+      <g transform="rotate(-14)">
+        <rect x="-164" y="25" width="328" height="31" rx="15" stroke-width="2" />
+        <circle v-for="n in 14" :key="n" :cx="(n - 7.5) * 22.5" cy="40" r="8" :fill="colors[1]" fill-opacity=".3" />
+        <g v-for="n in 3" :key="n" :transform="'translate(' + (n - 2) * 79 + ' -6)'">
+          <rect x="-33" y="-28" width="66" height="53" rx="4" :fill="colors[2]" />
+          <path d="M-6 -28H6V-7H-6Z" fill="#cb8150" stroke="none" />
+          <path d="M-23 3H-8V13H-23Z" fill="#fff2d7" stroke="none" />
+        </g>
+      </g>
+    </g>
+    <g v-if="id === 'pixels'">
+      <g v-for="i in 12" :key="i" :transform="'translate(' + (i - 6.5) * 20 + ' 0)'">
+        <rect
+          v-for="j in 8"
+          :key="j"
+          x="-8"
+          :y="(j - 5) * 20 + 2"
+          width="16"
+          height="16"
+          rx="4"
+          :fill="Math.abs(i - 6.5) < 1 && Math.abs(j - 4.5) < 1 ? '#fffbc4' : colors[Math.abs(i - 6.5) < 3 ? 2 : 1]"
+          :fill-opacity="1 - 0.129 * Math.hypot(i - 6.5, j - 4.5)"
+          stroke="none"
         />
       </g>
     </g>
