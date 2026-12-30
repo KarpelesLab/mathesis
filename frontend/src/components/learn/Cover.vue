@@ -9,6 +9,9 @@ const palette: Record<string, string[]> = {
   bounds: ['#122b38', '#7ce7d6', '#ffc971'],
   roots: ['#261c3d', '#fca17d', '#9d8ffa'],
   integral: ['#142a40', '#5ce4d2', '#c398ff'],
+  galois: ['#16283a', '#66dfce', '#ffc373'],
+  numberfields: ['#232141', '#b897ff', '#83eed2'],
+  elliptic: ['#212039', '#f9b462', '#f78eaa'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -422,6 +425,43 @@ function mobius(v: number) {
         />
       </g>
       <polyline :points="curve((x) => 25 - 79 * Math.cos((x + 151) * 0.0143 - 1.43))" stroke-width="3" />
+    </g>
+    <g v-if="id === 'galois'">
+      <g v-for="i of 8" :key="i" :transform="'rotate(' + i * 15 + ')'">
+        <polygon points="0,-78 68,39 -68,39" :opacity="0.24 + i * 0.075" />
+        <circle cy="-78" r="3.5" :fill="colors[1]" />
+      </g>
+      <circle r="17" :fill="colors[2]" fill-opacity=".45" />
+    </g>
+    <g v-if="id === 'numberfields'">
+      <g transform="rotate(-12)">
+        <path
+          v-for="i in 11"
+          :key="i"
+          :d="'M' + (i * 20 - 120) + ' -54 l70 108 M-100 ' + (i * 11 - 66) + ' l200 -42'"
+          opacity=".75"
+        />
+        <polygon points="-73,20 7,-2 68,35 -12,57" :fill="gradient" fill-opacity=".8" />
+        <path d="M-73 20 7 -2M-73 20 -12 57" stroke="white" stroke-width="3" />
+      </g>
+    </g>
+    <g v-if="id === 'elliptic'">
+      <g transform="translate(-18 0)">
+        <polyline
+          v-for="b in [-1, 1]"
+          :key="b"
+          :points="
+            Array.from({ length: 241 }, (_, i) => {
+              const x =
+                (b < 0 ? -1.414 : 1.414) + (b < 0 ? 1.414 : 1.26) * Math.sin(((i - 120) * Math.PI) / 240) ** 2
+              return [60 * x, Math.sign(i - 120) * Math.sqrt(Math.max(0, x * x * x - 2 * x)) * 26].join(',')
+            }).join(' ')
+          "
+          stroke-width="3"
+        />
+        <path d="M-123 53 154 -67" stroke="#96e8ea" stroke-width="1.6" />
+        <circle v-for="i of [-1, 0, 2]" :key="i" :cx="60 * i" :cy="-26 * i" r="4.5" fill="#fbe7b4" />
+      </g>
     </g>
   </svg>
 </template>

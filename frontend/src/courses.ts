@@ -32,6 +32,10 @@ import bounds from './components/learn/boards/bounds'
 import roots from './components/learn/boards/roots'
 import integral from './components/learn/boards/integral'
 
+import galois from './components/learn/boards/galois'
+import numberfields from './components/learn/boards/numberfields'
+import elliptic from './components/learn/boards/elliptic'
+
 interface Subject {
   id: string
   title: Text
@@ -85,6 +89,11 @@ export const subjects: Subject[] = [
     id: 'certified',
     title: text('Proof & precision', 'Preuves et précision', '証明と精度'),
     courses: [bounds, roots, integral],
+  },
+  {
+    id: 'extensions',
+    title: text('Beyond ordinary arithmetic', 'Au-delà de l’arithmétique usuelle', '数の世界を広げる'),
+    courses: [galois, numberfields, elliptic],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)
