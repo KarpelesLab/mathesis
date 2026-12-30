@@ -56,6 +56,10 @@ import wire from './components/learn/boards/wire'
 import bridges from './components/learn/boards/bridges'
 import parallel from './components/learn/boards/parallel'
 
+import polynomials from './components/learn/boards/polynomials'
+import exact from './components/learn/boards/exact'
+import convolution from './components/learn/boards/convolution'
+
 interface Subject {
   id: string
   title: Text
@@ -139,6 +143,11 @@ export const subjects: Subject[] = [
     id: 'computing',
     title: text('Computing & data exchange', 'Calcul et échange de données', '計算とデータ交換'),
     courses: [wire, bridges, parallel],
+  },
+  {
+    id: 'calculations',
+    title: text('From sums to products', 'Des sommes aux produits', '和から積へ'),
+    courses: [polynomials, exact, convolution],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

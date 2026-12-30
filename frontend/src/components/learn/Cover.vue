@@ -27,6 +27,9 @@ const palette: Record<string, string[]> = {
   wire: ['#132940', '#65e4cc', '#ffbd7a'],
   bridges: ['#232040', '#b49cfa', '#76dfed'],
   parallel: ['#142e37', '#65d3d3', '#f5ac75'],
+  polynomials: ['#172b35', '#88f1d2', '#f7be71'],
+  exact: ['#231d3c', '#ffad88', '#ad8df7'],
+  convolution: ['#162843', '#73e4ef', '#fcbe82'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -682,6 +685,49 @@ function mobius(v: number) {
         <circle cx="-130" :cy="n * 20 - 90" r="5" :fill="colors[n <= 4 ? 1 : 2]" />
       </g>
       <circle cx="150" r="9" :fill="gradient" />
+    </g>
+    <g v-if="id === 'polynomials'">
+      <g transform="skewX(-19)">
+        <g v-for="n in 8" :key="n">
+          <rect
+            v-for="j in 1 + (n % 4) ** 2"
+            :key="j"
+            :x="(n - 4.5) * 24"
+            :y="68 - j * 14"
+            width="20"
+            height="11"
+            rx="2"
+            :fill="colors[((n - 1) % 2) + 1]"
+            :opacity="j * 0.064 + 0.38"
+          />
+        </g>
+      </g>
+    </g>
+    <g v-if="id === 'exact'">
+      <g transform="translate(0 -4)">
+        <path
+          v-for="n in 12"
+          :key="n"
+          :transform="'scale(' + n / 12 + ')'"
+          d="M-79 -36 0 -76 79 -36V42L0 82 -79 42Z M-79 -36 0 4 79 -36 M0 4V82"
+          :opacity="0.4 + n * 0.045"
+          stroke-width="1.8"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'convolution'">
+      <g v-for="i of 39" :key="i">
+        <path
+          :d="'M' + (i - 20) * 7 + ' 14 v' + -1 * Math.exp(-((i - 13) ** 2) / 52) * (50 + 23 * Math.cos(i * 2.7))"
+          :stroke="colors[1]"
+          stroke-width="4"
+        />
+        <path
+          :d="'M' + (i - 20) * 7 + ' 22 v' + Math.exp(-((i - 23) ** 2) / 52) * (30 + 18 * Math.cos((i - 10) * 2.7))"
+          :stroke="colors[2]"
+          stroke-width="4"
+        />
+      </g>
     </g>
   </svg>
 </template>
