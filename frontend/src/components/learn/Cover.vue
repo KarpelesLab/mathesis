@@ -24,6 +24,9 @@ const palette: Record<string, string[]> = {
   multivariate: ['#17263b', '#78eed9', '#f97886'],
   series: ['#222341', '#b391ff', '#ffd47e'],
   special: ['#12293a', '#7ce3d4', '#86baff'],
+  wire: ['#132940', '#65e4cc', '#ffbd7a'],
+  bridges: ['#232040', '#b49cfa', '#76dfed'],
+  parallel: ['#142e37', '#65d3d3', '#f5ac75'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -624,6 +627,61 @@ function mobius(v: number) {
           :opacity="1 - 0.017 * n"
         />
       </g>
+    </g>
+    <g v-if="id === 'wire'">
+      <g v-for="k in 6" :key="k">
+        <path
+          :d="
+            'M-190 ' + (k * 18 - 63) + ' C-32 ' + (k * 18 - 63) + ' 32 ' + (64 - k * 18) + ' 190 ' + (64 - k * 18)
+          "
+          :stroke="colors[1]"
+          opacity=".5"
+        />
+        <rect
+          v-for="n of [-1, 1]"
+          :key="n"
+          :x="n * 112 - 26"
+          :y="k * 18 - 70"
+          rx="5"
+          width="52"
+          height="14"
+          :fill="colors[1 + ((k + (n < 0 ? 1 : 0)) % 2)]"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'bridges'">
+      <g v-for="i in 16" :key="i" :transform="'translate(' + (i - 8.5) * 9 + ' 0) skewY(-18)'">
+        <rect
+          x="-27"
+          y="-47"
+          width="54"
+          height="94"
+          rx="14"
+          :stroke="colors[(i % 2) + 1]"
+          :fill="colors[0]"
+          stroke-width="2"
+        />
+      </g>
+      <path d="M-170 0H170" stroke-dasharray="6 6" stroke-width="4" />
+    </g>
+    <g v-if="id === 'parallel'">
+      <g v-for="n in 8" :key="n">
+        <path
+          :d="
+            'M-130 ' +
+            (n * 20 - 90) +
+            ' H-64L-29 ' +
+            (40 * Math.ceil(n / 2) - 100) +
+            ' H20L56 ' +
+            (Math.ceil(n / 4) * 80 - 120) +
+            'H75L116 0H150'
+          "
+          stroke-width="2"
+          :stroke="colors[n <= 4 ? 1 : 2]"
+        />
+        <circle cx="-130" :cy="n * 20 - 90" r="5" :fill="colors[n <= 4 ? 1 : 2]" />
+      </g>
+      <circle cx="150" r="9" :fill="gradient" />
     </g>
   </svg>
 </template>

@@ -52,6 +52,10 @@ import multivariate from './components/learn/boards/multivariate'
 import series from './components/learn/boards/series'
 import special from './components/learn/boards/special'
 
+import wire from './components/learn/boards/wire'
+import bridges from './components/learn/boards/bridges'
+import parallel from './components/learn/boards/parallel'
+
 interface Subject {
   id: string
   title: Text
@@ -130,6 +134,11 @@ export const subjects: Subject[] = [
     id: 'expansions',
     title: text('Equations & expansions', 'Équations et développements', '方程式と展開'),
     courses: [multivariate, series, special],
+  },
+  {
+    id: 'computing',
+    title: text('Computing & data exchange', 'Calcul et échange de données', '計算とデータ交換'),
+    courses: [wire, bridges, parallel],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

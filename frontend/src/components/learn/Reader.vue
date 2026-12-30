@@ -9,6 +9,9 @@ import { heart } from '../../drawing'
 import { subjects } from '../../courses'
 
 const boards = {
+  wire: defineAsyncComponent(() => import('./boards/WireBoard.vue')),
+  bridges: defineAsyncComponent(() => import('./boards/BridgesBoard.vue')),
+  parallel: defineAsyncComponent(() => import('./boards/ParallelBoard.vue')),
   multivariate: defineAsyncComponent(() => import('./boards/MultivariateBoard.vue')),
   series: defineAsyncComponent(() => import('./boards/SeriesBoard.vue')),
   special: defineAsyncComponent(() => import('./boards/SpecialBoard.vue')),
