@@ -41,11 +41,18 @@ stories through **See it in everyday life**.
 | [Which belt takes my parcel?](https://karpeleslab.github.io/mathesis/course/sorting/) | Binary labels, remainders and 2-adic distance |
 | [Can a picture travel lighter?](https://karpeleslab.github.io/mathesis/course/pixels/) | Matrix rank, compression and singular values |
 
-**Courses** (`#courses`) also includes the 48 courses in the 16 paths below. Read a row
-from left to right or open any chapter directly. You can filter by subject,
-level and search terms together. There are no prerequisites. Open **Find a
-course by puremp feature** to choose a three-level path or jump to a notebook
-function. The reference links back to worked examples.
+The **Courses** page (`#courses`) also offers 96 courses across the 32 paths below.
+Open any chapter directly or filter by subject, level and search terms together.
+**Find a course by puremp feature** shows a three-level path and related courses.
+**Find the maths behind a Rust method** accepts names such as `solve_sylvester`
+and leads to the [printer example](https://karpeleslab.github.io/mathesis/course/matrixfunctions/skew/?example=1).
+
+At the end of a chapter, open **Worked examples** to explore related questions.
+For example, [how wrong could a rounded answer be?](https://karpeleslab.github.io/mathesis/course/factorizations/stability/?example=3)
+uses a small linear system to bound the error. The share button keeps the question
+in the link. **Open in notebook** lets you change and rerun the calculation.
+Use Back to return to the question. All course text is available in English,
+French and Japanese.
 
 | Subject | Start here | Continue | Go further |
 | --- | --- | --- | --- |
@@ -65,6 +72,22 @@ function. The reference links back to worked examples.
 | Equations and expansions | [Polynomial systems](https://karpeleslab.github.io/mathesis/course/multivariate/) | [Taylor series](https://karpeleslab.github.io/mathesis/course/series/) | [Special functions](https://karpeleslab.github.io/mathesis/course/special/) |
 | Computing and data exchange | [Wire format](https://karpeleslab.github.io/mathesis/course/wire/) | [Exact data exchange](https://karpeleslab.github.io/mathesis/course/bridges/) | [Parallel computation](https://karpeleslab.github.io/mathesis/course/parallel/) |
 | From sums to products | [Polynomial arithmetic](https://karpeleslab.github.io/mathesis/course/polynomials/) | [Exact algebraic numbers](https://karpeleslab.github.io/mathesis/course/exact/) | [Convolution](https://karpeleslab.github.io/mathesis/course/convolution/) |
+| Fractions & binary patterns | [A ratio in four tile sizes](https://karpeleslab.github.io/mathesis/course/continued/) | [One piece of each size](https://karpeleslab.github.io/mathesis/course/egyptian/) | [Four lights, one number](https://karpeleslab.github.io/mathesis/course/bitwise/) |
+| Variation in data | [How long is the queue?](https://karpeleslab.github.io/mathesis/course/summaries/) | [Can we predict delivery time?](https://karpeleslab.github.io/mathesis/course/regression/) | [Waiting for a shooting star](https://karpeleslab.github.io/mathesis/course/arrivals/) |
+| From primes to zeta functions | [Euler products](https://karpeleslab.github.io/mathesis/course/euler/) | [The zeta function](https://karpeleslab.github.io/mathesis/course/zeta/) | [Squares on a complex grid](https://karpeleslab.github.io/mathesis/course/quadratic/) |
+| Integer coordinates | [A grid in disguise](https://karpeleslab.github.io/mathesis/course/normalforms/) | [Different orders, same delivery](https://karpeleslab.github.io/mathesis/course/kernel/) | [When a half belongs to the grid](https://karpeleslab.github.io/mathesis/course/integralbasis/) |
+| Decisions from data | [Is the printer slower?](https://karpeleslab.github.io/mathesis/course/confidence/) | [Does the model fit?](https://karpeleslab.github.io/mathesis/course/diagnostics/) | [Will the scanner read the label?](https://karpeleslab.github.io/mathesis/course/classification/) |
+| Shapes, light & precision | [The shape of a hanging chain](https://karpeleslab.github.io/mathesis/course/catenary/) | [Light around an edge](https://karpeleslab.github.io/mathesis/course/diffraction/) | [Where did the change go?](https://karpeleslab.github.io/mathesis/course/cancellation/) |
+| Finding patterns in data | [A postcard made of chance](https://karpeleslab.github.io/mathesis/course/randomart/) | [Where does the shadow land?](https://karpeleslab.github.io/mathesis/course/projection/) | [Two carts and three springs](https://karpeleslab.github.io/mathesis/course/modes/) |
+| Oscillations & special functions | [How a drum moves](https://karpeleslab.github.io/mathesis/course/bessel/) | [Orthogonal polynomials](https://karpeleslab.github.io/mathesis/course/orthogonal/) | [Timing a pendulum](https://karpeleslab.github.io/mathesis/course/pendulum/) |
+| Hidden structure | [Which points are multiples?](https://karpeleslab.github.io/mathesis/course/ideals/) | [Multiplication that can be undone](https://karpeleslab.github.io/mathesis/course/fieldunits/) | [The Lambert W function](https://karpeleslab.github.io/mathesis/course/lambert/) |
+| Clocks, counts & sequences | [Clocks that meet again](https://karpeleslab.github.io/mathesis/course/clocks/) | [The numbers a sieve leaves behind](https://karpeleslab.github.io/mathesis/course/divisors/) | [How many patterns fit?](https://karpeleslab.github.io/mathesis/course/recurrences/) |
+| Changing coordinates | [Can nine be two cubes?](https://karpeleslab.github.io/mathesis/course/cubes/) | [How late is the echo?](https://karpeleslab.github.io/mathesis/course/echo/) | [Why do hot spots fade?](https://karpeleslab.github.io/mathesis/course/heating/) |
+| Working with large matrices | [Two receipts, two prices](https://karpeleslab.github.io/mathesis/course/factorizations/) | [Can a machine make half a stretch?](https://karpeleslab.github.io/mathesis/course/matrixfunctions/) | [How warm is the middle of the bar?](https://karpeleslab.github.io/mathesis/course/iteration/) |
+| Modular forms & periods | [Modular forms from counting](https://karpeleslab.github.io/mathesis/course/modular/) | [Eisenstein series](https://karpeleslab.github.io/mathesis/course/eisenstein/) | [Periods of a modular form](https://karpeleslab.github.io/mathesis/course/periods/) |
+| From measurements to models | [Between the measurements](https://karpeleslab.github.io/mathesis/course/interpolation/) | [Follow a moving ball](https://karpeleslab.github.io/mathesis/course/trajectories/) | [Find the shape that fits](https://karpeleslab.github.io/mathesis/course/gradients/) |
+| Approximation, extensions & proof | [Reading a curve backwards](https://karpeleslab.github.io/mathesis/course/approximants/) | [Towers of number fields](https://karpeleslab.github.io/mathesis/course/towers/) | [How can we prove a number is prime?](https://karpeleslab.github.io/mathesis/course/certificates/) |
+| Sums, areas & spectra | [How many cubes in a pyramid?](https://karpeleslab.github.io/mathesis/course/powersums/) | [How much water passed the gauge?](https://karpeleslab.github.io/mathesis/course/quadrature/) | [Which waves fit inside the frame?](https://karpeleslab.github.io/mathesis/course/spectra/) |
 
 A few places to jump in directly
 
@@ -155,9 +178,17 @@ or nightly SIMD requirements.
 `frontend/src/enginePaths.ts` maps each Cargo flag to a notebook function and
 course, a host integration, or an existing API without a guided course. The
 feature audit checks this map against the locked Cargo dependency graph.
-Courses cover mathematical ideas and selected operations. The Rust re-export
-provides the full typed API, including methods without notebook syntax. The
-existing `dlog` and `gnfs` integrations have no guided courses.
+The locked 0.3.14 curriculum has three additional checks.
+
+| What is checked | What counts |
+| --- | --- |
+| 63 tasks in puremp’s `docs/methods.md` | Each task and its Rust API names lead to a chapter or worked question. For native-only methods, smaller notebook calculations illustrate the mathematics. |
+| 343 of 346 notebook reference entries | A course calculation calls the function or uses the constant. A mention or reference link alone does not count. The existing `DiscreteLog`, `IndexCalculus` and `FactorGNFS` entries have no guided course. |
+| All 184 named real operations and 22 distribution families | The browser engine evaluates examples using the named operations. Tests also check the fitting families, distribution queries, confidence intervals and conjugate updates. |
+
+These counts describe the published guide and notebook. The Rust re-export
+provides the full typed API. Multiple Rust implementations and performance
+options can share one mathematical lesson.
 
 Use `cargo test --locked --all-features` to exercise the optional stable host
 build. Mathesis forwards `std`, `serde`, `rand`, `num-traits`, `ffi`, `parallel`
@@ -165,14 +196,16 @@ and `parallel-pool`. The upstream `cli` flag builds puremp’s separate calculat
 Nightly consumers can opt into `puremp/simd` with Cargo dependency feature
 syntax. The web build uses its own explicit feature list.
 
-When bumping the dependency, regenerate the real-function catalogue and run
-the coverage tests. The full browser suite below verifies the generated
-examples against the WebAssembly build.
+When bumping the dependency, regenerate both catalogues. Check the changes
+against `frontend/src/methodPaths.ts` and `frontend/src/worked/`. Append new examples
+to preserve existing numbered links. The curriculum test uses a built WebAssembly
+package, so run it after the browser build.
 
 ```sh
 cargo run --locked --quiet --example real_signatures > frontend/src/realSignatures.txt
 cargo test --locked
-(cd frontend && node --test tests/coverage.mjs)
+(cd frontend && node tests/methodCatalogue.js --write && npm run wasm)
+(cd frontend && node --test tests/coverage.mjs tests/curriculum.mjs)
 ```
 
 ### More notebook examples
