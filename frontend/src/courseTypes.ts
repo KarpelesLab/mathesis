@@ -1,3 +1,4 @@
+import type { WorkedExample } from './worked/types'
 import type { Lang } from './i18n'
 
 export type Text = Record<Lang, string>
@@ -18,6 +19,7 @@ export interface Lesson {
   references: string[]
   expression: string
   steps: Step[]
+  examples?: WorkedExample[]
 }
 
 export interface Step {

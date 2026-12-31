@@ -1,3 +1,4 @@
+import { attachExamples } from './worked'
 import { text, type Text, type Course } from './courseTypes'
 import { drawingCourse } from './drawing'
 import complex from './components/learn/boards/complex'
@@ -66,6 +67,10 @@ import umbrella from './components/learn/boards/umbrella'
 import bakery from './components/learn/boards/bakery'
 import sorting from './components/learn/boards/sorting'
 import pixels from './components/learn/boards/pixels'
+
+import continued from './components/learn/boards/continued'
+import egyptian from './components/learn/boards/egyptian'
+import bitwise from './components/learn/boards/bitwise'
 
 interface Subject {
   id: string
@@ -161,8 +166,14 @@ export const subjects: Subject[] = [
     title: text('From sums to products', 'Des sommes aux produits', '和から積へ'),
     courses: [polynomials, exact, convolution],
   },
+  {
+    id: 'pieces',
+    title: text('Fractions & binary patterns', 'Fractions et motifs binaires', '分数とビットの模様'),
+    courses: [continued, egyptian, bitwise],
+  },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)
+attachExamples(courses)
 
 // Keep the everyday examples and their more abstract counterparts connected
 // in both directions without changing the chapters of the original courses.

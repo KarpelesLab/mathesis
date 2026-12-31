@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import signatures from '../realSignatures.txt?raw'
+import {operations as namesIn} from '../worked'
 import {courses} from '../courses'
 import {enginePaths} from '../enginePaths'
 import {hrefFor} from '../routes'
@@ -19,17 +20,23 @@ const lang = computed(() => locale.value as Lang)
 
 // Link the reference back to the first worked example, keeping direct
 // entry points for experienced readers who arrive via a function name.
-const lessons = new Map<string, { id: string; title: typeof courses[number]['title'] }>()
+const lessons = new Map<string, { href: string; title: typeof courses[number]['title'] }>()
 for (const course of courses) {
   for (const lesson of course.lessons) {
-    for (const name of lesson.references) {
-      if (!lessons.has(name)) lessons.set(name, { id: course.id + '/' + lesson.id, title: lesson.title })
+    const href = hrefFor('#course/' + course.id + '/' + lesson.id)
+    for (const name of namesIn(lesson.expression)) {
+      if (!lessons.has(name)) lessons.set(name, { href, title: lesson.title })
     }
+    lesson.examples?.forEach((example, i) => {
+      for (const name of namesIn(example.expression)) {
+        if (!lessons.has(name)) lessons.set(name, { href: href + '?example=' + (i+1), title: example.question })
+      }
+    })
   }
 }
 for (const { reference, course } of Object.values(enginePaths)) {
   const entry = courses.find(c => c.id === course)
-  if (entry && reference && !lessons.has(reference)) lessons.set(reference, entry)
+  if (entry && reference && !lessons.has(reference)) lessons.set(reference, {href: hrefFor('#course/'+entry.id), title:entry.title})
 }
 
 const operations = signatures.trim().split('\n').sort()
@@ -38,6 +45,7 @@ const matching = computed(() => operations.filter((s) => s.split('(')[0].include
 const options = computed(() => matching.value.length ? matching.value : operations)
 const selected = ref('lerp(x, y, t)')
 const signature = computed(() => options.value.includes(selected.value) ? selected.value : options.value[0])
+const selectedLesson = computed(() => lessons.get(signature.value.split('(')[0]))
 const example = computed(() => {
   const [name, params] = signature.value.slice(0, -1).split('(')
   const inputs = params ? params.split(', ').map((p) => {
@@ -117,11 +125,12 @@ watch(() => props.route, async (route) => {
             :aria-current="route === '#docs/'+fn.name ? 'location' : undefined">
             <a class="fn-syntax" :href="'#docs/'+fn.name">{{ fn.syntax }} <span aria-hidden="true">#</span></a>
             <p class="fn-desc">{{ fn.desc[lang] }}</p>
-            <a v-if="lessons.has(fn.name)" class="worked-example" :href="hrefFor('#course/'+lessons.get(fn.name)!.id)">{{ lessons.get(fn.name)!.title[lang] }} ↗</a>
+            <a v-if="lessons.has(fn.name)" class="worked-example" :href="lessons.get(fn.name)!.href">{{ lessons.get(fn.name)!.title[lang] }} ↗</a>
             <div v-if="fn.name === 'RealFunction'" class="operation">
               <select :value="signature" aria-label="RealFunction" @change="selected = ($event.target as HTMLSelectElement).value">
                 <option v-for="op in options" :key="op">{{ op }}</option>
               </select>
+              <a class="worked-example" v-if="selectedLesson" :href="selectedLesson.href">{{ selectedLesson.title[lang] }} ↗</a>
               <button class="fn-chip" :title="t('learn.open')" @click="emit('insert', example)">{{ example }}</button>
             </div>
             <div class="fn-ex">

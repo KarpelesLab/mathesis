@@ -73,13 +73,25 @@ function lessonPages(): Plugin {
               '</h1>' +
               lesson.lessons
                 .map(
-                  ({ title, steps }) =>
+                  ({ title, steps, examples }) =>
                     '<h2>' +
                     escape(title.en) +
                     '</h2>' +
                     steps
                       .map(
                         ({ heading, body }) => '<h3>' + escape(heading.en) + '</h3><p>' + escape(body.en) + '</p>',
+                      )
+                      .join('') +
+                    (examples ?? [])
+                      .map(
+                        (e) =>
+                          '<h3>' +
+                          escape(e.question.en) +
+                          '</h3><p>' +
+                          escape(e.explanation.en) +
+                          '</p><code>' +
+                          escape(e.expression) +
+                          '</code>',
                       )
                       .join(''),
                 )

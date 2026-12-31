@@ -37,8 +37,8 @@ export function currentRoute() {
   return route
 }
 
-export function navigate(route: string) {
-  const url = hrefFor(route)
+export function navigate(route: string, search = '') {
+  const url = hrefFor(route) + search
   if (location.pathname + location.search + location.hash !== url) history.pushState(null, '', url)
 }
 
@@ -61,6 +61,6 @@ export function follow(event: MouseEvent) {
     a.hash || (a.pathname === base + heart.path ? heart.route : page ? '#' + page.path.slice(0, -1) : '')
   if (route !== heart.route && !/^#(courses$|course\/|notebook$|docs($|\/))/.test(route)) return false
   event.preventDefault()
-  navigate(route)
+  navigate(route, page && !a.hash ? a.search : '')
   return true
 }

@@ -36,6 +36,9 @@ const palette: Record<string, string[]> = {
   bakery: ['#2a2138', '#ffc67e', '#ff9785'],
   sorting: ['#162c35', '#6bebce', '#f4c779'],
   pixels: ['#1e1f3f', '#957cff', '#ffcc86'],
+  continued: ['#142b3d', '#79ddc9', '#ffb568'],
+  egyptian: ['#332338', '#fcd687', '#f99386'],
+  bitwise: ['#112d35', '#7ddfc7', '#98adff'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -836,6 +839,41 @@ function mobius(v: number) {
           :fill="Math.abs(i - 6.5) < 1 && Math.abs(j - 4.5) < 1 ? '#fffbc4' : colors[Math.abs(i - 6.5) < 3 ? 2 : 1]"
           :fill-opacity="1 - 0.129 * Math.hypot(i - 6.5, j - 4.5)"
           stroke="none"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'continued'">
+      <g
+        v-for="(w, i) in [144, 89, 55, 34, 21, 13]"
+        :key="w"
+        :transform="'translate(' + [-116, 28, 62, 28, 28, 49][i] + ' ' + [-72, -72, 17, 38, 17, 17][i] + ')'"
+      >
+        <rect :width="w - 3" :height="w - 3" :fill="colors[1 + (i % 2)]" rx="4" :opacity="0.45 + i * 0.09" />
+      </g>
+    </g>
+    <g v-if="id === 'egyptian'">
+      <g v-for="(n, i) in [2, 3, 6]" :transform="'translate(' + (i - 1) * 110 + ' 0)'">
+        <circle r="47" :stroke="colors[1]" fill="none" stroke-width="2" />
+        <path
+          :fill="colors[2]"
+          :d="'M0 0V-47A47 47 0 0 1 ' + 47 * Math.sin(6.283 / n) + ' ' + -47 * Math.cos(6.283 / n) + 'Z'"
+        />
+        <path v-for="j in n" d="M0 0V-47" :transform="'rotate(' + (360 * j) / n + ')'" :stroke="colors[1]" />
+      </g>
+    </g>
+    <g v-if="id === 'bitwise'">
+      <g
+        v-for="(row, i) of ['10110101', '10101010', '10100000']"
+        :transform="'translate(-137 ' + (i * 42 - 57) + ')'"
+      >
+        <rect
+          v-for="(bit, j) of row.split('')"
+          :x="j * 35"
+          width="28"
+          height="28"
+          rx="6"
+          :fill="colors[1 + (i % 2)]"
+          :opacity="bit === '1' ? 1 : 0.13"
         />
       </g>
     </g>

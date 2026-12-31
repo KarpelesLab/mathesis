@@ -50,27 +50,31 @@ const filtered = computed(() => {
       matches: s.courses
         .map((course) => ({
           course,
-          items: course.lessons
-            .map((lesson, i) => ({
-              lesson,
-              level: course.applicationOf ? 1 : i + 1,
-              href: hrefFor(course.id === 'drawing' ? heart.route : '#course/' + course.id + '/' + lesson.id),
-            }))
-            .filter(
-              ({ lesson, level: l }) =>
-                (!level.value || level.value === l) &&
-                (!q ||
-                  [
-                    course.title[lang.value],
-                    course.subtitle[lang.value],
-                    ...(course.applicationOf ? connections(course).map((c) => c.title[lang.value]) : []),
-                    ...featuresOf(course.id),
-                    lesson.title[lang.value],
-                    lesson.expression,
-                    ...lesson.references,
-                    ...lesson.steps.flatMap((step) => [step.heading[lang.value], step.body[lang.value]]),
-                  ].some((s) => s.toLowerCase().includes(q))),
-            ),
+          items: course.lessons.flatMap((lesson, i) => {
+            const difficulty = course.applicationOf ? 1 : i + 1
+            if (level.value && level.value !== difficulty) return []
+            const href = hrefFor(course.id === 'drawing' ? heart.route : '#course/' + course.id + '/' + lesson.id)
+            const matches = (s: string) => s.toLowerCase().includes(q)
+            if (
+              !q ||
+              [
+                course.title[lang.value],
+                course.subtitle[lang.value],
+                ...(course.applicationOf ? connections(course).map((c) => c.title[lang.value]) : []),
+                ...featuresOf(course.id),
+                lesson.title[lang.value],
+                lesson.expression,
+                ...lesson.references,
+                ...lesson.steps.flatMap((step) => [step.heading[lang.value], step.body[lang.value]]),
+              ].some(matches)
+            )
+              return [{ title: lesson.title, level: difficulty, href }]
+            return (lesson.examples ?? []).flatMap((example, k) =>
+              [example.expression, example.question[lang.value], example.explanation[lang.value]].some(matches)
+                ? [{ title: example.question, level: difficulty, href: href + '?example=' + (k + 1) }]
+                : [],
+            )
+          }),
         }))
         .filter((c) => c.items.length),
     }))
@@ -155,8 +159,8 @@ const jump = text('Jump to the fractal', 'Voir la fractale', 'フラクタルへ
             <h3>{{ course.title[lang] }} <span>↗</span></h3>
             <p class="problem" v-if="course.applicationOf">{{ course.subtitle[lang] }}</p>
           </a>
-          <a class="topic" v-for="item of items" :key="item.lesson.id" :href="item.href">
-            <span>{{ item.lesson.title[lang] }}</span>
+          <a class="topic" v-for="item of items" :key="item.href" :href="item.href">
+            <span>{{ item.title[lang] }}</span>
             <small>{{ t('learn.' + levels[item.level - 1]) }}</small>
           </a>
         </article>

@@ -2,13 +2,16 @@
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Lang } from '../../i18n'
-import { text, type Course } from '../../courseTypes'
+import { text, type Course, type Step } from '../../courseTypes'
 import { hrefFor } from '../../routes'
 import { shareLink } from '../../share'
 import { heart } from '../../drawing'
 import { connections, subjects } from '../../courses'
 
 const boards = {
+  continued: defineAsyncComponent(() => import('./boards/ContinuedBoard.vue')),
+  egyptian: defineAsyncComponent(() => import('./boards/EgyptianBoard.vue')),
+  bitwise: defineAsyncComponent(() => import('./boards/BitwiseBoard.vue')),
   headphones: defineAsyncComponent(() => import('./boards/HeadphonesBoard.vue')),
   printing: defineAsyncComponent(() => import('./boards/PrintingBoard.vue')),
   umbrella: defineAsyncComponent(() => import('./boards/UmbrellaBoard.vue')),
@@ -82,11 +85,22 @@ const board = computed(() => boards[props.course.id as keyof typeof boards])
 const root = ref<HTMLElement>()
 const prose = ref<HTMLElement>()
 const plate = ref<HTMLElement>()
-const rows = computed(() =>
-  props.course.lessons.flatMap((lesson, n) => lesson.steps.map((item, i) => ({ item, lesson, n, i }))),
-)
+const practice = text('Worked examples', 'Exemples détaillés', '計算例と解説')
+const returnToStep = text('Back to the explanation', 'Revenir à l’explication', '解説に戻る')
+const rows = computed(() => {
+  const selected = Number(new URLSearchParams(props.query).get('example'))
+  return props.course.lessons.flatMap((lesson, n) => {
+    const steps = lesson.steps.map((item: Step, i) => ({ item, lesson, n, i, example: 0 }))
+    const extra = props.chapter === lesson.id && lesson.examples?.[selected - 1]
+    if (extra) {
+      const item = { heading: extra.question, body: extra.explanation, formula: extra.formula }
+      steps.push({ item, lesson, n, i: steps.length - 1, example: selected })
+    }
+    return steps
+  })
+})
 const index = ref(0)
-const row = computed(() => rows.value[index.value])
+const row = computed(() => rows.value[index.value] ?? rows.value[rows.value.length - 1])
 const progress = ref(0.5)
 const fraction = ref(0)
 const time = ref(0)
@@ -136,7 +150,7 @@ function measure() {
   const focus = cover + (el.clientHeight - cover) * 0.5
   // Typesetting and web fonts can change the height of earlier chapters.
   // Keep the current passage under the same point on the screen.
-  const i = index.value
+  const i = Math.min(index.value, rows.value.length - 1)
   const restore = anchors.length > 0 && i > 0
   anchors = Array.from(prose.value.querySelectorAll<HTMLElement>('.passage'), (node) => {
     const rect = node.getBoundingClientRect()
@@ -196,7 +210,8 @@ function openChapter() {
       : Number.isInteger(n) && n >= 1 && n <= rows.value[Math.max(0, start)].lesson.steps.length
         ? n - 1
         : 0
-  jump(Math.max(0, start) + offset, false)
+  const worked = rows.value.findIndex((r) => r.example)
+  jump(worked >= 0 ? worked : Math.max(0, start) + offset, false)
 }
 function tick(now: number) {
   if (before && !document.hidden) {
@@ -226,7 +241,11 @@ function pause() {
   if (!paused.value) reduced.value = false
 }
 async function share() {
-  const query = props.course.id === 'drawing' ? '?arms=' + [1, 2, 4, 8][row.value.i] : '?step=' + (row.value.i + 1)
+  const query = row.value.example
+    ? '?example=' + row.value.example
+    : props.course.id === 'drawing'
+      ? '?arms=' + [1, 2, 4, 8][row.value.i]
+      : '?step=' + (row.value.i + 1)
   const outcome = await shareLink(
     location.origin + url(row.value.lesson.id) + query,
     row.value.item.heading[lang.value],
@@ -339,8 +358,8 @@ onBeforeUnmount(() => {
       </aside>
       <article ref="prose" class="prose">
         <section
-          v-for="({ lesson, n, item, i }, j) in rows"
-          :key="lesson.id + i"
+          v-for="({ lesson, n, item, i, example }, j) in rows"
+          :key="lesson.id + i + '-' + example"
           :class="['passage', { active: j === index, start: i === 0 }]"
           :data-index="j"
         >
@@ -349,16 +368,35 @@ onBeforeUnmount(() => {
               <p class="chapter">{{ chapterName[lang] }} {{ pad(n + 1) }} · {{ course.title[lang] }}</p>
               <h1>{{ lesson.title[lang] }}</h1>
             </template>
+            <p v-if="example" class="chapter">{{ practice[lang] }} · {{ pad(example) }}</p>
             <h2>{{ item.heading[lang] }}</h2>
             <p class="body">{{ item.body[lang] }}</p>
             <MathOutput v-if="item.formula" class="formula" :tex="item.formula" />
             <p class="note" v-if="item.note">{{ item.note[lang] }}</p>
             <button v-if="j === 0" class="read-more" @click="jump(1)">↓ {{ scroll[lang] }}</button>
-            <div v-if="i === lesson.steps.length - 1" class="beyond">
+            <template v-if="example && lesson.examples">
+              <code class="calculation">{{ lesson.examples[example - 1].expression }}</code>
+              <div class="beyond">
+                <button class="worked-run" @click="emit('insert', lesson.examples[example - 1].expression)">
+                  {{ t('learn.open') }} →
+                </button>
+                <a :href="url(lesson.id) + '?step=' + (i + 1)">↑ {{ returnToStep[lang] }}</a>
+                <a v-if="example < lesson.examples.length" :href="url(lesson.id) + '?example=' + (example + 1)"
+                  >{{ lesson.examples[example].question[lang] }} →</a
+                >
+              </div>
+            </template>
+            <div v-else-if="i === lesson.steps.length - 1" class="beyond">
               <button v-if="course.id === 'drawing'" class="own" @click="emit('sketch')">{{ draw[lang] }} ↗</button>
               <button class="example" @click="emit('insert', lesson.expression)">{{ t('learn.open') }} →</button>
               <a v-for="name in lesson.references" :key="name" :href="'#docs/' + name">{{ name }} ↗</a>
             </div>
+            <details v-if="!example && i === lesson.steps.length - 1 && lesson.examples" class="worked">
+              <summary>{{ practice[lang] }} · {{ lesson.examples.length }}</summary>
+              <a v-for="(entry, k) in lesson.examples" :key="k" :href="url(lesson.id) + '?example=' + (k + 1)"
+                >{{ entry.question[lang] }} →</a
+              >
+            </details>
           </div>
         </section>
         <div class="connections" v-if="linked.length">
@@ -563,6 +601,29 @@ h1 + h2 {
 }
 .own {
   color: var(--teal);
+}
+.calculation,
+.worked {
+  margin-top: 1.25rem;
+  border-top: 1px solid #32404c;
+  padding-top: 0.85rem;
+  color: var(--teal);
+}
+.calculation {
+  display: block;
+  font: 0.91rem/1.6 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.worked summary {
+  cursor: pointer;
+}
+.worked a {
+  display: block;
+  padding: 0.5rem 0;
+  color: #abcedf;
+}
+.worked a:hover {
+  color: var(--amber);
 }
 .read-more {
   display: flex;
