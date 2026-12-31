@@ -177,6 +177,7 @@ const url = (id: string) =>
 let passages: { start: number; anchor: number; end: number }[] = []
 let measuredWidth = 0,
   measuredHeight = 0
+let lastScrollTop = 0
 let frame = 0,
   before = 0,
   clock = 0,
@@ -190,6 +191,12 @@ let ready = false
 function measure() {
   if (!props.visible || !root.value || !prose.value || !plate.value) return
   const el = root.value
+  // A new scroll can land in the same frame as a font or formula resize,
+  // before its scroll event fires. Don't undo that move when remeasuring.
+  // A shorter document can also clamp the old position at its bottom.
+  const clamped =
+    lastScrollTop > el.scrollHeight - el.clientHeight && el.scrollTop === el.scrollHeight - el.clientHeight
+  const moved = el.scrollTop !== lastScrollTop && !clamped
   measuredWidth = el.clientWidth
   measuredHeight = el.clientHeight
   el.style.setProperty('--reader-height', el.clientHeight + 'px')
@@ -210,7 +217,7 @@ function measure() {
     return { start, anchor, end: start + rect.height }
   })
   const { start, anchor, end } = passages[i]
-  if (previous && i > 0 && previous.anchor !== anchor) {
+  if (!moved && previous && i > 0 && previous.anchor !== anchor) {
     // A shorter document may already have clamped scrollTop. Restore from
     // the last observed position between paragraphs, not that clamped value.
     const delta = 2 * progress.value - 1
@@ -223,6 +230,7 @@ function read() {
   // A resize can dispatch scroll before ResizeObserver supplies new anchors.
   if (root.value.clientWidth !== measuredWidth || root.value.clientHeight !== measuredHeight) return
   const y = root.value.scrollTop
+  lastScrollTop = y
   let i = 0
   while (i < passages.length - 1 && y >= passages[i].end) i++
   const { start, anchor, end } = passages[i]

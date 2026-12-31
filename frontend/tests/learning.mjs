@@ -19,6 +19,8 @@ after(async () => {
 async function open(t, route = '', width = 1440) {
   const page = await browser.newPage({ viewport: { width, height: 960 }, locale: 'en-US' })
   page.setDefaultTimeout(6000)
+  // Keep Playwright's normal page-load budget separate from UI action timeouts.
+  page.setDefaultNavigationTimeout(30000)
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   t.after(async () => {
@@ -109,6 +111,23 @@ test('a long passage keeps its board through the last example and links to the n
   await page.locator('.active[data-index="3"]').waitFor()
   await page.goBack()
   await board.waitFor()
+})
+
+test('finishing layout cannot undo a scroll to the next step in the same frame', async t => {
+  const page = await open(t, 'course/factorizations/stability/?step=2')
+  await page.locator('.passage.active[data-index="7"] .katex').first().waitFor()
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    const steps = document.querySelectorAll('.passage')
+    await new Promise(resolve => requestAnimationFrame(() => {
+      // Simulate a formula becoming taller above the current chapter.
+      steps[0].style.minHeight = steps[0].offsetHeight + 50 + 'px'
+      steps[8].scrollIntoView({ block: 'center' })
+      requestAnimationFrame(() => requestAnimationFrame(resolve))
+    }))
+  })
+  assert.equal(await page.locator('.passage.active').getAttribute('data-index'), '8')
+  assert.equal(await page.locator('.board').getAttribute('data-step'), '2')
 })
 
 test('search opens the matching explanation, including notes and drawing steps', async t => {
