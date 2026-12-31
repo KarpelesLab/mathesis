@@ -732,9 +732,25 @@ impl Value {
             Value::Ideal(a) => integer_matrix(a.basis()).to_tex(),
             Value::Poly(p) => p.to_tex(),
             Value::Graphics(_) => "«graphics»".to_string(),
-            // Not typeset — the frontend renders text results as monospace via
-            // the `plain` flag; this arm exists only for completeness.
-            Value::Text(s) => s.clone(),
+            // A top-level string uses plain_text. Inside a list or matrix,
+            // signatures such as gamma_p_inv must survive math typesetting.
+            Value::Text(s) => {
+                let mut text = String::from("\\texttt{");
+                for c in s.chars() {
+                    match c {
+                        '\\' => text.push_str("\\textbackslash{}"),
+                        '^' => text.push_str("\\textasciicircum{}"),
+                        '~' => text.push_str("\\textasciitilde{}"),
+                        '_' | '{' | '}' | '%' | '$' | '&' | '#' => {
+                            text.push('\\');
+                            text.push(c);
+                        }
+                        _ => text.push(c),
+                    }
+                }
+                text.push('}');
+                text
+            }
             Value::Bool(b) => format!("\\text{{{}}}", if *b { "True" } else { "False" }),
             Value::Decimal(s) => s.clone(),
             Value::List(xs) => match matrix_tex(xs) {

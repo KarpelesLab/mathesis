@@ -45,6 +45,7 @@ fn named_operations() {
     check("GoldenRatio>3/2", "True");
     check("Tau==2*Pi", "True");
     let catalog = evaluate("RealFunctions[]");
+    assert!(catalog.contains(r"gamma\\_p\\_inv"));
     for f in RealFunction::ALL {
         assert!(catalog.contains(&format!("{}({})", f.name(), f.parameters().join(", "))));
     }
