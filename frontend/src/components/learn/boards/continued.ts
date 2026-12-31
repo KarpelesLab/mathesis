@@ -52,9 +52,9 @@ export default {
         {
           heading: t('Finish the corner', 'Finir le coin', '隅を埋める'),
           body: t(
-            'In the five by four corner, place one square of side four. Fill the last narrow gap with four unit squares. The counts in order are 2, 3, 1 and 4.',
-            'Dans le coin de cinq sur quatre, posons un carré de côté quatre. Quatre carrés unités comblent le dernier espace. Dans l’ordre on en a posé 2, 3, 1 et 4.',
-            '5 × 4 の隅に一辺 4 の正方形を一つ置き、最後の隙間を一辺 1 の正方形四つで埋めます。順に 2、3、1、4 個です。',
+            'Two large squares across a 43 by 19 banner left a strip. Three smaller squares down it left a corner measuring 5 by 4. Put one square of side four there, then four unit squares in the final gap. Record how many squares fit each time we turn. We get 2, 3, 1 and 4.',
+            'Deux grands carrés sur la bannière de 43 sur 19 ont laissé une bande. Trois carrés plus petits dans cette bande ont laissé un coin de 5 sur 4. Plaçons-y un carré de côté quatre, puis quatre carrés unités dans le dernier espace. À chaque changement de direction, notons le nombre de carrés posés. On obtient 2, 3, 1 et 4.',
+            '43 × 19 の旗に大きな正方形を横に 2 枚、残った帯に小さな正方形を縦に 3 枚並べると、5 × 4 の隅が残りました。ここに一辺 4 の正方形を 1 枚、最後の隙間に一辺 1 の正方形を 4 枚。向きを変えるたびに枚数を記録すると 2、3、1、4 です。',
           ),
           formula: '5=1\\cdot4+1',
         },
@@ -70,9 +70,9 @@ export default {
         {
           heading: t('Walk back out', 'Remonter le chemin', '逆にたどる'),
           body: t(
-            'Start with four. Take the reciprocal and add one. Take that reciprocal and add three. Repeat with two. This nested expression is a continued fraction. Each count restores one layer of the rectangle.',
-            'Partons de quatre. Prenons son inverse et ajoutons un. Inversions et additions se poursuivent avec trois puis deux. Cette expression emboîtée est une fraction continue. Chaque nombre restitue une couche du rectangle.',
-            '4 から始め、逆数にして 1 を足します。その逆数に 3 を足し、最後は逆数に 2 を足します。これが連分数です。数を一つ戻すたび長方形の一層が戻ります。',
+            'Rebuild the ratio from the last count, four. Turn it upside down and add one to get 5/4. Turn 5/4 into 4/5 and add three to get 19/5. One last turn gives 5/19. Adding two restores the banner’s ratio. This nested recipe is a continued fraction.',
+            'Repartons du dernier nombre, quatre. Prenons son inverse et ajoutons un pour obtenir 5/4. Retournons 5/4 en 4/5 et ajoutons trois pour obtenir 19/5. Une dernière inversion donne 5/19. Avec les deux premiers carrés on retrouve la proportion de la bannière. C’est une fraction continue.',
+            '最後の枚数 4 から比を組み立て直します。逆数にして 1 を足すと 5/4。5/4 を 4/5 にひっくり返し 3 を足すと 19/5。最後にもう一度返せば 5/19 です。2 を足すと旗の比に戻ります。このように分数を入れ子にしたものが連分数です。',
           ),
           formula: '\\frac{43}{19}=2+\\cfrac1{3+\\cfrac1{1+\\cfrac14}}',
         },
@@ -87,9 +87,9 @@ export default {
         {
           heading: t('Stop after two counts', 'S’arrêter après deux nombres', '二つで止める'),
           body: t(
-            'Suppose a ruler offers only halves and thirds. Stop the continued fraction after 2 and 3. Seven thirds overshoots the target by four fifty-sevenths.',
-            'La règle ne propose que demis et tiers. Arrêtons la fraction continue après 2 et 3. Sept tiers dépassent la cible de quatre cinquante-septièmes.',
-            '物差しに 2 等分と 3 等分の目盛りしかないとします。2 と 3 で連分数を止めると 7/3。目標を 4/57 超えます。',
+            'The four square counts 2, 3, 1 and 4 recover 43/19 exactly. What if a ruler has marks for halves and thirds but no nineteenth marks? Stop after the first two counts. Two plus one third gives 7/3. On a scale of 57 equal parts this is 133 parts instead of 129.',
+            'Les quatre nombres 2, 3, 1 et 4 redonnent exactement 43/19. Et si la règle ne porte que des demis et des tiers ? Arrêtons-nous aux deux premiers nombres. Deux plus un tiers donnent 7/3. Avec 57 graduations par unité, cela fait 133 graduations au lieu de 129.',
+            '枚数 2、3、1、4 を全部使うと 43/19 に正確に戻ります。物差しに 2 等分と 3 等分の目盛りしかなかったらどうしましょう。最初の二つだけで止めると、2 に 1/3 を足して 7/3。1 を 57 等分して比べると目標の 129 目盛りに対して 133 目盛りです。',
           ),
           formula: '\\frac73-\\frac{43}{19}=\\frac4{57}',
         },

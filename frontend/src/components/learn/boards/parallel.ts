@@ -61,9 +61,9 @@ export default {
         {
           heading: t('The same move everywhere', 'Le même geste partout', '同じ操作を一斉に'),
           body: t(
-            'A single processor can sometimes apply one instruction to several numbers at once. Imagine four lanes. Put 1, 2, 3 and 4 side by side. A single instruction multiplies each entry by itself. Each result stays in its own lane.',
-            'Un processeur peut parfois appliquer une même instruction à plusieurs nombres à la fois. Imaginons quatre voies contenant 1, 2, 3 et 4. Une seule instruction multiplie chaque nombre par lui-même. Chaque résultat reste dans sa voie.',
-            '一つのプロセッサでも、同じ命令を複数の数に同時に適用できる場合があります。四つのレーンに 1、2、3、4 を並べます。一つの命令で各値にそれ自身を掛け、結果はそれぞれのレーンに残ります。',
+            'Two people can share the job of squaring eight numbers. A single processor can sometimes share it another way. Imagine four lanes side by side. Put 1, 2, 3 and 4 in them. One instruction squares all four inputs, with each answer staying in its own lane.',
+            'Deux personnes peuvent se partager huit nombres à élever au carré. Un seul processeur peut parfois répartir le travail autrement. Imaginons quatre voies côte à côte. Déposons-y 1, 2, 3 et 4. Une instruction élève les quatre nombres au carré. Chaque résultat reste dans sa voie.',
+            '8 個の数の二乗を 2 人で分担できました。一つのプロセッサの中でも別の分け方ができる場合があります。横に並ぶ 4 本のレーンに 1、2、3、4 を置きます。一つの命令で 4 個とも二乗され、各結果は元のレーンに残ります。',
           ),
           formula: '(1,2,3,4)\\longmapsto(1,4,9,16)',
           animated: true,
@@ -103,9 +103,9 @@ export default {
         {
           heading: t('Count the work', 'Compter les opérations', '作業量を数える'),
           body: t(
-            'Go back to individual arithmetic operations, one beat each. First make all eight squares. Pair neighboring results and add them. Pair the sums again until a single total remains. Count every node in this tree. Eight products and seven additions give fifteen beats of work for a single worker.',
-            'Revenons aux opérations individuelles, chacune d’une durée d’un temps. Calculons les huit carrés. Additionnons les résultats voisins par paires et recommençons jusqu’au total. Comptons les nœuds de cet arbre. Huit produits et sept additions donnent quinze temps de travail pour une seule personne.',
-            '各演算に 1 拍かかるモデルに戻ります。八つの二乗を計算し、隣どうしを足して一つの合計になるまで繰り返します。この木の節点を数えると、掛け算 8 回と足し算 7 回で、1 人なら 15 拍の仕事です。',
+            'Even with four lanes, combining the answers takes time. How quickly could several workers finish the same sum? Count each multiplication or addition as one beat for one worker. Square all eight numbers. Add pairs to get four totals, then two, then one. That makes fifteen operations in all.',
+            'Même avec quatre voies, rassembler les réponses prend du temps. À quelle vitesse plusieurs personnes pourraient-elles calculer la même somme ? Comptons un temps par multiplication ou addition pour une personne. Formons les huit carrés puis ajoutons-les par paires. On obtient quatre sommes, puis deux, puis une. Cela fait quinze opérations.',
+            '4 レーンでも答えをまとめるには時間がかかります。同じ合計を何人かで計算したらどれくらい速く終わるでしょう。掛け算か足し算を 1 人が 1 拍で行います。8 個の数を二乗し、2 個ずつ足すと合計が 4 個、次に 2 個、最後に 1 個。全部で 15 回の計算です。',
           ),
           formula: 'W=8+4+2+1=15',
           animated: true,
@@ -116,6 +116,11 @@ export default {
             'A result can only be used once it exists. Follow one product through three additions. Those four operations must occur in order, even with unlimited workers. This longest chain is the span. Eight workers can reach it here by completing one level per beat.',
             'Un résultat doit être disponible avant de servir. Suivons un produit à travers trois additions. Même avec une infinité de personnes, ces quatre opérations doivent se suivre. Cette plus longue chaîne est le chemin critique. Huit personnes suffisent ici pour finir un niveau par temps.',
             '計算結果は完成してから使えます。一つの積から 3 回の足し算をたどると、この 4 演算は人数が何人でも順番に行う必要があります。この最長の経路をクリティカルパスと呼びます。ここでは 8 人いれば各段を 1 拍で終えられます。',
+          ),
+          note: t(
+            'The symbol log₂ 8 counts halvings. Start with eight results, then keep four, two and one. That takes three rounds of addition after the first multiplication.',
+            'Le symbole log₂ 8 compte les divisions par deux. De huit résultats, on passe à quatre, deux, puis un. Il faut trois tours d’addition après la multiplication initiale.',
+            'log₂ 8 は半分にする回数です。8 個の結果が 4 個、2 個、1 個になります。最初の掛け算の後に 3 段階の足し算が必要です。',
           ),
           formula: 'D=1+\\log_2 8=4',
           animated: true,

@@ -51,9 +51,9 @@ export default {
         {
           heading: t('Count matching digits', 'Compter les chiffres communs', '一致する桁を数える'),
           body: t(
-            'Give different drawers distance one. Each shared level divides the distance by three. Two and eleven share a drawer and a tray, so their distance is one ninth. The difference nine contains exactly two factors of three. We call that count its 3-adic valuation.',
-            'Fixons à un la distance entre deux tiroirs. Chaque niveau partagé la divise par trois. Deux et onze partagent tiroir et case. Leur distance est un neuvième. Leur différence, neuf, contient exactement deux facteurs trois. C’est sa valuation 3-adique.',
-            '別の引き出しなら距離は 1。同じ段を一つ進むごとに距離を 3 で割ります。2 と 11 は引き出しも小箱も共通なので距離は 1/9。差の 9 に含まれる因数 3 の個数を 3 進付値と呼びます。',
+            'Turn the base-three drawers into a ruler. Different last digits give distance one. For every matching digit from the right, divide the distance by three. The numbers 2 and 11 both end in 02, so their distance is 1/9. Equivalently 11 − 2 = 9 contains exactly two factors of three. This count is the 3-adic valuation.',
+            'Transformons les tiroirs de la base trois en règle. Si les derniers chiffres diffèrent, la distance vaut un. Pour chaque chiffre commun en partant de la droite, divisons-la par trois. Les écritures de 2 et 11 finissent par 02, d’où une distance de 1/9. Leur différence 9 contient exactement deux facteurs trois. Ce nombre est la valuation 3-adique.',
+            '3 進数の引き出しを物差しにします。末尾の数字が違えば距離は 1。右から順に同じ桁が続く間、1 桁ごとに距離を 3 で割ります。2 と 11 は末尾の 02 が一致するので距離は 1/9。差の 9 に因数 3 がちょうど二つあることと同じです。この個数が 3 進付値です。',
           ),
           formula: 'v_3(11-2)=2,\\qquad d_3(2,11)=3^{-2}',
         },
@@ -86,18 +86,18 @@ export default {
         {
           heading: t('Double the last digit', 'Doubler le dernier chiffre', '末尾の桁を 2 倍する'),
           body: t(
-            'Can we write one half using this filing system? Doubling it should give one. Try the possible final digits, 0, 1 and 2. Only two works. Twice two is four, which ends in one in base three.',
-            'Peut-on écrire un demi dans ce classement ? Son double doit donner un. Essayons les derniers chiffres 0, 1 et 2. Seul deux convient. Son double, quatre, se termine par un en base trois.',
-            'この分類法で 2 分の 1 を表せるでしょうか。2 倍すれば 1 になるはずです。末尾を 0、1、2 と試すと、2 だけが成功します。2 倍した 4 は 3 進法で末尾が 1 です。',
+            'Matching more digits on the right means getting closer. Can we build a number whose double gets closer and closer to 1? It would represent one half. Start with its last base-three digit. Of 0, 1 and 2, only 2 doubles to a number ending in 1.',
+            'Plus on partage de chiffres à droite, plus on est proche. Peut-on construire un nombre dont le double s’approche de 1 ? Il représenterait un demi. Commençons par le dernier chiffre en base trois. Parmi 0, 1 et 2, seul 2 donne un double finissant par 1.',
+            '右から一致する桁が多いほど近くなります。2 倍した値が 1 にどんどん近づく数を作れるでしょうか。それが 1/2 の表し方になります。まず 3 進数の末尾から。0、1、2 のうち、2 倍したときに末尾が 1 になるのは 2 だけです。',
           ),
           formula: '2\\cdot2=4=(11)_3\\equiv1\\pmod3',
         },
         {
           heading: t('Grow the number to the left', 'Allonger le nombre vers la gauche', '左に桁を足す'),
           body: t(
-            'Try five, written 12 in base three. Its double is 101 in base three, ending in 01. Next try fourteen, written 112. Its double ends in 001. Each new leading one makes another digit of the doubled value agree with one.',
-            'Essayons cinq, écrit 12 en base trois. Son double s’écrit 101 et finit par 01. Puis quatorze, écrit 112. Son double finit par 001. Chaque nouveau un à gauche fait coïncider un chiffre de plus du double avec un.',
-            '5 は 3 進法で 12。2 倍は 101 で、末尾は 01 です。次に 14 は 112 で、2 倍すると末尾は 001。左に 1 を付けるごとに、2 倍した値と 1 の一致する桁が増えます。',
+            'Twice 2 overshoots 1 by 3. Add 3 to our guess and the overshoot grows to 3 + 2 × 3 = 9. Now 5, written 12 in base three, doubles to 101. Add 9 next. Each extra leading 1 triples the overshoot, so it ends in one more zero in base three.',
+            'Le double de 2 dépasse 1 de 3. Ajoutons 3 à notre essai. L’excès passe à 3 + 2 × 3 = 9. Ainsi 5, écrit 12 en base trois, donne 101 en doublant. Ajoutons ensuite 9. Chaque nouveau 1 à gauche triple l’excès et ajoute un zéro à sa droite en base trois.',
+            '2 を 2 倍すると 1 より 3 大きくなります。候補に 3 を足すと、超過分は 3 + 2 × 3 = 9。こうして 5 は 3 進法で 12、その 2 倍は 101 です。次は 9 を足します。左端に 1 を加えるたびに超過分が 3 倍になり、3 進法の末尾に 0 が一つ増えます。',
           ),
           formula: '2\\cdot2=3+1,\\quad2\\cdot5=9+1,\\quad2\\cdot14=27+1',
         },
@@ -107,6 +107,11 @@ export default {
             'After n digits our integer differs from one half by three to the power n divided by two. The denominator adds no factor of three. Its 3-adic distance from a half therefore tends to zero. The notebook lists the digits from the units place outwards, starting 2, 1, 1.',
             'Après n chiffres, l’écart à un demi est trois puissance n divisé par deux. Le dénominateur n’ajoute aucun facteur trois. La distance 3-adique à un demi tend donc vers zéro. Le carnet liste les chiffres en partant des unités, d’abord 2, 1, 1.',
             'n 桁の整数と 2 分の 1 の差は、3 の n 乗を 2 で割った数です。分母の 2 は 3 の個数に影響しないので、3 進距離は 0 に近づきます。ノートでは一の位から順に 2、1、1 と表示されます。',
+          ),
+          note: t(
+            'For a fraction, count factors of three in the numerator and subtract the count in the denominator. Here that leaves n.',
+            'Pour une fraction, comptez les facteurs trois au numérateur et retirez ceux du dénominateur. Ici, il en reste n.',
+            '分数では分子の因数 3 の個数から分母の個数を引きます。ここでは n 個残ります。',
           ),
           formula: '\\left\\lvert\\frac{3^n+1}{2}-\\frac12\\right\\rvert_3=3^{-n}\\to0',
         },

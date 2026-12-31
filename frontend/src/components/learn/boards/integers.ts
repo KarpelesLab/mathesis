@@ -43,6 +43,11 @@ export default {
             'Numérotez les interrupteurs 8, 4, 2 et 1. Allumez ceux qui servent. Chacun code un chiffre binaire, ou bit. Un 1 signifie allumé, un 0 éteint. Le zéro garde la place du paquet manquant.',
             'スイッチに 8、4、2、1 と書き、使ったものをオンにします。オンを 1、オフを 0 で書いたのが 2 進数の 1 桁、つまり 1 ビットです。0 は空いた場所を示す大事な桁です。',
           ),
+          note: t(
+            'The small 2 gives the base. Read 1101 as one eight, one four, no twos and one unit.',
+            'Le petit 2 indique la base. Lisons 1101 comme un huit, un quatre, aucun deux et une unité.',
+            '右下の小さな 2 は 2 進法の印です。1101 は 8 が一つ、4 が一つ、2 はなし、1 が一つです。',
+          ),
           formula: '(1101)_2=1\\cdot8+1\\cdot4+0\\cdot2+1\\cdot1',
         },
       ],
@@ -56,18 +61,18 @@ export default {
         {
           heading: t('Add three cubes', 'Ajouter trois cubes', 'さらに 3 個'),
           body: t(
-            'Three arrives as a pair and a single. Line them up below thirteen. We now have two singles in the last column. We cannot write a 2 on a switch, but we can send a pair to the left.',
-            'Trois arrive sous forme d’une paire et d’un cube. Alignez-les sous treize. La dernière colonne contient deux cubes isolés. Impossible d’écrire 2 sur un interrupteur, mais on peut envoyer une paire vers la gauche.',
-            '3 個をペアと 1 個に分けて 13 の下に並べます。右端に 1 が二つあります。スイッチに 2 は書けませんが、ペアにして左に送れます。',
+            'The switches for thirteen show 1101, one pack of eight, one of four and one loose cube. Add three more cubes as a pair and a single, written 0011. Now the rightmost column holds two singles. A switch can only show 0 or 1. Where should the pair go?',
+            'Les interrupteurs de treize indiquent 1101, soit un paquet de huit, un de quatre et un cube isolé. Ajoutons trois cubes, une paire et un cube seul, soit 0011. La colonne de droite contient deux cubes. Un interrupteur n’affiche que 0 ou 1. Où mettre la paire ?',
+            '13 を表す 1101 は、8 個の束、4 個の束、ばらの 1 個です。さらに 3 個を 2 個の組と 1 個に分け、0011 と書いて下に並べます。右端には 1 個が二つ。でもスイッチが示せるのは 0 か 1 だけ。2 個の組をどこに移せばよいでしょう。',
           ),
           formula: '3=(0011)_2',
         },
         {
           heading: t('Watch one carry travel', 'Suivre la retenue', '繰り上がりが伝わる'),
           body: t(
-            'Two singles become a pair. That makes two pairs, so trade again. The carry passes through four and eight. Four little switches have all gone dark and a new one lights up at sixteen.',
-            'Deux cubes font une paire. On a donc deux paires, à échanger à nouveau. La retenue traverse quatre puis huit. Les quatre interrupteurs s’éteignent et celui de seize s’allume.',
-            '1 個と 1 個でペアができ、今度はペアが二つ。さらにまとめると、繰り上がりは 4、8 と伝わります。元の四つがすべて消え、新しく 16 のスイッチが点灯します。',
+            'Turn off the ones switch and carry a pair one place left. A pair was already waiting there. Exchange both pairs for a four. Meet another four, then another eight. Each exchange clears a switch until a new switch lights up at sixteen.',
+            'Éteignez l’interrupteur des unités et portez une paire d’un cran à gauche. Une paire y attend déjà. Échangez les deux contre un paquet de quatre. On rejoint un autre quatre, puis un autre huit. Chaque échange éteint un interrupteur jusqu’à ce qu’un nouveau s’allume à seize.',
+            '一の位を消して、2 個の組を左へ繰り上げます。そこにはすでに 1 組あるので、合わせて 4 個に交換。隣にも 4 個があり、その左には 8 個があります。交換のたびにスイッチが消え、最後に 16 の位が新しく点灯します。',
           ),
           formula: '(1101)_2+(0011)_2=(10000)_2',
         },
@@ -91,9 +96,9 @@ export default {
         {
           heading: t('Eight switches in a row', 'Huit interrupteurs de suite', '8 個で 1 バイト'),
           body: t(
-            'Group eight bits into a byte. We will use all eight for the size, with no sign bit. Each switch has two choices, giving 256 patterns. The empty pattern stands for zero, so the last one represents 255.',
-            'Regroupons huit bits en un octet, sans réserver de bit pour le signe. Chaque interrupteur a deux positions, d’où 256 configurations. La première représente zéro et la dernière 255.',
-            '8 ビットを 1 バイトにまとめ、符号にはビットを使わないとします。各スイッチに二つの選択肢があるので、全部で 256 通り。全消灯が 0 なので全点灯は 255 です。',
+            'A carry can light a switch beyond the row. What if the row has a fixed length? Take a byte, a row of eight bits. Use all eight for the size, with no sign bit. Two choices per switch give 256 patterns. They count from zero to 255.',
+            'Une retenue peut allumer un interrupteur au-delà de la rangée. Et si la longueur était fixée ? Prenons un octet, une rangée de huit bits. Utilisons-les tous pour la valeur, sans bit de signe. Deux choix par interrupteur donnent 256 configurations, de zéro à 255.',
+            '繰り上がりで列の外に新しいスイッチが必要になります。列の長さが決まっていたらどうでしょう。8 ビットの列を 1 バイトと呼びます。符号には使わず 8 個全部で大きさを表すと、各スイッチに 2 通りの選択があり、0 から 255 までの 256 通りになります。',
           ),
           formula: '1+2+4+\\cdots+128=2^8-1',
         },

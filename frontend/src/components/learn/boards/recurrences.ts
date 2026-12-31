@@ -52,9 +52,9 @@ export default {
         {
           heading: t('Change the rule', 'Changer la règle', 'ルールを変える'),
           body: t(
-            'Put the colours away. Now use any number of singles and doubles to fill a strip. Doubles alone fit six spaces but leave a hole in five. EvenQ and OddQ test parity. IntegerQ checks whether the required tile count is whole.',
-            'Oublions les couleurs. Utilisons autant de simples et de doubles que nécessaire. Les doubles seuls couvrent six cases mais laissent un trou sur cinq. EvenQ et OddQ testent la parité. IntegerQ vérifie si le nombre requis est entier.',
-            '今度は色を考えず、1 マスと 2 マスのタイルを好きな枚数使います。2 マスだけなら 6 マスには入りますが 5 マスには穴が残ります。EvenQ と OddQ は偶奇を、IntegerQ は必要枚数が整数かを調べます。',
+            'So far we arranged a fixed collection of tiles. Now fix the strip length and choose as many single or double tiles as needed. Could doubles alone fill it? Six spaces take three doubles. Five would need two and a half. EvenQ and OddQ test these two cases, and IntegerQ checks whether the tile count is whole.',
+            'Jusqu’ici on rangeait un stock fixé de pièces. Fixons plutôt la longueur de la bande et prenons autant de pièces simples ou doubles que nécessaire. Des doubles suffiraient-ils ? Six cases en demandent trois, cinq en demanderaient deux et demi. EvenQ et OddQ testent la parité et IntegerQ vérifie si le nombre de pièces est entier.',
+            '今までは決まった枚数のタイルを並べました。今度は列の長さを決め、1 マスと 2 マスのタイルを必要なだけ使います。2 マスのタイルだけで埋まるでしょうか。6 マスなら 3 枚、5 マスだと 2 枚半が必要です。EvenQ と OddQ は偶奇を、IntegerQ は枚数が整数かを調べます。',
           ),
           formula: '6/2=3,\\qquad5/2\\notin\\mathbb Z',
         },
@@ -88,9 +88,9 @@ export default {
         {
           heading: t('Mark the seam', 'Marquer la jonction', '継ぎ目に印を付ける'),
           body: t(
-            'Arrange six numbered spaces in a ring. The numbers keep rotations distinct. Mark the join between six and one. With no tile crossing this join we can cut the ring open, so thirteen familiar tilings remain.',
-            'Disposons six cases numérotées en anneau. Les numéros distinguent les rotations. Marquons la jonction entre six et un. Sans carreau à cheval sur cette jonction on peut ouvrir l’anneau. On retrouve les treize pavages.',
-            '番号付き 6 マスを輪にします。番号があるので回転は区別します。6 と 1 の間に印を付け、そこをまたぐタイルがなければ切り開けるので、先ほどの 13 通りです。',
+            'A strip of six spaces has thirteen tilings with singles and doubles. Bend it into a ring. Do new tilings appear? Number the spaces so we can tell rotations apart and mark the seam between 6 and 1. If no tile crosses it, cutting there gives exactly the old strip and all thirteen of its tilings.',
+            'Une bande de six cases admet treize pavages avec des pièces simples et doubles. Courbons-la en anneau. De nouveaux pavages apparaissent-ils ? Numérotons les cases pour distinguer les rotations et marquons la jonction entre 6 et 1. Si aucune pièce ne la traverse, une coupe redonne la bande et ses treize pavages.',
+            '6 マスの列では 1 マスと 2 マスのタイルで 13 通りに敷けました。輪にすると新しい敷き方が増えるでしょうか。回転を区別するため番号を振り、6 と 1 の間につなぎ目を付けます。そこをまたぐタイルがなければ、切り開くと元の列の 13 通りです。',
           ),
           formula: 'T_6=13',
         },
@@ -106,9 +106,14 @@ export default {
         {
           heading: t('Choose a display size', 'Choisir une taille d’exposition', '展示の大きさを選ぶ'),
           body: t(
-            'Print the eight strip patterns for five spaces on eight blocks. PerfectPowerQ confirms they can form a cube. For a square display we need a ninth block, perhaps a title. PerfectSquareQ confirms nine. The largest prime display size below nine is seven.',
-            'Imprimons les huit motifs de la bande de cinq sur huit blocs. PerfectPowerQ confirme qu’ils peuvent former un cube. Pour un carré, ajoutons un neuvième bloc avec le titre. PerfectSquareQ confirme neuf. Le plus grand nombre premier inférieur à neuf est sept.',
-            '5 マスの帯の 8 模様を 8 個のブロックに印刷します。PerfectPowerQ で立方体に組める数だと確認できます。正方形の展示には題名を入れた 9 個目を足し、PerfectSquareQ で確かめます。9 未満の最大の素数は 7 です。',
+            'The shape changes how many patterns fit. Reverse the question for a display. With the eight patterns for a five-space strip, we can stack eight blocks in a 2 × 2 × 2 cube. Add a title block and they fill a 3 × 3 square. The largest prime below nine is seven. With seven blocks the only full rectangle is a single row.',
+            'La forme change le nombre de motifs. Inversons la question pour une exposition. Les huit motifs d’une bande de cinq cases tiennent sur huit blocs formant un cube de 2 × 2 × 2. Avec un bloc de titre on remplit un carré de 3 × 3. Le plus grand nombre premier inférieur à neuf est sept. Avec sept blocs, un rectangle plein n’a qu’une rangée.',
+            '形を変えると並べ方の数が変わりました。展示では逆に、個数から形を考えます。5 マスの列の 8 パターンを積み木 8 個に印刷すれば 2 × 2 × 2 の立方体。タイトル用を一つ加えると 3 × 3 の正方形です。9 未満で最大の素数は 7。7 個で長方形を埋めるには 1 列に並べるしかありません。',
+          ),
+          note: t(
+            'PerfectPowerQ accepts any whole-number power with exponent above one, including 2³. PerfectSquareQ checks squares specifically. PreviousPrime finds the largest prime strictly below the given number.',
+            'PerfectPowerQ reconnaît les puissances entières d’exposant supérieur à un, dont 2³. PerfectSquareQ teste les carrés. PreviousPrime cherche le plus grand nombre premier strictement inférieur au nombre donné.',
+            'PerfectPowerQ は 2³ のように整数を 2 以上の整数乗で表せるかを調べます。PerfectSquareQ は平方数の判定、PreviousPrime は指定した数より小さい最大の素数を探します。',
           ),
           formula: '7<8=2^3<9=3^2',
         },

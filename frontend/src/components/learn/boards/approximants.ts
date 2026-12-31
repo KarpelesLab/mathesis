@@ -57,9 +57,9 @@ export default {
         {
           heading: t('First guess from a thin strip', 'Partir d’une bande mince', '細い帯から最初の近似へ'),
           body: t(
-            'Near zero the height is almost one, so a first guess for width is the area itself. Put x = A back into x − x². We get A − A², short by A². Add A² to our guess.',
-            'Près de zéro la hauteur est proche de un. Pour la largeur, essayons l’aire elle-même. En remplaçant x par A dans x − x² on obtient A − A². Il manque A². Ajoutons-le à notre estimation.',
-            '0 に近いと高さはほぼ 1 なので、横も面積の値とほぼ同じです。x − x² に x = A を入れると A − A²。A² だけ足りないので、幅の予想値に A² を足します。',
+            'Can we recover the shorter side of our wire rectangle without a square root? When its area A is tiny, the height is almost one metre. With lengths in metres, try x = A. Substituting gives area A − A², short by A². Add that missing amount to the width as a first correction.',
+            'Peut-on retrouver le petit côté du rectangle de fil sans racine carrée ? Quand l’aire A est minuscule, la hauteur est presque un mètre. En mesurant les longueurs en mètres, essayons x = A. L’aire obtenue vaut A − A². Il manque A². Ajoutons cette quantité à la largeur comme première correction.',
+            '針金の長方形の短い辺を、平方根を使わずに求められるでしょうか。面積 A が小さいとき、高さはほぼ 1 m。長さを m で測り x = A と仮定して式に入れると、面積は A − A² で A² 足りません。まずその分を幅に足して補正します。',
           ),
           formula: 'x\\approx A+A^2',
         },
@@ -75,9 +75,9 @@ export default {
         {
           heading: t('Watch the coefficients grow', 'Voir croître les coefficients', '係数の増え方を見る'),
           body: t(
-            'Repeat the correction and we get 1, 1, 2, 5, 14, 42, the Catalan numbers. Native Taylor::revert does this inversion using a zero constant and a nonzero slope. At the square the slope vanishes, so this local recipe cannot start there.',
-            'En répétant la correction on trouve les nombres de Catalan 1, 1, 2, 5, 14, 42. Taylor::revert réalise cette inversion avec un terme constant nul et une pente non nulle. Au carré la pente s’annule et cette méthode locale ne peut pas y démarrer.',
-            '補正を続けると 1、1、2、5、14、42 というカタラン数が現れます。Taylor::revert は定数項が 0、傾きが 0 でない級数でこの逆算を行います。正方形では傾きが 0 なので、この方法をそこから始めることはできません。',
+            'The multipliers of successive powers of A are 1, 1, 2, 5, 14, 42, the Catalan numbers. Reconstructing the input series from the output is called reversion. Native Taylor::revert starts where the output is zero and the slope is nonzero. At the square, a tiny width change has no first-order effect on area, so this recipe breaks down.',
+            'Les coefficients des puissances de A sont 1, 1, 2, 5, 14, 42, les nombres de Catalan. Retrouver la série de l’entrée en fonction de la sortie s’appelle inverser une série. Taylor::revert part d’une valeur nulle avec une pente non nulle. Au carré, une petite variation de largeur n’a plus d’effet au premier ordre sur l’aire. La recette échoue.',
+            'A の各累乗に掛かる数は 1、1、2、5、14、42 と続くカタラン数です。出力から入力の級数を求め直すのが級数の逆転です。Taylor::revert は出力が 0 で傾きが 0 でない点から始めます。正方形では幅を少し変えても面積の一次の変化が 0 になるので、この方法が使えません。',
           ),
           formula: 'x=A+A^2+2A^3+5A^4+14A^5+\\cdots',
         },
@@ -96,18 +96,18 @@ export default {
         {
           heading: t('Keep five numbers', 'Garder cinq nombres', '五つの数を残す'),
           body: t(
-            'Take a familiar growth curve, the exponential. Keep the coefficients up to x⁴. One choice is a degree-four polynomial. Another is a fraction with two quadratics. Fix the denominator’s constant at one and the fraction also has five free coefficients.',
-            'Prenons l’exponentielle, courbe de croissance familière. Gardons les coefficients jusqu’à x⁴. On peut former un polynôme de degré quatre ou un quotient de deux polynômes de degré deux. Si le dénominateur commence par un, la fraction a aussi cinq coefficients libres.',
-            '成長を表す指数関数で x⁴ までの係数を残します。4 次多項式でも、二つの 2 次式の比でも近似できます。分母の定数項を 1 に固定すると、分数の自由な係数も五つです。',
+            'A few coefficients helped us rebuild the width curve. How much of another curve can five coefficients capture? Take exponential growth, eˣ. We could keep the five terms through x⁴. Or try a fraction of two quadratics. With the denominator starting at 1, we can choose three numbers on top and two below.',
+            'Quelques coefficients ont permis de retrouver la largeur. Que peut-on reconstituer d’une autre courbe avec cinq coefficients ? Prenons la croissance exponentielle eˣ. On peut garder les cinq termes jusqu’à x⁴ ou essayer un quotient de deux polynômes du second degré. Si le dénominateur commence par 1, il reste trois nombres à choisir en haut et deux en bas.',
+            '幅の曲線をいくつかの係数から復元しました。別の曲線なら 5 個の係数でどこまで表せるでしょう。指数関数 eˣ で、x⁴ までの 5 項を残す方法と、二つの二次式の比にする方法を比べます。分母の定数項を 1 にすると、分子に 3 個、分母に 2 個の数を選べます。',
           ),
           formula: 'e^x=1+x+\\frac{x^2}2+\\frac{x^3}6+\\frac{x^4}{24}+\\cdots',
         },
         {
           heading: t('Cancel two high powers', 'Annuler deux puissances élevées', '高い次数を二つ消す'),
           body: t(
-            'Multiply the series by 1 − x/2 + x²/12. The coefficients of x³ and x⁴ both vanish. What remains through degree four is the numerator. This is how the Padé approximation of degrees two and two matches five terms.',
-            'Multiplions la série par 1 − x/2 + x²/12. Les coefficients de x³ et x⁴ s’annulent. Ce qui reste jusqu’au degré quatre est le numérateur. L’approximation de Padé de degrés deux et deux retrouve ainsi cinq termes.',
-            '級数に 1 − x/2 + x²/12 を掛けると x³ と x⁴ の係数が両方 0 になります。4 次までに残るものが分子です。これが分子と分母がともに 2 次のパデ近似で 5 項を合わせる仕組みです。',
+            'Choose the two numbers below so that multiplying the series by the denominator cancels the x³ and x⁴ terms. With 1 − x/2 + x²/12, the cubic coefficient is 1/6 − 1/4 + 1/12 = 0. The fourth power cancels too. The three low terms form the numerator. This fraction matching five terms is a Padé approximant.',
+            'Choisissons les deux nombres du bas pour que la multiplication par le dénominateur annule les termes en x³ et x⁴. Avec 1 − x/2 + x²/12, le coefficient de x³ vaut 1/6 − 1/4 + 1/12 = 0. Celui de x⁴ s’annule aussi. Les trois premiers termes donnent le numérateur. Cette fraction qui reproduit cinq termes est un approximant de Padé.',
+            '級数に分母を掛けたとき、x³ と x⁴ の項が消えるように分母の二つの数を選びます。1 − x/2 + x²/12 なら x³ の係数は 1/6 − 1/4 + 1/12 = 0。x⁴ の係数も消えます。最初の 3 項が分子になります。このように 5 項まで一致させた分数がパデ近似です。',
           ),
           formula: 'R(x)=\\frac{12+6x+x^2}{12-6x+x^2}',
         },
@@ -117,6 +117,11 @@ export default {
             'At one the polynomial gives about 2.7083 and the fraction gives 19/7, about 2.7143. The latter is closer to 2.7183 here. At degree five the notebook shows the first mismatch. Matching near zero gives no general error guarantee far away.',
             'En un le polynôme donne environ 2,7083 et la fraction 19/7, environ 2,7143. Ici la seconde est plus proche de 2,7183. Le carnet révèle le premier écart au degré cinq. L’accord près de zéro ne garantit aucune erreur maximale au loin.',
             '1 で多項式は約 2.7083、分数は 19/7 で約 2.7143。ここでは後者が 2.7183 に近いです。ノートでは 5 次で初めてずれます。0 の近くで一致しても遠くでの誤差は保証できません。',
+          ),
+          note: t(
+            'The bracket [x⁵] means “take the coefficient of x⁵”. The coefficients of all lower powers have already matched.',
+            'La notation [x⁵] signifie « prendre le coefficient de x⁵ ». Tous les coefficients de rang inférieur correspondent déjà.',
+            '[x⁵] は「x⁵ の係数を取り出す」という意味です。それより低い次数の係数はすべて一致しています。',
           ),
           formula: '[x^5]R=\\frac1{144}\\ne\\frac1{120}',
         },

@@ -53,9 +53,9 @@ export default {
         {
           heading: t('Join two points', 'Relier deux points', '二点を結ぶ'),
           body: t(
-            'Choose P at the origin and Q at (2, 2). Both belong to the curve. Their line rises one unit for each unit to the right.',
-            'Choisissez P à l’origine et Q en (2, 2). Les deux sont sur la courbe. Leur droite monte d’une unité pour chaque unité vers la droite.',
-            '原点 P と (2, 2) の Q はどちらも曲線上です。二点を通る直線は右に 1 進むと 1 上がります。',
+            'The rule y² = x³ − 2x tells us which points belong to the curve. Can two of those points pick out a third? Join P = (0,0) to Q = (2,2). Their line rises one unit for each unit to the right. Follow it beyond the segment.',
+            'La règle y² = x³ − 2x indique quels points sont sur la courbe. Deux de ces points peuvent-ils en désigner un troisième ? Joignons P = (0,0) à Q = (2,2). La droite monte d’une unité chaque fois qu’on avance d’une unité. Prolongeons-la au-delà du segment.',
+            'y² = x³ − 2x で曲線上の点が決まります。そのうちの 2 点から 3 点目を指定できるでしょうか。P = (0,0) と Q = (2,2) を結ぶと、右に 1 進むたびに 1 上がる直線です。線分の先まで延ばしてみましょう。',
           ),
           formula: 'y=x',
         },
@@ -75,6 +75,11 @@ export default {
             'On définit la somme comme le reflet du troisième point par rapport à l’axe horizontal. Ainsi le reflet d’un point est son opposé. Une verticale rencontre aussi le point à l’infini, le zéro de cette addition.',
             '三つ目の交点を横軸で反転した点を和と定めます。これで鏡に映した点が元の点の負になります。垂直線が通る無限遠点がこの足し算のゼロです。',
           ),
+          note: t(
+            'For example, (2,2) and (2,−2) add to zero. Their line is vertical and the point at infinity stays fixed under reflection.',
+            'Par exemple, la somme de (2,2) et (2,−2) est nulle. Leur droite est verticale et la réflexion laisse fixe le point à l’infini.',
+            'たとえば (2,2) と (2,−2) の和は無限遠点です。2 点を結ぶ直線は垂直で、無限遠点は反転しても動きません。',
+          ),
           formula: 'P+Q=(-1,1)',
         },
       ],
@@ -88,9 +93,9 @@ export default {
         {
           heading: t('Bring the points together', 'Rapprocher les points', '二点を近づける'),
           body: t(
-            'Keep Q fixed. Slide a second point along the branch toward it. The chord turns gradually toward a limiting direction. That direction defines the tangent.',
-            'Gardez Q fixe. Faites glisser un second point vers Q sur la branche. La corde tourne peu à peu vers une direction limite, celle de la tangente.',
-            'Q を固定し、同じ枝の別の点を Q に近づけます。二点を結ぶ線は少しずつ回転し、やがて接線の向きに近づきます。',
+            'To add two distinct points, draw the line through them and reflect the third intersection. How do we add Q = (2,2) to itself when a single point leaves the line undecided? Slide a second point along the curve toward Q. The line joining them approaches the tangent.',
+            'Pour additionner deux points distincts, on les relie puis on réfléchit la troisième intersection. Comment ajouter Q = (2,2) à lui-même alors qu’un seul point ne fixe aucune droite ? Glissons un second point sur la courbe vers Q. La sécante passant par les deux points tend vers la tangente.',
+            '別々の 2 点を足すには、その 2 点を結ぶ直線と曲線の 3 番目の交点を反転します。Q = (2,2) 自身を足すときは 1 点だけなので直線が決まりません。もう 1 点を曲線上で Q に近づけると、2 点を結ぶ直線は接線に近づきます。',
           ),
           formula: 'm=\\lim_{x\\to2}\\frac{y(x)-2}{x-2}',
           animated: true,
@@ -98,9 +103,9 @@ export default {
         {
           heading: t('Read the slope', 'Lire la pente', '傾きを読む'),
           body: t(
-            'Differentiate both sides of the curve equation. Near Q, the change in y² is about 2y times the change in y. This gives a slope of 5/2 at Q.',
-            'Dérivez les deux membres. Près de Q, la variation de y² est environ 2y fois celle de y. La pente en Q vaut donc 5/2.',
-            '両辺を微分します。Q の近くで y² の変化は y の変化のおよそ 2y 倍。これで Q での傾きは 5/2 と分かります。',
+            'Move a tiny distance to the right. Near Q, the change in y² is about 2y times the change in y. The change in x³ − 2x is about (3x² − 2) times the change in x. These must agree. At (2,2), divide 10 by 4 to get the tangent slope.',
+            'Avançons un tout petit peu. Près de Q, la variation de y² vaut environ 2y fois celle de y. Celle de x³ − 2x vaut environ (3x² − 2) fois celle de x. Les deux doivent coïncider. En (2,2), on divise 10 par 4 pour trouver la pente de la tangente.',
+            '少しだけ右に進みます。Q の近くで y² の変化は y の変化の約 2y 倍。x³ − 2x の変化は x の変化の約 (3x² − 2) 倍。この二つが一致するので、(2,2) では 10 を 4 で割ると接線の傾きが出ます。',
           ),
           formula: "2y\\,y'=3x^2-2,\\qquad y'(2)=\\tfrac52",
         },
@@ -110,6 +115,11 @@ export default {
             'Substitute the tangent into the curve. The factor (x − 2) appears twice, leaving x = 9/4. The tangent there has height 21/8. Reflect, and the sum of Q with itself is another rational point.',
             'Substituez la tangente dans l’équation. Le facteur (x − 2) vient deux fois et il reste x = 9/4. La droite y atteint 21/8. Par réflexion, le double de Q est encore rationnel.',
             '接線を代入すると因数 (x − 2) は二つ現れ、残りは x = 9/4。高さ 21/8 を反転すれば、Q を二つ足した点も有理数の座標を持ちます。',
+          ),
+          note: t(
+            'The third point lies ¼ to the right of Q. Multiply by the slope 5/2 to get the rise 5/8. Add it to 2 before reflecting.',
+            'Le troisième point est à ¼ d’unité à droite de Q. Multipliez par la pente 5/2 pour trouver la montée de 5/8. Ajoutez-la à 2 avant de réfléchir le point.',
+            '3 点目は Q から右に ¼。傾き 5/2 を掛けると上がる高さは 5/8 です。2 に足してから反転します。',
           ),
           formula: '2Q=\\left(\\tfrac94,-\\tfrac{21}8\\right)',
         },

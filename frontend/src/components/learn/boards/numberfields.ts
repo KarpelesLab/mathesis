@@ -26,9 +26,9 @@ export default {
         {
           heading: t('Keep a spare ruler', 'Garder une seconde règle', '二本目はそのまま'),
           body: t(
-            'We cannot write the diagonal as a ratio of whole numbers. Keep its length d as a second unit. Rotate it down to compare both rulers on a line.',
-            'La diagonale ne s’écrit pas comme rapport de deux entiers. Gardons sa longueur d comme seconde unité. Rabattons-la pour comparer les deux règles sur une droite.',
-            '対角線の長さは整数の比で表せません。長さ d のまま二本目のものさしにし、回転させて辺と比べます。',
+            'Could d be a fraction m/n in lowest terms? Then m² = 2n² makes m even. Write m = 2k and cancel two to get n² = 2k². Both numbers would be even, contradicting lowest terms. Keep the diagonal as a second ruler and rotate it onto the line.',
+            'Et si d était une fraction irréductible m/n ? Alors m² = 2n² impose que m soit pair. En posant m = 2k et en simplifiant par deux, on obtient n² = 2k². Les deux nombres seraient pairs, ce qui contredit l’irréductibilité. Gardons la diagonale comme seconde règle et rabattons-la sur la droite.',
+            'd がもう約分できない分数 m/n だとすると、m² = 2n² から m は偶数です。m = 2k と置いて 2 で割ると n² = 2k²。両方とも偶数ならまだ約分できて矛盾します。対角線を 2 本目の物差しとして直線上に倒しましょう。',
           ),
           formula: 'd=\\sqrt 2',
           animated: true,
@@ -53,9 +53,9 @@ export default {
         {
           heading: t('Cut a larger square', 'Découper un grand carré', '大きな正方形を切る'),
           body: t(
-            'Build a side from one short ruler and one diagonal. Cut in both directions at the join. Each of the four areas is a product we can read off.',
-            'Formez un côté avec une règle courte et une diagonale. Coupez dans les deux sens à la jonction. On lit un produit dans chacune des quatre aires.',
-            '辺 1 本と対角線 1 本をつないで正方形を作ります。継ぎ目で縦横に切ると、四つの面積がそれぞれ積を表します。',
+            'Two slots record a length, one for units and one for diagonals d = √2. Will two still be enough when we multiply? Try a square with side 1 + d. Cut it both ways at the join and read each tile as width times height.',
+            'Deux cases suffisent pour une longueur, une pour les unités et une pour les diagonales d = √2. Suffiront-elles encore pour un produit ? Essayons un carré de côté 1 + d. Coupons-le dans les deux sens à la jonction. L’aire de chaque morceau est le produit de ses côtés.',
+            '単位の本数と対角線 d = √2 の本数の二つで長さを表せました。掛け算をしても二つで足りるでしょうか。一辺 1 + d の正方形を、つなぎ目で縦横に切ります。各タイルの面積は横と縦の積です。',
           ),
           formula: '(1+d)^2=1+d+d+d^2',
         },
@@ -75,6 +75,11 @@ export default {
             'Remplacez chaque longueur par un multiple rationnel. Tout produit tient encore dans deux cases puisque chaque d² vaut 2. C’est le produit dans un corps de nombres.',
             'それぞれの長さを有理数倍しても、d² を 2 に置き換えれば積は必ず二つの枠に収まります。これが数体の中の掛け算です。',
           ),
+          note: t(
+            'A field also allows division by any nonzero element. Multiply 1 + d by d − 1. The result d² − 1 is exactly one, so d − 1 is its reciprocal.',
+            'Dans un corps, on peut aussi diviser par tout élément non nul. Multipliez 1 + d par d − 1. On obtient d² − 1, soit un. Ainsi d − 1 est son inverse.',
+            '体では 0 以外のどの数でも割れます。たとえば 1 + d に d − 1 を掛けると d² − 1 = 1 なので、d − 1 が逆数です。',
+          ),
           formula: '(a+bd)(c+ed)=(ac+2be)+(ae+bc)d',
         },
       ],
@@ -89,18 +94,18 @@ export default {
         {
           heading: t('Coordinates become a grid', 'Les coordonnées du quadrillage', '組を方眼に置く'),
           body: t(
-            'Draw the first slot horizontally and the second vertically. The two rulers become basis arrows. Track where multiplication by 1 + d sends their tips.',
-            'Portez la première case à l’horizontale et la seconde à la verticale. Les règles deviennent deux vecteurs de base. Suivons leurs images par multiplication par 1 + d.',
-            '一つ目の枠を横、二つ目を縦に取ります。二本のものさしが基底ベクトルになります。1 + d を掛けたときの矢印の先を追いましょう。',
+            'Multiplying by 1 + d changes the two numbers in the pair a + bd. To see both changes at once, plot a across and b up. The two rulers 1 and d start at (1,0) and (0,1). Follow their tips as we multiply, remembering that d² = 2.',
+            'Multiplier par 1 + d change les deux coefficients de a + bd. Pour voir les deux effets, plaçons a à l’horizontale et b à la verticale. Les règles 1 et d partent de (1,0) et (0,1). Suivons leurs pointes lors de la multiplication, avec d² = 2.',
+            '1 + d を掛けると a + bd の二つの係数が変わります。両方の変化を見るため、a を横、b を縦に取ります。物差し 1 と d の先端は初め (1,0) と (0,1)。d² = 2 を使って、掛けた後の行き先を追いましょう。',
           ),
           formula: '1\\mapsto(1,1),\\qquad d\\mapsto(2,1)',
         },
         {
           heading: t('Watch the orientation flip', 'L’orientation s’inverse', '向きが裏返る'),
           body: t(
-            'The green arrow ends at (1, 1) and the gold at (2, 1). Their parallelogram keeps area one, but the order reverses. The signed area, or determinant, is the field norm.',
-            'La flèche verte arrive en (1, 1) et la dorée en (2, 1). Le parallélogramme garde une aire de un mais l’ordre s’inverse. L’aire signée, le déterminant, est la norme.',
-            '緑の矢印は (1, 1)、金色は (2, 1) に届きます。平行四辺形の面積は 1 のまま、向きが逆になります。この符号付き面積、つまり行列式が体のノルムです。',
+            'The original arrows enclose a unit square. The new arrows (1,1) and (2,1) enclose a parallelogram of area one. The turn from green to gold has changed from counterclockwise to clockwise, giving a minus sign. This signed area factor is the determinant of the multiplication matrix, called the field norm of 1 + d.',
+            'Les flèches de départ bordent un carré d’aire un. Leurs images (1,1) et (2,1) bordent un parallélogramme de même aire. Pour passer du vert au doré on tourne désormais dans le sens des aiguilles d’une montre, d’où le signe moins. Ce facteur d’aire signé est le déterminant de la multiplication, appelé norme de 1 + d.',
+            '元の矢印が作る正方形も、新しい矢印 (1,1) と (2,1) が作る平行四辺形も面積は 1 です。緑から金へ回る向きが反時計回りから時計回りに変わるので、符号は負。この符号付き面積の倍率が掛け算の行列式で、1 + d のノルムと呼びます。',
           ),
           formula: '\\det\\begin{pmatrix}1&2\\\\1&1\\end{pmatrix}=-1',
           animated: true,

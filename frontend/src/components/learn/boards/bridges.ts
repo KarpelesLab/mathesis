@@ -21,6 +21,11 @@ export default {
             'Huit lampes offrent 256 configurations. Toutes éteintes, elles représentent zéro. Toutes allumées, elles donnent le maximum non signé, 255.',
             '明かり八つでは 256 通りを表せます。全部消えていれば 0、全部つくと符号なしの最大値 255 です。',
           ),
+          note: t(
+            'Unsigned means none of the lights is reserved for a minus sign. Starting on the right, they count 1, 2, 4, 8 and successive doubles up to 128.',
+            'Sans signe veut dire qu’aucune lampe n’est réservée au signe moins. Depuis la droite, les valeurs 1, 2, 4, 8 continuent à doubler jusqu’à 128.',
+            '符号なしなら負号のために使うランプはありません。右から 1、2、4、8 と倍にして、最後は 128 です。',
+          ),
           formula: '\\sum_{k=0}^7 2^k=255',
         },
         {
@@ -36,9 +41,9 @@ export default {
         {
           heading: t('Storage and a front door', 'Mémoire et interface', '記憶領域と入り口'),
           body: t(
-            'In puremp, alloc supplies growable storage even without the full standard library. The default feature set also brings in std and the cli calculator. Its input 1/3 + 1/6 and the notebook agree exactly.',
-            'Dans puremp, alloc fournit le stockage extensible même sans bibliothèque standard complète. Les options par défaut ajoutent std et la calculatrice cli. Elle donne le même résultat exact que le carnet pour 1/3 + 1/6.',
-            'puremp の alloc では標準ライブラリ一式がなくても領域を拡張できます。既定では std と計算機 cli も有効です。1/3 + 1/6 の結果はノートと厳密に一致します。',
+            'A growing integer needs somewhere to put its extra digits. In puremp the alloc option lets a program request more memory. The default setup also includes Rust’s standard library, std, and a calculator called cli that runs in a terminal. Try adding two fractions. Both the calculator and the notebook keep the answer exact.',
+            'Un entier qui grandit a besoin de place pour ses nouveaux chiffres. Dans puremp, l’option alloc permet de demander de la mémoire. Par défaut, on dispose aussi de la bibliothèque standard de Rust, std, et d’une calculatrice en ligne de commande, cli. Pour cette somme de fractions, la calculatrice et le carnet gardent le résultat exact.',
+            '大きくなる整数には、新しい桁を置く場所が必要です。puremp の alloc は必要なメモリを追加で確保する機能です。標準の構成には Rust の標準ライブラリ std と端末で使える計算機 cli も含まれます。分数を二つ足すと、計算機でもノートでも正確な結果が得られます。',
           ),
           formula: '\\frac13+\\frac16=\\frac12',
         },
@@ -57,18 +62,18 @@ export default {
         {
           heading: t('Two neighbouring integers', 'Deux entiers voisins', '隣り合う整数'),
           body: t(
-            'Take 2⁵³ and the next integer. They differ only in the final digit. A program might read a numeric field into a binary64 floating-point number. What happens to the gap?',
-            'Prenez 2⁵³ et l’entier suivant. Seul le dernier chiffre change. Un logiciel peut lire un champ numérique en virgule flottante binary64. Que devient cet écart ?',
-            '2⁵³ とその次の整数を考えます。違うのは末尾の数字だけです。プログラムが数値欄を binary64 浮動小数点数として読むと、差はどうなるでしょう。',
+            'A program may store every digit of an integer and still lose one when it opens a file. Try 2⁵³ and the very next integer. Some readers convert every number to binary64, a floating-point format that keeps 53 significant binary digits. Will there be room for that last 1?',
+            'Un programme peut conserver tous les chiffres d’un entier et en perdre un à la lecture d’un fichier. Prenons 2⁵³ et l’entier suivant. Certains lecteurs convertissent tous les nombres en binary64, un format à virgule flottante qui conserve 53 chiffres binaires significatifs. Y aura-t-il de la place pour le dernier 1 ?',
+            '整数をすべての桁まで保存できても、ファイルを読むときに 1 桁失うことがあります。2⁵³ とその次の整数を考えます。すべての数を有効 53 桁の 2 進浮動小数点形式 binary64 に変換する読み手もいます。最後の 1 は収まるでしょうか。',
           ),
           formula: '9007199254740993-9007199254740992=1',
         },
         {
           heading: t('The gap collapses', 'L’écart disparaît', '差が消える'),
           body: t(
-            'At 2⁵³ the spacing to the next larger binary64 value is two. The middle integer falls exactly halfway. Rounding ties to even sends it to the lower point, so two distinct inputs now look identical.',
-            'À 2⁵³, le flottant binary64 suivant est deux unités plus loin. L’entier du milieu est à égalité. L’arrondi au pair le renvoie vers la gauche, confondant deux entrées distinctes.',
-            '2⁵³ から次に大きな binary64 までの間隔は 2 です。中間の整数は偶数丸めで下の点に移り、違う二つの入力が同じになります。',
+            'In binary, 2⁵³ is a 1 followed by 53 zeros. Keeping 53 digits leaves the units place out, so the next larger value is two away. The integer between them is a tie. The lower value ends in 0 in the last retained place, so rounding ties to even selects it.',
+            'En binaire, 2⁵³ s’écrit avec un 1 et 53 zéros. Avec 53 chiffres on perd les unités, donc la valeur suivante est deux unités plus loin. L’entier du milieu tombe à égalité. La valeur inférieure finit par 0 au dernier rang conservé, l’arrondi au pair la choisit.',
+            '2 進法の 2⁵³ は 1 の後に 0 が 53 個並びます。53 桁だけ残すと一の位が入らないので、次に表せる数は 2 だけ先です。その間の整数はちょうど中間。残した最後の桁が 0 になるのは小さい方なので、偶数丸めではそちらを選びます。',
           ),
           formula: '\\operatorname{fl}(2^{53}+1)=2^{53}',
           animated: true,
@@ -94,9 +99,9 @@ export default {
         {
           heading: t('Give bytes a meaning', 'Donner un sens aux octets', 'バイトの意味を決める'),
           body: t(
-            'Read two bytes, 1 then 0. Putting the most significant byte first gives 256. Putting the least significant first gives 1. Bytes carry a value only after we agree on the order and type.',
-            'Lisez deux octets, 1 puis 0. Mettre le poids fort en premier donne 256. Mettre le poids faible en premier donne 1. L’ordre et le type font partie de la convention.',
-            '1、0 と並ぶ二バイトを読みます。上位が先なら 256、下位が先なら 1。順序と型の取り決めがあって値が決まります。',
+            'Text preserves the order of the written digits. What if we send two bytes, 1 then 0? One byte counts units, the other groups of 256. If the groups come first we get 256. If the units come first we get 1. The two programs must agree which order to use.',
+            'Le texte préserve l’ordre des chiffres écrits. Et si on envoie deux octets, 1 puis 0 ? L’un compte les unités, l’autre les groupes de 256. Avec les groupes en tête on obtient 256. Avec les unités en tête on obtient 1. Les deux programmes doivent convenir d’un ordre.',
+            '文字列なら数字の並びを保てます。1、0 の順に 2 バイト送る場合はどうでしょう。一方は一の位、もう一方は 256 の束の数です。束が先なら 256、単位が先なら 1。二つのプログラムで順番を決めておく必要があります。',
           ),
           formula: '(01\\ 00)_{\\rm BE}=256,\\qquad(01\\ 00)_{\\rm LE}=1',
         },

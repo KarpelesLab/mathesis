@@ -22,6 +22,11 @@ export default {
             'Un nombre premier a exactement deux diviseurs positifs, 1 et lui-même. Cela exclut 1. Gardons 2, le premier nombre premier. Avançons de deux en deux. À partir de 4, chaque case atteinte a un diviseur de plus, 2. Barrons-la.',
             '素数とは正の約数が 1 と自分自身の二つだけの数です。約数が一つしかない 1 は除き、最初の素数 2 を残します。そこから 2 ずつ進むと、4 以降の数には 2 という別の約数があります。これらを消しましょう。',
           ),
+          note: t(
+            'A divisor is a group size that leaves nothing over. Six can be grouped in twos. Five leaves one spare when grouped in twos.',
+            'Un diviseur est une taille de groupe qui ne laisse aucun reste. Six objets se rangent par deux. Avec cinq il en reste un.',
+            '約数は余りなく分けられる組の大きさです。6 個なら 2 個ずつに分けられますが、5 個なら 1 個余ります。',
+          ),
           formula: '2\\cdot2=4,\\quad 2\\cdot3=6,\\quad\\ldots',
           animated: true,
         },
@@ -56,9 +61,9 @@ export default {
         {
           heading: t('A mirrored table', 'Une table en miroir', '鏡のような表'),
           body: t(
-            'Replace the list with a multiplication table. Each entry has at least two factors larger than 1. Look at 35. Reading across row 5 to column 7 or across row 7 to column 5 gives the same result. The diagonal holds squares.',
-            'Remplaçons la liste par une table de multiplication. Chaque case est le produit de deux nombres supérieurs à 1. Pour 35, la ligne 5 et la colonne 7 donnent le même résultat que la ligne 7 et la colonne 5. La diagonale contient les carrés.',
-            '数の一覧を掛け算の表に替えます。各マスは 1 より大きい二つの整数の積です。5 行 7 列も 7 行 5 列も 35。対角線には平方数が並びます。',
+            'The sieve crossed out multiples of 2, 3, 5 and 7. Could it have missed a product below 50? Make a multiplication table starting at 2. Every number in it is composite, meaning it splits into two factors greater than 1. The two ways to make 35 sit on opposite sides of the diagonal of squares.',
+            'Le crible a barré les multiples de 2, 3, 5 et 7. Un produit inférieur à 50 a-t-il pu lui échapper ? Dressons la table de multiplication à partir de 2. Chaque nombre de cette table est composé, donc produit de deux facteurs supérieurs à 1. Les deux façons d’obtenir 35 encadrent la diagonale des carrés.',
+            'ふるいで 2、3、5、7 の倍数を消しました。50 未満の積を見落としていないでしょうか。2 から始まる掛け算表を作ります。表の中の数はすべて 1 より大きい二つの数の積、つまり合成数です。35 が現れる二つの場所は、平方数が並ぶ対角線を挟んで向かい合います。',
           ),
           formula: '5\\cdot7=7\\cdot5',
           animated: true,
@@ -97,9 +102,9 @@ export default {
         {
           heading: t('Build a common multiple', 'Construire un multiple commun', '共通の倍数を作る'),
           body: t(
-            'Could a large enough sieve eventually find the last prime? Start with a small list, 2, 3, 5 and 7. Multiply them together. Each one divides 210 exactly because each one is a factor in the product.',
-            'Un crible assez grand pourrait-il atteindre le dernier nombre premier ? Partons de 2, 3, 5 et 7. Multiplions-les. Chacun divise exactement 210 puisqu’il figure dans le produit.',
-            '十分に大きなふるいなら最後の素数に届くでしょうか。2、3、5、7 をすべて掛けてみます。どの数も積の因数なので、210 をちょうど割り切ります。',
+            'Testing small factors can settle whether one number such as 47 is prime. Could a large enough sieve settle the question for every prime by reaching the last one? Start with any proposed list. For 2, 3, 5 and 7 the product is 210, divisible by every number on that list.',
+            'Essayer les petits facteurs suffit pour décider si un nombre comme 47 est premier. Un crible assez grand finirait-il par atteindre le dernier nombre premier ? Partons d’une liste quelconque. Pour 2, 3, 5 et 7, le produit vaut 210, divisible par chacun des nombres de la liste.',
+            '47 のような一つの数が素数かどうかは、小さな因数を調べれば分かります。十分大きなふるいなら最後の素数にたどり着けるでしょうか。候補の一覧を一つ選びます。2、3、5、7 を掛けた 210 は、一覧のどの数でも割り切れます。',
           ),
           formula: 'P=2\\cdot3\\cdot5\\cdot7=210',
         },

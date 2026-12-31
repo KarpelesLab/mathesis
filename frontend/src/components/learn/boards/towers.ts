@@ -30,6 +30,11 @@ export default {
             'Notons une partie rationnelle et un multiple de a. Deux cases suffisent pour 1 + a. Ce sont les coordonnées dans une base, comme les quantités de deux ingrédients dans une recette. Le corps obtenu ajoute a aux rationnels.',
             '有理数の部分と a の倍数の部分を記録します。1 + a は二つの枠に収まります。これが基底に対する座標で、レシピに二つの材料の分量を書くようなもの。有理数に a を加えた数の世界を体と呼びます。',
           ),
+          note: t(
+            'The symbol ℚ stands for the rational numbers, all ratios of integers with nonzero denominator. A field lets us add, subtract, multiply and divide by any nonzero number in it.',
+            'Le symbole ℚ désigne les rationnels, les quotients d’entiers de dénominateur non nul. Un corps permet d’additionner, de soustraire, de multiplier et de diviser par tout élément non nul.',
+            'ℚ は分母を 0 以外の整数にした分数全体、つまり有理数を表します。体では足し算、引き算、掛け算と、0 以外の数による割り算ができます。',
+          ),
           formula: '\\mathbb Q(a)=\\{u+va:u,v\\in\\mathbb Q\\}',
         },
         {
@@ -61,9 +66,9 @@ export default {
             '独立な長さをもう一つ加える',
           ),
           body: t(
-            'Now add b = √3. Products introduce one more ingredient ab = √6. Higher powers reduce using a² = 2 and b² = 3. We need four slots. This smallest field containing both original fields is called their compositum.',
-            'Ajoutons b = √3. Les produits introduisent ab = √6. Les puissances supérieures se réduisent grâce à a² = 2 et b² = 3. Il faut quatre cases. Ce plus petit corps contenant les deux premiers est leur compositum.',
-            'b = √3 も加えます。積から ab = √6 が現れます。高いべきは a² = 2、b² = 3 で減らせるので四つの枠で足ります。元の二つの体を含む最小の体が合成体です。',
+            'Our two slots held a rational part and a multiple of a = √2. Bring in a second length b = √3. Multiplication also produces ab = √6. Four slots for 1, a, b and ab now suffice, since a² becomes 2 and b² becomes 3. This smallest field containing both original fields is their compositum.',
+            'Nos deux cases accueillaient un rationnel et un multiple de a = √2. Ajoutons une longueur b = √3. Les produits font aussi apparaître ab = √6. Quatre cases pour 1, a, b et ab suffisent désormais, car a² se remplace par 2 et b² par 3. Le plus petit corps contenant les deux corps de départ est leur compositum.',
+            '二つの欄に有理数と a = √2 の倍数を入れてきました。もう一つの長さ b = √3 を加えると、掛け算で ab = √6 も生じます。a² は 2、b² は 3 に戻せるので、1、a、b、ab の 4 欄で足ります。元の二つの体をともに含む最小の体を合成体と呼びます。',
           ),
           formula: 'L=\\mathbb Q(a,b)=\\mathbb Q(a)+b\\,\\mathbb Q(a)',
         },
@@ -79,9 +84,9 @@ export default {
         {
           heading: t('Look for a smaller field inside', 'Chercher un sous-corps', '中にある小さな体を探す'),
           body: t(
-            'Squaring θ gives 5 + 2ab. Subtract 5 and square again to get 24. This gives the degree-four equation for θ. Squaring loses the distinction between θ and −θ, leaving only a degree-two field. Native generated_subfield recovers that smaller field and its inclusion.',
-            'Le carré de θ vaut 5 + 2ab. Retirons 5 puis élevons au carré pour obtenir 24. Voilà l’équation de degré quatre de θ. Le carré confond θ et −θ, ne laissant qu’un corps de degré deux. La méthode generated_subfield retrouve ce sous-corps et son inclusion.',
-            'θ の平方は 5 + 2ab。5 を引いて再び 2 乗すると 24。これが θ の 4 次方程式になります。2 乗すると θ と −θ が区別できなくなり、残るのは 2 次の体です。generated_subfield はこの部分体と埋め込みを返します。',
+            'Square θ = √2 + √3. The result 5 + 2√6 has lost the distinction between θ and −θ. Subtract five and square again to get 24, giving an equation of degree four for θ. From θ² alone we can recover √6. Its square is six, so the smaller field it generates needs only two slots. Native generated_subfield identifies that field inside the larger one.',
+            'Élevons θ = √2 + √3 au carré. Le résultat 5 + 2√6 ne distingue plus θ de −θ. Retranchons cinq et élevons encore au carré. On obtient 24, d’où une équation de degré quatre pour θ. Avec θ² seul on retrouve √6. Son carré vaut six, donc deux cases suffisent au corps qu’il engendre. generated_subfield repère ce sous-corps dans le grand corps.',
+            'θ = √2 + √3 を二乗した 5 + 2√6 では、θ と −θ の区別が消えます。5 を引いてもう一度二乗すると 24 になり、θ の 4 次方程式が得られます。θ² だけからでも √6 は取り出せます。その二乗は 6 なので、得られる小さい体は 2 欄で十分です。generated_subfield は大きな体の中でこの部分体を見つけます。',
           ),
           formula: '(\\theta^2-5)^2=24\\ \\Longrightarrow\\ \\theta^4-10\\theta^2+1=0',
         },
@@ -97,18 +102,18 @@ export default {
         {
           heading: t('Hold one sign fixed', 'Fixer un signe', '一方の符号を固定する'),
           body: t(
-            'Each square root can take either sign while still satisfying its equation. For 1 + a + b there are four images. First keep a fixed. Two images remain, one with b and one with −b. This is the view from the intermediate field containing a.',
-            'Chaque racine peut changer de signe sans changer son équation. Le nombre 1 + a + b a quatre images. Fixons d’abord a. Deux images restent, avec b et avec −b. C’est le point de vue du corps intermédiaire contenant a.',
-            'どちらの平方根も符号を変えても方程式を満たすので、1 + a + b には四つの像があります。まず a を固定すると b と −b の二つが残ります。これが a を含む中間体からの見方です。',
+            'Our four-slot field contains smaller two-slot fields. Can we simplify a calculation in stages? In 1 + a + b, each of a = √2 and b = √3 can switch signs without changing its square. That makes four readings. Start with the two that keep a fixed. They agree on every number in the intermediate field K.',
+            'Notre corps à quatre cases contient des corps à deux cases. Peut-on simplifier un calcul par étapes ? Dans 1 + a + b, chacune des racines a = √2 et b = √3 peut changer de signe sans modifier son carré. On obtient quatre lectures. Commençons par les deux qui gardent a fixe. Elles coïncident sur tout le corps intermédiaire K.',
+            '4 欄の体には 2 欄の小さな体が含まれます。計算を段階的に簡単にできるでしょうか。1 + a + b で a = √2 と b = √3 はそれぞれ符号を変えても二乗が変わりません。読み方は 4 通り。まず a の符号を保つ 2 通りを選びます。これらは中間体 K のどの数でも一致します。',
           ),
           formula: 'L\\supset K=\\mathbb Q(a)\\supset\\mathbb Q',
         },
         {
           heading: t('Add or multiply the pair', 'Additionner ou multiplier la paire', '対を足す、または掛ける'),
           body: t(
-            'The sum cancels b. The product uses b² = 3. Both answers live in the intermediate field. These are the relative trace and norm, computed by relative_trace and relative_norm for the chosen embedding.',
-            'La somme élimine b. Le produit utilise b² = 3. Les deux résultats vivent dans le corps intermédiaire. Ce sont la trace et la norme relatives, calculées par relative_trace et relative_norm pour le plongement choisi.',
-            '足すと b が消え、掛けると b² = 3 が使えます。どちらも中間体の数です。これを相対トレースと相対ノルムと呼び、選んだ埋め込みの relative_trace と relative_norm で計算します。',
+            'Add 1 + a + b and 1 + a − b. The b terms cancel. Multiply them and we get (1 + a)² − b² = 3 + 2a − 3. Both answers need only the two slots for 1 and a. This sum is the relative trace and this product the relative norm. Native relative_trace and relative_norm use the chosen intermediate field.',
+            'Additionnons 1 + a + b et 1 + a − b. Les termes en b s’annulent. Leur produit vaut (1 + a)² − b² = 3 + 2a − 3. Les deux réponses tiennent dans les cases de 1 et a. La somme est la trace relative, le produit la norme relative. relative_trace et relative_norm utilisent le corps intermédiaire choisi.',
+            '1 + a + b と 1 + a − b を足すと b が消えます。掛けると (1 + a)² − b² = 3 + 2a − 3。どちらも 1 と a の 2 欄だけで表せます。この和が相対トレース、積が相対ノルムです。relative_trace と relative_norm は選んだ中間体に対して計算します。',
           ),
           formula: '\\operatorname{Tr}_{L/K}(1+a+b)=2+2a,\\quad N_{L/K}(1+a+b)=2a',
         },

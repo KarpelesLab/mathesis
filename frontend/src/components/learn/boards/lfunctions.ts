@@ -26,9 +26,9 @@ export default {
         {
           heading: t('Give every number a square', 'Un carré pour chaque nombre', 'どの数にも正方形を用意する'),
           body: t(
-            'For number n use side 1/n. The first four areas sum to about 1.424. A Dirichlet series gives each term a coefficient, the number of copies here, and lets us choose the exponent. We use one copy each and exponent two.',
-            'Au numéro n, prenons un côté de 1/n. Les quatre premières aires totalisent environ 1,424. Une série de Dirichlet associe à chaque terme un coefficient, ici le nombre de copies, et laisse choisir l’exposant. Prenons une copie et l’exposant deux.',
-            '番号 n に対して一辺を 1/n とします。初めの 4 枚の面積は合計約 1.424。ディリクレ級数では各項に係数をつけ、指数も選べます。ここでは係数を枚数と考えてすべて 1、指数は 2 とします。',
+            'For each whole number n from 1 onwards, draw a square of side 1/n. The first four areas total about 1.424. A sum that continues like this is a series. In a Dirichlet series the term for n is a weight divided by n raised to a chosen power. Here every weight is one and the power is two.',
+            'Pour chaque entier n à partir de 1, traçons un carré de côté 1/n. Les quatre premières aires totalisent environ 1,424. Une somme qui se poursuit ainsi est une série. Dans une série de Dirichlet, on divise un poids par n élevé à une puissance choisie. Ici chaque poids vaut un et la puissance vaut deux.',
+            '1 から順に整数 n ごとに一辺 1/n の正方形を描きます。最初の 4 枚の面積の合計は約 1.424。こうして無限に足していく和を級数といいます。ディリクレ級数の第 n 項は、重みを n の決められた累乗で割ったものです。ここではどの重みも 1 で、指数は 2 です。',
           ),
           formula: '\\sum_{n=1}^4\\frac{1}{n^2}=\\frac{205}{144}',
         },
@@ -38,6 +38,11 @@ export default {
             'Reshape each square into a rectangle one unit wide, keeping its area. From the fifth onward, each fits under the falling curve 1/x² immediately to the left of its number. The area under that curve from four onward is 1/4. Even infinitely many remaining squares fit within that budget.',
             'Changeons chaque carré en rectangle de largeur un et de même aire. Dès le cinquième, chacun tient sous la courbe décroissante 1/x² juste à gauche de son numéro. L’aire sous cette courbe à partir de quatre vaut 1/4. Même une infinité de carrés tient dans cette limite.',
             '各正方形を面積が同じ幅 1 の長方形に変えます。5 番目からは、番号のすぐ左に置けば右下がりの曲線 1/x² の下に収まります。4 から先の曲線の下の面積は 1/4。残りの正方形が無限にあってもこの範囲に収まります。',
+          ),
+          note: t(
+            'A second proof uses only fractions. For n ≥ 5, 1/n² is smaller than 1/(n−1) − 1/n. Add those differences and the inner terms cancel, leaving at most 1/4.',
+            'Une autre preuve ne demande que des fractions. Pour n ≥ 5, 1/n² est inférieur à 1/(n−1) − 1/n. Additionnez ces différences. Les termes intermédiaires s’annulent, laissant au plus 1/4.',
+            '分数だけでも確かめられます。n ≥ 5 なら 1/n² は 1/(n−1) − 1/n より小さくなります。この差を足すと途中の項が消え、合計は 1/4 以下です。',
           ),
           formula: '\\sum_{n>4}\\frac1{n^2}\\le\\int_4^\\infty\\frac{dx}{x^2}=\\frac14',
         },
@@ -52,9 +57,9 @@ export default {
         {
           heading: t('Multiply two rows', 'Multiplier deux rangées', '二つの列を掛ける'),
           body: t(
-            'Multiply this sum of reciprocal squares by itself. Each term from one copy meets every term from the other. In row 2 and column 3 the product is the area belonging to number 6. Write just that number in each cell.',
-            'Multiplions cette somme d’inverses de carrés par elle-même. Chaque terme rencontre tous ceux de l’autre copie. Ligne 2, colonne 3, le produit donne l’aire du numéro 6. Écrivons seulement le numéro dans chaque case.',
-            '平方の逆数の和をそれ自身と掛けます。一方の各項をもう一方の全項に掛けます。2 行 3 列では 6 番の面積が得られます。表の各マスには番号だけを書き込みます。',
+            'The areas 1, 1/4, 1/9, … add up to a finite total. What happens if we square that total? Lay out two copies of the list along the edges of a table. In row 2 and column 3 the product is 1/36, the area for number 6. Label each cell with the number that produced its area.',
+            'Les aires 1, 1/4, 1/9, … donnent un total fini. Que se passe-t-il quand on élève ce total au carré ? Plaçons deux copies de la liste sur les bords d’un tableau. Ligne 2, colonne 3, le produit vaut 1/36, l’aire du numéro 6. Inscrivons dans chaque case le numéro correspondant à son aire.',
+            '面積 1、1/4、1/9、… の合計は有限です。この合計を二乗するとどうなるでしょう。表の縦と横に同じ列を並べます。2 行 3 列の積は 1/36 で、6 番の正方形の面積です。各マスには面積に対応する番号を書きましょう。',
           ),
           formula: '\\frac1{2^2}\\frac1{3^2}=\\frac1{6^2}',
         },
@@ -87,9 +92,9 @@ export default {
         {
           heading: t('Repeat four instructions', 'Répéter quatre consignes', '四つの指示を繰り返す'),
           body: t(
-            'Keep the first square, skip the second, subtract the third, skip the fourth. Repeat. Each number receives a weight χ determined by its remainder on division by four. The even numbers all receive zero.',
-            'Gardons le premier carré, sautons le deuxième, soustrayons le troisième et sautons le quatrième. Recommençons. Chaque nombre reçoit un poids χ selon son reste dans la division par quatre. Les nombres pairs reçoivent zéro.',
-            '1 番は足し、2 番は飛ばし、3 番は引き、4 番は飛ばします。これを繰り返します。4 で割った余りに応じて各番号に重み χ がつきます。偶数はすべて 0 です。',
+            'The multiplication table combined the weights attached to two numbers. Can we choose weights so that multiplying them gives the weight of the product? Try a repeating rule on the squares. Keep the first, skip the second, subtract the third, skip the fourth. Write the weight of n as χ(n), read “chi of n”.',
+            'Dans le tableau, on a multiplié les poids de deux nombres. Peut-on les choisir pour que le résultat soit le poids du produit ? Essayons une règle qui se répète sur les carrés. Gardons le premier, sautons le deuxième, soustrayons le troisième, sautons le quatrième. Notons le poids de n par χ(n), qui se lit « khi de n ».',
+            '掛け算表では二つの数の重みを掛けました。数どうしを掛けた後に重みを読むのと同じ結果になる規則を作れるでしょうか。正方形を一つ目は足し、二つ目は飛ばし、三つ目は引き、四つ目は飛ばす。これを繰り返します。n 番の重みを χ(n) と書き、χ はカイと読みます。',
           ),
           formula: '\\chi(1),\\chi(2),\\chi(3),\\chi(4)=1,0,-1,0',
         },

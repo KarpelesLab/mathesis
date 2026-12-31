@@ -40,6 +40,11 @@ export default {
             'La racine positive vaut la moitié de un plus racine de cinq. Ses deux coefficients sont des demis. L’équation précédente prouve pourtant son intégralité. Un demi seul échoue car les seuls entiers algébriques rationnels sont les entiers ordinaires.',
             '正の根は 1 と 5 の平方根の和の半分。係数は二つとも半分ですが、前の式から代数的整数です。一方、有理数の中の代数的整数は普通の整数だけなので 1/2 は違います。',
           ),
+          note: t(
+            'For a direct check, put ½ into any monic polynomial of degree n with integer coefficients. Multiply by 2ⁿ. The leading term gives 1 and every other term is even. The sum cannot be zero.',
+            'Pour le vérifier, remplaçons x par ½ dans un polynôme unitaire de degré n à coefficients entiers et multiplions par 2ⁿ. Le premier terme donne 1, tous les autres sont pairs. La somme ne peut être nulle.',
+            '整数係数で最高次の係数が 1 の n 次式に ½ を入れ、2ⁿ を掛けます。最高次の項は 1、ほかの項はすべて偶数。和が 0 になることはありません。',
+          ),
           formula: '\\varphi=\\frac{1+\\sqrt5}{2}',
         },
       ],
@@ -53,9 +58,9 @@ export default {
         {
           heading: t('Use two directions', 'Deux directions', '二方向を使う'),
           body: t(
-            'Write θ for the positive square root of five. Draw a + bθ as a point with horizontal coordinate a and vertical coordinate b. Whole steps in the two directions give the first grid.',
-            'Notons θ la racine positive de cinq. Représentons a + bθ par le point d’abscisse a et d’ordonnée b. Les pas entiers dans les deux directions donnent la première grille.',
-            '5 の正の平方根を θ とし、a + bθ を横 a、縦 b の点で描きます。両方向に整数歩進んで得られるのが最初の格子です。',
+            'The golden ratio φ = (1 + √5)/2 is an algebraic integer even though both coefficients are halves. Where does it sit among the other numbers? Write θ = √5. For each a + bθ plot a across and b up. Start with whole steps along both axes, so 1 and θ mark two corners of one cell.',
+            'Le nombre d’or φ = (1 + √5)/2 est un entier algébrique malgré ses deux coefficients égaux à un demi. Où se place-t-il parmi les autres nombres ? Posons θ = √5. Pour a + bθ, plaçons a à l’horizontale et b à la verticale. Commençons par des pas entiers sur les deux axes. Les points 1 et θ bordent alors la même case.',
+            '黄金比 φ = (1 + √5)/2 は二つの係数が半分ずつでも代数的整数です。ほかの数の中でどこに位置するでしょう。θ = √5 と書き、a + bθ を横 a、縦 b の点で表します。まず両軸を 1 ずつ進むと、1 と θ は同じマスの二つの頂点になります。',
           ),
           formula: 'a+b\\theta\\longleftrightarrow(a,b)',
         },
@@ -71,9 +76,14 @@ export default {
         {
           heading: t('Read the basis columns', 'Lire les colonnes de la base', '基底の列を読む'),
           body: t(
-            'IntegralBasis returns columns for φ and θ. Their whole combinations give every algebraic integer in this field. The old horizontal step is twice φ minus θ. There are two kinds of point relative to the old grid, corners and centres. This count is the index.',
-            'IntegralBasis donne en colonnes φ et θ. Leurs combinaisons entières engendrent tous les entiers algébriques du corps. Le pas horizontal vaut deux φ moins θ. Par rapport à l’ancienne grille, on distingue sommets et centres. Cet indice vaut deux.',
-            'IntegralBasis の列は φ と θ です。整数倍の和でこの体の代数的整数すべてが得られます。元の横の一歩は 2φ − θ。元の格子から見ると頂点と中心の 2 種類で、これを指数 2 といいます。',
+            'Read the first column as φ, half a step in both directions, and the second as θ, one step up. We can rebuild a horizontal step as 2φ − θ. These two directions are an integral basis because whole combinations give all algebraic integers in this field. Counting corners and centres as two types gives an index of two.',
+            'La première colonne représente φ, un demi-pas dans chaque direction. La seconde vaut θ, un pas vers le haut. On retrouve un pas horizontal par 2φ − θ. Ces deux directions forment une base entière car leurs combinaisons entières donnent tous les entiers algébriques du corps. Les deux types de points, sommets et centres, donnent un indice de deux.',
+            '第 1 列の φ は両方向に半歩、第 2 列の θ は上に 1 歩です。横の 1 歩は 2φ − θ で作れます。この二つを整数倍して足すとこの体の代数的整数がすべて得られるため、整基底と呼びます。点の種類は頂点と中心の二つなので、指数は 2 です。',
+          ),
+          note: t(
+            'In the notebook, read each column of IntegralBasis from top to bottom. FieldIndex counts how many copies of the original grid fit in the new one.',
+            'Dans le carnet, lisez chaque colonne de IntegralBasis de haut en bas. FieldIndex compte les copies décalées du réseau initial qui composent le nouveau.',
+            'ノートでは IntegralBasis の各列を上から下に読みます。FieldIndex は元の格子をいくつずらして重ねると新しい格子になるかを表します。',
           ),
           formula: '\\begin{pmatrix}1/2&0\\\\1/2&1\\end{pmatrix}',
         },
@@ -89,9 +99,9 @@ export default {
         {
           heading: t('Use the two real roots', 'Les deux racines réelles', '二つの実根を使う'),
           body: t(
-            'The equation for θ permits two real choices, positive and negative. These give two ways to read each number, called embeddings. Use those two readings as new coordinates. The signature counts two real embeddings and zero complex pairs.',
-            'L’équation de θ admet deux choix réels, positif et négatif. Ils donnent deux lectures de chaque nombre, les plongements. Prenons ces lectures comme coordonnées. La signature compte deux plongements réels et zéro paire complexe.',
-            'θ の式には正負二つの実根があります。各数をこの二通りで読む方法が埋め込みです。二つの値を新しい座標にします。符号数は実埋め込み 2 個、複素共役の組 0 個です。',
+            'Adding the centres doubles the number of points per cell. How does that change area? First redraw the grid using the two solutions of θ² = 5. Evaluate each a + bθ once with √5 and once with −√5. These two readings, called embeddings, give the new coordinates. Two real readings and no complex pairs give signature (2,0).',
+            'Ajouter les centres double la densité des points. Comment l’aire change-t-elle ? Redessinons la grille avec les deux solutions de θ² = 5. Évaluons chaque a + bθ avec √5 puis avec −√5. Ces deux lectures, appelées plongements, donnent les nouvelles coordonnées. Les deux sont réelles, sans paire complexe, d’où la signature (2,0).',
+            '中心を加えると点の密度が倍になります。面積はどう変わるでしょう。まず θ² = 5 の二つの解で格子を描き直します。a + bθ に √5 と −√5 をそれぞれ代入した値を新しい座標にします。これらの写像を埋め込みと呼びます。実埋め込み二つ、非実の共役対なしで、符号は (2,0) です。',
           ),
           formula: 'a+b\\theta\\mapsto(a+b\\sqrt5,a-b\\sqrt5)',
         },

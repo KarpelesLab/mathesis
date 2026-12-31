@@ -40,9 +40,9 @@ export default {
         {
           heading: t('Force a long cycle', 'Imposer un long cycle', '長い周期が必要になる'),
           body: t(
-            'Any prime divisor p of 97 sees the return at 96 and misses it at 48 because 95 and 97 share no divisor above one. A cycle length dividing 96 but not 48 must contain the whole factor 32. For a prime p the cycle divides p − 1. Thus p is at least 33, well past our cutoff. This is Pocklington’s idea.',
-            'Pour tout diviseur premier p de 97 le retour a lieu à 96 et pas à 48 car 95 et 97 sont premiers entre eux. Une période qui divise 96 sans diviser 48 contient tout le facteur 32. Pour p premier la période divise p − 1. Donc p vaut au moins 33, bien au-delà du seuil. C’est l’idée de Pocklington.',
-            '97 の任意の素因数 p でも 96 回で戻り、48 回では戻りません。95 と 97 は互いに素だからです。96 を割り 48 を割らない周期は 32 の倍数です。素数 p では周期は p − 1 を割るため p は少なくとも 33。先ほどの境界を超えます。これがポックリントンの考え方です。',
+            'Any prime divisor p of 97 sees the same return to 1 after 96 steps. At 48 it sees −1, different from 1 because p is odd. The cycle length divides 96 and cannot divide 48. It needs all five factors of two, so it is at least 32. Only p − 1 nonzero places are available. Thus p is at least 33, beyond our cutoff. This is Pocklington’s idea.',
+            'Tout diviseur premier p de 97 voit le même retour à 1 après 96 pas. Au pas 48 il voit −1, distinct de 1 car p est impair. La période divise 96 mais pas 48. Elle doit contenir les cinq facteurs deux, donc valoir au moins 32. Il n’y a que p − 1 places non nulles. Ainsi p vaut au moins 33, au-delà du seuil. C’est l’idée de Pocklington.',
+            '97 のどの素因数 p で余りを取っても 96 歩後には 1 です。48 歩では −1。p は奇数なので 1 とは違います。周期は 96 を割り切り、48 は割り切りません。因数 2 が 5 個とも必要なので周期は最低 32。0 以外の場所は p − 1 個しかなく、p は 33 以上です。これがポックリントンの考え方です。',
           ),
           formula: '96=32\\cdot3,\\qquad 48=16\\cdot3',
         },
@@ -57,9 +57,14 @@ export default {
         {
           heading: t('Stop just short', 'S’arrêter un peu trop tôt', '少しだけ届かない'),
           body: t(
-            'Try 89 with multiplier three. We get a return at 88 and −1 halfway. The power of two in 88 is eight, so every possible prime divisor leaves remainder one on division by eight. Eight falls short of the square root. How can we still finish?',
-            'Essayons 89 avec le multiplicateur trois. Retour à 88 et −1 à mi-chemin. La puissance de deux dans 88 est huit, donc chaque diviseur premier possible vaut un de plus qu’un multiple de huit. Huit reste sous la racine carrée. Comment conclure ?',
-            '89 で今度は 3 を掛けます。88 回で戻り、半分で −1。88 に含まれる 2 のべきは 8 なので、どの素因数も 8 で割ると 1 余ります。8 は平方根に少し届きません。どうすればよいでしょうか。',
+            'A long cycle can rule out all small divisors. What if it falls just short? For 89, multiply by three each time. We return to 1 at step 88 and see −1 at step 44. The cycle length must include all three factors of two in 88. For any prime divisor p, the cycle length divides p − 1. So p has the form 8a + 1. But eight is below √89.',
+            'Un cycle assez long exclut tous les petits diviseurs. Et s’il manque un peu de longueur ? Pour 89, multiplions par trois à chaque pas. On revient à 1 au pas 88 et on lit −1 au pas 44. La période doit contenir les trois facteurs deux de 88. Pour chaque diviseur premier p, elle divise p − 1. Donc p est de la forme 8a + 1. Or huit reste inférieur à √89.',
+            '周期が長ければ小さな因数をすべて除けます。少し足りないときはどうでしょう。89 では毎回 3 倍すると 88 歩で 1、44 歩で −1 になります。周期は 88 の因数 2 を 3 個とも含みます。どの素因数 p に対しても周期は p − 1 を割り切るので、p は 8a + 1 の形です。でも 8 は √89 より小さい値です。',
+          ),
+          note: t(
+            'For a prime p, Fermat’s little theorem gives a return after p − 1 steps when the multiplier is nonzero modulo p. The shortest cycle must therefore fit a whole number of times into p − 1.',
+            'Pour un nombre premier p, le petit théorème de Fermat assure un retour après p − 1 pas si le multiplicateur est non nul modulo p. On doit donc pouvoir répéter le cycle le plus court un nombre entier de fois en p − 1 pas.',
+            'p が素数で掛ける数が p の倍数でなければ、フェルマーの小定理から p − 1 歩後に元へ戻ります。したがって p − 1 歩の中に最短の周期が整数回分収まります。',
           ),
           formula: '88=8\\cdot11,\\quad 8<\\sqrt{89}',
         },
@@ -75,9 +80,9 @@ export default {
         {
           heading: t('A square that cannot exist', 'Un carré impossible', 'ありえない平方数'),
           body: t(
-            'Write the two hypothetical sides as 8a + 1 and 8b + 1. Expanding gives 8ab + a + b = 11. Since a and b are positive integers, ab must be one and a + b must be three. Their squared difference would equal five, impossible for integers. This is a small example of the Brillhart–Lehmer–Selfridge refinement.',
-            'Écrivons les côtés supposés 8a + 1 et 8b + 1. Après développement, 8ab + a + b = 11. Les entiers a et b étant positifs, ab doit valoir un et a + b trois. Le carré de leur différence vaudrait cinq, impossible pour des entiers. C’est un exemple du raffinement de Brillhart, Lehmer et Selfridge.',
-            '仮の二辺を 8a + 1 と 8b + 1 と書きます。展開すると 8ab + a + b = 11。a、b は正の整数なので ab は 1、a + b は 3 でなければなりません。差の平方が 5 になってしまい、整数では不可能。ブリルハート、レーマー、セルフリッジによる改良の小さな例です。',
+            'Suppose the two sides are 8a + 1 and 8b + 1. Multiply, subtract 1 from 89 and divide by 8 to get 8ab + a + b = 11. If ab were at least two, 8ab alone would exceed 11. So ab = 1 and a + b = 3. Their difference would have square five, impossible for integers. This illustrates the Brillhart–Lehmer–Selfridge refinement.',
+            'Supposons les deux côtés égaux à 8a + 1 et 8b + 1. Développons, retranchons 1 de 89 et divisons par 8. On obtient 8ab + a + b = 11. Si ab valait au moins deux, 8ab dépasserait déjà 11. Donc ab = 1 et a + b = 3. Le carré de leur différence vaudrait cinq, impossible pour des entiers. C’est une illustration du raffinement de Brillhart, Lehmer et Selfridge.',
+            '二辺が 8a + 1 と 8b + 1 だとします。積を展開し、89 から 1 を引いて 8 で割ると 8ab + a + b = 11。ab が 2 以上なら 8ab だけで 11 を超えます。したがって ab = 1 で a + b = 3。すると差の二乗が 5 となり、整数では不可能です。これがブリルハート、レーマー、セルフリッジによる改良の例です。',
           ),
           formula: '(a-b)^2=(a+b)^2-4ab=9-4=5',
         },
@@ -96,9 +101,9 @@ export default {
         {
           heading: t('Draw with remainders', 'Dessiner avec des restes', '余りで描く'),
           body: t(
-            'Use a grid from 0 to 16 in both directions. Mark a point whenever the two sides of the equation give the same remainder after division by 17. At x = 0 both 5 and 12 work. We find twelve ordinary points. An elliptic curve has an extra point called infinity, making thirteen.',
-            'Prenons une grille de 0 à 16 sur chaque axe. Marquons les points où les deux membres donnent le même reste modulo 17. En x = 0, les valeurs 5 et 12 conviennent. On trouve douze points ordinaires. La courbe elliptique a aussi un point à l’infini, soit treize en tout.',
-            '両軸とも 0 から 16 の格子で、式の両辺を 17 で割った余りが一致する点に印をつけます。x = 0 では 5 と 12 が使えます。普通の点が 12 個。楕円曲線には無限遠点も一つあり、合わせて 13 個です。',
+            'We ruled out a rectangle by showing its sides could never fit. A geometric version asks whether a grid can hold enough points. On axes numbered 0 to 16, mark each pair giving equal remainders modulo 17 in the equation below. At x = 0, both 5² and 12² leave 8. There are twelve marked points. The elliptic curve includes one more, called the point at infinity.',
+            'Nous avons exclu un rectangle en montrant qu’aucun couple de côtés ne convenait. Une version géométrique demande si une grille peut contenir assez de points. Sur deux axes de 0 à 16, marquons les couples donnant les mêmes restes modulo 17 dans l’équation. Pour x = 0, les carrés de 5 et 12 donnent tous deux un reste de 8. Aux douze points marqués de la courbe elliptique s’ajoute le point à l’infini.',
+            '長方形の二辺が条件に合わないことを示しました。今度は格子に十分な数の点が収まるかを考えます。両軸を 0 から 16 まで取り、下の式の両辺を 17 で割った余りが等しい組に印を付けます。x = 0 なら 5² と 12² はどちらも余り 8。印を付けた 12 点に、楕円曲線では無限遠点という 1 点が加わります。',
           ),
           formula: 'y^2\\equiv x^3+6x+8\\pmod{17}',
         },
@@ -114,9 +119,9 @@ export default {
         {
           heading: t('Check every link', 'Vérifier chaque maillon', '一つずつ確かめる'),
           body: t(
-            'The picture alone leaves a gap. Could points merge after reducing modulo a smaller prime? An ECPP certificate includes checks ensuring a nonsingular curve and a point of proven prime order q there. Its q distinct multiples exceed the bound. A smaller certificate proves q prime. ProvePrime handles our tiny numbers directly. They illustrate the argument.',
-            'L’image seule laisse une question. Des points pourraient-ils se confondre modulo un premier plus petit ? Un certificat ECPP vérifie la régularité de la courbe et garantit un point d’ordre premier q dans chaque réduction. Ses q multiples distincts dépassent la borne. Un certificat plus petit établit que q est premier. ProvePrime traite directement nos petits exemples illustratifs.',
-            '図だけでは、小さな素数を法としたときに点が重なるかもしれません。ECPP 証明書は各還元で曲線に特異点がなく、素数 q を位数とする点があることを保証します。その相異なる q 個の倍点が上限を超えます。q はより小さな証明書で確認します。説明用の小さな数は ProvePrime が直接判定します。',
+            'Counting thirteen marks is only a clue. Some points could merge on a smaller grid. An ECPP certificate verifies that the curve stays smooth and that a point takes exactly q additions to return to the starting position. This guarantees q distinct positions. A smaller proof establishes that q is prime. Our tiny examples illustrate the idea. ProvePrime handles them directly.',
+            'Compter treize points donne seulement un indice. Certains pourraient se confondre sur une grille plus petite. Un certificat ECPP vérifie que la courbe reste sans singularité et qu’il faut exactement q additions d’un point pour revenir au départ. Cela garantit q positions distinctes. Une preuve plus petite établit que q est premier. Nos exemples illustrent l’idée. ProvePrime les traite directement.',
+            '13 点を数えただけでは手掛かりにすぎません。小さい格子では点が重なるかもしれません。ECPP の証明書は曲線に特異点がなく、同じ点をちょうど q 回足して初めて出発点に戻ることを確かめます。これで異なる位置が q 個あると分かります。q が素数であることは小さな証明で示します。ここでの小さな例は考え方を示すもので、ProvePrime は直接処理します。',
           ),
           formula: 'q>(1+\\sqrt[4]n)^2',
         },

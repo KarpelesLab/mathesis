@@ -52,9 +52,9 @@ export default {
         {
           heading: t('Share one litre among eight', 'Partager un litre en huit', '1 リットルを 8 等分する'),
           body: t(
-            'Eight equal cups can each take one tenth. Two tenths remain. Trade them for twenty hundredths. Each cup gets two more cells and four are left. Turn those four into forty thousandths. Five per cup uses the last drop.',
-            'Huit gobelets reçoivent chacun un dixième. Convertissons les deux dixièmes restants en vingt centièmes. Deux centièmes par gobelet, il en reste quatre. Cela donne quarante millièmes, soit cinq par gobelet. Plus une goutte !',
-            '8 個のコップに 0.1 リットルずつ入れると、0.2 が残ります。100 分の 1 が 20 個です。2 個ずつ配った残り 4 個を 1000 分の 1 に換えると 40 個。5 個ずつ配るとぴったりです。',
+            'A litre fits exactly into our decimal grid. Will an eighth of a litre fit too? Give each of eight cups one tenth. Trade the remaining two tenths for twenty hundredths. Give each cup two of those. The four left over make forty thousandths. Five per cup uses the last drop.',
+            'Un litre tient exactement sur notre quadrillage décimal. Et un huitième de litre ? Versons un dixième dans chacun des huit gobelets. Échangeons les deux dixièmes restants contre vingt centièmes. Donnons-en deux à chacun. Il en reste quatre, soit quarante millièmes. Cinq par gobelet suffisent pour tout répartir.',
+            '1 リットルは十進のマスで正確に表せました。1/8 リットルならどうでしょう。8 個のカップに 0.1 ずつ注ぎ、残りの 0.2 を 0.01 のマス 20 個に替えます。各カップに 2 マスずつ配ると残りは 4 マス。0.001 が 40 個なので、5 個ずつで最後の一滴まで配れます。',
           ),
           formula: '\\frac18=0.1+0.02+0.005=0.125',
         },
@@ -74,6 +74,11 @@ export default {
             'Un décimal à k chiffres après la virgule s’écrit sur dix à la puissance k. Ce dénominateur ne contient que des deux et des cinq. Après simplification, ce sont exactement les facteurs premiers permis au dénominateur. Pour 7/40, deux cinq de plus changent 40 en 1 000.',
             '小数第 k 位で終わる数は、10 の k 乗を分母にできます。その素因数は 2 と 5 だけ。約分した分母がこの二つ以外の素因数を持たないことが、有限小数になる条件です。7/40 では 5 を二つ補うと分母が 1000 になります。',
           ),
+          note: t(
+            'Multiply top and bottom by any missing twos or fives until the denominator has equal numbers of each. Every pair makes a ten.',
+            'Multipliez le haut et le bas par les facteurs deux ou cinq qui manquent pour en avoir autant de chaque sorte au dénominateur. Chaque paire fait dix.',
+            '分母の因数 2 と 5 の個数が同じになるように不足分を分子と分母に掛けると、1 組ごとに 10 になります。',
+          ),
           formula: '\\frac7{2^3\\cdot5}=\\frac{7\\cdot5^2}{10^3}=0.175',
         },
       ],
@@ -88,9 +93,9 @@ export default {
         {
           heading: t('A scale with fewer marks', 'Une échelle moins fine', '目盛りを粗くする'),
           body: t(
-            'Our jug shows only tenths. The first amount, 1.25, is exactly halfway between two marks. A second amount, 1.35, also lands halfway. Both are positive. Rounding ties upward moves both readings in the same direction.',
-            'Le verre doseur n’indique que les dixièmes. La première quantité, 1,25, tombe juste entre deux traits. Une autre, 1,35, aussi. Les deux sont positives. Arrondir les égalités vers le haut décale les deux lectures dans le même sens.',
-            '計量カップの目盛りは 0.1 刻み。1.25 も 1.35 も目盛りのちょうど中間にあります。どちらも正の数なので、四捨五入すると二つとも上にずれます。',
+            'Even a decimal that ends may have more digits than a jug can show. On a jug marked in tenths, 1.25 litres lies midway between 1.2 and 1.3. So does 1.35 between 1.3 and 1.4. If we round each tie upward, how much extra paint appears in the total?',
+            'Même un décimal fini peut avoir plus de chiffres que notre verre doseur. Avec des graduations au dixième, 1,25 litre tombe au milieu de 1,2 et 1,3. De même, 1,35 est à mi-chemin entre 1,3 et 1,4. Si l’on arrondit chaque fois vers le haut, de combien le total augmente-t-il ?',
+            '小数が有限でも、計量カップの目盛りより細かいことがあります。0.1 リットル刻みでは、1.25 は 1.2 と 1.3 の中間。1.35 も 1.3 と 1.4 の中間です。ちょうど中間なら毎回上に丸めると、ペンキの合計はどれだけ多くなるでしょう。',
           ),
           formula: '1.25+1.35=2.60\\quad\\to\\quad1.3+1.4=2.7',
         },

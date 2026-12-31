@@ -52,9 +52,9 @@ export default {
         {
           heading: t('Shared light', 'La lumière commune', '共通の点灯'),
           body: t(
-            'Cue A lights switches 3 and 2. Cue B lights 3 and 1. Read down each column. AND keeps only columns with two ones. Only the far left light survives.',
-            'La scène A allume 3 et 2, la scène B allume 3 et 1. Lisons chaque colonne. ET garde les colonnes contenant deux uns. Seule la lampe de gauche reste allumée.',
-            '設定 A は 3 番と 2 番、B は 3 番と 1 番が点灯します。縦に見て、AND は両方が 1 の列を残します。左端だけです。',
+            'Instead of changing one light at a time, save a whole row of four lights as a stage cue. Cue A lights switches 3 and 2. Cue B lights 3 and 1. Which lamps stay lit in both scenes? Read down each column. AND keeps a light only when both entries are 1, here at the far left.',
+            'Au lieu de changer une lampe à la fois, enregistrons les quatre réglages d’une scène. La scène A allume 3 et 2, la scène B allume 3 et 1. Quelles lampes restent allumées dans les deux scènes ? Lisons chaque colonne. AND conserve un 1 seulement si les deux entrées valent 1, ici tout à gauche.',
+            '照明を一つずつ変える代わりに、4 個の並びを場面ごとに保存します。場面 A は 3 と 2、場面 B は 3 と 1 が点灯。両方で点灯するのはどれでしょう。縦に比べると、AND は上下ともに 1 の列だけを残します。ここでは一番左です。',
           ),
           formula: '1100\\ \\mathrm{AND}\\ 1010=1000',
         },
@@ -88,9 +88,14 @@ export default {
         {
           heading: t('Invert only four lights', 'Inverser quatre lampes', '四つだけ反転する'),
           body: t(
-            'BitNot flips every bit, including the leading zeros in a signed integer. This gives −13 for 12. To keep four lights, AND with fifteen. Its four ones select exactly the four visible bits. This selector is a mask.',
-            'BitNot inverse tous les bits, même les zéros en tête d’un entier signé. Avec 12 on obtient −13. Pour garder quatre lampes, appliquons ET avec quinze. Ses quatre uns sélectionnent les bits visibles. Ce filtre est un masque.',
-            'BitNot は符号付き整数の左に続く 0 も含めて全ビットを反転するので 12 は −13 に。15 と AND を取れば、四つの 1 で見える 4 ビットだけを選べます。この選択用の値がマスクです。',
+            'AND can also select which lights we see. Try inverting 12, written 1100. BitNot also flips the unseen zeros to the left. In signed arithmetic this gives −12 − 1 = −13. Now AND with 15, written 1111. Its four ones keep only the four visible bits. We call this selector a mask.',
+            'AND peut aussi sélectionner les lampes visibles. Inversons 12, écrit 1100. BitNot inverse aussi les zéros invisibles à gauche. En arithmétique signée cela donne −12 − 1 = −13. Appliquons AND avec 15, écrit 1111. Ses quatre 1 ne gardent que les quatre bits visibles. Ce sélecteur est un masque.',
+            'AND で見る範囲も選べます。12 を表す 1100 を反転しましょう。BitNot は左に隠れた 0 もすべて反転するので、符号付き整数では −12 − 1 = −13 です。そこで 1111 と書く 15 と AND を取ります。四つの 1 が見えている 4 ビットだけを残します。この選択用の数をマスクといいます。',
+          ),
+          note: t(
+            'In this signed representation, an endless row of ones represents −1. A number and its bitwise opposite have one lit bit in every column between them, so their sum is −1.',
+            'Dans cette représentation signée, une suite infinie de 1 vers la gauche vaut −1. Un nombre et son complément ont ensemble un seul 1 par colonne. Leur somme vaut donc −1.',
+            'この符号付き表現では左に 1 がずっと続く数は −1 です。元の数と全桁を反転した数を足すと、各桁には 1 が一つずつあるため、和は −1 になります。',
           ),
           formula: '(\\ldots110011)_2\\ \\mathrm{AND}\\ 1111=0011',
         },

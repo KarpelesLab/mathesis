@@ -38,14 +38,16 @@ const v = computed(() => [210 * transform.value, -105])
           :opacity="1 - reveal(s, 1)"
         />
         <path d="M0 0 H205" stroke="var(--mint)" stroke-width="8" />
-        <text x="102" y="33" class="mint">1</text>
+        <text x="102" y="33" class="mint" :opacity="1 - reveal(s, 1)">1</text>
         <g :transform="'rotate(' + a + ') translate(0 ' + -56 * reveal(s, 0) + ')'">
           <path d="M0 0 H290" stroke="var(--sun)" stroke-width="8" />
-          <text x="144" y="-26" class="sun">d = √2</text>
+          <text x="144" y="-26" class="sun" :opacity="1 - reveal(s, 1)">d = √2</text>
         </g>
         <path d="M205 -205 A290 290 0 0 1 290 0" class="guide" :opacity="reveal(s, 0) * (1 - reveal(s, 1))" />
       </g>
       <g :opacity="reveal(s, 1)">
+        <text x="217" y="300" class="sun" :opacity="reveal(s, 1.65, 0.35)">d = √2</text>
+        <text x="148" y="327" class="mint" :opacity="reveal(s, 1.65, 0.35)">1</text>
         <g
           v-for="(len, i) in rulers"
           :key="i"
@@ -98,7 +100,7 @@ const v = computed(() => [210 * transform.value, -105])
         <path
           v-for="i in 4"
           :key="i"
-          :d="'M' + (i - 1) * 105 + ' -250 V47 M-42 ' + (i - 1) * -105 + ' H369'"
+          :d="'M' + (i - 1) * 105 + ' -250 V47' + (i < 4 ? ' M-42 ' + (i - 1) * -105 + ' H369' : '')"
           class="guide"
         />
         <path d="M0 -243V36M-36 0H375" class="line" />
@@ -116,7 +118,9 @@ const v = computed(() => [210 * transform.value, -105])
         <text :x="u[0]" :y="u[1] + 30" class="mint halo">{{ s < 6.5 ? '1' : '1 + d' }}</text>
         <text :x="v[0]" :y="v[1] - 32" class="sun halo">{{ s < 6.5 ? 'd' : '2 + d' }}</text>
       </g>
-      <text x="300" y="447" class="large iris">{{ s < 6.5 ? 'det = 1' : 'det = −1' }}</text>
+      <text x="300" y="447" class="large iris">
+        det = {{ transform === 0 ? '1' : transform === 1 ? '−1' : (1 - 2 * transform ** 2).toFixed(2) }}
+      </text>
     </g>
   </svg>
 </template>

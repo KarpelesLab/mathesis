@@ -26,9 +26,9 @@ export default {
         {
           heading: t('Move one dial alone', 'Avancer un seul cadran', '片方だけ進める'),
           body: t(
-            'Two full turns of the small dial cost six ticks, one beyond a turn of the larger dial. ExtendedGCD finds the whole coefficients two and minus one that make this difference.',
-            'Deux tours du petit cadran prennent six tics, soit un de plus qu’un tour du grand. ExtendedGCD donne les coefficients entiers deux et moins un qui réalisent cette différence.',
-            '小さい時計の 2 周は 6 回。大きい時計の 1 周より一つ多いので、大きい方だけ一つ進められます。ExtendedGCD はこの差を作る係数 2 と −1 を求めます。',
+            'At time two only the five-mark dial needs to advance one place. Can we do that while both keep ticking? Wait six ticks. The small dial completes exactly two turns. The large one completes a turn plus one extra step. ExtendedGCD finds the whole counts in this difference.',
+            'Au temps deux, seul le cadran à cinq marques doit avancer d’un cran. Peut-on y arriver en laissant tourner les deux ? Attendons six battements. Le petit fait exactement deux tours. Le grand fait un tour et un pas de plus. ExtendedGCD trouve les coefficients entiers de cette différence.',
+            '時刻 2 では 5 目盛りの時計だけを 1 進めたいところです。両方動かしたままできるでしょうか。6 拍待つと小さい時計はちょうど 2 周、大きい時計は 1 周ともう 1 目盛りです。ExtendedGCD でこの差を作る整数の組が分かります。',
           ),
           formula: '2\\cdot3-1\\cdot5=1',
         },
@@ -60,18 +60,23 @@ export default {
         {
           heading: t('Double the reading', 'Doubler la valeur', '目盛りを 2 倍する'),
           body: t(
-            'On a dial marked zero to six, start at one and double the reading each time. At eight we wrap to one. The first return takes three steps. This count is the multiplicative order of two modulo seven.',
-            'Sur un cadran de zéro à six, partons de un et doublons à chaque étape. Huit ramène à un. Ce premier retour en trois pas donne l’ordre multiplicatif de deux modulo sept.',
-            '0 から 6 の時計で 1 から毎回 2 倍します。8 は一周して 1。初めて戻るまでの 3 回が、7 を法とする 2 の乗法位数です。',
+            'Adding one at each tick sends a hand all the way around a dial. What if we double its reading instead? Start at 1 on a seven-mark dial. Doubling 4 gives 8, which wraps to 1. The first return takes three ticks. That count is the multiplicative order of 2 modulo 7.',
+            'Ajouter un à chaque battement fait le tour du cadran. Et si l’on doublait la valeur à chaque fois ? Partons de 1 sur un cadran à sept marques. Le double de 4 vaut 8, qui revient sur 1 après un tour. Le premier retour prend trois battements. Ce nombre est l’ordre multiplicatif de 2 modulo 7.',
+            '毎回 1 を足すと針はすべての目盛りを回ります。代わりに毎回 2 倍するとどうでしょう。7 目盛りの時計で 1 から始めます。4 の 2 倍は 8 で、1 周すると 1。初めて戻るまでの 3 拍を、7 を法とする 2 の乗法位数と呼びます。',
           ),
           formula: '1\\to2\\to4\\to1',
         },
         {
           heading: t('Triple instead', 'Tripler la valeur', '3 倍に替える'),
           body: t(
-            'Try three as multiplier. All six nonzero marks appear before the return. A multiplier visiting every invertible mark is called a primitive root. PrimitiveRoot finds three. PrimitiveRootList gives both three and five.',
-            'Essayons trois. Les six repères non nuls apparaissent avant le retour. Un multiplicateur qui visite chaque valeur inversible est une racine primitive. PrimitiveRoot trouve trois. PrimitiveRootList donne trois et cinq.',
-            '3 倍すると戻る前に 0 以外の 6 点すべてを通ります。逆数を持つ全目盛りを巡る倍率を原始根と呼びます。PrimitiveRoot は 3、PrimitiveRootList は 3 と 5 を返します。',
+            'Try multiplying by three. From 3 we jump to 9, which wraps to 2, then to 6. This time we visit all six nonzero marks. On a prime-sized dial these are exactly the marks we can divide by. A multiplier that visits them all from 1 is called a primitive root. Here 3 and 5 both work.',
+            'Essayons de multiplier par trois. De 3 on saute à 9, donc à 2 après un tour, puis à 6. Cette fois les six marques non nulles sont visitées. Sur un cadran de taille première, ce sont exactement les valeurs par lesquelles on peut diviser. Un multiplicateur qui les atteint toutes depuis 1 est une racine primitive. Ici 3 et 5 conviennent.',
+            '今度は 3 倍します。3 から 9 に進むと、1 周して 2、次は 6 です。今回は 0 以外の 6 目盛りすべてを通ります。目盛りの数が素数なら、これらはちょうど割り算に使える数です。1 から始めて全部を訪れるような掛け数を原始根と呼びます。ここでは 3 と 5 が使えます。',
+          ),
+          note: t(
+            'PrimitiveRoot gives one multiplier, here 3. PrimitiveRootList gives the full list, 3 and 5.',
+            'PrimitiveRoot donne un multiplicateur, ici 3. PrimitiveRootList fournit la liste complète, 3 et 5.',
+            'PrimitiveRoot は一例として 3 を返します。PrimitiveRootList ならすべての候補 3 と 5 が得られます。',
           ),
           formula: '1\\to3\\to2\\to6\\to4\\to5\\to1',
         },
@@ -95,9 +100,9 @@ export default {
         {
           heading: t('Fold opposite steps together', 'Réunir les pas opposés', '反対向きの目盛りを重ねる'),
           body: t(
-            'Three and four are opposite displacements from zero. Their squares both land at two. SqrtMod returns one root, here four. For an odd prime dial, the Jacobi symbol of a nonzero mark is positive one if it is a square and negative one otherwise.',
-            'Trois et quatre correspondent à des déplacements opposés. Leurs carrés tombent sur deux. SqrtMod rend une racine, ici quatre. Pour un module premier impair, le symbole de Jacobi d’un repère non nul vaut un pour un carré et moins un sinon.',
-            '3 と 4 は 0 から逆向きに同じだけ進む位置です。二乗はどちらも 2。SqrtMod は根の一つ、ここでは 4 を返します。奇素数を法とする 0 以外の目盛りのヤコビ記号は平方なら 1、それ以外は −1 です。',
+            'Multiplying by 3 twice on the seven-mark dial takes 1 to 2. Which other multiplier does that? The mark 4 is also −3 after a full turn, and squaring removes the minus sign. SqrtMod returns 4 here. On an odd prime dial, the Jacobi symbol gives +1 for a nonzero square and −1 for a nonzero mark that is no square.',
+            'Sur le cadran à sept marques, multiplier deux fois par 3 mène de 1 à 2. Quel autre nombre convient ? La marque 4 représente aussi −3 à un tour près. Le carré efface le signe moins. SqrtMod donne ici 4. Sur un cadran de taille première impaire, le symbole de Jacobi vaut +1 pour un carré non nul et −1 pour un nombre non nul qui n’est pas un carré.',
+            '7 目盛りの時計で 1 を 2 回 3 倍すると 2 になります。ほかに同じ結果になる数は？ 4 は 1 周分を引くと −3 で、二乗すれば負号が消えます。SqrtMod はここで 4 を返します。目盛りの数が奇素数なら、0 以外の目盛りのヤコビ記号は、二乗で届くなら +1、届かないなら −1 です。',
           ),
           formula: '3^2\\equiv4^2\\equiv2\\pmod7',
         },
@@ -108,9 +113,9 @@ export default {
             '正の符号だけでは分からない',
           ),
           body: t(
-            'On a fifteen-mark dial the Jacobi symbol multiplies the signs from three and five. Two is a square on neither dial. The two negative signs give a positive sign, yet two cannot be a square modulo fifteen.',
-            'Avec quinze repères, le symbole de Jacobi multiplie les signes obtenus pour trois et cinq. Deux n’est un carré sur aucun des deux cadrans. Les deux signes négatifs donnent un résultat positif, sans racine modulo quinze.',
-            '法が 15 なら 3 と 5 での符号を掛けます。2 はどちらでも平方ではないので −1 同士の積は正ですが、15 を法としても平方ではありません。',
+            'A square on a fifteen-mark dial would also be a square after wrapping onto dials of sizes three and five. Their possible squares, shown in green, both miss 2. The Jacobi symbol multiplies the two signs. Two negative signs give +1, even though no square lands at 2 modulo 15.',
+            'Un carré sur un cadran de quinze marques doit encore être un carré sur les cadrans de trois et cinq marques. Leurs carrés possibles, en vert, manquent tous le 2. Le symbole de Jacobi multiplie les signes. Deux signes négatifs donnent +1, bien qu’aucun carré n’atteigne 2 modulo 15.',
+            '15 目盛りで二乗して届く数は、3 目盛りと 5 目盛りに移しても二乗で届きます。緑の目盛りが二乗で届く場所で、どちらにも 2 はありません。ヤコビ記号では二つの負の符号を掛けて +1 になりますが、15 を法として二乗で 2 になる数はありません。',
           ),
           formula: '\\left(\\frac2{15}\\right)=(-1)(-1)=1',
         },
@@ -120,6 +125,11 @@ export default {
             'The Kronecker symbol extends the sign rule to even denominators. For a denominator of two, odd numerators congruent to 1 or 7 modulo eight give +1. The other two odd marks give −1. For denominator eight, use that sign three times.',
             'Le symbole de Kronecker étend la règle aux dénominateurs pairs. Pour deux au dénominateur, les numérateurs impairs valant 1 ou 7 modulo huit donnent +1, les deux autres −1. Pour huit, multiplions trois fois ce signe.',
             'クロネッカー記号は偶数の分母にも使えます。分母 2 では奇数の分子を 8 で割った余りが 1、7 なら +1、残り二つなら −1。分母 8 ではその符号を 3 回掛けます。',
+          ),
+          note: t(
+            'The sign for a denominator of two is a convention. It records the remainder modulo eight. It does not ask whether an odd number is a square modulo two.',
+            'Le signe pour le dénominateur deux est une convention qui dépend du reste modulo huit. Il n’indique pas si un entier impair est un carré modulo deux.',
+            '分母 2 の符号は 8 で割った余りで決まる規約です。奇数が 2 を法として平方数かどうかを判定するものではありません。',
           ),
           formula: '\\left(\\frac3{8}\\right)=(-1)^3=-1',
         },

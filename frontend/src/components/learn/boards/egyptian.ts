@@ -52,9 +52,9 @@ export default {
         {
           heading: t('A trickier order', 'Une commande plus délicate', '少し難しい注文'),
           body: t(
-            'Now serve four thirteenths. A third is too big. A quarter fits. Find its denominator by turning the target upside down and rounding up. Ceiling turns 13/4 into four.',
-            'Il faut maintenant quatre treizièmes. Un tiers déborde, un quart convient. Pour trouver le dénominateur, inversons la fraction et arrondissons au supérieur. Ceiling donne quatre pour 13/4.',
-            '今度は 4/13 です。1/3 は大きすぎ、1/4 なら入ります。逆数を切り上げると分母が分かります。Ceiling は 13/4 を 4 にします。',
+            'Half a loaf and a third made 5/6. How do we find the first piece for 4/13? A unit fraction 1/n fits if 4n is at least 13. The smallest possible n gives the biggest piece. Round 13/4 up to 4, an operation called Ceiling. A quarter fits, a third would be too large.',
+            'Une moitié et un tiers donnaient 5/6. Quelle première part choisir pour 4/13 ? Une part de 1/n convient si 4n vaut au moins 13. Le plus petit n donne la plus grande part. Arrondissons 13/4 à l’entier supérieur avec Ceiling. On obtient 4. Un quart convient, un tiers dépasserait la commande.',
+            '半分と 1/3 で 5/6 になりました。4/13 なら最初の一切れをどう決めましょう。1/n が収まる条件は 4n が 13 以上になること。n が小さいほど一切れは大きくなります。Ceiling で 13/4 を整数に切り上げると 4。1/4 は入り、1/3 では大きすぎます。',
           ),
           formula: '\\frac14<\\frac4{13}<\\frac13',
         },
@@ -87,9 +87,9 @@ export default {
         {
           heading: t('Trade the crumb', 'Échanger la miette', 'かけらを交換する'),
           body: t(
-            'Return to the three leftover marks out of 52. Take two marks together, then one. The new pieces are one twenty-sixth and one fifty-second. The Short method finds this more convenient cut here.',
-            'Reprenons les trois divisions restantes sur 52. Regroupons-en deux puis gardons la dernière. Cela donne 1/26 et 1/52. La méthode Short trouve ici cette découpe plus commode.',
-            '52 等分の残り 3 目盛りに戻ります。二つまとめて取り、もう一つを取ると 1/26 と 1/52 です。この例では Short が切りやすい組み合わせを見つけます。',
+            'Taking the biggest piece at every cut filled 4/13 of a loaf but left a tiny 1/468 piece. Can we avoid it? Keep the first quarter. Of the remaining three marks out of 52, take two together and then one. The Short method finds this cut. It still needs three pieces in all.',
+            'Prendre la plus grande part à chaque coupe a donné 4/13 du pain, avec une miette de 1/468. Peut-on l’éviter ? Gardons le premier quart. Sur les trois graduations restantes sur 52, prenons-en deux ensemble puis une seule. La méthode Short trouve cette découpe. Il y a encore trois parts au total.',
+            '毎回最大の一切れを取ると 4/13 になりますが、最後は 1/468 という小さなかけらでした。これを避けられるでしょうか。最初の 1/4 はそのままにします。残りの 3/52 を 2 目盛りと 1 目盛りに分けるのが Short の見つける切り方です。合計はまだ 3 切れです。',
           ),
           formula: '\\frac3{52}=\\frac1{26}+\\frac1{52}',
         },
@@ -105,9 +105,9 @@ export default {
         {
           heading: t('Rule out all three pairs', 'Éliminer les trois possibilités', '三つとも確かめる'),
           body: t(
-            'Each candidate leaves a reduced fraction with numerator greater than one. None leaves a single unit fraction. Since three pieces work, three is minimal. Shortest searches for the fewest terms within the supplied limit.',
-            'Chaque candidat laisse une fraction réduite de numérateur supérieur à un. Aucun reste n’est unitaire. Trois parts sont donc nécessaires et suffisantes. Shortest cherche le moins de termes dans la limite donnée.',
-            'どれを引いても約分した残りの分子は 1 より大きく、単位分数一つにはなりません。三切れで作れたので最小は三切れ。Shortest は指定した上限内で最少の項数を探します。',
+            'Subtract 1/4, 1/5 and 1/6 from 4/13 in turn. Even after cancelling common factors, each remainder has a numerator greater than one. None can be the second unit fraction. The target itself needs more than one piece, so three really is the minimum. Shortest searches for the fewest terms within the supplied limit.',
+            'Soustrayons tour à tour 1/4, 1/5 et 1/6 de 4/13. Même réduits, les restes ont tous un numérateur supérieur à un. Aucun ne peut être la seconde fraction unitaire. Comme 4/13 demande déjà plus d’une part, trois est bien le minimum. Shortest cherche le moins de termes possible dans la limite indiquée.',
+            '4/13 から 1/4、1/5、1/6 をそれぞれ引きます。残りは約分しても分子が 1 より大きく、どれも一つの単位分数にはなりません。4/13 自体も単位分数ではないので、本当に 3 切れが最少です。Shortest は指定した範囲で最少の項数を探します。',
           ),
           formula: '\\frac3{52},\\qquad\\frac7{65},\\qquad\\frac{11}{78}',
         },

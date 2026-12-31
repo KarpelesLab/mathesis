@@ -53,9 +53,9 @@ export default {
         {
           heading: t('Mark a tenth in gold', 'Marquer un dixième en doré', '10 分の 1 に金の印を付ける'),
           body: t(
-            'One tenth falls between the left end and the first eighth. Could another fold hit it? That would require a power of two divisible by ten. Doubling introduces no factor of five. The gold mark always misses a crease.',
-            'Un dixième tombe avant le premier huitième. Un autre pli pourrait-il l’atteindre ? Il faudrait que dix divise une puissance de deux. Or doubler n’apporte jamais de facteur cinq. Le repère doré restera entre deux plis.',
-            '10 分の 1 は左端と最初の 8 分の 1 の間です。折り目と一致するには、2 のべき乗が 10 で割り切れなければなりません。何度倍にしても因数 5 は現れず、金の印は折り目に重なりません。',
+            'Three eighths landed on a crease after three folds. Mark one tenth instead, between the left end and the first eighth. To hit it, our pieces would have to fall into ten equal groups. But the piece count only doubles. It never acquires the factor five needed for a multiple of ten.',
+            'La marque des trois huitièmes tombait sur un pli après trois pliages. Marquez plutôt un dixième, entre le bord gauche et le premier huitième. Pour l’atteindre, il faudrait répartir les morceaux en dix groupes égaux. Or leur nombre ne fait que doubler. Il n’acquiert jamais le facteur cinq nécessaire pour être multiple de dix.',
+            '3 回折ると 3/8 は折り目に来ました。今度は左端と最初の 1/8 の間に 1/10 を印します。ここに折り目を作るには、細片を 10 組に等分できる必要があります。でも枚数は倍々にしか増えず、10 の倍数に必要な因数 5 が現れません。',
           ),
           formula: '\\frac{1}{10}=\\frac{n}{2^k}\\ \\Longrightarrow\\ 2^k=10n',
         },
@@ -88,18 +88,18 @@ export default {
         {
           heading: t('Keep four significant bits', 'Garder quatre bits significatifs', '有効 4 ビットを残す'),
           body: t(
-            'Slide the binary point to just after the first 1. A power of two records the slide. This is floating point. With four significant bits we have a leading 1 and three choices of 0 or 1. Those eight patterns start eight equal steps between 1/16 and 1/8.',
-            'Placez la virgule juste après le premier 1. Une puissance de deux mémorise le décalage. C’est la virgule flottante. Avec quatre bits significatifs, le 1 initial précède trois bits libres. Les huit motifs marquent le départ de huit pas égaux entre 1/16 et 1/8.',
-            '最初の 1 の直後に小数点を移し、移動量を 2 のべき乗で記録します。これが浮動小数点です。有効 4 ビットなら、先頭の 1 に続く 3 ビットが自由です。8 通りの並びが 1/16 から 1/8 までの 8 等分の各始点を表します。',
+            'The digits of one tenth never end. How much do we lose if we keep only four bits, counting from the first 1? Slide the binary point just past that 1 and record the slide with a power of two. In this floating-point model, the three remaining bits give eight choices between 1/16 and 1/8.',
+            'Les chiffres d’un dixième ne s’arrêtent jamais. Que perd-on en gardant quatre bits à partir du premier 1 ? Glissons la virgule juste après ce 1 et notons le déplacement par une puissance de deux. Dans ce modèle à virgule flottante, les trois bits restants offrent huit possibilités entre 1/16 et 1/8.',
+            '1/10 の桁は無限に続きます。最初の 1 から 4 ビットだけ残すと、どれくらいずれるでしょう。小数点をその 1 の直後に動かし、動かした分を 2 の累乗で記録します。この浮動小数点の模型では、残り 3 ビットで 1/16 から 1/8 未満の 8 通りを選べます。',
           ),
           formula: '(0.000110011\\ldots)_2=(1.10011\\ldots)_2\\,2^{-4}',
         },
         {
           heading: t('Pick the shorter jump', 'Choisir le saut le plus court', '近いほうに丸める'),
           body: t(
-            'The neighbours of a tenth are 12/128 and 13/128. Count in these steps and the target is at 12.8. Rounding down gives 12. Rounding to the nearest gives 13, just a fifth of one step too high.',
-            'Un dixième a pour voisins 12/128 et 13/128. En unités de ce pas, la cible vaut 12,8. L’arrondi inférieur donne 12. Au plus proche, on obtient 13, un excès d’un cinquième de pas.',
-            '0.1 を挟むのは 12/128 と 13/128 です。1 目盛りを単位にすると目標は 12.8。切り下げれば 12、最も近い 13 に丸めると 1 目盛りの 5 分の 1 だけ大きくなります。',
+            'Divide the gap from 1/16 to 1/8 into eight steps. Each is 1/128. Measured from zero, a tenth sits 12.8 steps along. It is 0.8 steps from 12 and only 0.2 from 13. Rounding to the nearer mark gives 13/128.',
+            'Partageons en huit l’écart de 1/16 à 1/8. Un pas vaut 1/128. Depuis zéro, un dixième se situe à 12,8 pas. Il est à 0,8 pas de 12 et à seulement 0,2 de 13. La graduation la plus proche donne 13/128.',
+            '1/16 から 1/8 までの幅を 8 等分すると、1 目盛りは 1/128 です。0 から数えて 1/10 は 12.8 目盛り。12 までの差は 0.8、13 まではわずか 0.2。近い方に丸めると 13/128 です。',
           ),
           formula: '\\frac{13}{128}-\\frac1{10}=\\frac1{640}',
         },
@@ -113,6 +113,11 @@ export default {
             'A normal 32-bit float has 24 significant bits, twenty more than our model. That adds five repeats of the four-bit pattern. The target is again four fifths across the gap, but the gap is now over a million times smaller. The notebook gives the remaining error as an exact fraction.',
             'Un flottant normalisé sur 32 bits a 24 bits significatifs, vingt de plus que notre modèle. On ajoute cinq motifs de quatre bits. La cible est encore aux quatre cinquièmes de l’écart, mais l’écart est plus d’un million de fois plus petit. Le carnet donne l’erreur exacte.',
             '32 ビットの正規化浮動小数点数は有効 24 ビットです。先ほどより 20 ビット多く、4 桁の模様を 5 回分足せます。目標はまた間隔の 5 分の 4 の位置ですが、間隔は 100 万分の 1 以下です。ノートで誤差の正確な分数が分かります。',
+          ),
+          note: t(
+            'Each extra bit halves the spacing. Twenty halvings divide it by 2²⁰ = 1,048,576.',
+            'Chaque bit de plus divise l’espacement par deux. Vingt fois de suite, cela revient à diviser par 2²⁰ = 1 048 576.',
+            '1 ビット増えるたびに目盛りの間隔は半分。20 回なら 2²⁰ = 1,048,576 分の 1 です。',
           ),
           formula: '\\frac{13\\,421\\,773}{2^{27}}-\\frac1{10}=\\frac1{671\\,088\\,640}',
         },

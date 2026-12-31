@@ -52,9 +52,9 @@ export default {
         {
           heading: t('Remove the multiples', 'Éliminer les multiples', '倍数を取り除く'),
           body: t(
-            'Label the beads one to twelve. Cross out every multiple of two or three. The remaining numbers share no prime factor with twelve. They are coprime to it. Euler’s totient counts them.',
-            'Numérotons les perles de un à douze. Rayons les multiples de deux ou de trois. Les autres ne partagent aucun facteur premier avec douze. L’indicatrice d’Euler les compte.',
-            '1 から 12 まで番号を振り、2 または 3 の倍数を消します。残る数は 12 と素因数を共有せず、12 と互いに素です。その個数をオイラーのトーシェント関数で数えます。',
+            'The prime factors of 12 are 2 and 3. We can use them to filter the row of twelve beads. Number the beads from 1 to 12 and cross out every multiple of 2 or 3. Each survivor shares only the divisor 1 with 12. Such numbers are called coprime to 12. Euler’s totient counts them.',
+            'Les facteurs premiers de 12 sont 2 et 3. Servons-nous-en pour trier les douze perles. Numérotons-les de 1 à 12 puis barrons les multiples de 2 ou de 3. Les numéros restants n’ont que 1 comme diviseur commun avec 12. On les dit premiers avec 12. L’indicatrice d’Euler les compte.',
+            '12 の素因数は 2 と 3。これを使って 12 個のビーズを選り分けます。1 から 12 まで番号を振り、2 か 3 の倍数を消します。残った番号と 12 の公約数は 1 だけ。このような数は 12 と互いに素といいます。その個数を数えるのがオイラーの φ 関数です。',
           ),
           formula: '\\varphi(12)=\\#\\{1,5,7,11\\}=4',
         },
@@ -87,9 +87,9 @@ export default {
         {
           heading: t('Add one more prime', 'Ajouter un nombre premier', '素数をもう一つ加える'),
           body: t(
-            'Use the first three primes, two, three and five. A row of thirty covers a complete period. After thirty steps every divisibility pattern repeats because all three primes divide thirty.',
-            'Prenons les trois premiers nombres premiers, deux, trois et cinq. Une rangée de trente couvre une période complète. Tous les motifs se répètent puisque ces trois nombres divisent trente.',
-            '最初の三つの素数 2、3、5 を使います。積の 30 はすべての倍数なので、30 個並べると割り切れる位置の模様が一周します。',
+            'Knowing how many beads survive tells us little about how far apart they are. Cross out multiples of 2, 3 and 5 on a long row. A block of thirty beads shows every gap if we also check the join to the next block. Adding thirty leaves all three divisibility tests unchanged.',
+            'Le nombre de perles restantes renseigne peu sur leur espacement. Barrons les multiples de 2, 3 et 5 sur une longue rangée. Un bloc de trente perles montre tous les écarts si l’on vérifie aussi le raccord au bloc suivant. Ajouter trente ne change aucun des trois tests de divisibilité.',
+            'ビーズがいくつ残るかだけでは、間隔までは分かりません。長い列で 2、3、5 の倍数を消しましょう。30 個の区間と次の区間とのつなぎ目を調べれば、すべての間隔が分かります。30 を足しても三つの割り切れるかどうかの判定は変わらないからです。',
           ),
           formula: '2\\cdot3\\cdot5=30',
         },
@@ -108,6 +108,11 @@ export default {
             'Loop back from twenty-nine to one of the next period. The largest distance between consecutive survivors is six, so every six consecutive integers contain a survivor. Jacobsthal gives six. JacobsthalPrimorial gives the same answer when we specify three primes.',
             'De vingt-neuf, revenons au un de la période suivante. L’écart maximal vaut six. Six entiers consécutifs contiennent donc toujours un survivant. Jacobsthal donne six. JacobsthalPrimorial donne le même résultat pour trois nombres premiers.',
             '29 から次の周期の 1 まで戻って調べます。残る数同士の最大間隔は 6。連続する 6 整数には必ず一つ残ります。Jacobsthal は 6、最初の 3 素数を指定する JacobsthalPrimorial でも同じです。',
+          ),
+          note: t(
+            'Five consecutive losses are possible. A sixth consecutive loss would need a gap of at least seven between survivors. No such gap occurs.',
+            'On peut perdre cinq perles d’affilée. Pour en perdre une sixième, il faudrait un écart d’au moins sept entre deux survivantes. On n’en trouve aucun.',
+            '連続して 5 個は消せます。6 個続けて消すには、残るビーズどうしの間隔が 7 以上必要です。そのような間隔はありません。',
           ),
           formula: '6,\\ 4,\\ 2,\\ 4,\\ 2,\\ 4,\\ 6,\\ 2',
         },

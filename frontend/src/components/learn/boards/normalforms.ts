@@ -39,6 +39,11 @@ export default {
             'Gardons A et remplaçons B par C. On retrouve B en ajoutant A, donc les arrêts restent les mêmes. Cet escalier de lignes est la forme normale de Hermite. HermiteDecomposition fournit aussi la matrice U des opérations.',
             'A を残して B を C に替えます。A を足せば B に戻るので到達点は同じです。この階段状の行列がエルミート標準形。HermiteDecomposition は行変換の行列 U も返します。',
           ),
+          note: t(
+            'M is the original table. Read the second row of U as instructions to take one copy of B and subtract one copy of A.',
+            'M est le tableau initial. La seconde ligne de U dit de prendre une copie de B et de retrancher une copie de A.',
+            'M は元の表です。U の第 2 行は B を一つ取り A を一つ引くという指示です。',
+          ),
           formula: 'H=UM=\\begin{pmatrix}2&2\\\\0&4\\end{pmatrix}',
         },
       ],
@@ -52,9 +57,9 @@ export default {
         {
           heading: t('Slide each column down', 'Faire glisser les colonnes', '各列を下にずらす'),
           body: t(
-            'Measure height relative to the diagonal line through A. At horizontal position x, subtract x from the ordinary height y. Adding x back reverses the change. Whole coordinates stay whole both ways.',
-            'Mesurons la hauteur par rapport à la diagonale passant par A. À l’abscisse x, retirons x de la hauteur y. Pour revenir, ajoutons x. Dans les deux sens les coordonnées restent entières.',
-            'A を通る対角線を基準に高さを測ります。横の位置 x で高さ y から x を引きます。戻すには x を足すだけ。行きも帰りも座標は整数のままです。',
+            'Replacing the robot’s second button with C = (0,4) made climbing easy. But A = (2,2) still moves both ways at once. Let its diagonal y = x be the new zero height. At position x, measure height by y − x. Adding x back restores the old coordinates. Both changes preserve whole numbers.',
+            'Remplacer le deuxième bouton du robot par C = (0,4) a simplifié la montée. Mais A = (2,2) déplace encore le robot dans deux directions. Prenons sa diagonale y = x comme nouvelle hauteur zéro. En x, mesurons la hauteur par y − x. Ajouter x rétablit les anciennes coordonnées. Les deux opérations préservent les entiers.',
+            'ロボットの 2 番目のボタンを C = (0,4) に替えると上りやすくなりました。でも A = (2,2) はまだ横と縦に同時に動きます。そこで A の対角線 y = x を高さ 0 と決めます。横位置 x での高さは y − x。x を足せば元の座標に戻り、どちらの変換でも整数は整数のままです。',
           ),
           formula: '(x,y)\\mapsto(x,y-x)',
         },
@@ -70,9 +75,9 @@ export default {
         {
           heading: t('Keep the instructions', 'Garder les instructions', '変換手順を残す'),
           body: t(
-            'Two divides four. A diagonal form with positive entries each dividing the next, followed by any zeros, is Smith normal form. The decomposition gives U for row changes and V for column changes. Both have integer inverses.',
-            'Deux divise quatre. Une diagonale de termes positifs divisant chacun le suivant, puis des zéros éventuels, donne la forme normale de Smith. La décomposition fournit U pour les lignes et V pour les colonnes. Leurs inverses sont entiers.',
-            '2 は 4 を割り切ります。正の対角成分が次を割り切り、0 は最後に並ぶのがスミス標準形です。分解では行変換 U と列変換 V も得られ、どちらも整数で逆変換できます。',
+            'In the diagonal table, 2 divides 4. A diagonal form with positive entries each dividing the next, followed by any zeros, is called Smith normal form. The original table M comes with two sets of instructions. U changes the moves and V changes the coordinates. Their inverses use only integers, so every route can be translated back.',
+            'Sur la diagonale, 2 divise 4. Cette forme diagonale où chaque entier positif divise le suivant, avec les éventuels zéros à la fin, est la forme normale de Smith. Le tableau initial M s’accompagne de deux modes d’emploi. U change les mouvements et V les coordonnées. Leurs inverses sont entiers, on peut donc retraduire chaque trajet.',
+            '対角の 2 は次の 4 を割り切ります。正の対角成分が順に次の成分を割り切り、0 があれば末尾に並ぶ形がスミス標準形です。元の表 M に対し、U は動きの変更、V は座標の変更を記録します。逆変換も整数だけで書けるので、どの経路も元に戻せます。',
           ),
           formula: 'D=UMV',
         },
@@ -87,9 +92,9 @@ export default {
         {
           heading: t('Test a destination', 'Tester une destination', '目的地を調べる'),
           body: t(
-            'Can we reach six right and ten up? The new coordinates are six and four. Six is three horizontal moves. Four is one vertical move. Both counts are whole.',
-            'Peut-on aller six à droite et dix en haut ? Les nouvelles coordonnées sont six et quatre. Il faut trois pas horizontaux et un vertical. Les deux comptes sont entiers.',
-            '右へ 6、上へ 10 の点に行けるでしょうか。新座標は 6 と 4。横に 3 回、縦に 1 回で、どちらも整数です。',
+            'The new grid separates the robot’s steps into two across and four up. Test the destination (6,10) by changing its height to y − x = 4. Six divides into three steps of two, and four into one step of four. Since neither leaves a remainder, we can reach it from the origin.',
+            'Sur la nouvelle grille, le robot avance de deux à droite ou de quatre vers le haut. Pour tester (6,10), remplaçons sa hauteur par y − x = 4. Six donne trois pas de deux, et quatre un pas de quatre. Il n’y a aucun reste, on peut donc y aller depuis l’origine.',
+            '新しい格子での動きは横に 2、縦に 4 です。目的地 (6,10) の高さを y − x = 4 に替えます。横の 6 は 2 ずつ 3 歩、縦の 4 は 4 ずつ 1 歩。どちらも余りがないので原点から到達できます。',
           ),
           formula: '(6,10)\\mapsto(6,4)',
         },
@@ -105,9 +110,9 @@ export default {
         {
           heading: t('Count the unreachable patterns', 'Compter les autres positions', '届かない位置の型を数える'),
           body: t(
-            'In the new coordinates each two-by-four block has eight possible pairs of remainders. Only the pair of zeros is reachable from the origin. The sizes two and four are the invariant factors. Their product counts the eight classes of stops.',
-            'Dans les nouvelles coordonnées, chaque bloc de deux sur quatre donne huit couples de restes. Seul le couple nul est accessible depuis l’origine. Deux et quatre sont les facteurs invariants. Leur produit compte les huit classes.',
-            '新しい座標では 2 × 4 の区画に余りの組が 8 通りあります。原点から届くのは両方 0 の組だけ。2 と 4 を不変因子と呼び、積が位置の種類の数になります。',
+            'What would prevent a trip? Divide the new horizontal coordinate by two and the new height by four. Every allowed move keeps both remainders unchanged. There are two possible horizontal remainders and four vertical ones. The step sizes 2 and 4 are the invariant factors. They split the grid into eight classes, only one containing the origin.',
+            'Qu’est-ce qui bloquerait le trajet ? Divisons la nouvelle abscisse par deux et la nouvelle hauteur par quatre. Chaque déplacement autorisé conserve les deux restes. Il y en a deux possibles à l’horizontale et quatre à la verticale. Les pas 2 et 4 sont les facteurs invariants. Ils partagent la grille en huit classes, dont une seule contient l’origine.',
+            '到達を妨げるものは何でしょう。新しい横座標を 2 で、高さを 4 で割ります。どの動きでも二つの余りは変わりません。横の余りは 2 通り、縦は 4 通り。歩幅 2 と 4 を不変因子と呼びます。格子は 8 組に分かれ、原点と同じ組は一つだけです。',
           ),
           formula: '2\\cdot4=8',
         },
