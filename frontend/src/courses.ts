@@ -121,6 +121,10 @@ import periods from './components/learn/boards/periods'
 import echo from './components/learn/boards/echo'
 import heating from './components/learn/boards/heating'
 
+import interpolation from './components/learn/boards/interpolation'
+import trajectories from './components/learn/boards/trajectories'
+import gradients from './components/learn/boards/gradients'
+
 interface Subject {
   id: string
   title: Text
@@ -279,6 +283,11 @@ export const subjects: Subject[] = [
     id: 'forms',
     title: text('Modular forms & periods', 'Formes modulaires et périodes', 'モジュラー形式と周期'),
     courses: [modular, eisenstein, periods],
+  },
+  {
+    id: 'simulation',
+    title: text('From measurements to models', 'Des mesures aux modèles', '測定からモデルへ'),
+    courses: [interpolation, trajectories, gradients],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

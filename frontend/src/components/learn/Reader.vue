@@ -9,6 +9,9 @@ import { heart } from '../../drawing'
 import { connections, subjects } from '../../courses'
 
 const boards = {
+  interpolation: defineAsyncComponent(() => import('./boards/InterpolationBoard.vue')),
+  trajectories: defineAsyncComponent(() => import('./boards/TrajectoriesBoard.vue')),
+  gradients: defineAsyncComponent(() => import('./boards/GradientsBoard.vue')),
   echo: defineAsyncComponent(() => import('./boards/EchoBoard.vue')),
   heating: defineAsyncComponent(() => import('./boards/HeatingBoard.vue')),
   modular: defineAsyncComponent(() => import('./boards/ModularBoard.vue')),

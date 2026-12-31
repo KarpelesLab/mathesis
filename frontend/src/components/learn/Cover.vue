@@ -75,6 +75,9 @@ const palette: Record<string, string[]> = {
   periods: ['#142c40', '#75e9d8', '#87b5ff'],
   echo: ['#222144', '#88e7dc', '#ffb67b'],
   heating: ['#172840', '#fe926c', '#75d6ff'],
+  interpolation: ['#102c37', '#78dfda', '#f6b471'],
+  trajectories: ['#231c3b', '#89b3fc', '#f9a476'],
+  gradients: ['#122940', '#6cddcd', '#ffb777'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -1288,6 +1291,38 @@ function mobius(v: number) {
           :opacity="0.12 + 0.88 * Math.exp(-((i - 8.5) ** 2 + (j - 4.5) ** 2) / 14)"
         />
       </g>
+    </g>
+    <g v-if="id === 'interpolation'">
+      <polyline
+        v-for="k in 10"
+        :points="curve((x) => 52 * Math.sin((x + k * 2) / 49) * Math.cos(x / 81))"
+        :stroke="colors[1]"
+        :opacity="0.12 + k * 0.06"
+        stroke-width="2"
+      />
+      <circle
+        v-for="x in [-128, -77, -38, 24, 60, 102, 144]"
+        :cx="x"
+        :cy="52 * Math.sin((x + 20) / 49) * Math.cos(x / 81)"
+        :fill="colors[2]"
+        r="5"
+      />
+    </g>
+    <g v-if="id === 'trajectories'">
+      <path
+        v-for="i in 10"
+        :d="'M-125 72Q0 ' + (-80 - i * 16) + ' ' + (61 + 8 * i) + ' 72'"
+        :stroke="colors[1 + (i % 2)]"
+        stroke-width="2"
+        :opacity="i * 0.095"
+      />
+      <circle r="8" cx="-125" cy="72" :fill="colors[2]" />
+    </g>
+    <g v-if="id === 'gradients'">
+      <g v-for="i in 10" transform="rotate(20)">
+        <ellipse :rx="i * 14" :ry="i * 6.7" :stroke="colors[1]" opacity=".56" stroke-width="2" />
+      </g>
+      <path d="M115 -16L35 45L44 -5L18 22L4 -3L0 0" :stroke="colors[2]" stroke-width="3" />
     </g>
   </svg>
 </template>

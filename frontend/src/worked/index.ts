@@ -1,3 +1,6 @@
+import statmethods from './statmethods'
+import nativeL from './nativeL'
+import matrices from './matrices'
 import { CATEGORIES } from '../docs'
 import analytic from './analytic'
 import counting from './counting'
@@ -9,7 +12,17 @@ import type { WorkedExample } from './types'
 import arithmetic from './arithmetic'
 
 // Append new collections to preserve existing ?example= links.
-export const examples: WorkedExample[] = [...arithmetic, ...exact, ...functions, ...stats, ...counting, ...analytic]
+export const examples: WorkedExample[] = [
+  ...arithmetic,
+  ...exact,
+  ...functions,
+  ...stats,
+  ...counting,
+  ...analytic,
+  ...matrices,
+  ...nativeL,
+  ...statmethods,
+]
 
 export function attachExamples(courses: Course[]) {
   for (const item of examples) {

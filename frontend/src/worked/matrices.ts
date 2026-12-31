@@ -1,0 +1,362 @@
+import { worked, t } from './types'
+export default [
+  worked(
+    'factorizations',
+    1,
+    '{MatrixRank[{{4,2},{2,1}}],MatrixRank[{{4,2,8},{2,1,5}}]}',
+    t(
+      'Can the second receipt be redundant?',
+      'Le second ticket peut-il être superflu ?',
+      '2 枚目が役に立たないことは？',
+    ),
+    t(
+      'If the second basket is half the first, the item counts have rank one. A total of 4 repeats the same information. A total of 5 raises the rank to two when we include the totals, exposing a contradiction.',
+      'Si le second panier est la moitié du premier, les quantités ont pour rang un. Un total de 4 répète l’information. Avec 5, la colonne des prix fait passer le rang à deux et révèle la contradiction.',
+      '2 個目のかごが 1 個目の半分なら、個数の行列の階数は 1 です。代金が 4 なら同じ情報の繰り返し。5 なら代金の列を加えた階数が 2 になり、矛盾が分かります。',
+    ),
+  ),
+  worked(
+    'factorizations',
+    2,
+    'Dot[Inverse[{{4,2},{2,5}}],{{8,10},{12,9}}]',
+    t(
+      'How can one calculation price two days?',
+      'Comment calculer deux tarifs à la fois ?',
+      '2 日分の値段をまとめて求めるには？',
+    ),
+    t(
+      'Put the totals for each day in a separate column. The answer has pen prices 1 and 2 across the top, notebook prices 2 and 1 below. For many days puremp can reuse one lu factorization and solve for each column separately.',
+      'Plaçons les montants de chaque jour dans une colonne. La première ligne donne 1 puis 2 pour le stylo, la seconde 2 puis 1 pour le carnet. Pour de nombreux jours, puremp peut réutiliser la même factorisation lu pour chaque colonne.',
+      '各日の合計を列に並べます。上の行はペンの値段 1 と 2、下はノートの値段 2 と 1 です。日数が多ければ puremp で一度 lu 分解し、各列で再利用できます。',
+    ),
+    'AX=B',
+  ),
+  worked(
+    'factorizations',
+    2,
+    '{Eigenvalues[{{1,2},{2,1}}],Dot[{{1,-1}},Dot[{{1,2},{2,1}},{{1},{-1}}]]}',
+    t(
+      'Is symmetry enough for Cholesky?',
+      'La symétrie suffit-elle pour Cholesky ?',
+      '対称ならコレスキー分解できる？',
+    ),
+    t(
+      'The eigenvalues are 3 and −1. The vector (1,−1) produces −2 in the quadratic form. A product CCᵀ would give a squared length, always nonnegative. That single negative result rules it out.',
+      'Les valeurs propres sont 3 et −1. Le vecteur (1,−1) donne −2 dans la forme quadratique. Un produit CCᵀ donnerait une longueur au carré, toujours positive ou nulle. Cette seule valeur négative suffit à l’exclure.',
+      '固有値は 3 と −1。ベクトル (1,−1) を使った二次形式の値は −2 です。CCᵀ なら長さの二乗になり、必ず 0 以上です。一つの負の値だけで分解できないと分かります。',
+    ),
+    'v^\\mathsf{T}CC^\\mathsf{T}v=\\Vert C^\\mathsf{T}v\\Vert^2',
+  ),
+  worked(
+    'factorizations',
+    3,
+    '{Dot[{{4,2},{2,5}},{{1},{19/10}}],LinearSolve[{{4,2},{2,5}},{1/5,1/2}]}',
+    t(
+      'What should we correct in a rounded answer?',
+      'Que corriger dans une réponse arrondie ?',
+      '丸めた答えをどう直す？',
+    ),
+    t(
+      'Our guess (1,1.9) predicts totals (7.8,11.5). Subtract from (8,12) and solve with that difference. The correction (0,0.1) repairs just the notebook price. This is one refinement step, the idea behind solve_refined.',
+      'L’estimation (1, 1,9) donne des montants de 7,8 et 11,5. Soustrayons-les de 8 et 12 et résolvons avec cet écart. La correction (0, 0,1) ajuste seulement le prix du carnet. C’est une étape du raffinement de solve_refined.',
+      '予想 (1,1.9) なら合計は (7.8,11.5) です。(8,12) から引いた差を使って解けば修正量は (0,0.1)。ノートの値段だけが直りました。これが solve_refined で用いる反復改良の 1 回分です。',
+    ),
+    'A\\,\\Delta x=b-A\\hat x',
+  ),
+  worked(
+    'factorizations',
+    3,
+    '{SingularValueDecomposition[{{1,0},{0,1/10000}}],1/(1/10000)}',
+    t(
+      'When does a direction almost disappear?',
+      'Quand une direction devient-elle presque invisible ?',
+      'ある方向がほぼ見えなくなるのは？',
+    ),
+    t(
+      'The singular values are 1 and 0.0001. Their ratio, 10,000, is the spectral condition number. With a relative cutoff of 0.001, condition_number_with_rcond treats the smaller direction as lost and reports infinity.',
+      'Les valeurs singulières sont 1 et 0,0001. Leur rapport donne un conditionnement spectral de 10 000. Au seuil relatif de 0,001, condition_number_with_rcond considère la seconde direction comme perdue et renvoie l’infini.',
+      '特異値は 1 と 0.0001。比の 10,000 が 2 ノルムの条件数です。相対しきい値を 0.001 にすると condition_number_with_rcond は小さい方向を失ったとみなし、無限大を返します。',
+    ),
+  ),
+  worked(
+    'projection',
+    3,
+    '{MatrixRank[{{1,2},{2,4},{0,0}}],Dot[{{2,4,0}},{{2},{4},{0}}]}',
+    t(
+      'Which column should QR inspect first?',
+      'Quelle colonne examiner d’abord avec QR ?',
+      'QR 分解でどの列から調べる？',
+    ),
+    t(
+      'The second column has squared length 20 and the first only 5. Native pivoted_qr chooses the longer one first. Subtract its projection from the other and nothing remains. The rank is one, so these columns cannot determine two coefficients independently.',
+      'La deuxième colonne a pour longueur au carré 20, la première 5. La fonction pivoted_qr commence par la plus longue. Après projection et soustraction, il ne reste rien de l’autre. Le rang vaut un et les deux coefficients sont indissociables.',
+      '第 2 列の長さの二乗は 20、第 1 列は 5。puremp の pivoted_qr は長い方から始めます。他方の列からその方向への射影を引くと何も残りません。階数 1 なので二つの係数を別々には決められません。',
+    ),
+  ),
+  worked(
+    'projection',
+    3,
+    '{Dot[{{1/2},{1/2}},{{6,8}}],3^2+3^2,2^2+4^2}',
+    t(
+      'How do we share one total fairly?',
+      'Comment partager un total à parts égales ?',
+      '合計を均等に分けるには？',
+    ),
+    t(
+      'All pairs summing to 6 fit. The pair (3,3) has squared length 18, smaller than 20 for (2,4). The pseudoinverse column (½,½) gives the shortest solution for any total, including (4,4) for 8. Native least_squares_matrix handles many totals at once.',
+      'Toutes les paires de somme 6 conviennent. La longueur au carré de (3,3) vaut 18 contre 20 pour (2,4). La colonne pseudo-inverse (½,½) donne la solution la plus courte, dont (4,4) pour 8. La fonction least_squares_matrix accepte plusieurs totaux à la fois.',
+      '和が 6 の組はすべて条件を満たします。長さの二乗は (3,3) で 18、(2,4) では 20。擬似逆行列の列 (½,½) は最短の解を返し、合計 8 なら (4,4) です。least_squares_matrix は複数の合計を一度に扱えます。',
+    ),
+    'x^2+(6-x)^2=18+2(x-3)^2',
+  ),
+  worked(
+    'regression',
+    3,
+    '{(3*6+4*8)/(3^2+4^2),(3*6+4*8)/(3^2+4^2+5^2)}',
+    t(
+      'How does a penalty soften a fitted slope?',
+      'Comment une pénalité réduit-elle la pente ?',
+      '傾きに罰則を加えると？',
+    ),
+    t(
+      'The straight line through the origin and the points (3,6), (4,8) has slope 2. Adding the square of five times the slope to the loss doubles the denominator and shrinks the slope to 1. This is the penalty convention of ridge_least_squares.',
+      'La droite passant par l’origine et les points (3,6) et (4,8) a pour pente 2. Ajouter le carré de cinq fois la pente à la perte double le dénominateur et ramène la pente à 1. C’est la convention de ridge_least_squares.',
+      '原点と (3,6)、(4,8) を通る直線の傾きは 2。傾きの 5 倍を二乗して損失に加えると、分母が 2 倍になり傾きは 1 に縮みます。これが ridge_least_squares の罰則の指定法です。',
+    ),
+    'L(m)=(3m-6)^2+(4m-8)^2+25m^2',
+  ),
+  worked(
+    'matrixfunctions',
+    1,
+    '{Dot[{{1,1},{0,1}},{{1,1},{0,1}}],Dot[{{0,2},{0,0}},{{0,2},{0,0}}]}',
+    t(
+      'Can a shear have a square root?',
+      'Une déformation en cisaillement a-t-elle une racine carrée ?',
+      'せん断にも平方根がある？',
+    ),
+    t(
+      'Two passes of x ↦ x + y make x ↦ x + 2y. Call the off-diagonal part of the result N. Since N² is zero, every higher term vanishes. The principal matrix logarithm of I + N is N, and its exponential takes us back.',
+      'Deux passages de x ↦ x + y donnent x ↦ x + 2y. Appelons N la partie hors diagonale du résultat. Comme N² est nul, les termes suivants s’annulent. Le logarithme matriciel principal de I + N vaut N et l’exponentielle nous ramène au départ.',
+      'x ↦ x + y を 2 回行うと x ↦ x + 2y になります。結果の対角以外の部分を N とします。N² が 0 なので高次の項も消えます。I + N の行列対数の主値は N で、指数関数を取ると元に戻ります。',
+    ),
+    '(I+N/2)^2=I+N=e^N',
+  ),
+  worked(
+    'matrixfunctions',
+    1,
+    '{I^2,(-I)^2,Log[I],Sqrt[I]}',
+    t('Which root is the principal one?', 'Quelle racine est la racine principale ?', '主平方根はどちら？'),
+    t(
+      'Both i and −i square to −1. A principal branch makes a consistent choice away from its cut. For the one-entry matrix [i], the principal angle is π/2 and the root angle is π/4. Native complex_matrix_log and complex_matrix_sqrt extend this idea to matrices.',
+      'Le carré de i comme de −i vaut −1. Une branche principale permet un choix cohérent hors de la coupure. Pour la matrice [i], l’angle principal est π/2 et celui de la racine π/4. Les fonctions complex_matrix_log et complex_matrix_sqrt étendent cette idée aux matrices.',
+      'i と −i はどちらも二乗すると −1 です。主値を決めれば切断線を除く領域で一貫して選べます。1 成分の行列 [i] の偏角の主値は π/2、平方根の偏角は π/4 です。complex_matrix_log と complex_matrix_sqrt がこの考えを行列に拡張します。',
+    ),
+  ),
+  worked(
+    'matrixfunctions',
+    2,
+    '{Dot[{{0,2},{0,0}},{{0,2},{0,0}}],IdentityMatrix[2]}',
+    t(
+      'When is the sine of a matrix exactly itself?',
+      'Quand le sinus d’une matrice vaut-il la matrice elle-même ?',
+      '行列の正弦が元の行列と等しいときは？',
+    ),
+    t(
+      'Here N² is zero. In the sine series only N survives. In the cosine series only the identity survives. Solving cos(N)X = sin(N) now gives X = N. This illustrates matrix_sin_cos and matrix_tan in puremp.',
+      'Ici N² est nul. Seul N subsiste dans le développement du sinus et seule l’identité reste dans le cosinus. Résoudre cos(N)X = sin(N) donne X = N. Cela illustre matrix_sin_cos et matrix_tan dans puremp.',
+      'N² が 0 なので、正弦の級数では N、余弦では単位行列だけが残ります。cos(N)X = sin(N) を解けば X = N です。puremp の matrix_sin_cos と matrix_tan の例になります。',
+    ),
+    '\\sin N=N,\\quad\\cos N=I,\\quad\\tan N=N',
+  ),
+  worked(
+    'matrixfunctions',
+    2,
+    '{Dot[{{0,1},{1,0}},{{0,1},{1,0}}],N[Cosh[1]^2-Sinh[1]^2,12],N[Tanh[1],12]}',
+    t(
+      'What if the second turn restores the starting arrow?',
+      'Et si deux tours restauraient la flèche ?',
+      '2 回で最初の矢印に戻ると？',
+    ),
+    t(
+      'Let K swap the coordinates. Its square is I. Positive signs now persist in the exponential series, giving cosh and sinh. The image of (1,0) traces a hyperbola and its slope at t = 1 from the origin is about 0.762. The matrix counterparts include matrix_sinh_cosh and matrix_tanh.',
+      'K échange les coordonnées et son carré vaut I. Les signes restent positifs dans la série exponentielle et donnent cosh et sinh. L’image de (1,0) suit une hyperbole. À t = 1 sa pente depuis l’origine vaut environ 0,762. Les fonctions matricielles associées incluent matrix_sinh_cosh et matrix_tanh.',
+      'K が座標を交換すると二乗は I。指数関数の級数は正符号のままで cosh と sinh が現れます。(1,0) の像は双曲線を描き、t = 1 のとき原点から見た傾きは約 0.762。行列版には matrix_sinh_cosh と matrix_tanh があります。',
+    ),
+    'e^{tK}=I\\cosh t+K\\sinh t',
+  ),
+  worked(
+    'matrixfunctions',
+    2,
+    '{Eigenvalues[{{0,-1},{1,0}}],I^2+1,(-I)^2+1}',
+    t(
+      'Can a quarter turn have an eigenvector?',
+      'Un quart de tour a-t-il un vecteur propre ?',
+      '90 度回転に固有ベクトルはある？',
+    ),
+    t(
+      'The notebook returns an empty list of real eigenvalues because no real line keeps its direction under this turn. The characteristic polynomial has roots ±i. Real schur can retain a two-by-two block for this pair. Native eigen and complex_schur can express the two frequencies separately in complex coordinates.',
+      'La liste des valeurs propres réelles est vide car aucune droite réelle ne conserve sa direction. Le polynôme caractéristique a pour racines ±i. La décomposition réelle schur peut garder un bloc deux sur deux pour cette paire. Les fonctions eigen et complex_schur séparent les fréquences en coordonnées complexes.',
+      'この回転で向きを保つ実直線はなく、実固有値のリストは空になります。特性多項式の根は ±i。実数の schur ではこの組を 2 行 2 列のブロックのまま残せます。eigen と complex_schur は複素座標で二つの振動を分けて表せます。',
+    ),
+    '\\det(zI-J)=z^2+1',
+  ),
+  worked(
+    'matrixfunctions',
+    3,
+    '{1/(2+3),Dot[{{2,1/5},{0,3}},{{2,1/5},{0,3}}]}',
+    t(
+      'How much shear belongs in the square root?',
+      'Quel cisaillement donner à la racine carrée ?',
+      '平方根に入れるずれは？',
+    ),
+    t(
+      'To produce a final slip of 1, use 1/5 in each pass. For S = diag(2,3) and an upper right change E, solve SX + XS = E. The entry is divided by 2 + 3. Native matrix_sqrt_frechet uses this Sylvester equation through solve_sylvester.',
+      'Pour un décalage final de 1, mettons 1/5 à chaque passage. Pour S = diag(2,3) et une variation E en haut à droite, résolvons SX + XS = E. On divise le coefficient par 2 + 3. La fonction matrix_sqrt_frechet utilise cette équation via solve_sylvester.',
+      '最後のずれを 1 にするには各回で 1/5 ずらします。S = diag(2,3)、右上の変化を E とすると SX + XS = E を解きます。該当成分を 2 + 3 で割ればよく、matrix_sqrt_frechet は solve_sylvester でこの方程式を解きます。',
+    ),
+    'SX+XS=E',
+  ),
+  worked(
+    'matrixfunctions',
+    3,
+    '{N[Exp[3]-Exp[2],12],N[Log[3]-Log[2],12]}',
+    t(
+      'Does a small slip grow more under exp or log?',
+      'Un petit décalage grandit-il plus avec exp ou log ?',
+      '小さなずれは exp と log のどちらで増える？',
+    ),
+    t(
+      'Between diagonal entries 2 and 3 the upper right perturbation is multiplied by the secant slope of the function. The factors are about 12.70 and 0.405. If the entries coincide, the slope becomes an ordinary derivative. These are special cases of matrix_exp_frechet and matrix_log_frechet.',
+      'Entre les valeurs diagonales 2 et 3, une petite variation en haut à droite est multipliée par la pente de la sécante. Les facteurs valent environ 12,70 et 0,405. Si les valeurs coïncident, on retrouve la dérivée usuelle. Ce sont des cas de matrix_exp_frechet et matrix_log_frechet.',
+      '対角成分が 2 と 3 のとき、右上の小さな変化は関数の割線の傾き倍になります。倍率は約 12.70 と 0.405。対角成分が一致すれば通常の微分になります。matrix_exp_frechet と matrix_log_frechet の特別な場合です。',
+    ),
+    '\\frac{f(3)-f(2)}{3-2}',
+  ),
+  worked(
+    'modes',
+    2,
+    'Eigenvalues[Dot[Inverse[{{2,0},{0,3}}],{{8,0},{0,27}}]]',
+    t(
+      'What if the carts have different masses?',
+      'Et si les masses des chariots diffèrent ?',
+      '台車の質量が違うと？',
+    ),
+    t(
+      'Disconnect the middle spring. Divide stiffnesses 8 and 27 by masses 2 and 3. The squared angular frequencies are 4 and 9. Native generalized_symmetric_eigen solves the coupled equation too, normalizing each mode using its mass.',
+      'Retirons le ressort central. Divisons les raideurs 8 et 27 par les masses 2 et 3. Les carrés des pulsations valent 4 et 9. La fonction generalized_symmetric_eigen résout aussi le système couplé en normalisant les modes selon leur masse.',
+      '中央のばねを外します。ばね定数 8 と 27 を質量 2 と 3 で割ると、角振動数の二乗は 4 と 9 です。generalized_symmetric_eigen は連成する場合も解き、質量を使って各モードを規格化します。',
+    ),
+    'Kv=\\omega^2 Mv,\\quad v^\\mathsf{T}Mv=1',
+  ),
+  worked(
+    'modes',
+    2,
+    '{Det[{{1,0},{0,0}}],Det[{{0,0},{0,3}}]}',
+    t('What if one mass is exactly zero?', 'Que se passe-t-il si une masse est nulle ?', '質量がちょうど 0 だと？'),
+    t(
+      'Take diagonal stiffnesses (2,3) and masses (1,0). The mass matrix is singular, so division fails. At λ = 2 the determinant of K − λM also vanishes. Native generalized_schur keeps diagonal pairs (2,1) and (3,0), representing a finite and an infinite eigenvalue in this model.',
+      'Prenons des raideurs (2,3) et des masses (1,0) diagonales. La matrice de masse est singulière, donc la division échoue. À λ = 2, le déterminant de K − λM s’annule aussi. La fonction generalized_schur garde les paires (2,1) et (3,0) pour une valeur propre finie et une infinie dans ce modèle.',
+      '対角のばね定数を (2,3)、質量を (1,0) とすると質量行列は特異で割れません。λ = 2 では K − λM の行列式も 0 です。generalized_schur は対角の組 (2,1) と (3,0) を保ち、このモデルの有限固有値と無限固有値を表します。',
+    ),
+    '\\det(K-\\lambda M)=3(2-\\lambda)',
+  ),
+  worked(
+    'modes',
+    3,
+    '{2+I*(-I),-I+2*(-I),2+I*I,-I+2*I}',
+    t(
+      'How can imaginary couplings give real frequencies?',
+      'Comment des couplages imaginaires donnent-ils des fréquences réelles ?',
+      '虚数の結合でも実数の振動数になる？',
+    ),
+    t(
+      'Take diagonal entries 2 and off-diagonal entries i and −i. They are conjugates, so the matrix is Hermitian. Multiplying by (1,−i) gives three times that vector. Multiplying by (1,i) returns it unchanged. Native hermitian_eigen finds these real eigenvalues 3 and 1.',
+      'Prenons 2 sur la diagonale, i et −i ailleurs. Ces termes conjugués donnent une matrice hermitienne. Le vecteur (1,−i) est multiplié par trois, alors que (1,i) est inchangé. La fonction hermitian_eigen trouve les valeurs propres réelles 3 et 1.',
+      '対角は 2、対角以外は i と −i にします。複素共役なのでエルミート行列です。(1,−i) に作用させると 3 倍、(1,i) はそのままです。hermitian_eigen で実数の固有値 3 と 1 が得られます。',
+    ),
+    'H=\\begin{pmatrix}2&i\\\\-i&2\\end{pmatrix}',
+  ),
+  worked(
+    'iteration',
+    1,
+    '{LinearSolve[{{2,-1,0},{-1,2,-1},{0,-1,2}},{0,0,80}],Eigenvalues[{{2,-1,0},{-1,2,-1},{0,-1,2}}]}',
+    t('What changes when we add a sensor?', 'Que change un capteur de plus ?', '温度計を一つ増やすと？'),
+    t(
+      'Between 0 and 80 the three readings are 20,40,60. Only the central diagonal and its two neighbours are occupied. Native tridiagonal_lu exploits this pattern to solve the equations. For this symmetric chain, tridiagonal_eigenvalues gives 2 and 2 ± √2, describing the different response rates.',
+      'Entre 0 et 80, les trois mesures valent 20, 40 et 60. Seules la diagonale centrale et ses deux voisines sont occupées. La fonction tridiagonal_lu exploite cette structure. Pour cette chaîne symétrique, tridiagonal_eigenvalues donne 2 et 2 ± √2, liés aux vitesses de réponse.',
+      '両端が 0 と 80 なら三つの値は 20、40、60。中央と隣の対角線だけに数があるので tridiagonal_lu がこの構造を利用できます。この対称な鎖では tridiagonal_eigenvalues で応答速度に関係する 2 と 2 ± √2 が得られます。',
+    ),
+  ),
+  worked(
+    'iteration',
+    1,
+    '{SparseDot[{{2,-1},{-1,2}},{{1},{1}}],SparseDot[{{2,-1},{-1,2}},{{1},{-1}}]}',
+    t(
+      'Can a starting guess hide a mode?',
+      'Un point de départ peut-il cacher un mode ?',
+      '出発点によって見えないモードがある？',
+    ),
+    t(
+      'The equal pair stays unchanged while the opposite pair triples. Starting with the equal pair and multiplying repeatedly can never reveal the opposite direction. Native lanczos needs a starting vector with some component in each desired eigenspace.',
+      'La paire égale reste inchangée et la paire opposée triple. En partant de la paire égale, les produits successifs ne feront jamais surgir l’autre direction. La fonction lanczos a besoin d’un départ ayant une composante dans chaque sous-espace propre visé.',
+      '同じ値の組は変わらず、逆符号の組は 3 倍になります。同じ値の組から何度掛けてももう一方の方向は出てきません。lanczos では、求めたい各固有空間に成分を持つ初期ベクトルが必要です。',
+    ),
+  ),
+  worked(
+    'iteration',
+    2,
+    '{SparseDot[{{2,1},{0,3}},{{1},{2}}],LinearSolve[{{2,1},{0,3}},{4,6}]}',
+    t('What if influence runs only one way?', 'Et si l’influence est à sens unique ?', '影響が一方向だけなら？'),
+    t(
+      'The second control affects the first reading, while the first control leaves the second reading alone. The matrix is asymmetric. Reaching (4,6) requires (1,2). Native gmres searches for small residuals in expanding subspaces. bicgstab offers a different iteration with short recurrences.',
+      'Le deuxième réglage modifie la première lecture, tandis que le premier laisse la seconde intacte. La matrice est asymétrique. Pour obtenir (4,6), il faut (1,2). La fonction gmres réduit le résidu sur des espaces croissants et bicgstab utilise des récurrences courtes.',
+      '第 2 のつまみは第 1 の値に影響しますが、第 1 は第 2 に影響しません。非対称行列で (4,6) に届く設定は (1,2)。gmres は広がる部分空間で残差を小さくし、bicgstab は短い漸化式を使います。',
+    ),
+  ),
+  worked(
+    'iteration',
+    2,
+    '{SparseDot[{{1,1,0},{0,0,1}},{{-1},{1},{0}}],SparseDot[{{1,0},{1,0},{0,1}},{{3},{7}}]}',
+    t(
+      'Can three readings disagree and still give the best fit?',
+      'Trois mesures incompatibles peuvent-elles donner le meilleur ajustement ?',
+      '測定値に矛盾があっても最良の解がある？',
+    ),
+    t(
+      'Readings 2 and 4 refer to the same sensor. A third reads 7 on another. The fit (3,7) predicts (3,3,7), leaving errors (−1,1,0). They cancel against both columns. Sparse solvers lsqr and lsmr check this normal residual to decide when to stop.',
+      'Deux mesures, 2 et 4, concernent le même capteur et une troisième vaut 7 sur un autre. L’ajustement (3,7) prédit (3,3,7), laissant (−1,1,0). Ces écarts s’annulent contre chaque colonne. Les solveurs creux lsqr et lsmr vérifient ce résidu normal pour décider de l’arrêt.',
+      '同じ温度計で 2 と 4、別の温度計で 7 を測りました。(3,7) なら予測は (3,3,7) で、誤差 (−1,1,0) は各列との内積で消えます。疎行列の lsqr と lsmr はこの正規方程式の残差で停止を判断します。',
+    ),
+    'A^\\mathsf{T}(b-Ax)=0',
+  ),
+  worked(
+    'iteration',
+    3,
+    '{Dot[{{2,0,0},{1,2,0},{1,-1/2,2}},{{2,1,1},{0,2,-1/2},{0,0,2}}],2*2+1+1/4}',
+    t(
+      'Why can sparse factors need extra storage?',
+      'Pourquoi les facteurs creux occupent-ils parfois plus de place ?',
+      '疎行列を分解すると記憶量が増えるのは？',
+    ),
+    t(
+      'In the product, entries (2,3) and (3,2) cancel to zero because 1 − 1 = 0. The lower Cholesky factor still needs −½ in position (3,2). This new entry is fill. Native sparse_cholesky allows it. ichol0 keeps the original pattern, trading accuracy for space.',
+      'Dans le produit, les termes (2,3) et (3,2) s’annulent car 1 − 1 = 0. Le facteur inférieur de Cholesky a pourtant besoin de −½ en (3,2). Ce terme est un remplissage. La fonction sparse_cholesky l’autorise et ichol0 préserve le motif initial pour économiser de la place au prix d’une approximation.',
+      '積の (2,3) と (3,2) は 1 − 1 = 0 です。それでもコレスキー因子の (3,2) には −½ が必要です。これがフィルインです。sparse_cholesky はこれを許し、ichol0 は近似して元の配置を保ち、記憶量を節約します。',
+    ),
+  ),
+  worked(
+    'iteration',
+    3,
+    '{SparseDot[{{1,0},{1/2,1}},{{2,1},{0,5/2}}],LinearSolve[{{2,1},{1,3}},{4,7}]}',
+    t(
+      'What can an approximate inverse do for a residual?',
+      'Que fait un inverse approché sur un résidu ?',
+      '残差に近似逆行列を作用させると？',
+    ),
+    t(
+      'Here the two triangles reconstruct the matrix exactly. Solving with them turns the residual (4,7) into the correction (1,2). In larger systems ilu0 omits new positions. The resulting cheaper solve can guide gmres_preconditioned even if more corrections are needed.',
+      'Ici les deux triangles redonnent exactement la matrice. Leur résolution transforme le résidu (4,7) en correction (1,2). Sur de grands systèmes ilu0 évite les nouvelles positions. Ce calcul économique peut guider gmres_preconditioned même si plusieurs corrections restent nécessaires.',
+      'ここでは二つの三角行列の積が元の行列と一致します。残差 (4,7) から修正量 (1,2) が求まります。大きな系では ilu0 が新しい位置の要素を省きます。複数回の修正が必要でも、計算が軽くなり gmres_preconditioned に活用できます。',
+    ),
+  ),
+]
