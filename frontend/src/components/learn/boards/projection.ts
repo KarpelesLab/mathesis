@@ -32,6 +32,11 @@ export default {
             'Un deuxième point est deux rues à l’est et six au nord. Abaissons une perpendiculaire sur le chemin prolongé. Son pied est l’ombre du point, le lieu le plus proche sur la droite.',
             '東に 2、北に 6 の地点から道の延長線に垂線を下ろします。交点が影、つまり直線上で最も近い点です。',
           ),
+          note: t(
+            'Any other landing point makes a right triangle. The route from that point back to the original dot is its longest side. The perpendicular is shorter.',
+            'Tout autre point de la droite forme un triangle rectangle. Le trajet de cet autre point au point initial en est le plus long côté. La perpendiculaire est plus courte.',
+            '直線上のほかの点を選ぶと直角三角形ができます。その点と元の点を結ぶ線は最も長い斜辺。垂線の方が短くなります。',
+          ),
         },
         {
           heading: t('Read the distance', 'Lire la distance', '距離を読む'),
@@ -39,6 +44,11 @@ export default {
             'Project the two eastward blocks and six northward blocks separately. Their contributions along the path add up to six. Transpose turns a column into a row so Dot can multiply matching entries and add them.',
             'Projetons séparément les deux unités vers l’est et les six vers le nord. Leurs contributions valent six au total. Transpose transforme une colonne en ligne pour que Dot multiplie puis additionne les termes correspondants.',
             '東へ 2、北へ 6 を別々に射影すると、道に沿う成分は合計 6。Transpose で列を行に変え、Dot で対応する成分の積を足します。',
+          ),
+          note: t(
+            'The number 6 measures distance along the path. Multiply it by the unit direction u to locate the shadow at (3.6,4.8).',
+            'Le nombre 6 mesure une distance le long du chemin. Multiplions-le par la direction unitaire u pour placer l’ombre en (3,6, 4,8).',
+            '6 は道に沿った距離です。長さ 1 の方向 u に 6 を掛けると、影の位置 (3.6,4.8) が分かります。',
           ),
           formula: 'u^\\mathsf T b=2(3/5)+6(4/5)=6',
         },
@@ -53,9 +63,9 @@ export default {
         {
           heading: t('Remove the shadow', 'Retirer l’ombre', '影を引く'),
           body: t(
-            'Subtract six copies of the unit arrow from the second point. The leftover arrow crosses the path at a right angle. Its length measures how far the point lies off the path.',
-            'Retirons six flèches unités du deuxième point. La flèche restante est perpendiculaire au chemin. Sa longueur mesure la distance du point au chemin.',
-            '二つ目の点から単位矢印 6 本分を引きます。残りは道に垂直な矢印。その長さが道からの距離です。',
+            'For the point b = (2,6) the shadow lies six steps along u = (3/5,4/5), at (3.6,4.8). What remains between the shadow and the point? Subtract their coordinates. This leftover arrow is perpendicular to the path, so its length measures the distance off the path.',
+            'Pour b = (2,6), l’ombre est à six pas selon u = (3/5,4/5), en (3,6, 4,8). Que reste-t-il entre l’ombre et le point ? Soustrayons leurs coordonnées. La flèche restante est perpendiculaire au chemin. Sa longueur mesure la distance au chemin.',
+            '点 b = (2,6) の影は u = (3/5,4/5) 方向に 6 歩の (3.6,4.8) です。影と点の間には何が残るでしょう。座標を引くと道に垂直な矢印が残り、その長さが道からの距離です。',
           ),
           formula: 'b-6u=(-1.6,1.2)',
         },
@@ -76,6 +86,11 @@ export default {
             'Répétons les flèches pour tracer un quadrillage. Chaque axe mesure sa propre unité à un et l’autre à zéro. Plaçons-les dans les colonnes de Q. Sa transposée multipliée par Q donne l’identité.',
             '矢印を繰り返して方眼を描きます。各軸は自分を 1、相手を 0 と測ります。二つを Q の列に並べ、転置と掛けると単位行列になります。',
           ),
+          note: t(
+            'The top row contains u · u = 1 and u · v = (−12 + 12)/25 = 0. In the second row v · u is zero and v · v is one.',
+            'La première ligne contient u · u = 1 et u · v = (−12 + 12)/25 = 0. Dans la seconde, v · u vaut zéro et v · v vaut un.',
+            '上の行は u · u = 1 と u · v = (−12 + 12)/25 = 0。下の行は v · u = 0 と v · v = 1 です。',
+          ),
           formula: 'Q^\\mathsf T Q=I',
         },
       ],
@@ -89,9 +104,9 @@ export default {
         {
           heading: t('Two columns of instructions', 'Deux colonnes d’instructions', '二列の指示'),
           body: t(
-            'Our original arrows are five steps along u, and six along u plus two along v. Record these as columns of R. The first column needs zero steps along v, so R is triangular.',
-            'Les flèches initiales demandent cinq pas selon u, puis six selon u et deux selon v. Inscrivons ces instructions dans les colonnes de R. Le premier déplacement a zéro composante selon v. R est triangulaire.',
-            '最初の矢印は u に沿って 5、もう一つは u に 6 と v に 2。それぞれ R の列に入れます。最初の v 成分が 0 なので R は三角行列です。',
+            'Use the perpendicular unit rulers u and v in the columns of Q to describe the original arrows. The arrow (3,4) takes five u steps. The arrow (2,6) takes six u steps and two v steps. Put those counts in R. The first column needs no v step, so R is triangular.',
+            'Décrivons les flèches de départ avec les axes unitaires perpendiculaires u et v des colonnes de Q. Pour (3,4), il faut cinq pas selon u. Pour (2,6), il faut six pas selon u et deux selon v. Rangeons ces nombres dans R. Le zéro en bas de la première colonne rend R triangulaire.',
+            'Q の列の直交する単位ベクトル u、v を物差しに元の矢印を測ります。(3,4) は u に 5 歩、(2,6) は u に 6 歩と v に 2 歩。歩数を R の列に書きます。第 1 列では v 方向が 0 なので上三角になります。',
           ),
           formula: 'R=\\begin{pmatrix}5&6\\\\0&2\\end{pmatrix}',
         },
@@ -111,6 +126,11 @@ export default {
             'A destination reads 17 and 4 on the rotated rulers. Only the second arrow contributes to the 4, so take it twice. That uses 12 of the 17. One first arrow supplies the remaining five. This is back substitution.',
             'La destination porte les coordonnées 17 et 4 sur les nouveaux axes. Seule la deuxième flèche contribue au 4. Prenons-la deux fois. Cela utilise 12 sur 17. Une première flèche fournit les cinq restants. C’est la substitution arrière.',
             '新しい座標で目的地は 17 と 4。4 に寄与するのは二つ目だけなので 2 本使います。これで 17 のうち 12 を使い、残り 5 は最初の矢印 1 本分。これが後退代入です。',
+          ),
+          note: t(
+            'On the city map, one first arrow and two second arrows land at (3,4) + 2(2,6) = (7,16). The same destination is 17u + 4v in the rotated grid.',
+            'Sur le plan, une première flèche et deux secondes mènent à (3,4) + 2(2,6) = (7,16). C’est la même destination que 17u + 4v sur la grille tournée.',
+            '街の座標なら最初の矢印 1 本と次の矢印 2 本で (3,4) + 2(2,6) = (7,16)。回した格子での 17u + 4v と同じ場所です。',
           ),
           formula: '2y=4,\\quad5x+6y=17\\quad\\Rightarrow (x,y)=(1,2)',
         },

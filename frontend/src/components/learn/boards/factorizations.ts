@@ -55,9 +55,9 @@ export default {
         {
           heading: t('A triangle of numbers', 'Un triangle de nombres', '数の三角形'),
           body: t(
-            'Write the item counts in a square A. Subtracting half the first row from the second leaves a zero in the lower left. Call this new upper triangle U. A lower triangle L remembers the half we must add back to recover A.',
-            'Rangeons les quantités dans un carré A. Soustraire la moitié de la première ligne à la seconde crée un zéro en bas à gauche. Appelons U ce triangle supérieur. Le triangle inférieur L conserve le demi à rajouter pour retrouver A.',
-            '品物の数を正方形 A に並べます。下の行から上の半分を引くと左下が 0 になります。これが上三角行列 U。下三角行列 L は A に戻すために足す係数 ½ を覚えています。',
+            'Half the first basket removed both pens from the second. Save that trick in a table A with a row per basket and columns for pens and notebooks. Subtracting half the first row leaves (0,4) in the second. Call the resulting upper triangle U. In the lower triangle L, the ½ tells us how to undo the subtraction.',
+            'Un demi-panier a éliminé les deux stylos du second. Gardons cette astuce dans un tableau A avec un panier par ligne et une colonne par article. Retrancher la moitié de la première ligne laisse (0,4) sur la seconde. C’est le triangle supérieur U. Le ½ du triangle inférieur L indique comment annuler la soustraction.',
+            '最初のかごの半分で次のかごのペン 2 本を消せました。かごを行、ペンとノートを列にした表 A に手順を残します。上の行の半分を引くと下は (0,4)。これが上三角行列 U です。下三角行列 L の ½ が元に戻すために足す量を示します。',
           ),
           formula:
             'A=\\underbrace{\\begin{pmatrix}1&0\\\\1/2&1\\end{pmatrix}}_L\\underbrace{\\begin{pmatrix}4&2\\\\0&4\\end{pmatrix}}_U',
@@ -69,15 +69,20 @@ export default {
             'Demain les mêmes paniers coûtent 10 et 9. Réutilisons le demi sur les montants. Le second devient 9 − 5 = 4. Remontons U pour obtenir y = 1 puis x = 2. Une seule factorisation sert pour plusieurs tarifs.',
             '明日は同じかごが 10 枚と 9 枚になります。保存した ½ を合計に使うと下の行は 9 − 5 = 4。U を逆にたどれば y = 1、x = 2。同じ分解で何度でも値段を調べられます。',
           ),
+          note: t(
+            'Here b is the pair of new totals (10,9) and z is the pair after cancellation (10,4). The bottom equation of U gives 4y = 4. Substitute y = 1 into the top equation 4x + 2y = 10.',
+            'Ici b contient les nouveaux montants (10,9) et z les valeurs après élimination (10,4). La ligne du bas de U donne 4y = 4. Portons y = 1 dans celle du haut, 4x + 2y = 10.',
+            'b は新しい合計 (10,9)、z は消去後の (10,4) です。U の下の行から 4y = 4。y = 1 を上の行の 4x + 2y = 10 に代入します。',
+          ),
           formula: 'Lz=b,\\qquad U\\binom{x}{y}=z',
           animated: true,
         },
         {
           heading: t('A triangle and its reflection', 'Un triangle et son reflet', '三角形と鏡像'),
           body: t(
-            'Our counts have a second pattern. Draw arrows (2,0) and (1,2). Their squared lengths are 4 and 5. Their dot product is 2, the matching entries across the diagonal. Putting these arrows in the rows of C gives the Cholesky factorization.',
-            'Nos quantités cachent un autre motif. Traçons les flèches (2,0) et (1,2). Leurs longueurs au carré valent 4 et 5. Leur produit scalaire vaut 2, de part et d’autre de la diagonale. En rangeant ces flèches dans les lignes de C, on obtient la factorisation de Cholesky.',
-            '個数の表には別の規則もあります。矢印 (2,0) と (1,2) の長さの二乗は 4 と 5。内積は 2 で、表の対角線の両側と一致します。2 本を行に並べた C がコレスキー分解を与えます。',
+            'Our table has matching 2s across the diagonal. Can one triangle and its reflection reproduce the whole table? Draw arrows (2,0) and (1,2). Their squared lengths are 4 and 5. Multiply matching coordinates and add to get their dot product, 2 × 1 + 0 × 2 = 2. Put the arrows in the rows of C for the Cholesky factorization.',
+            'Les deux 2 se répondent de part et d’autre de la diagonale. Un triangle et son reflet suffiraient-ils ? Les flèches (2,0) et (1,2) ont pour longueurs au carré 4 et 5. Multiplions les coordonnées correspondantes puis additionnons. Leur produit scalaire vaut 2 × 1 + 0 × 2 = 2. Les flèches en lignes de C donnent la factorisation de Cholesky.',
+            '対角線の両側はどちらも 2 です。三角形とその鏡像で表全体を作れるでしょうか。(2,0) と (1,2) の長さの二乗は 4 と 5。対応する成分を掛けて足すと内積は 2 × 1 + 0 × 2 = 2。この矢印を C の行にするとコレスキー分解が得られます。',
           ),
           formula: 'A=CC^\\mathsf{T},\\qquad C=\\begin{pmatrix}2&0\\\\1&2\\end{pmatrix}',
           note: t(
@@ -99,9 +104,9 @@ export default {
           animated: true,
           heading: t('Start with the larger entry', 'Privilégier la grande valeur', '大きい係数から始める'),
           body: t(
-            'Suppose the first row starts with 0.001 and the next with 1. To cancel the 1 we would magnify the first row a thousand times, amplifying any rounding. Swap whole rows first. Now the multiplier is only 0.001. This choice of starting entry is called pivoting.',
-            'Imaginons une ligne commençant par 0,001 et une autre par 1. Pour éliminer le 1, il faudrait multiplier la première par mille, amplifiant les arrondis. Échangeons les lignes entières. Le multiplicateur tombe à 0,001. C’est le choix du pivot.',
-            '上の行の先頭が 0.001、下が 1 だとします。1 を消すには上を千倍し、丸め誤差まで大きくしてしまいます。先に行全体を交換すれば倍率は 0.001 です。この先頭の数を選ぶ操作がピボット選択です。',
+            'Cancelling items meant multiplying one whole row by a fraction. What if that multiplier were huge? With first entries 0.001 and 1 we would multiply the first row by a thousand, amplifying rounding. Swap the rows first and the multiplier is only 0.001. Choosing the starting entry is called pivoting.',
+            'Pour éliminer un article, on a multiplié une ligne par une fraction. Et si le facteur était énorme ? Avec 0,001 puis 1 en tête des lignes, on multiplierait la première par mille, amplifiant les arrondis. Échangeons les lignes et le facteur tombe à 0,001. C’est le choix du pivot.',
+            '品物を消すには行全体を何倍かしました。その倍率がとても大きいとどうなるでしょう。先頭が 0.001 と 1 なら上を千倍し、丸め誤差も拡大します。先に行を入れ替えれば倍率は 0.001。この先頭の数を選ぶことがピボット選択です。',
           ),
           formula: 'PA=LU',
           note: t(
@@ -113,9 +118,14 @@ export default {
         {
           heading: t('Nearly identical orders', 'Deux commandes presque identiques', 'ほぼ同じ注文'),
           body: t(
-            'A shop selling by weight measures x + y = 2 and x + 1.001y = 2.001. Subtract. The extra thousandth of y costs a thousandth, so y = 1. The board enlarges the gap between the lines by showing the second total minus the first.',
-            'Une boutique vend au poids et mesure x + y = 2 et x + 1,001y = 2,001. Soustrayons. Le millième de y coûte un millième, donc y = 1. Le dessin agrandit l’écart en montrant la différence des deux montants.',
-            '量り売りで x + y = 2、x + 1.001y = 2.001 と測りました。差を取ると y の千分の一が 0.001 なので y = 1。図では二つの合計の差を拡大して示します。',
+            'Even a good pivot cannot separate two almost identical orders reliably. A shop selling by weight records x + y = 2 and x + 1.001y = 2.001. Subtract the first total from the second. The extra 0.001 unit of the second item costs 0.001, so y = 1 and x = 1.',
+            'Même avec un bon pivot, deux commandes presque identiques rendent les prix sensibles aux mesures. Une boutique au poids note x + y = 2 et x + 1,001y = 2,001. Soustrayons les montants. Le millième d’unité supplémentaire du deuxième article coûte 0,001. On trouve y = 1 et x = 1.',
+            'ピボットをうまく選んでも、注文がほぼ同じだと測定のずれに敏感です。量り売りの店で x + y = 2 と x + 1.001y = 2.001 を記録しました。差をとると 2 品目を 0.001 だけ追加した代金は 0.001。よって y = 1、x = 1 です。',
+          ),
+          note: t(
+            'The diagram magnifies the difference between the totals on the vertical axis. Read across to the sloping line, then down to find y.',
+            'Le graphique agrandit la différence des montants sur l’axe vertical. Allons jusqu’à la droite inclinée puis descendons pour lire y.',
+            '図の縦軸では合計の差を拡大しています。横にたどって斜線に当たったところから下に降りると y が読めます。',
           ),
           formula: '0.001y=0.001',
         },

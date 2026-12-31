@@ -32,6 +32,11 @@ export default {
             'Traçons une croix au trajet moyen. Chaque point et ce centre délimitent un rectangle. Plus long et plus lent donne une aire positive, tout comme plus court et plus rapide. Des écarts opposés compteraient négativement.',
             '平均の位置に十字を引き、各点と中心で長方形を作ります。距離も時間も平均より大きければ面積はプラス。両方が小さくてもプラス。向きが逆ならマイナスにします。',
           ),
+          note: t(
+            'The cross is at 2.5 km and 8 minutes. For the first trip both differences are negative, so their product is (−1.5) × (−4) = +6. A ride lasting eight minutes has zero vertical difference and contributes zero.',
+            'La croix est à 2,5 km et 8 minutes. Pour le premier trajet les deux écarts sont négatifs. Leur produit vaut (−1,5) × (−4) = +6. Un trajet de huit minutes a un écart vertical nul et contribue zéro.',
+            '交点は 2.5 km、8 分です。最初の旅では両方の差が負なので、積は (−1.5) × (−4) = +6。8 分の旅なら縦の差が 0 なので寄与も 0 です。',
+          ),
         },
         {
           heading: t('Remove the units', 'Éliminer les unités', '単位を取り除く'),
@@ -58,9 +63,9 @@ export default {
         {
           heading: t('A first prediction', 'Une première prévision', '最初の予測'),
           body: t(
-            'Always guessing eight minutes ignores distance. The vertical segments are prediction errors. Their squared lengths sum to 32.',
-            'Toujours prédire huit minutes ignore la distance. Les segments verticaux sont les erreurs de prédiction. La somme de leurs carrés vaut 32.',
-            '常に 8 分と予測すると距離を無視します。縦の線が予測誤差です。二乗の合計は 32 です。',
+            'The four rides show a strong upward trend. Does using distance really improve a prediction? First ignore distance and guess the mean of eight minutes for every trip. The vertical errors for 4, 8, 8 and 12 minutes have squared lengths totalling 32.',
+            'Les quatre trajets montrent une tendance croissante. La distance améliore-t-elle les prévisions ? Commençons sans elle et prévoyons la moyenne de huit minutes partout. Pour les durées de 4, 8, 8 et 12 minutes, les écarts verticaux au carré totalisent 32.',
+            '4 回の旅には強い右上がりの傾向があります。距離を使うと予測はどれほど良くなるでしょう。まず距離を使わず全員を平均の 8 分と予測します。実測 4、8、8、12 分との縦の差を二乗して足すと 32 です。',
           ),
           formula: '4^2+0+0+4^2=32',
         },
@@ -71,6 +76,11 @@ export default {
             'Tournons autour du centre. Une pente plus forte aide les extrémités mais pénalise le milieu. La jauge des erreurs descend puis remonte.',
             '中心の周りで回転します。急にすると両端の予測は改善しても中央の誤差は増えます。誤差の目盛りが下がってからまた上がります。',
           ),
+          note: t(
+            'For any fixed slope, moving the line up or down until the errors balance gives the smallest total squared error. That balance places the line through the average point, 2.5 km and 8 minutes.',
+            'Pour chaque pente, faisons monter ou descendre la droite jusqu’à équilibrer les erreurs. La somme de leurs carrés est alors minimale et la droite passe par le point moyen, 2,5 km et 8 minutes.',
+            '傾きを固定して直線を上下させると、誤差の合計が 0 のときに二乗和が最小になります。そこで直線は平均の点 2.5 km、8 分を通ります。',
+          ),
           animated: true,
         },
         {
@@ -79,6 +89,11 @@ export default {
             'Covariance divided by distance variance gives the minimizing slope. Each extra kilometre predicts 2.4 more minutes. Only 3.2 of the original 32 remains, so the line accounts for 90% of the variation here.',
             'La covariance divisée par la variance des distances donne la pente optimale. Chaque kilomètre ajoute 2,4 minutes prévues. Il reste 3,2 sur 32. La droite explique ici 90 % de la variation.',
             '共分散を距離の分散で割ると最適な傾きです。1 km ごとに 2.4 分増える予測。32 のうち 3.2 が残り、この直線で変動の 90% を説明できます。',
+          ),
+          note: t(
+            'The covariance is 3 and the distance variance is 1.25. Their ratio is 2.4. To pass through the average point, the line must start at 8 − 2.4 × 2.5 = 2 minutes.',
+            'La covariance vaut 3 et la variance des distances 1,25. Leur rapport vaut 2,4. Pour passer par le point moyen, la droite doit partir de 8 − 2,4 × 2,5 = 2 minutes.',
+            '共分散は 3、距離の分散は 1.25。割ると 2.4 です。平均の点を通るようにすると、出発点の予測は 8 − 2.4 × 2.5 = 2 分です。',
           ),
           formula: '\\widehat t=2+2.4x,\\qquad R^2=0.90',
         },
@@ -93,9 +108,9 @@ export default {
         {
           heading: t('Color the stops', 'Colorer les arrêts', '立ち寄りを色分け'),
           body: t(
-            'The second and fourth rides included a pickup. Mark them in gold. Both took longer than the single line predicted.',
-            'Les deuxième et quatrième trajets comprenaient un retrait. En or, tous deux dépassent la prévision de la droite.',
-            '2 回目と 4 回目は集荷に立ち寄りました。金色にすると、両方とも直線の予測より遅いと分かります。',
+            'The distance-only line predicts 6.8 minutes at 2 km and 11.6 at 4 km. The actual rides took 8 and 12 minutes. What did both slower rides have in common? Each included a pickup. Mark them in gold.',
+            'La droite fondée sur la distance prévoit 6,8 minutes à 2 km et 11,6 à 4 km. Les trajets ont duré 8 et 12 minutes. Qu’avaient en commun ces deux retards ? Un arrêt pour prendre un colis. Marquons-les en doré.',
+            '距離だけの直線では 2 km で 6.8 分、4 km で 11.6 分と予測します。実際は 8 分と 12 分。どちらも遅れた理由に共通点はあるでしょうか。両方とも集荷に寄った旅です。金色で示しましょう。',
           ),
         },
         {

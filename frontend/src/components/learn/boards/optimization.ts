@@ -52,9 +52,9 @@ export default {
         {
           heading: t('Set a score', 'Fixer un score', '点数を決める'),
           body: t(
-            'Each liter of gold earns three points, each liter of turquoise two. Two liters of gold alone tie with three liters of turquoise alone. Every point on the line between those mixtures also scores six.',
-            'Un litre de doré rapporte trois points et un litre de turquoise deux. Deux litres de doré valent trois litres de turquoise. Tous les mélanges sur le segment qui les relie valent aussi six points.',
-            '金色 1 L で 3 点、青緑 1 L で 2 点です。金色だけ 2 L と青緑だけ 3 L は同点。二点を結ぶ線分の上ではどこでも 6 点です。',
+            'The four-litre pot and the supplies limit which mixtures we can make. Which one earns most? Give three points per litre of gold x and two per litre of turquoise y. Two litres of gold alone tie with three litres of turquoise alone. The whole line between them scores six.',
+            'Le pot de quatre litres et les réserves limitent les mélanges possibles. Lequel rapporte le plus ? Comptons trois points par litre de doré x et deux par litre de turquoise y. Deux litres de doré et trois de turquoise pris séparément valent six points, comme tout le segment qui les relie.',
+            '4 リットルの容器と在庫で作れる配合が限られます。どれが最高得点でしょう。金色 x は 1 リットル 3 点、青緑 y は 2 点。金色だけ 2 リットルと青緑だけ 3 リットルはともに 6 点で、間を結ぶ線分上もすべて 6 点です。',
           ),
           formula: '3x+2y=6',
         },
@@ -65,6 +65,11 @@ export default {
             'Montons de six à neuf. La pente ne change pas. Le segment éclairé rassemble toutes les recettes à neuf points qui respectent les contraintes. Plus le score monte, plus la droite s’éloigne de l’origine.',
             '目標を 6 点から 9 点へ上げます。傾きは同じ。光る線分は制約を守って 9 点になる配分すべてです。点数が上がるほど直線は原点から遠ざかります。',
           ),
+          note: t(
+            'Check the ends of the highlighted segment. One litre of gold with three of turquoise earns 3 + 6. Two of gold with 1½ of turquoise earns 6 + 3. Each gives nine and fits the pot.',
+            'Vérifions les extrémités du segment éclairé. Un litre de doré et trois de turquoise donnent 3 + 6. Deux de doré et un et demi de turquoise donnent 6 + 3. Les deux mélanges valent neuf et tiennent dans le pot.',
+            '光る線分の両端を確かめます。金 1 と青緑 3 なら 3 + 6 点。金 2 と青緑 1½ なら 6 + 3 点。どちらも 9 点で容器に収まります。',
+          ),
           formula: '3x+2y=9',
         },
         {
@@ -73,6 +78,11 @@ export default {
             'At ten points the segment shrinks to a corner. Two liters of each fill the pot and use all the gold. Any higher line misses the region. This picture is a linear program.',
             'À dix points, le segment se réduit à un sommet. Deux litres de chaque remplissent le pot et épuisent le doré. Toute droite plus haute manque la région. C’est un programme linéaire.',
             '10 点で線分は頂点一つに縮みます。どちらも 2 L ずつで満杯になり、金色は全部使います。これより高い直線は領域を外れます。これが線形計画問題です。',
+          ),
+          note: t(
+            'The 2 in the gold limit and the 4 in the pot limit are both reached. A simplex solver such as SimplexMaximize works with corners like this one. Here the notebook returns both the maximum and the amounts that reach it.',
+            'La limite de deux litres de doré et celle de quatre litres du pot sont atteintes ensemble. Un solveur du simplexe comme SimplexMaximize travaille avec ces sommets. Ici le carnet donne le maximum et les quantités correspondantes.',
+            '金色 2 リットルと容器 4 リットルの制限に同時に達しています。SimplexMaximize のような単体法はこのような頂点を使って解きます。ノートでは最高点とそのときの配合を確認できます。',
           ),
           formula: '3\\cdot2+2\\cdot2=10',
         },
@@ -87,9 +97,9 @@ export default {
         {
           heading: t('Give every liter two points', 'Deux points par litre', 'どの色にも 2 点'),
           body: t(
-            'Can we rule out a better recipe without checking every mixture? First count two points for each liter of either color. Since the pot holds four liters, this part of the score cannot exceed eight.',
-            'Peut-on exclure une meilleure recette sans les essayer toutes ? Comptons deux points par litre, quelle que soit la couleur. Le pot de quatre litres limite cette partie du score à huit.',
-            '全部を試さずに、もっと良い配分がないと言えるでしょうか。まず色にかかわらず 1 L を 2 点と数えます。容器は 4 L なのでこの分は最大 8 点です。',
+            'Two litres of each colour earn ten points. Can we prove the line cannot go higher? Split the score into a base payment and a bonus. Both colours earn at least two points per litre. The four-litre pot caps this base payment at eight.',
+            'Deux litres de chaque couleur donnent dix points. Comment prouver que la droite ne peut pas monter plus haut ? Séparons le score en une base et un bonus. Chaque couleur vaut au moins deux points par litre. Le pot de quatre litres limite cette base à huit.',
+            '両方 2 リットルなら 10 点です。得点の直線がこれ以上進めないことをどう証明しましょう。得点を基本点とボーナスに分けます。どちらの色でも 1 リットルで最低 2 点。4 リットルの容器なら基本点の上限は 8 点です。',
           ),
           formula: '2(x+y)\\le8',
         },
@@ -108,6 +118,11 @@ export default {
             'A real mixture earns ten, and the bound forbids more. Together they prove optimality. The spare turquoise never entered the proof. Increasing its supply alone cannot improve the score.',
             'Un mélange atteint dix et la borne interdit davantage. L’optimalité est prouvée. La réserve de turquoise n’intervient pas dans la preuve. En ajouter ne peut donc améliorer le résultat.',
             '実際に 10 点になる配分があり、上限も 10 点。これで最適性が証明されました。余った青緑は証明に使っていないので、それだけ増やしても得点は上がりません。',
+          ),
+          note: t(
+            'The turquoise limit is three litres, yet the best recipe needs only two. Extra gold could help. Replacing one litre of turquoise by gold would gain one point if we had a third litre of gold.',
+            'La limite de turquoise est de trois litres et la meilleure recette n’en utilise que deux. Un troisième litre de doré permettrait de remplacer un litre de turquoise et de gagner un point.',
+            '青緑は 3 リットルあっても使うのは 2 だけです。一方、金がもう 1 リットルあれば、青緑 1 リットルと置き換えて 1 点増やせます。',
           ),
           formula: '10\\le\\max(3x+2y)\\le10',
         },

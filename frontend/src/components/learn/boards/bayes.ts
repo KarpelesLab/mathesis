@@ -31,6 +31,11 @@ export default {
             'Certaines enveloppes portent un sceau turquoise. Comptons les sceaux sur les vingt gagnantes. Il y en a seize. Une gagnante a 80 % de chances de porter un sceau.',
             '青緑の丸い封印がある封筒があります。当たりの 20 枚のうち、封印があるのは 16 枚。当たりなら 80% の確率で印があります。',
           ),
+          note: t(
+            'G means a golden ticket and S means a seal. Read the vertical bar as “given that”. For P(S given G), start with the winners and ignore the other eighty.',
+            'G désigne un billet gagnant et S un sceau. La barre verticale se lit « sachant que ». Pour P(S sachant G), gardons les gagnants et laissons de côté les quatre-vingts autres.',
+            'G は当たり、S は印です。縦棒は「右側の条件が分かっているとき」と読みます。P(S｜G) なら当たりだけを集め、残りの 80 通は外します。',
+          ),
           formula: 'P(S\\mid G)=16/20',
         },
         {
@@ -53,9 +58,9 @@ export default {
         {
           heading: t('You see the seal', 'Le sceau est visible', '印が見えたら'),
           body: t(
-            'Now you hold a sealed envelope. The question has changed. Which of the sealed envelopes contain a golden ticket? Set every unmarked envelope aside.',
-            'Vous tenez à présent une enveloppe marquée. Parmi les enveloppes portant un sceau, combien sont gagnantes ? Écartons les autres.',
-            '手元の封筒に印が見えました。今度の問いは、印のあるもののうち何枚が当たりか、です。印のない封筒を脇に置きます。',
+            'Among the 20 winners, 16 carry a seal. Now turn the question around. If all you see is a seal, how likely is a win? Start with the sealed envelopes, including the eight ordinary ones. Set the unmarked envelopes aside.',
+            'Sur les 20 gagnants, 16 portent un sceau. Inversons la question. Si on ne voit qu’un sceau, quelle est la chance de gagner ? Gardons toutes les enveloppes scellées, dont les huit ordinaires, et écartons les autres.',
+            '当たり 20 通のうち 16 通に印があります。今度は逆に、印があることだけが分かるとき、当たる確率はどれくらいでしょう。外れの 8 通も含めて印のある封筒を集め、印のない封筒を外します。',
           ),
         },
         {
@@ -91,9 +96,9 @@ export default {
         {
           heading: t('Start with fewer prizes', 'Moins de prix au départ', '当たりが少ない場合'),
           body: t(
-            'Change the game to ten winners in a hundred. Keep the same sealing rule. Eight out of ten winners carry a seal, as do nine out of ninety ordinary envelopes.',
-            'Passons à dix gagnantes sur cent. Gardons la même règle de marquage. Huit des dix gagnantes et neuf des quatre-vingt-dix autres portent un sceau.',
-            '当たりを 100 枚中 10 枚に減らして印の割合は変えません。当たり 10 枚のうち 8 枚、はずれ 90 枚のうち 9 枚に印があります。',
+            'When 20 envelopes in 100 win, a seal means a two-thirds chance of winning. What if only ten win? Keep the sealing rates at 80% for winners and 10% for the rest. This marks eight of the ten winners and nine of the ninety ordinary envelopes.',
+            'Avec 20 gagnants sur 100, un sceau donne deux chances sur trois de gagner. Et avec seulement dix gagnants ? Gardons les taux de 80 % chez les gagnants et 10 % chez les autres. On marque huit gagnants sur dix et neuf enveloppes ordinaires sur quatre-vingt-dix.',
+            '100 通中 20 通が当たりなら、印があると当たる確率は ⅔ でした。当たりが 10 通ならどうでしょう。印の割合は当たりで 80%、外れで 10% のままです。当たり 10 通のうち 8 通、外れ 90 通のうち 9 通に印が付きます。',
           ),
         },
         {
@@ -111,6 +116,11 @@ export default {
             'The prior is our chance before seeing the seal. Multiply it by the chance of a seal given a win. This counts the overlap as a fraction of all envelopes. Divide by the fraction with seals to get the updated chance, called the posterior.',
             'La probabilité initiale est celle d’avant l’indice. Multipliez-la par la probabilité du sceau chez les gagnantes pour obtenir la part commune. Divisez par la part marquée pour obtenir la probabilité a posteriori.',
             '印を見る前の確率を事前確率と呼びます。それに当たりの中で印がある割合を掛けると、全体のうち両方を満たす割合になります。印のある割合で割ると、更新した確率、事後確率が得られます。',
+          ),
+          note: t(
+            'There are two ways to see a seal. Their probabilities are 0.8 × 0.1 = 0.08 and 0.1 × 0.9 = 0.09. Adding gives P(S) = 0.17, the denominator in the rule.',
+            'Deux chemins mènent au sceau. Leurs probabilités valent 0,8 × 0,1 = 0,08 et 0,1 × 0,9 = 0,09. Leur somme P(S) = 0,17 est le dénominateur.',
+            '印を見る経路は二つ。確率は 0.8 × 0.1 = 0.08 と 0.1 × 0.9 = 0.09 です。足した P(S) = 0.17 が式の分母です。',
           ),
           formula: 'P(G\\mid S)=\\frac{P(S\\mid G)\\,P(G)}{P(S)}',
         },

@@ -61,9 +61,14 @@ export default {
         {
           heading: t('A landscape of guesses', 'Une carte des estimations', '予想を地図にする'),
           body: t(
-            'Return to two sensors. Plot each guess as a point with x across and y up. Measure the total of the three squared temperature jumps along the bar. The rings connect points with the same total. The smallest total sits at equilibrium.',
-            'Retrouvons nos deux capteurs. Plaçons x à l’horizontale et y à la verticale. Additionnons les carrés des trois écarts de température le long de la barre. Les courbes relient les points de même somme. Le minimum se trouve à l’équilibre.',
-            '温度計 2 個に戻ります。予想を横軸 x、縦軸 y の点にし、棒に沿う 3 区間の温度差の二乗を足します。曲線は合計が同じ点を結んでいます。最小になるのがつり合いの点です。',
+            'Averaging the neighbours led the two sensors towards 30 and 60 degrees. Can we get there faster? Plot every guess as a point with x across and y up. Add the squares of the three temperature jumps between 0 and 90 degrees. The rings join guesses with equal totals.',
+            'La moyenne des voisins rapprochait les deux capteurs de 30 et 60 degrés. Peut-on y arriver plus vite ? Plaçons chaque estimation avec x à l’horizontale et y à la verticale. Additionnons les carrés des trois écarts entre 0 et 90 degrés. Les courbes relient les estimations de même somme.',
+            '隣の平均を取ると 2 点の温度は 30 度と 60 度に近づきました。もっと早く着けるでしょうか。予想を横軸 x、縦軸 y の点にします。0 度から 90 度までの 3 区間の温度差を二乗して足し、合計が同じ点を線で結びます。',
+          ),
+          note: t(
+            'The three jumps always sum to 90. If two differ, moving them closer together while keeping their sum reduces their squared total. The minimum occurs when all three equal 30.',
+            'Les trois écarts totalisent toujours 90. Rapprocher deux écarts différents en gardant leur somme réduit la somme de leurs carrés. Au minimum, les trois valent 30.',
+            '3 区間の差の合計は必ず 90 です。異なる二つの差を合計を保って近づければ二乗和は減ります。すべて 30 で最小です。',
           ),
           formula: 'F=x^2+(y-x)^2+(90-y)^2',
         },
@@ -73,6 +78,11 @@ export default {
             'Write our equations as Au = b. The mismatch r = b − Au points downhill. At the origin it points straight up. Climb the y axis to the lowest value of F along this line, at y = 45. The new mismatch points right.',
             'Écrivons les équations Au = b. Le résidu r = b − Au indique la descente. À l’origine il pointe vers le haut du dessin. Montons sur l’axe y jusqu’au minimum de F sur cette droite, à y = 45. Le nouveau résidu pointe à droite.',
             '式を Au = b と書くと、残差 r = b − Au は F が下がる方向を向きます。原点では真上です。y 軸上で F が最も小さくなる y = 45 まで進むと、新たな残差は右を向きます。',
+          ),
+          note: t(
+            'A maps u = (x,y) to (2x − y, 2y − x), which should equal b = (0,90). For u = (0,45) we get (−45,90). Subtracting from b leaves (45,0), exactly half the negative gradient of F there.',
+            'A envoie u = (x,y) sur (2x − y, 2y − x), avec pour cible b = (0,90). En (0,45) on obtient (−45,90). La différence avec b donne (45,0), soit la moitié de l’opposé du gradient de F.',
+            'A は u = (x,y) を (2x − y, 2y − x) に写し、目標は b = (0,90) です。(0,45) なら結果は (−45,90)。b から引くと (45,0) で、F の勾配の −½ 倍です。',
           ),
           formula: 'r_0=(0,90),\\quad r_1=(45,0)',
           animated: true,
@@ -84,9 +94,9 @@ export default {
             '初めの方向を少し残す',
           ),
           body: t(
-            'Add a quarter of the first direction to the new mismatch. This gentle diagonal preserves the progress made along the first direction in the geometry of A. Moving two thirds of this arrow lands exactly on (30,60). Both mismatches are now zero.',
-            'Ajoutons au nouveau résidu un quart de la première direction. Cette diagonale douce préserve le progrès déjà fait dans la géométrie de A. Aux deux tiers de la flèche, on arrive exactement en (30,60). Les deux résidus sont nuls.',
-            '残差に最初の方向の 4 分の 1 を足します。この緩い斜めの方向なら A が定める幾何で最初の進みを保てます。矢印の 3 分の 2 だけ動くと (30,60) に着き、二つの残差が 0 になります。',
+            'At (0,45) the second equation 2y − x = 90 already holds. To keep it true, move up half as far as you move right. Add one quarter of the original direction (0,90) to (45,0). Two thirds of the resulting arrow moves us by (30,15) to (30,60). Both equations now hold.',
+            'En (0,45) la seconde équation 2y − x = 90 est déjà satisfaite. Pour la préserver, montons de la moitié du déplacement vers la droite. Ajoutons donc un quart de (0,90) à (45,0). Les deux tiers de cette flèche nous déplacent de (30,15) vers (30,60). Les deux équations sont satisfaites.',
+            '(0,45) では既に 2y − x = 90 です。これを保つには右に動く半分だけ上に進みます。(45,0) に元の方向 (0,90) の ¼ を足します。その矢印の ⅔ だけ、つまり (30,15) 進むと (30,60) です。両方の式が成り立ちます。',
           ),
           formula: 'd_1=(45,22.5),\\quad d_0^\\mathsf{T} A d_1=0',
           animated: true,
@@ -108,9 +118,9 @@ export default {
         {
           heading: t('A narrow valley', 'Une vallée étroite', '細長い谷'),
           body: t(
-            'Imagine two independent controls instead. A unit error in y now costs nine times as much as a unit error in x. The target is (2,1). A method that always follows the steepest descent can bounce across the narrow valley.',
-            'Imaginons deux réglages indépendants. Une erreur d’une unité en y coûte neuf fois plus qu’en x. La cible est (2,1). Une méthode qui suit toujours la plus forte pente peut zigzaguer dans la vallée étroite.',
-            '今度は独立した二つのつまみを考えます。y の誤差 1 は x の誤差 1 の 9 倍だけ効きます。目標は (2,1)。毎回最も急な下り坂を進む方法では、細い谷を行き来することがあります。',
+            'Choosing the second direction carefully saved a detour on the temperature map. Can we also improve the map itself? Consider two controls with target (2,1). A unit error in y costs nine times as much as one in x. Following the steepest descent can bounce us across this narrow valley.',
+            'Bien choisir la deuxième direction a évité un détour sur la carte des températures. Peut-on aussi améliorer la carte ? Prenons deux réglages de cible (2,1). Une unité d’erreur en y coûte neuf fois plus qu’en x. La plus forte pente peut nous faire zigzaguer dans cette vallée étroite.',
+            '温度の地図では 2 歩目の方向を工夫して遠回りを避けました。地図自体も工夫できるでしょうか。目標が (2,1) の二つのつまみを考えます。y の誤差 1 は x の誤差 1 の 9 倍効きます。最急降下方向を進むと細い谷を往復することがあります。',
           ),
           formula: 'G=(x-2)^2+9(y-1)^2',
           animated: true,
@@ -121,6 +131,11 @@ export default {
             'Count each vertical unit as three units on the drawing. The same error now makes circles because 9 = 3². In these coordinates steepest descent goes straight to the centre. Back in the original units this amounts to dividing the vertical residual by nine.',
             'Donnons trois fois plus de place à chaque unité verticale. Les courbes deviennent des cercles puisque 9 = 3². Dans ces coordonnées la plus forte pente mène droit au centre. Dans les unités initiales, cela revient à diviser le résidu vertical par neuf.',
             '縦の 1 目盛りを 3 倍に伸ばして描きます。9 = 3² なので等高線が円になります。この座標の最急降下方向は中心に直行します。元の単位では縦方向の残差を 9 で割るのと同じです。',
+          ),
+          note: t(
+            'At the origin the residual is (2,9). The diagonal matrix M has entries 1 and 9. Solving Mz = (2,9) gives z = (2,1), the direct route to the target.',
+            'À l’origine le résidu vaut (2,9). La matrice diagonale M porte 1 et 9. Résoudre Mz = (2,9) donne z = (2,1), le chemin direct vers la cible.',
+            '原点での残差は (2,9)。対角行列 M の成分は 1 と 9 です。Mz = (2,9) を解くと z = (2,1) で目標へ直行できます。',
           ),
           formula: 'M^{-1}r=\\mathrm{diag}(1,1/9)\\,r',
           animated: true,

@@ -54,9 +54,14 @@ export default {
         {
           heading: t('Make tickets with three flips', 'Trois lancers par ticket', '3 回のコイン投げで作るくじ'),
           body: t(
-            'Suppose we only have fair coins. Write zero for one face and one for the other. Three independent flips give eight equally likely strings. Read each string as a binary number to get tickets zero through seven.',
-            'Nous n’avons que des pièces équilibrées. Écrivons zéro pour une face et un pour l’autre. Trois lancers indépendants donnent huit suites équiprobables. Lues en binaire, elles numérotent les tickets de zéro à sept.',
-            '公平なコインしかないとしましょう。表を 0、裏を 1 と書きます。独立に 3 回投げると同じ確率の並びが 8 通り。2 進数として読めば 0 から 7 のくじができます。',
+            'Can three fair coin flips reproduce the three equal slices of a wheel? Write 0 or 1 for each face. Three independent flips give eight equally likely tickets. Read their digits as groups of four, two and one to get numbers from zero through seven.',
+            'Trois lancers équilibrés peuvent-ils reproduire les trois parts égales de la roue ? Notons les faces 0 et 1. Trois lancers indépendants donnent huit billets équiprobables. Les chiffres comptent des groupes de quatre, deux et un, pour numéroter les billets de zéro à sept.',
+            '公平なコインを 3 回投げて、3 等分のルーレットを再現できるでしょうか。表裏を 0 と 1 で書くと独立な 3 回で等確率の 8 通り。左から 4、2、1 の位として読むと 0 から 7 の番号になります。',
+          ),
+          note: t(
+            'For example 101 means one four, no twos and one unit. Its ticket number is 5. RandomBits[3] produces one such ticket.',
+            'Par exemple 101 donne un groupe de quatre, aucun de deux et une unité. Le numéro vaut 5. RandomBits[3] fournit un de ces billets.',
+            '例えば 101 は 4 が一つ、2 がゼロ、1 が一つで番号 5 です。RandomBits[3] でこのような番号を一つ作れます。',
           ),
           formula: '2\\cdot2\\cdot2=8',
         },
@@ -76,6 +81,11 @@ export default {
             'Si le ticket vaut six ou sept, relançons les trois pièces. Recommençons jusqu’à obtenir moins de six. Chaque reste apparaît deux fois sur les six tickets acceptés. Cette méthode de rejet assure les mêmes probabilités au prix de quelques nouveaux tirages.',
             '6 か 7 が出たらコインを 3 回投げ直し、6 未満が出るまで繰り返します。採用する 6 枚のうち各余りは 2 枚ずつです。時々やり直して確率をそろえる方法が棄却法です。',
           ),
+          note: t(
+            'The first accepted ticket could arrive on any try. At every retry the six accepted numbers still have equal chances. Three quarters of attempts succeed immediately.',
+            'Le premier billet accepté peut arriver à n’importe quel essai. À chaque reprise les six numéros acceptés restent équiprobables. Trois quarts des essais aboutissent immédiatement.',
+            '何回目に初めて採用されても、採用できる 6 個の番号の確率は同じです。1 回の試行で採用できる確率は ¾ です。',
+          ),
           formula: 'P(r\\mid X<6)=\\frac26=\\frac13',
         },
       ],
@@ -89,9 +99,9 @@ export default {
         {
           heading: t('Save the starting point', 'Garder le point de départ', '出発点を記録する'),
           body: t(
-            'A pseudorandom generator follows a fixed rule from a starting value called the seed. SeededInteger[42,3,12] uses seed 42 to draw twelve integers from zero through two. Here the upper bound, three, is excluded. Restart with the same settings and every draw repeats.',
-            'Un générateur pseudo-aléatoire suit une règle fixe à partir d’une valeur appelée graine. SeededInteger[42,3,12] part de 42 et produit douze entiers de zéro à deux, trois étant exclu. Avec les mêmes réglages, on retrouve chaque tirage.',
-            '疑似乱数生成器は、シードと呼ばれる初期値から決まった規則で進みます。SeededInteger[42,3,12] はシード 42 で 0 以上 3 未満の整数を 12 個作ります。同じ設定でやり直せば並びが再現できます。',
+            'Even a fair three-way draw can give uneven counts in a short run. To inspect the same run twice, restart a pseudorandom generator with the same starting value, the seed. SeededInteger[42,3,12] uses seed 42 for twelve draws of 0, 1 or 2. Its upper bound 3 is excluded.',
+            'Même un tirage équilibré à trois issues peut donner des effectifs inégaux sur une courte série. Pour revoir la série, relançons un générateur pseudo-aléatoire avec la même valeur initiale, la graine. SeededInteger[42,3,12] utilise la graine 42 pour douze tirages de 0, 1 ou 2. La borne 3 est exclue.',
+            '公平な 3 択でも少数の試行では回数に偏りが出ます。同じ列を調べ直すには疑似乱数生成器を同じ初期値、つまり種で再開します。SeededInteger[42,3,12] は種 42 で 0、1、2 のどれかを 12 回選びます。上限の 3 は含めません。',
           ),
           animated: true,
         },

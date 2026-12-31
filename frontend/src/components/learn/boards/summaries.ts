@@ -52,9 +52,9 @@ export default {
         {
           heading: t('Evenly spaced ranks', 'Des rangs régulièrement espacés', '順位を等間隔に'),
           body: t(
-            'Place the five ordered receipts along a rail. There are four equal gaps between ranks. Label the first receipt 0% and the last 100%. Halfway along is the median again.',
-            'Posons les cinq tickets classés sur un rail. Quatre intervalles égaux séparent les rangs. Marquons le premier à 0 % et le dernier à 100 %. À mi-chemin, retrouvons la médiane.',
-            '短い順のレシートを等間隔に並べます。隙間は四つ。最初を 0%、最後を 100% とすると、ちょうど半分はまた中央値です。',
+            'The median of our five waits is four minutes. What if we need more breathing room? Line up the waits 2, 3, 4, 7 and 9 on a rail with four equal gaps. Label the first rank 0% and the last 100%. The median sits at 50%.',
+            'Le temps médian des cinq attentes est de quatre minutes. Et si l’on veut une marge ? Plaçons 2, 3, 4, 7 et 9 sur un rail avec quatre intervalles égaux. Le premier rang porte 0 %, le dernier 100 %. La médiane est à 50 %.',
+            '5 人の待ち時間の中央値は 4 分。余裕を見たいときはどうしましょう。2、3、4、7、9 分を等間隔に並べると隙間は四つです。最初を 0%、最後を 100% とすると、中央値は 50% にあります。',
           ),
         },
         {
@@ -63,6 +63,11 @@ export default {
             'At 75% the pointer lands on seven minutes. This upper quartile is a useful planning figure when a typical wait feels too optimistic.',
             'À 75 %, le curseur indique sept minutes. Ce quartile supérieur aide à prévoir une marge quand l’attente habituelle paraît trop optimiste.',
             '75% の位置は 7 分。これが第 3 四分位数です。いつも通りでは余裕が足りなさそうなときに参考になります。',
+          ),
+          note: t(
+            'The rail spaces ranks equally, even though the minutes jump from 4 to 7 in one gap. Multiply the fraction by four to locate a rank. Here 0.75 × 4 = 3 gaps.',
+            'Le rail espace les rangs régulièrement, même quand on passe de 4 à 7 minutes en un seul intervalle. Multiplions la fraction par quatre pour nous placer. Ici 0,75 × 4 donne trois intervalles.',
+            '順位の間隔は同じでも、4 分から 7 分までは一つで 3 分も違います。割合に 4 を掛けると位置が分かります。ここは 0.75 × 4 で三つ目の隙間を越えた所です。',
           ),
           formula: 'Q(0.75)=7',
         },
@@ -87,9 +92,9 @@ export default {
         {
           heading: t('How far from five?', 'À quelle distance de cinq ?', '5 分との差'),
           body: t(
-            'Mark the difference from the mean for each visitor. Short waits cancel long ones exactly. To measure how much variation is hiding in that zero, give each difference a square of its own.',
-            'Mesurons chaque écart à la moyenne. Les attentes courtes compensent exactement les longues. Pour révéler la dispersion cachée dans ce zéro, construisons un carré sur chaque écart.',
-            '平均との差を取ると、短い時間と長い時間が打ち消し合います。合計 0 に隠れたばらつきを見るため、差の大きさを一辺とする正方形を作ります。',
+            'A quantile picks one position in the queue. To describe the spread of all five waits, return to their mean of five minutes. The waits 2, 3, 4, 7 and 9 give differences that cancel exactly. Square each difference so both early and late finishes count.',
+            'Un quantile choisit une position dans la file. Pour décrire la dispersion des cinq attentes, reprenons leur moyenne de cinq minutes. Les écarts des valeurs 2, 3, 4, 7 et 9 se compensent exactement. Élevons-les au carré pour compter les avances comme les retards.',
+            '分位点が示すのは列の一つの位置です。全員のばらつきを知るには平均の 5 分に戻ります。2、3、4、7、9 分と平均との差を足すと 0。短い待ち時間も長い待ち時間も反映するため、差をそれぞれ二乗します。',
           ),
           formula: '-3-2-1+2+4=0',
         },
@@ -108,6 +113,11 @@ export default {
             'If these visits are an independent sample from one stable process, we can estimate its variance. We used the same five visits to find the mean. Four deviations determine the last, since they must sum to zero. Dividing by four corrects the downward bias in the variance estimate.',
             'Pour estimer la variance d’un processus stable à partir de cinq visites indépendantes, la moyenne a déjà été ajustée sur ces données. Quatre écarts imposent le dernier puisque leur somme est nulle. Diviser par quatre corrige la sous-estimation de la variance.',
             '同じ安定した仕組みから独立に得た 5 回を標本として、全体の分散を推定します。平均もこの標本から求めたため、差が四つ決まれば合計 0 から最後の差も決まります。4 で割ると分散を過小評価する偏りを補正できます。',
+          ),
+          note: t(
+            'The four known differences −3, −2, −1 and +2 sum to −4. The fifth must be +4. The correction applies to variance. Taking its square root gives the usual sample standard deviation.',
+            'Les quatre écarts connus −3, −2, −1 et +2 totalisent −4. Le dernier vaut forcément +4. La correction porte sur la variance. Sa racine donne l’écart type usuel de l’échantillon.',
+            '最初の四つの差 −3、−2、−1、+2 は合計 −4 なので、最後は必ず +4 です。補正の対象は分散です。その平方根がここで使う標本標準偏差です。',
           ),
           formula: 's^2=34/4=8.5,\\qquad s\\approx2.92',
         },

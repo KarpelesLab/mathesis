@@ -48,9 +48,9 @@ export default {
           formula: 'B^t=\\mathrm{diag}(e^{t\\log4},e^{t\\log9})',
           animated: true,
           note: t(
-            'For this positive diagonal matrix, each axis has its own rate. Native puremp offers matrix_powi for integer powers and matrix_pow, matrix_sqrt and matrix_log for the corresponding principal values here.',
-            'Pour cette matrice diagonale positive, chaque axe a son rythme. Dans puremp, matrix_powi calcule les puissances entières et matrix_pow, matrix_sqrt et matrix_log donnent ici les valeurs principales correspondantes.',
-            'この正の対角行列では軸ごとに伸び率を選べます。puremp には整数乗の matrix_powi と、ここで使う主値を求める matrix_pow、matrix_sqrt、matrix_log があります。',
+            'At t = ½ we take half the log of 9, giving log 3. Exponentiating returns 3. Native puremp offers matrix_powi for integer powers and matrix_pow, matrix_sqrt and matrix_log for the principal values here.',
+            'À t = ½, la moitié du logarithme de 9 vaut log 3. L’exponentielle redonne 3. Dans puremp, matrix_powi calcule les puissances entières et matrix_pow, matrix_sqrt et matrix_log les valeurs principales ici.',
+            't = ½ なら 9 の対数の半分は log 3。指数関数で 3 に戻ります。puremp では整数乗は matrix_powi、ここでの主値は matrix_pow、matrix_sqrt、matrix_log で求めます。',
           ),
         },
       ],
@@ -64,9 +64,9 @@ export default {
         {
           heading: t('A push to the side', 'Une poussée de côté', '横向きの力'),
           body: t(
-            'To move around a circle, point your velocity across your radius. At the rightmost point you move up. At the top you move left. The same rule works everywhere. Call this quarter turn J.',
-            'Pour longer un cercle, dirigez la vitesse perpendiculairement au rayon. À droite on monte, au sommet on part à gauche. La même règle vaut partout. Appelons J ce quart de tour.',
-            '円周を進む速度は半径に垂直です。右端では上向き、上端では左向きになります。どこでも使えるこの 90 度の回転を J と呼びます。',
+            'An exponential can fill the gaps between stretches. Can it fill the gaps between turns too? Picture a point moving counterclockwise at unit speed on a unit circle. At the rightmost point its velocity points up, at the top it points left. A quarter turn J sends each position arrow to its velocity.',
+            'Une exponentielle relie les étapes d’un étirement. Peut-elle aussi relier les rotations ? Imaginons un point avançant d’une unité par seconde sur le cercle unité, en sens inverse des aiguilles d’une montre. À droite sa vitesse pointe vers le haut, au sommet vers la gauche. Le quart de tour J transforme la position en vitesse.',
+            '指数関数で引き伸ばしの途中を埋められました。回転の途中も埋められるでしょうか。半径 1 の円を速さ 1 で反時計回りに動く点を考えます。右端での速度は上向き、上端では左向き。位置の矢印を 90 度回転する J で速度の向きと大きさが決まります。',
           ),
           formula: 'J\\binom{x}{y}=\\binom{-y}{x}',
         },
@@ -83,9 +83,9 @@ export default {
         {
           heading: t('Fill the gaps between turns', 'Entre deux quarts de tour', '回転の間を埋める'),
           body: t(
-            'Take a very short time step h. Add h times the sideways velocity to your position, then update the velocity. In the limit of tiny steps, after time t the motion is the matrix exponential. Its even powers give cosine and its odd powers give sine times J.',
-            'Pendant un temps très court h, ajoutons h fois la vitesse latérale à la position puis réévaluons la vitesse. À la limite des petits pas, le mouvement au temps t est l’exponentielle de matrice. Les puissances paires donnent le cosinus et les impaires le sinus multiplié par J.',
-            '短い時間 h だけ進むには、位置に横向きの速度の h 倍を足し、速度を更新します。刻みを限りなく小さくしたときの時刻 t の動きが行列指数関数です。偶数乗が余弦、奇数乗が正弦に J を掛けた項になります。',
+            'Move for a tiny time h along the tangent. Starting at position v, take the step hJv and then recompute the velocity. Each update applies I + hJ. Repeating ever smaller steps over a fixed time t gives the matrix exponential in the limit. Its even powers supply cosine and its odd powers supply sine times J.',
+            'Avançons pendant un temps très court h le long de la tangente. Depuis v, ajoutons hJv puis recalculons la vitesse. Chaque pas applique I + hJ. Sur une durée t fixée, des pas de plus en plus fins donnent à la limite l’exponentielle de matrice. Les puissances paires donnent le cosinus, les impaires le sinus multiplié par J.',
+            '位置 v から接線に沿って短い時間 h だけ進みます。hJv を足し、速度を更新します。毎回の操作は I + hJ です。全体の時間 t を固定して刻みを限りなく細かくすると、極限が行列指数関数です。偶数乗が余弦、奇数乗が正弦に J を掛けた項を与えます。',
           ),
           formula: 'e^{tJ}=I\\cos t+J\\sin t',
           animated: true,
@@ -107,9 +107,14 @@ export default {
         {
           heading: t('First pass slips', 'Le premier passage dévie', '1 回目だけずれる'),
           body: t(
-            'Return to our printer. The top of a vertical line one unit high slips right by h during the first pass. The clean second pass doubles that horizontal slip. The final top is 2h to the right of its target.',
-            'Revenons à l’imprimante. Au premier passage, le haut d’un trait vertical d’une unité glisse de h vers la droite. Le second passage, bien réglé, double le décalage horizontal. Le sommet finit à 2h de la cible.',
-            '印刷に戻りましょう。高さ 1 の縦線の上端が 1 回目に右へ h ずれます。2 回目が正しくても横のずれは 2 倍になります。最後の上端は目標より右へ 2h ずれています。',
+            'Repeating tiny turns produced a visible motion. How does a tiny printing defect accumulate? Return to A, which doubles widths and triples heights. The defect shifts each point right by h times its incoming height. If a line one unit high slips only on the first pass, the second pass doubles the slip from h to 2h.',
+            'Des rotations infimes répétées ont produit un mouvement visible. Comment un petit défaut d’impression s’accumule-t-il ? A double la largeur et triple la hauteur. Le défaut décale chaque point de h fois sa hauteur d’entrée vers la droite. Pour un trait de hauteur un décalé au premier passage, le second double le décalage de h à 2h.',
+            '小さな回転の繰り返しで目に見える動きが生まれました。印刷のわずかなずれはどう積み重なるでしょう。A は幅を 2 倍、高さを 3 倍にします。不具合で右へずれる量は印刷前の高さの h 倍。高さ 1 の縦線が 1 回目だけずれると、次の印刷でずれは h から 2h に倍増します。',
+          ),
+          note: t(
+            'Read AE from right to left. E gives the horizontal change per unit of h and A stretches that change on the second pass.',
+            'Lisons AE de droite à gauche. E donne la variation horizontale par unité de h et A étire cette variation au deuxième passage.',
+            'AE は右から左へ読みます。E が h 当たりの横ずれを表し、A が 2 回目でそのずれを伸ばします。',
           ),
           formula: 'E(x,y)=(y,0),\\qquad AE=2E',
         },
@@ -132,9 +137,9 @@ export default {
           formula: '\\mathrm D(A^2)[E]=AE+EA=5E',
           animated: true,
           note: t(
-            'For general E the square also contains h²E². Here E² vanishes. The native matrix_frechet function reads the derivative from the upper right block of a larger matrix function.',
-            'En général le carré contient aussi h²E². Ici E² est nul. La fonction native matrix_frechet lit la dérivée dans le bloc supérieur droit d’une fonction de matrice plus grande.',
-            '一般には h²E² の項もあります。今回は E² が 0 です。puremp の matrix_frechet は大きな行列に関数を適用して右上のブロックから微分を読み取ります。',
+            'Expand (A + hE)² in order. The two terms linear in h are hAE and hEA. The extra term h²E² vanishes here. Native matrix_frechet recovers the derivative from the upper right block of a larger matrix function.',
+            'Développons (A + hE)² en respectant l’ordre. Les termes de degré un en h sont hAE et hEA. Le terme h²E² s’annule ici. La fonction matrix_frechet extrait la dérivée du bloc supérieur droit d’une fonction de matrice plus grande.',
+            '(A + hE)² を順番に注意して展開すると h の 1 次の項は hAE と hEA。残る h²E² はここでは 0 です。matrix_frechet は大きな行列に関数を適用した右上のブロックから微分を求めます。',
           ),
         },
       ],

@@ -39,6 +39,11 @@ export default {
             'L’aire totale sous la courbe vaut un. Ouvrons une fenêtre d’un écart type de chaque côté du centre. Elle contient environ 68 % de l’aire. La densité peut dépasser un, car la probabilité d’une tranche fine dépend du produit de sa hauteur par sa largeur.',
             '曲線の下の面積全体を 1 とします。中心から左右に標準偏差一つ分ずつ取ると、面積の約 68% が入ります。細い帯の確率は高さと幅の積で近似できるので、密度の高さ自体は 1 を超えてもよいのです。',
           ),
+          note: t(
+            'NormalPDF gives a height of about 3.99 per millimetre at the centre. A very narrow 0.01 mm band there contains roughly 3.99 × 0.01 ≈ 4% of pins. For wider bands we need the full area.',
+            'Au centre, NormalPDF donne une hauteur d’environ 3,99 par millimètre. Une fine bande de 0,01 mm à cet endroit contient environ 3,99 × 0,01 ≈ 4 % des tiges. Pour les bandes plus larges, il faut toute l’aire.',
+            '中央の NormalPDF の高さは 1 mm 当たり約 3.99 です。そこに幅 0.01 mm の細い帯を取ると、ピンの割合は約 3.99 × 0.01 ≈ 4%。広い帯では曲線下の面積を求めます。',
+          ),
           formula: 'P(9.9\\le X\\le10.1)\\approx 0.683',
         },
       ],
@@ -52,9 +57,9 @@ export default {
         {
           heading: t('Keep everything to the left', 'Garder tout ce qui est à gauche', '左側をすべて含める'),
           body: t(
-            'Suppose any pin at most as wide as the hole will pass. At 10.1 mm even the thin pins far to the left fit. The green area now includes them. As a function of the opening, that running total is called the cumulative distribution function, or CDF.',
-            'Supposons que toute pièce dont le diamètre ne dépasse pas celui du trou passe. À 10,1 mm, même les pièces très fines à gauche passent. L’aire verte les inclut désormais. Ce total en fonction de l’ouverture s’appelle la fonction de répartition, ou CDF.',
-            '穴の直径以下ならピンが通るとします。穴が 10.1 mm のとき、ずっと左にある細いピンも通ります。緑の面積にその分も加えます。開口径までの確率を合計する関数が累積分布関数（CDF）です。',
+            'The band from 9.9 to 10.1 mm contains about 68% of pins. A 10.1 mm hole also accepts every thinner pin to the left. Add that area and about 84% pass. This running total as the opening grows is the cumulative distribution function, or CDF.',
+            'La bande de 9,9 à 10,1 mm contient environ 68 % des tiges. Un trou de 10,1 mm laisse aussi passer toutes les tiges plus fines à gauche. Avec cette aire on atteint environ 84 %. Ce cumul selon l’ouverture est la fonction de répartition, ou CDF.',
+            '9.9 から 10.1 mm の帯にはピンの約 68% が入ります。穴が 10.1 mm なら左側のもっと細いピンも通るので、合計で約 84% です。開口径に応じたこの累計が累積分布関数、CDF です。',
           ),
           formula: 'F(10.1)=P(X\\le 10.1)\\approx 0.8413',
         },
@@ -74,6 +79,11 @@ export default {
             'Fixons d’abord l’aire verte. Déplaçons la coupure jusqu’à couvrir 95 %. Voilà le 95ᵉ centile, un quantile situé à environ 1,645 écart type au-dessus de la moyenne. Revenons aux millimètres pour régler le foret.',
             '今度は先に緑の面積を決めます。95% に達するまで境界線を動かした位置が 95 パーセンタイル、つまり確率 0.95 の分位点です。平均から標準偏差約 1.645 個分だけ上です。ミリに戻して穴の直径を決めましょう。',
           ),
+          note: t(
+            'One unit on the standardized ruler is 0.1 mm. The extra width is therefore 1.645 × 0.1 = 0.1645 mm above 10 mm.',
+            'Sur la règle centrée réduite, une unité représente 0,1 mm. Ajoutons donc 1,645 × 0,1 = 0,1645 mm aux 10 mm de départ.',
+            '標準化した目盛りの 1 は 0.1 mm。したがって 10 mm に 1.645 × 0.1 = 0.1645 mm を加えます。',
+          ),
           formula: 'F^{-1}(0.95)\\approx 10.1645\\ \\mathrm{mm}',
         },
       ],
@@ -87,9 +97,9 @@ export default {
         {
           heading: t('Look beyond the cut', 'Regarder au-delà du seuil', '境界線の先を見る'),
           body: t(
-            'The remaining gold area measures pins that are too thick. It is 5% by construction. The survival function SF gives this upper tail directly. For now, subtracting the green area from one also works well.',
-            'L’aire dorée qui reste mesure les pièces trop épaisses. Elle vaut 5 % par construction. La fonction de survie SF donne directement cette queue de distribution. Ici, retrancher l’aire verte de un fonctionne aussi très bien.',
-            '残った金色の部分は太すぎるピンの割合を表し、設計どおり 5% です。生存関数 SF はこの上側の確率を直接求めます。ここでは 1 から緑の面積を引いても十分正確です。',
+            'A hole set at the 95th percentile admits 95% of the pins in our normal model. The gold area beyond the cut is the remaining 5%, the pins that are too thick. The survival function SF measures this upper tail directly. For a tail this size, subtracting the CDF from one works too.',
+            'Avec un trou au 95ᵉ centile, le modèle normal prévoit que 95 % des tiges passent. L’aire dorée au-delà du seuil représente les 5 % trop épaisses. La fonction de survie SF calcule directement cette queue supérieure. À cette échelle, soustraire la CDF de un fonctionne aussi.',
+            '正規分布モデルで 95 パーセンタイルの穴ならピンの 95% が通ります。境界の右の金色の面積は太すぎる残りの 5% です。生存関数 SF はこの右裾の確率を直接求めます。この大きさなら 1 から CDF を引く方法も使えます。',
           ),
           formula: 'S(z)=P(Z>z)=1-F_Z(z)',
         },

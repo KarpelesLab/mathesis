@@ -52,9 +52,9 @@ export default {
         {
           heading: t('Stretch a thread to the mean', 'Tendre un fil vers la moyenne', '平均まで糸を張る'),
           body: t(
-            'Give each observation its own row. Draw a thread from the mean to each value. The three leftward lengths add to six, exactly canceling the single six on the right. The signed sum always vanishes at the mean.',
-            'Donnons une ligne à chaque mesure. Tendons un fil depuis la moyenne. Les trois longueurs à gauche totalisent six, autant que la seule à droite. La somme signée est toujours nulle à la moyenne.',
-            '値を一行ずつ並べて平均から糸を張ります。左へ伸びる 3 本の長さは合わせて 6。右へ伸びる 1 本と打ち消し合います。平均からの符号つきの差の和は必ず 0 です。',
+            'The five heights 1, 2, 3, 4 and 10 cm balance at 4. How far do they spread out? Draw one thread per seedling from 4 to its height. The leftward distances total six, exactly cancelling the six on the right. Adding signed distances at the mean always gives zero.',
+            'Les cinq hauteurs de 1, 2, 3, 4 et 10 cm s’équilibrent à 4. Sont-elles dispersées ? Tirons un fil de 4 vers chaque hauteur. Les six unités à gauche compensent les six à droite. La somme des écarts signés à la moyenne est toujours nulle.',
+            '高さ 1、2、3、4、10 cm の 5 本は 4 でつり合います。では、どれくらい散らばっているでしょう。4 から各苗の高さまで糸を張ります。左の合計 6 が右の 6 を打ち消します。平均からの差は符号付きで足すと必ず 0 です。',
           ),
           formula: '-3-2-1+0+6=0',
         },
@@ -87,9 +87,9 @@ export default {
         {
           heading: t('Predict one height for everyone', 'Une prédiction pour tous', '一つの高さで予測する'),
           body: t(
-            'Suppose we must predict all five heights with a single number c. Choosing the median, 3, gives five errors. Squaring and adding them gives a cost of 55. At the mean the cost was 50.',
-            'Prédisons les cinq hauteurs par un même nombre c. La médiane, 3, donne cinq erreurs. La somme de leurs carrés coûte 55. À la moyenne, le coût était de 50.',
-            '一つの数 c で五つの高さを予測します。中央値の 3 を選ぶと、五つの誤差の二乗和は 55。平均のときは 50 でした。',
+            'The five squares around the mean height of 4 cm total 50 cm². Could another prediction c make that total smaller? Try the median, 3 cm, for all five seedlings. Its squared errors add to 55 cm².',
+            'Les cinq carrés autour de la moyenne de 4 cm couvrent 50 cm². Une autre prédiction c ferait-elle mieux ? Essayons la médiane de 3 cm pour les cinq plants. La somme des erreurs au carré atteint 55 cm².',
+            '平均の 4 cm を基準にした五つの正方形の面積は合計 50 cm²。別の予測値 c で小さくできるでしょうか。5 本とも中央値の 3 cm と予想すると、誤差の二乗の和は 55 cm² です。',
           ),
           formula: 'C(3)=4+1+0+1+49=55',
         },
@@ -99,6 +99,11 @@ export default {
             'Move c by a distance d from the mean. In each expanded square a cross term appears. All five cross terms cancel because the signed threads summed to zero. Five copies of d squared remain.',
             'Décalons c de d par rapport à la moyenne. Chaque carré développé contient un terme croisé. Leur somme s’annule grâce à la somme nulle des écarts signés. Il reste cinq copies de d au carré.',
             '平均から d ずらします。各二乗を展開すると交差項が現れますが、符号つきの差の和が 0 なので合計すると消えます。残るのは d の二乗が五つです。',
+          ),
+          note: t(
+            'For the 10 cm seedling the square changes from 6² to (6 − d)² = 36 − 12d + d². The shorter seedlings together contribute +12d in their middle terms. That leaves one d² per seedling.',
+            'Pour le plant de 10 cm, le carré passe de 6² à (6 − d)² = 36 − 12d + d². Les termes du milieu des plants plus petits apportent ensemble +12d. Il reste un d² par plant.',
+            '10 cm の苗では 6² が (6 − d)² = 36 − 12d + d² に変わります。低い苗の真ん中の項は合わせて +12d。打ち消すと 1 本につき d² だけが残ります。',
           ),
           formula: 'C(4+d)=50+5d^2',
         },

@@ -39,6 +39,11 @@ export default {
             'Chaque ressort a une raideur de un. La matrice de raideur K décrit les forces nécessaires pour maintenir les déplacements. Deux ressorts par chariot donnent deux sur la diagonale. Le ressort commun relie les deux. Au lâcher, les forces s’inversent.',
             'ばね定数を 1 とします。剛性行列 K はずれを保つための力を表します。各台車に 2 本ずつつながるので対角は 2。中央のばねが両者を結びます。離すと逆向きの力が働きます。',
           ),
+          note: t(
+            'The first column (2,−1) is the force your hands apply to hold the green cart one unit right and the gold cart in place. The springs exert the opposite force (−2,1). Swapping the carts gives the second column.',
+            'La colonne (2,−1) donne la force des mains pour maintenir le chariot vert une unité à droite et le doré en place. Les ressorts exercent la force opposée (−2,1). Échanger les rôles donne la seconde colonne.',
+            '第 1 列 (2,−1) は緑を右へ 1、金を元の位置に保つ手の力です。ばねは逆向きに (−2,1) の力を及ぼします。台車の役割を入れ替えると第 2 列になります。',
+          ),
           formula: 'F=-Kx,\\qquad K=\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}',
         },
       ],
@@ -52,9 +57,9 @@ export default {
         {
           heading: t('Travel together', 'Voyager ensemble', '一緒に動く'),
           body: t(
-            'Shift both carts equally and release them. The middle spring never changes length. Only the outer springs act. K leaves the displacement pattern unchanged. Its multiplier, or eigenvalue, is one.',
-            'Décalons les deux chariots ensemble et lâchons-les. Le ressort central garde sa longueur. Seuls les ressorts extérieurs agissent. K conserve ce déplacement. Son multiplicateur, la valeur propre, vaut un.',
-            '2 台を同じだけずらして離すと中央のばねは伸び縮みせず、両端だけが働きます。K を掛けてもこの形は変わりません。倍率、つまり固有値は 1 です。',
+            'Moving one cart changes the force on both through the shared spring. Can we make that spring stay the same length? Move both carts equally and release them together. Only the outer springs act. The stiffness matrix K keeps the pattern (1,1), with multiplier, or eigenvalue, one.',
+            'Déplacer un chariot modifie les deux forces par le ressort commun. Peut-on garder sa longueur fixe ? Décalons les chariots de la même distance et lâchons-les ensemble. Seuls les ressorts extérieurs agissent. La matrice de raideur K conserve le motif (1,1) avec un facteur, ou valeur propre, de un.',
+            '片方の台車を動かすと中央のばねを通して両方の力が変わります。このばねの長さを一定にするにはどうしましょう。両方を同じだけ動かして一緒に放すと、外側のばねだけが働きます。剛性行列 K で形 (1,1) が保たれ、倍率つまり固有値は 1 です。',
           ),
           formula: 'K(1,1)^{\\mathsf T}=(1,1)^{\\mathsf T}',
           animated: true,
@@ -76,6 +81,11 @@ export default {
             'À masse unité, l’accélération égale la force. Dériver deux fois un cosinus le multiplie par l’opposé du carré de sa pulsation. La seconde pulsation vaut donc √3 fois la première. Les vecteurs propres donnent les formes, les valeurs propres les pulsations au carré.',
             '質量 1 なら加速度は力と等しく、余弦波を 2 回微分すると角振動数の二乗に負号を付けた倍数になります。二つ目の角振動数は √3 倍。固有ベクトルは形を、固有値は角振動数の二乗を表します。',
           ),
+          note: t(
+            'For a displacement pattern v with Kv = λv, the spring force is −λ times the displacement. A wave cos(ωt) has acceleration −ω² cos(ωt). Matching those factors gives the angular frequency ω.',
+            'Pour une forme v telle que Kv = λv, la force vaut −λ fois le déplacement. Une onde cos(ωt) a pour accélération −ω² cos(ωt). L’égalité des facteurs donne la pulsation ω.',
+            'Kv = λv を満たす形 v ではばねの力は変位の −λ 倍です。cos(ωt) の加速度は −ω² cos(ωt)。倍率を合わせると角振動数 ω が決まります。',
+          ),
           formula: "x''=-\\omega^2 x,\\quad\\omega^2=\\lambda",
           animated: true,
         },
@@ -90,9 +100,9 @@ export default {
         {
           heading: t('Split the starting push', 'Décomposer le départ', '初期位置を分解する'),
           body: t(
-            'Start the green cart one unit to the right and the other at rest. Add half of each pattern. The halves reinforce on the left cart and cancel on the right.',
-            'Décalons le vert d’une unité et laissons l’autre à sa position initiale. Additionnons la moitié de chaque mode. Les moitiés se renforcent à gauche et s’annulent à droite.',
-            '緑だけ右へ 1 ずらします。二つの形を半分ずつ加えると、左では強め合い、右では打ち消し合ってこの位置が作れます。',
+            'The two pure rhythms move the carts together (1,1) or in opposition (1,−1). How can we start with only the green cart shifted one unit? Add half of each pattern. The halves reinforce on the green cart and cancel on the gold one.',
+            'Les deux rythmes purs déplacent les chariots ensemble (1,1) ou en opposition (1,−1). Comment décaler seulement le chariot vert d’une unité ? Ajoutons la moitié de chaque motif. Les moitiés se renforcent sur le vert et s’annulent sur le doré.',
+            '二つの基本振動では台車が一緒に (1,1)、または逆向きに (1,−1) 動きます。緑だけを 1 ずらした初期状態を作るにはどうしましょう。両方の形を半分ずつ足すと緑で強め合い、金で打ち消し合います。',
           ),
           formula: '(1,0)=\\tfrac12(1,1)+\\tfrac12(1,-1)',
         },
@@ -112,6 +122,11 @@ export default {
             'The cancellation on the gold cart lasts only an instant. When the waves drift apart its movement grows. What looked like one complex dance is the sum of two independent modes.',
             'Les deux ondes cessent vite de se compenser sur le chariot doré. Quand elles se décalent, il bouge davantage. Cette danse compliquée est la somme de deux modes indépendants.',
             '金の台車での打ち消しは一瞬です。波がずれると動き始めます。複雑に見えた運動は独立した二つの振動の和です。',
+          ),
+          note: t(
+            'At t = 0 both cosines equal 1. A little later the faster one has fallen farther, so the difference is positive and the gold cart moves right.',
+            'À t = 0 les deux cosinus valent 1. Un instant après, le plus rapide a davantage diminué. La différence devient positive et le chariot doré part à droite.',
+            't = 0 では両方の余弦が 1 です。少し後には速い方が大きく下がるので差が正になり、金色の台車は右へ動きます。',
           ),
           formula: 'x_2(t)=\\tfrac12(\\cos t-\\cos(\\sqrt3t))',
           animated: true,

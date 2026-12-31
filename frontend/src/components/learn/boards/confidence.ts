@@ -39,6 +39,11 @@ export default {
             'L’écart type estimé des durées vaut 1,58 seconde. Pour des essais indépendants, divisons par la racine de cinq pour estimer la dispersion de la moyenne. C’est l’erreur type.',
             '各回の標本標準偏差は 1.58 秒。独立した 5 回の平均のばらつきはこれを √5 で割って推定します。これが標準誤差です。',
           ),
+          note: t(
+            'The five times differ from ten by −2, −1, 0, 1 and 2. The squared differences sum to ten. Dividing by 5 − 1 gives sample variance 2.5. Its square root gives 1.58 seconds.',
+            'Les écarts à dix sont −2, −1, 0, 1 et 2. Leurs carrés totalisent dix. En divisant par 5 − 1 on obtient une variance d’échantillon de 2,5. Sa racine carrée donne 1,58 seconde.',
+            '10 秒との差は −2、−1、0、1、2。二乗和の 10 を 5 − 1 で割ると不偏分散は 2.5、平方根は約 1.58 秒です。',
+          ),
           formula: 'SE=\\frac{s}{\\sqrt{5}}\\approx0.707\\ \\mathrm{s}',
         },
       ],
@@ -52,9 +57,14 @@ export default {
         {
           heading: t('Leave room on both sides', 'Une marge de chaque côté', '左右に幅を取る'),
           body: t(
-            'Assume the underlying times are approximately normal. We estimated the spread from just five runs. Student’s t distribution allows for that uncertainty. With four degrees of freedom, the middle 95% reaches 2.776 standard errors each way.',
-            'Supposons les temps à peu près normaux. La loi t de Student tient compte de la dispersion estimée sur cinq essais seulement. Avec quatre degrés de liberté, les 95 % centraux s’étendent sur 2,776 erreurs types de chaque côté.',
-            '時間がおよそ正規分布に従うとします。わずか 5 回からばらつきを推定する不確かさを t 分布で扱います。自由度 4 なら中央 95% は左右に標準誤差の 2.776 倍です。',
+            'Five independent print runs gave a mean of 10 seconds and a standard error of 0.707 seconds. How wide an interval should we draw around 10? Under a normal model, Student’s t accounts for estimating the spread from the same runs. Its middle 95% extends 2.776 standard errors each way.',
+            'Cinq impressions indépendantes donnent une moyenne de 10 secondes et une erreur type de 0,707 seconde. Quelle marge prévoir autour de 10 ? Dans un modèle normal, la loi de Student tient compte de la dispersion estimée sur ces mêmes mesures. Ses 95 % centraux s’étendent de 2,776 erreurs types de chaque côté.',
+            '独立な 5 回の印刷で平均は 10 秒、標準誤差は 0.707 秒。10 秒の周りにどれだけ幅を取りましょう。正規モデルで同じ測定からばらつきも推定した影響を t 分布で考慮すると、中央の 95% は左右それぞれ標準誤差の 2.776 倍までです。',
+          ),
+          note: t(
+            'The five differences from the sample mean sum to zero. Four determine the fifth, leaving four degrees of freedom. The notebook finds the upper edge with a tail probability of 0.025, half the excluded 5%.',
+            'Les cinq écarts à la moyenne ont une somme nulle. Quatre déterminent le dernier, d’où quatre degrés de liberté. Pour la borne haute le carnet laisse une probabilité de 0,025 à droite, la moitié des 5 % exclus.',
+            '平均との差の合計は 0。最初の 4 個から最後が決まるので自由度は 4 です。除いた 5% を左右に半分ずつ分け、ノートでは右裾の確率 0.025 から上限を求めます。',
           ),
         },
         {
@@ -86,9 +96,9 @@ export default {
         {
           heading: t('A fixed benchmark', 'Une référence fixe', '固定の基準'),
           body: t(
-            'Suppose the true mean really is eight. Our observed difference is 2.83 standard errors from zero. The one-sample t test places this on its reference curve.',
-            'Supposons la vraie moyenne égale à huit. L’écart observé est à 2,83 erreurs types de zéro. Le test t à un échantillon le place sur sa courbe de référence.',
-            '真の平均が 8 秒だと仮定します。観測した差は 0 から標準誤差の 2.83 倍離れています。1 標本 t 検定の曲線に置きます。',
+            'The printer’s eight-second promise sits just outside the 95% interval starting at 8.04. How surprising would these five runs be if the true mean were eight? Divide the two-second gap by the standard error of 0.707. The one-sample t test puts this score on the same four-degree reference curve.',
+            'La promesse de huit secondes est juste en dehors de l’intervalle à 95 % qui commence à 8,04. Ces cinq mesures seraient-elles surprenantes si la vraie moyenne était huit ? Divisons les deux secondes d’écart par l’erreur type de 0,707. Le test t place ce score sur la même courbe à quatre degrés de liberté.',
+            '約束の 8 秒は下限 8.04 秒の 95% 信頼区間をわずかに外れます。真の平均が 8 秒ならこの 5 回の結果はどれほど珍しいでしょう。差の 2 秒を標準誤差 0.707 で割り、1 標本 t 検定で同じ自由度 4 の曲線上に置きます。',
           ),
           formula: 't=(10-8)/0.707\\approx2.83',
         },
@@ -106,6 +116,11 @@ export default {
             'What if eight was the average of four runs on another machine? That estimate also varies. Welch’s test combines both sources of uncertainty. The same gap now gives p about 0.134. Evidence for a difference is weaker.',
             'Et si huit était la moyenne de quatre essais sur une autre machine ? Elle varie aussi. Le test de Welch combine les deux incertitudes. Le même écart donne alors p proche de 0,134. L’indice d’une différence est plus faible.',
             'もし 8 秒が別の機種を 4 回測った平均なら、その値にも誤差があります。ウェルチ検定は両方の不確かさを組み合わせます。同じ差でも p 値は約 0.134 になり、差を示す証拠は弱まります。',
+          ),
+          note: t(
+            'The other times are 6, 7, 9 and 10 seconds. Their squared deviations total 10, giving variance 10/3. For independent groups the two mean variances add, so the same two-second gap spans fewer standard errors.',
+            'Les autres durées sont 6, 7, 9 et 10 secondes. La somme des écarts au carré vaut 10, soit une variance de 10/3. Les variances des deux moyennes indépendantes s’ajoutent. Les deux secondes d’écart représentent alors moins d’erreurs types.',
+            'もう一台は 6、7、9、10 秒。平均との差の二乗和は 10 なので不偏分散は 10/3 です。独立な 2 群の平均の分散は足し合わせるので、同じ 2 秒の差でも標準誤差の何倍かは小さくなります。',
           ),
           formula: 't=\\frac{10-8}{\\sqrt{2.5/5+(10/3)/4}}\\approx1.73',
         },

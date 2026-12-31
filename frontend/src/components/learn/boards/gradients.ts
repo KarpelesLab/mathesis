@@ -56,9 +56,9 @@ export default {
         {
           heading: t('Trade width for depth', 'Échanger de la largeur contre de la profondeur', '幅を奥行きに回す'),
           body: t(
-            'Keep the fence length fixed. Shift a length d from width to depth. The two strips suggest a net gain of 4d minus d. To make up two squares, try d = ⅔. Solving this local linear estimate for a correction is a Newton step.',
-            'Gardons la longueur de clôture. Retirons une longueur d à la largeur et ajoutons-la à la profondeur. Les bandes suggèrent un gain de 4d moins d. Pour gagner deux carrés, essayons d = ⅔. Résoudre cette estimation linéaire locale pour trouver la correction donne un pas de Newton.',
-            '柵の長さを固定し、幅を d 減らして奥行きを d 増やします。帯の面積からは 4d から d を引いた分だけ増えそうです。2 増やすため d = ⅔ とします。このような局所的な一次近似から修正量を求めるのがニュートン法の 1 歩です。',
+            'At four metres by one, we use all ten metres of fence but need two more square metres of area. The Jacobian tells us that trading d metres of width for depth gains roughly 4d − d. Set this estimate equal to two and try d = ⅔. This local correction is a Newton step.',
+            'Avec quatre mètres sur un, les dix mètres de clôture sont utilisés mais il manque deux mètres carrés. D’après le jacobien, céder d mètres de largeur pour la profondeur fait gagner environ 4d − d. Égalons ce gain à deux et essayons d = ⅔. Cette correction locale est un pas de Newton.',
+            '4 m × 1 m なら柵 10 m を使い切っても面積が 2 m² 足りません。ヤコビ行列によると幅を d m 減らして奥行きを同じだけ増やせば、約 4d − d 増えます。これを 2 と置いて d = ⅔ を試します。この局所的な修正がニュートン法の 1 歩です。',
           ),
           formula: 'J\\binom{-d}{d}=\\binom{0}{3d}=\\binom02',
         },
@@ -68,6 +68,11 @@ export default {
             'The new upper strip is shorter than four. A corner of area d² never materialises. With d = ⅔ the remaining shortage is 4/9. Recompute the Jacobian for this narrower garden and use it to make another, smaller correction.',
             'La bande du haut mesure désormais moins de quatre. Le coin d’aire d² n’existe pas. Pour d = ⅔, il manque encore 4/9. Recalculons la jacobienne du jardin rétréci pour faire une correction plus petite.',
             '上に足す帯の長さはもう 4 もありません。角の面積 d² は余分でした。d = ⅔ ならまだ 4/9 足りません。この狭くなった庭でヤコビ行列を計算し直し、もう少しだけ修正します。',
+          ),
+          note: t(
+            'The new sides are 10/3 and 5/3. Now an exchange of d gains about (10/3 − 5/3)d. Dividing the remaining 4/9 by 5/3 suggests a second move of 4/15 metre.',
+            'Les côtés mesurent maintenant 10/3 et 5/3. Un échange de d rapporte environ (10/3 − 5/3)d. Diviser les 4/9 restants par 5/3 suggère un deuxième pas de 4/15 de mètre.',
+            '新しい辺は 10/3 と 5/3 です。今度の交換で増える面積は約 (10/3 − 5/3)d。残りの 4/9 を 5/3 で割ると、次に動かす長さは 4/15 m です。',
           ),
           formula: '(4-d)(1+d)=4+3d-d^2',
         },
@@ -95,9 +100,14 @@ export default {
         {
           heading: t('A score for the mismatch', 'Une note pour l’écart', 'ずれを数値にする'),
           body: t(
-            'Return to the first garden. A wide gate will soon limit our choices. To compare near misses, measure length in metres and area in square metres. Square each numerical residual, add and halve. The score is two. Changing units or weights can change which compromise wins.',
-            'Revenons au premier jardin. Un grand portail va limiter les possibilités. Pour comparer les essais, exprimons les longueurs en mètres et les aires en mètres carrés. Élevons les résidus numériques au carré, additionnons et divisons par deux. Le score vaut deux. Un changement d’unités ou de poids peut changer le compromis.',
-            '初めの庭に戻ります。大きな門が必要になり、選べる形が減ります。長さを m、面積を m² で表し、残差の数値をそれぞれ二乗して足し、2 で割った値を比べます。今の値は 2。単位や重みで最良の妥協点が変わる場合があります。',
+            'Both exact gardens, 3 by 2 and 2 by 3, are too narrow for a 3.5 m gate. How can we compare near misses? Start at 4 by 1. The half-perimeter error is 0 metres and the area error is −2 square metres. Square the numerical errors, add and halve. The score is two.',
+            'Les jardins exacts de 3 sur 2 et de 2 sur 3 sont trop étroits pour un portail de 3,5 m. Comment comparer les approximations ? Partons de 4 sur 1. L’erreur de demi-périmètre vaut 0 mètre et celle de surface −2 mètres carrés. Élevons ces nombres au carré, additionnons et divisons par deux. Le score vaut deux.',
+            'ぴったり合う 3 × 2 と 2 × 3 の庭は幅 3.5 m の門には狭すぎます。近い案をどう比べましょう。4 × 1 なら半周の誤差は 0 m、面積の誤差は −2 m²。数値を二乗して足し、半分にするとスコアは 2 です。',
+          ),
+          note: t(
+            'The score uses metres and square metres as chosen scales. Changing units or assigning a larger penalty to one error can change the preferred compromise.',
+            'On utilise ici le mètre et le mètre carré comme échelles. Changer d’unité ou donner plus de poids à une erreur peut modifier le meilleur compromis.',
+            'ここではメートルと平方メートルを基準にしました。単位を変えたり一方の誤差を重く扱ったりすると、最善の妥協点が変わることがあります。',
           ),
           formula: 'L=\\tfrac12(r_1^2+r_2^2)',
         },
@@ -107,6 +117,11 @@ export default {
             'The score changes at rates zero and −2 with respect to the two residuals. Send these numbers backward through the Jacobian. The resulting rates for width and depth are −2 and −8. This pair is the gradient. Reverse automatic differentiation follows the same chain rule back from one score to many inputs.',
             'Le score varie aux taux zéro et −2 par rapport aux résidus. Renvoyons ces nombres à travers la jacobienne. On obtient −2 pour la largeur et −8 pour la profondeur. Ce couple est le gradient. La différentiation automatique en mode inverse remonte ainsi d’un score vers plusieurs entrées par la règle de la chaîne.',
             '二つの残差に対する評価値の変化率は 0 と −2。これをヤコビ行列で逆に伝えると幅について −2、奥行きについて −8 になります。この組が勾配です。逆モード自動微分は同じ連鎖律で一つの評価値から多くの入力へさかのぼります。',
+          ),
+          note: t(
+            'The slope of ½r₂² is the area error itself, −2. A metre of extra width changes area at rate 1 and extra depth at rate 4. Multiply each by −2 to obtain the two components.',
+            'La pente de ½r₂² est l’erreur de surface elle-même, soit −2. La surface varie au taux 1 pour la largeur et au taux 4 pour la profondeur. Multiplions chacun par −2 pour obtenir les deux composantes.',
+            '½r₂² の傾きは面積の誤差そのものの −2。幅に対する面積の変化率は 1、奥行きに対しては 4 です。それぞれに −2 を掛けると二つの成分が得られます。',
           ),
           formula: '\\nabla L=J^{\\mathsf T}r=(-2,-8)',
         },

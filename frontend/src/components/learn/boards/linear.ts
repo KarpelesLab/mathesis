@@ -67,9 +67,9 @@ export default {
         {
           heading: t('A whole grid from two arrows', 'Deux flèches font un quadrillage', '2 本の矢印から方眼へ'),
           body: t(
-            'Start with one step right and one step up. Repeat these steps in either direction to make a grid. The two arrows are the edges of a square with area one. We will change both arrows and let every tile follow.',
-            'Partez d’un pas à droite et d’un pas vers le haut. Répétez-les dans les deux sens pour former un quadrillage. Les deux flèches bordent un carré d’aire un. Nous allons les modifier et regarder toutes les cases suivre.',
-            '右に 1 歩、上に 1 歩から始めます。逆向きも含めてこの 2 歩を繰り返すと方眼ができます。矢印を辺とする正方形の面積は 1。この 2 本を変えると、すべてのマスが一緒に変わります。',
+            'Two walks in either order traced a parallelogram. How much ground does one such tile cover? Start with the simplest pair, one step right and one up. Their square has area one. Repeat both steps across the map, then change the arrows to reshape every tile together.',
+            'Les deux ordres de déplacement ont tracé un parallélogramme. Quelle surface couvre une telle case ? Partons d’un pas à droite et d’un pas vers le haut. Leur carré a pour aire un. Répétons ces pas partout, puis modifions les flèches pour déformer toutes les cases à la fois.',
+            '二つの移動の順を入れ替えると平行四辺形が描けました。この 1 マスの面積はどれくらいでしょう。まず右に 1 歩、上に 1 歩の組で面積 1 の正方形を作ります。全体に繰り返してから矢印を変え、全マスを一緒に変形します。',
           ),
           note: t(
             'A matrix is a compact way to store the new arrows. Write each one as a column, horizontal part above vertical part.',
@@ -104,9 +104,9 @@ export default {
           ),
           formula: '6\\longrightarrow0\\longrightarrow-6',
           note: t(
-            'At zero, distinct grid points can land on top of each other. No inverse matrix can undo that loss.',
-            'À zéro, des points différents peuvent se confondre. Aucune matrice inverse ne peut récupérer l’information perdue.',
-            'ゼロのとき、異なる格子点が重なることがあります。失った情報は逆行列でも取り戻せません。',
+            'The area is the absolute value of the determinant. The sign records which way we turn from the first arrow to the second. At zero, a whole tile collapses to a line, so no inverse can recover the original points.',
+            'L’aire est la valeur absolue du déterminant. Son signe indique le sens de rotation de la première flèche vers la seconde. À zéro, toute une case s’aplatit sur une ligne et aucune transformation inverse ne peut retrouver chaque point.',
+            '面積は行列式の絶対値です。符号は 1 本目から 2 本目へ回る向きを表します。0 ではマス全体が線に潰れ、逆変換で元の各点に戻すことはできません。',
           ),
         },
         {
@@ -134,9 +134,9 @@ export default {
         {
           heading: t('Two allowed moves', 'Deux déplacements possibles', '二つの移動ルール'),
           body: t(
-            'Imagine a robot that knows only two moves on a floor. Move a takes it three units right and one up. Move b takes it two right and two up. It can reverse a move, but cannot stop halfway.',
-            'Imaginez un robot qui ne connaît que deux déplacements au sol. Le pas a avance de trois unités à droite et d’une vers le haut. Le pas b avance de deux à droite et de deux vers le haut. Le robot peut reculer, mais jamais s’arrêter à mi-chemin.',
-            '床の上で二つの動きしかできないロボットを考えます。移動 a では右に 3、上に 1。移動 b では右に 2、上に 2。逆向きにも進めますが、途中では止まれません。',
+            'A pair of arrows sets both the shape of a tile and the positions of its corners. Focus on those corners now. A robot moves three right and one up with a, or two right and two up with b. It can reverse either move, but must finish each whole step.',
+            'Deux flèches définissent la forme d’une case et la position de ses sommets. Suivons maintenant les sommets. Le robot avance de trois unités à droite et une vers le haut avec a, de deux à droite et deux vers le haut avec b. Il peut inverser ces pas, mais doit les faire en entier.',
+            '2 本の矢印でマスの形も頂点の位置も決まります。今度は頂点に注目します。ロボットは a で右に 3、上に 1、b で右に 2、上に 2 進みます。どちらも逆に進めますが、途中では止まれません。',
           ),
           formula: 'a=(3,1),\\quad b=(2,2)',
         },

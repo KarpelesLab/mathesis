@@ -60,7 +60,6 @@ const tail = Array.from({ length: 121 }, (_, i) => {
   <svg viewBox="0 0 600 500">
     <g :opacity="1 - d.rare">
       <g v-if="d.pdf < 1" :opacity="1 - d.pdf">
-        <text x="300" y="40" class="mint">{{ labels.count[lang] }}</text>
         <circle
           v-for="(dot, i) in dots"
           :key="i"
@@ -70,6 +69,7 @@ const tail = Array.from({ length: 121 }, (_, i) => {
           :r="6.1 + 3 * d.pdf"
           :fill="Math.abs(dot.x - 300) < 72 ? 'var(--mint)' : 'var(--iris)'"
         />
+        <text x="300" y="40" class="mint halo">{{ labels.count[lang] }}</text>
       </g>
       <g :opacity="d.pdf">
         <g :opacity="1 - d.center">

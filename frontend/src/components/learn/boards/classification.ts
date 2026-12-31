@@ -53,9 +53,9 @@ export default {
         {
           heading: t('Compare successes to failures', 'Comparer réussites et échecs', '成功と失敗の比'),
           body: t(
-            'For each group, divide successes by failures. This ratio is called the odds. One success for three misses gives one third. Three successes for one miss gives three.',
-            'Divisons les réussites par les échecs. Ce rapport s’appelle la cote. Une réussite pour trois échecs donne un tiers. Trois réussites pour un échec donnent trois.',
-            '成功数を失敗数で割った比をオッズと呼びます。成功 1 に失敗 3 なら 3 分の 1、成功 3 に失敗 1 なら 3 です。',
+            'A line through success rates of ¼ and ¾ can climb above 100%. Try another scale. Divide successes by failures to get the odds. The dim scanner gives one success for three misses, or ⅓. The bright one gives three successes for one miss, or 3.',
+            'La droite passant par les taux de ¼ et ¾ peut dépasser 100 %. Changeons d’échelle. Diviser les succès par les échecs donne la cote. Dans la pénombre le lecteur réussit une fois pour trois échecs, soit ⅓. À la lumière, trois fois pour un échec, soit 3.',
+            '成功率 ¼ と ¾ を結ぶ直線は 100% を超えます。別の目盛りを使いましょう。成功数を失敗数で割った比がオッズです。暗いときは成功 1 に失敗 3 で ⅓、明るいときは成功 3 に失敗 1 で 3 です。',
           ),
           formula: '\\text{odds}=\\frac{p}{1-p}',
         },
@@ -75,6 +75,11 @@ export default {
             'Relions les deux logarithmes des cotes par une droite. La transformation inverse, la sigmoïde, ramène chaque score fini à une probabilité strictement entre zéro et un.',
             '二つの対数オッズを直線で結びます。逆変換のシグモイド関数は有限の値を必ず 0 より大きく 1 より小さい確率に戻します。',
           ),
+          note: t(
+            'The halfway score is z = 0. Undo the logarithm to get odds of 1. One success for each failure means p = ½. In general, odds of a to 1 give p = a/(1+a).',
+            'À mi-chemin le score z vaut zéro. Revenons du logarithme à une cote de 1. Un succès pour un échec donne p = ½. En général une cote de a contre 1 donne p = a/(1+a).',
+            '真ん中のスコア z は 0 です。対数を戻すとオッズは 1。成功 1 に失敗 1 なら p = ½ です。一般に a 対 1 のオッズなら p = a/(1+a) です。',
+          ),
           formula: 'p=\\frac{1}{1+e^{-z}}',
           animated: true,
         },
@@ -90,9 +95,9 @@ export default {
         {
           heading: t('Score one prediction', 'Évaluer une prévision', '一つの予測の良さ'),
           body: t(
-            'For each success the model earns a factor p. For each failure it earns 1−p. At the bright setting we multiply three successes and one failure. A confident mistake makes the product tiny.',
-            'Chaque réussite apporte un facteur p, chaque échec un facteur 1−p. Au réglage fort, multiplions trois réussites et un échec. Une erreur confiante rend le produit minuscule.',
-            '成功なら p、失敗なら 1−p を掛けます。明るい設定では成功 3 回と失敗 1 回。自信のある予測を外すと積は小さくなります。',
+            'A sigmoid turns any straight-line score into a valid probability p. Which line best fits the eight scans? For each success multiply by p and for each miss by 1 − p. The four bright scans give three success factors and one miss. Assigning a very low chance to what happened shrinks the product.',
+            'La sigmoïde transforme le score d’une droite en probabilité p. Quelle droite explique le mieux les huit lectures ? Multiplions par p pour chaque succès et par 1 − p pour chaque échec. À forte lumière, trois succès et un échec donnent quatre facteurs. Un événement jugé très improbable fait chuter le produit.',
+            'シグモイド関数はどんな直線のスコアも確率 p に戻します。8 回の読み取りに最も合う直線はどれでしょう。成功ごとに p、失敗ごとに 1 − p を掛けます。明るいときは成功 3 回と失敗 1 回です。実際に起きたことに低い確率を付けると積が小さくなります。',
           ),
           formula: 'L(p)=p^3(1-p)',
         },
@@ -102,6 +107,11 @@ export default {
             'For independent scans logistic regression maximizes the sum of log factors. Here the bright group peaks at 0.75 and the dim one at 0.25. The fitted score rises by about 2.20 per setting.',
             'Pour des lectures indépendantes, la régression logistique maximise la somme des logarithmes. Ici les maxima valent 0,75 et 0,25. Le score ajusté augmente d’environ 2,20 par unité.',
             '独立な試行ならロジスティック回帰では各因子の対数の和を最大化します。明るい方の最大点は 0.75、暗い方は 0.25。設定 1 あたりスコアは約 2.20 上がります。',
+          ),
+          note: t(
+            'At x = 0 the fitted log odds are −log 3. At x = 1 they are +log 3. The difference is 2 log 3, the slope of the fitted line.',
+            'Pour x = 0, le logarithme de la cote vaut −log 3. Pour x = 1, il vaut +log 3. La différence 2 log 3 est la pente de la droite ajustée.',
+            'x = 0 での対数オッズは −log 3、x = 1 では +log 3。差の 2 log 3 が当てはめた直線の傾きです。',
           ),
           formula: 'z=-\\log3+2x\\log3',
           animated: true,

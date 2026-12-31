@@ -169,7 +169,7 @@ const curves = [
           :opacity="i === 2 ? reveal(s, 7) : 1"
         />
         <g :opacity="reveal(s, 7)">
-          <path d="M498 87V390" stroke="var(--rose)" stroke-width="2" stroke-dasharray="3 4" />
+          <path d="M498 87V425" stroke="var(--rose)" stroke-width="2" stroke-dasharray="3 4" />
           <g v-for="(c, i) in curves" :key="i">
             <circle
               :cy="265 - 160 * c.f(0.9)"

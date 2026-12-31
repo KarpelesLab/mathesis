@@ -56,9 +56,9 @@ export default {
         {
           heading: t('Carry the counts down', 'Transmettre les nombres', '道の数を下へ渡す'),
           body: t(
-            'Write the number of routes on each pin. Every route to a new pin comes from one of the two pins just above. Add their counts. A missing neighbor contributes zero.',
-            'Inscrivez le nombre de trajets sur chaque clou. Tout trajet vient de l’un des deux clous juste au-dessus. Additionnez leurs nombres. Un voisin absent compte pour zéro.',
-            'それぞれのピンに、そこまでの道の数を書きます。一つ上の左右のピンのどちらかを通るので、二つの数を足します。隣がなければ 0 です。',
+            'Two bounces gave the counts 1, 2, 1. Let those cups become pins for the next row. Each pin can be reached from its two neighbours above, so add their route counts. At an edge the missing neighbour contributes zero.',
+            'Deux rebonds donnaient les nombres 1, 2, 1. Remplaçons les cases par des clous. Chaque clou de la rangée suivante reçoit les chemins de ses deux voisins du dessus. Additionnons leurs nombres en comptant zéro pour le voisin absent au bord.',
+            '2 回跳ねた後の道順は 1、2、1 通りでした。受け皿をピンに替えて続けます。次のピンに来る道は上の左右のピンから来るので、その道順の数を足します。端で隣がない側は 0 です。',
           ),
           formula: '1+2=3',
         },
@@ -69,14 +69,19 @@ export default {
             'Pour arriver au centre en quatre rebonds, choisissez les deux moments où partir à droite. Il y a six paires. Le symbole ci-dessous les compte.',
             '4 回の分岐で中央に着くには、右へ行く 2 回を選びます。組み合わせは 6 通りです。下の記号はこの選び方の数です。',
           ),
+          note: t(
+            'There are four choices for the first marked bounce and three for the second. Marking bounces 1 and 3 gives the same path as marking 3 and 1. Divide the twelve pairs by two.',
+            'On peut marquer un premier rebond de quatre façons, puis un deuxième de trois façons. Marquer 1 puis 3 ou 3 puis 1 donne le même chemin. Divisons donc les douze paires par deux.',
+            '右へ進む回を一つ選ぶ方法は 4 通り、もう一つは 3 通り。1 回目と 3 回目を選ぶ順を逆にしても道は同じなので、12 を 2 で割ります。',
+          ),
           formula: '\\binom42=\\frac{4\\cdot3}{2\\cdot1}=6',
         },
         {
           heading: t('From counts to chances', 'Des nombres aux chances', '道の数から確率へ'),
           body: t(
-            'After six bounces there are 64 routes. Twenty finish in the middle. Divide the count in any cup by 64 to get its probability. The whole row now adds up to one.',
-            'Après six rebonds, il y a 64 trajets, dont vingt au centre. Divisez le nombre de chaque case par 64 pour obtenir sa probabilité. La somme vaut alors un.',
-            '6 回で道は 64 通り。そのうち中央に着くのは 20 通り。各箱の数を 64 で割れば確率になり、合計は 1 になります。',
+            'Let K count the right turns. After six fair, independent bounces, each of the 64 paths has the same chance. The middle cup needs three right turns. Its twenty paths give a probability of 20/64. Dividing the whole row by 64 makes its entries sum to one.',
+            'Notons K le nombre de virages à droite. Après six rebonds indépendants et équilibrés, les 64 chemins sont équiprobables. La case centrale exige trois virages à droite. Ses vingt chemins donnent une probabilité de 20/64. La rangée divisée par 64 a pour somme un.',
+            '右に進む回数を K とします。独立で公平な分岐が 6 回あれば、64 通りの道は等確率です。中央には右へ 3 回進む 20 通りが届くので、確率は 20/64。列全体を 64 で割ると合計は 1 になります。',
           ),
           formula: 'P(K=3)=\\frac{20}{2^6}=\\frac5{16}',
         },
@@ -91,27 +96,32 @@ export default {
         {
           heading: t('Turn each count into a height', 'Transformer le nombre en hauteur', '数を高さに変える'),
           body: t(
-            'Let each cup grow a column as tall as its probability. Only a single route reaches each extreme. Many different orders give a nearly even mix of left and right. That is why the center rises.',
-            'Dressez une colonne proportionnelle à la probabilité de chaque case. Un seul trajet atteint chaque extrême. Beaucoup d’ordres équilibrent gauche et droite. Voilà pourquoi le centre monte.',
-            '各箱の確率を棒の高さにします。端まで行く道は一つずつですが、左右が同じくらいになる順序はたくさんあります。だから中央が高くなります。',
+            'Draw a bar for each cup in Pascal’s row. With n fair bounces, the height for k right turns is the number of matching paths divided by 2ⁿ. Only one path reaches either extreme. Many orders lead near the middle, so the bars rise there.',
+            'Traçons une barre par case de la rangée de Pascal. Pour n rebonds équilibrés, la hauteur associée à k virages à droite est le nombre de chemins correspondants divisé par 2ⁿ. Un seul chemin atteint chaque extrémité. Au centre, les nombreux ordres possibles font monter les barres.',
+            'パスカルの三角形の一列を棒にします。公平な分岐が n 回なら、右へ k 回進む棒の高さは該当する道の数を 2ⁿ で割った値です。両端はそれぞれ 1 通り。中央付近は順番の選び方が多いので高くなります。',
           ),
           formula: 'P(K=k)=\\binom nk2^{-n}',
         },
         {
           heading: t('Keep the spread in view', 'Garder la dispersion en vue', '広がりの尺度をそろえる'),
           body: t(
-            'K counts right turns. Its average is half the number of bounces n. Each independent bounce adds ¼ to the variance, a measure of squared spread. Divide the distance from the average by the square root of that variance.',
-            'K compte les virages à droite. Sa moyenne vaut la moitié des n rebonds. Chaque rebond indépendant ajoute ¼ à la variance, qui mesure la dispersion au carré. Divisons l’écart à la moyenne par la racine de cette variance.',
-            'K は右へ進んだ回数。平均は全 n 回の半分です。独立な分岐のたびに、ばらつきを二乗で測る分散が ¼ 増えます。中心からの差を分散の平方根で割り、横軸をそろえます。',
+            'With more bounces the centre moves and the bars spread. To compare rows, slide the average number of right turns, n/2, to zero. Measure the remaining distance in units of one standard deviation, √n/2. The new coordinate z tells how many such units away a cup is.',
+            'Avec plus de rebonds le centre se déplace et les barres s’étalent. Pour comparer les rangées, ramenons la moyenne n/2 à zéro. Mesurons les écarts en prenant pour unité l’écart type √n/2. La coordonnée z compte ces unités depuis le centre.',
+            '分岐が増えると中心が動き、棒の分布が広がります。列を比べるため右へ進む回数の平均 n/2 を 0 に移し、標準偏差 √n/2 を 1 目盛りとします。新しい座標 z は中央からの目盛りの数です。',
+          ),
+          note: t(
+            'A bounce contributes 0 or 1. Both are ½ away from their mean, so the squared distance is ¼. Independent bounces add their variances, giving n/4. Its square root is our unit.',
+            'Un rebond donne 0 ou 1. Les deux sont à ½ de la moyenne, donc l’écart au carré vaut ¼. Les variances des rebonds indépendants s’ajoutent et donnent n/4. Sa racine carrée est notre unité.',
+            '1 回の分岐は 0 か 1。どちらも平均から ½ 離れ、その二乗は ¼ です。独立なら分散を足して n/4 になり、その平方根が新しい単位です。',
           ),
           formula: 'z=\\frac{K-n/2}{\\sqrt{n}/2}',
         },
         {
           heading: t('Let the bars get thinner', 'Affiner les colonnes', '棒を細くしていく'),
           body: t(
-            'Give each bar an area equal to its probability. With more bounces the bars narrow and their outline approaches the normal bell curve. An area under this curve estimates the chance of falling in an interval. This is the central limit theorem for our fair bounces.',
-            'Donnons à chaque colonne une aire égale à sa probabilité. Avec plus de rebonds, le profil se rapproche de la courbe normale. Une aire sous celle-ci estime la probabilité d’un intervalle. C’est ici le théorème central limite.',
-            '棒の面積が確率になるようにします。分岐が増えると棒は細くなり、輪郭は正規分布の曲線に近づきます。曲線の下の面積がその区間に入る確率の近似です。この現象が中心極限定理の一例です。',
+            'Each extra right turn moves z by just 2/√n. Divide each bar’s probability by this width so its area stays equal to that probability. As n grows, the outline approaches a normal bell and areas under the curve estimate interval probabilities. This is the central limit theorem for our fair bounces.',
+            'Un virage à droite de plus déplace z de 2/√n. Divisons chaque probabilité par cette largeur pour que l’aire de la barre reste égale à la probabilité. Quand n augmente, le profil tend vers une cloche normale. Ses aires estiment les probabilités sur des intervalles. C’est le théorème central limite appliqué aux rebonds.',
+            '右に進む回数が一つ増えたときの z の差は 2/√n です。確率をこの幅で割って高さにすると棒の面積が確率になります。n が増えると輪郭は正規分布に近づき、曲線下の面積で区間の確率を見積もれます。この分岐での中心極限定理です。',
           ),
           formula: 'f(z)=\\frac{e^{-z^2/2}}{\\sqrt{2\\pi}}',
         },

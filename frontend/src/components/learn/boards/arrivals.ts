@@ -33,6 +33,11 @@ export default {
             'Supposons des arrivées indépendantes à rythme moyen constant. Le modèle de Poisson donne une probabilité à chaque nombre entier. On peut voir deux ou trois traînées, jamais deux et demie.',
             '一定の平均ペースで独立に現れると仮定します。ポアソン分布は各個数に確率を割り当てます。2 個や 3 個はあっても、2.5 個の棒はありません。',
           ),
+          note: t(
+            'The rate is an average over many equal windows. It need not be a whole number. The number of streaks in any single window must be whole.',
+            'Le taux est une moyenne sur de nombreux intervalles égaux. Il peut être fractionnaire. Le nombre d’étoiles filantes dans un intervalle donné est entier.',
+            '率は同じ長さの多くの区間の平均なので、小数でもかまいません。一つの区間で見えた流れ星の数は必ず整数です。',
+          ),
         },
         {
           heading: t('An empty minute', 'Une minute vide', '何も見えない 1 分'),
@@ -55,9 +60,9 @@ export default {
         {
           heading: t('Two views of one event', 'Deux vues du même événement', '同じ出来事を二通りに見る'),
           body: t(
-            'Start a timer now. Waiting more than a minute for the next streak means seeing zero in that minute. Our first bar already gives this probability.',
-            'Démarrons le chronomètre. Attendre plus d’une minute signifie n’en voir aucune pendant cette minute. La première barre donne déjà cette probabilité.',
-            '今、時計を動かします。次の光まで 1 分を超えて待つのは、その 1 分に 0 個だったということです。最初の棒がその確率です。',
+            'At a steady Poisson rate of two streaks per minute, the zero-count bar has height 0.135. Start a stopwatch instead. Waiting longer than a minute for the next streak describes exactly the same event as seeing none in that minute.',
+            'Au taux de Poisson de deux étoiles filantes par minute, la barre du zéro vaut 0,135. Démarrons un chronomètre. Attendre plus d’une minute la prochaine étoile revient exactement à n’en voir aucune pendant cette minute.',
+            '毎分平均 2 個のポアソンモデルで、流れ星が 0 個の棒の高さは 0.135 です。今度は時計を動かします。次の流れ星まで 1 分を超えて待つことと、その 1 分に一つも見えないことは同じです。',
           ),
           formula: 'P(T>1)=P(N=0)',
           animated: true,
@@ -78,6 +83,11 @@ export default {
             'L’attente peut durer une fraction quelconque de minute. La probabilité devient une aire sous la densité. À gauche de un, elle mesure la chance d’une apparition en une minute. CDF donne cette aire cumulée.',
             '待ち時間は 1 分のどんな端数にもなります。確率は密度曲線の下の面積です。1 より左の面積が 1 分以内に見える確率で、CDF がその累積面積を返します。',
           ),
+          note: t(
+            'The notebook fits a rate from three waits of ¼, ½ and ¾ minute. Three sightings in a total of 1½ minutes give 3/1.5 = 2 per minute, matching the count model.',
+            'Le carnet estime un taux à partir de trois attentes de ¼, ½ et ¾ de minute. Trois observations en 1½ minute donnent 3/1,5 = 2 par minute, comme le modèle de comptage.',
+            'ノートは ¼、½、¾ 分の三つの待ち時間から率を求めます。合計 1½ 分で 3 個なので 3/1.5 = 毎分 2 個。個数から求めた値と同じです。',
+          ),
           formula: 'P(T\\le1)=1-e^{-2}',
         },
       ],
@@ -91,18 +101,18 @@ export default {
         {
           heading: t('A five percent risk', 'Un risque de cinq pour cent', '5% の見逃し'),
           body: t(
-            'How long should the shutter stay open if we accept a 5% chance of seeing nothing? Invert the survival function. The model suggests about 90 seconds.',
-            'Quelle durée de pose donne 5 % de risque de ne rien voir ? Inversons la fonction de survie. Le modèle donne environ 90 secondes.',
-            '何も写らない確率を 5% にするには何秒開ければよいでしょう。生存関数を逆にたどると約 90 秒になります。',
+            'An empty exposure means the wait exceeds the shutter time. With two streaks per minute on average, one minute still leaves a 13.5% chance of an empty frame. To bring that down to 5%, work backwards from the survival probability. The inverse, ISF, gives about 90 seconds.',
+            'Une photo vide signifie que l’attente dépasse la durée de pose. Avec deux étoiles filantes par minute en moyenne, une minute laisse encore 13,5 % de risque. Pour descendre à 5 %, remontons la fonction de survie. Son inverse, ISF, donne environ 90 secondes.',
+            '空の写真になるのは待ち時間が露光時間を超えるときです。毎分平均 2 個なら、1 分でも 13.5% は空です。これを 5% に下げるため、生存確率から時間を逆に求めます。逆生存関数 ISF で約 90 秒です。',
           ),
           formula: 'e^{-2t}=0.05\\implies t\\approx1.50\\ \\mathrm{min}',
         },
         {
           heading: t('A different kind of tail', 'Une autre queue de distribution', '別の分布の裾'),
           body: t(
-            'An empty frame still contains sensor noise. Suppose its brightness score follows a normal bell centered on zero with standard deviation one. A high score alone can give a false alarm.',
-            'Une image vide contient aussi du bruit. Supposons que son score de luminosité suive une loi normale centrée sur zéro d’écart type un. Un score élevé peut déclencher une fausse alerte.',
-            '何も写らない画像にもセンサーの雑音があります。明るさの指標が平均 0、標準偏差 1 の正規分布に従うと仮定します。雑音だけでも値が大きければ誤検出します。',
+            'The stopwatch tells us how often a streak arrives. The camera still needs to tell a streak from background light. An empty frame still contains sensor noise. Suppose its brightness score follows a normal bell centered on zero with standard deviation one. A high score alone can give a false alarm.',
+            'Le chronomètre nous renseigne sur les arrivées. La caméra doit encore distinguer une traînée du fond lumineux. Une image vide contient aussi du bruit. Supposons que son score de luminosité suive une loi normale centrée sur zéro d’écart type un. Un score élevé peut déclencher une fausse alerte.',
+            '時計で分かるのは流れ星が来る頻度です。カメラではさらに背景の光と流れ星を見分ける必要があります。何も写らない画像にもセンサーの雑音があります。明るさの指標が平均 0、標準偏差 1 の正規分布に従うと仮定します。雑音だけでも値が大きければ誤検出します。',
           ),
         },
         {

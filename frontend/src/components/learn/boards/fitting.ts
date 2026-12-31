@@ -56,9 +56,9 @@ export default {
             '得点は固定して確率を変える',
           ),
           body: t(
-            'Compare three archers. At p = 0.7 the bar for seven hits is taller than it was at 0.5. At p = 0.9 it falls again. Three misses would be surprising for such an accurate archer. We are always looking at the same observed bar.',
-            'Comparons trois archers. À p = 0,7, la barre de sept succès est plus haute qu’à 0,5. À p = 0,9 elle baisse de nouveau. Trois échecs seraient étonnants pour un archer aussi précis. On regarde toujours la même barre observée.',
-            '3 人を比べます。p が 0.7 なら 7 本的中の棒は 0.5 のときより高くなります。0.9 では再び低くなります。それほど上手な人が 3 本外すのは珍しいからです。比べているのは常に観測した 7 本の棒です。',
+            'Seven hits in ten shots are possible for a fifty-fifty archer. Would they be more likely for another archer? Keep the bar for seven hits in view. It grows as p goes from 0.5 to 0.7, then shrinks at 0.9 because three misses would be unusual.',
+            'Même avec une chance sur deux on peut réussir sept tirs sur dix. Un autre archer aurait-il plus de chances de faire ce score ? Suivons la barre des sept réussites. Elle monte de p = 0,5 à 0,7 puis baisse à 0,9 où trois échecs seraient rares.',
+            '命中率 50% の射手でも 10 本中 7 本は当たります。別の射手ならこの結果はもっと起こりやすいでしょうか。7 本命中の棒は p が 0.5 から 0.7 で伸び、3 本外すことが珍しい 0.9 では縮みます。',
           ),
         },
         {
@@ -77,6 +77,11 @@ export default {
             'Le logarithme conserve le sommet et transforme les produits en sommes. Dans l’intervalle ouvert, la pente de la log-vraisemblance a le signe de 7 − 10p. Elle monte jusqu’à 0,7 puis redescend. La fréquence observée donne l’estimation du maximum de vraisemblance.',
             '対数を取ると頂点の位置を保ったまま積を和にできます。区間の内部で対数尤度の傾きの符号は 7 − 10p と同じです。0.7 まで増加し、その先は減少します。観測した的中率が最尤推定値になります。',
           ),
+          note: t(
+            'Inside 0 < p < 1 the denominator is positive. At p = 0.6 the numerator is +1 and the curve is climbing. At p = 0.8 it is −1 and the curve is falling.',
+            'Entre 0 et 1 le dénominateur est positif. À p = 0,6 le numérateur vaut +1 et la courbe monte. À p = 0,8 il vaut −1 et la courbe descend.',
+            '0 < p < 1 では分母は正です。p = 0.6 なら分子は +1 で上り坂、p = 0.8 なら −1 で下り坂です。',
+          ),
           formula: '\\frac{d}{dp}\\log L(p)=\\frac{7-10p}{p(1-p)}',
         },
       ],
@@ -94,9 +99,9 @@ export default {
             '区間に初めの重みをつける',
           ),
           body: t(
-            'The peak alone hides how broad the curve is. To express uncertainty about p itself, start with a prior distribution. Choose a flat density on zero to one, so intervals of equal width get equal weight before any shots. This choice is called Beta(1, 1).',
-            'Le sommet à lui seul masque la largeur de la courbe. Pour exprimer l’incertitude sur p, choisissons une loi a priori uniforme entre zéro et un. Avant les tirs, deux intervalles de même largeur ont le même poids. Ce choix s’appelle Bêta(1, 1).',
-            '頂点だけでは曲線の広がりが分かりません。p 自体の不確かさを表すため事前分布を決めます。ここでは 0 から 1 の間で平らな密度を選びます。まだ射る前は同じ幅の区間に同じ重みがつきます。これはベータ分布 Beta(1, 1) です。',
+            'Seven hits in ten make 0.7 the best-fitting chance p, yet nearby values could explain the same score. To weigh those possibilities, choose how much weight to give each range before seeing the shots. A flat prior called Beta(1,1) gives equal weight to equal widths between zero and one.',
+            'Sept réussites sur dix donnent le meilleur ajustement en p = 0,7, mais des valeurs voisines expliquent aussi ce score. Pour les pondérer, choisissons d’abord le poids de chaque intervalle avant les tirs. La loi a priori uniforme Beta(1,1) donne le même poids à des largeurs égales entre zéro et un.',
+            '10 本中 7 本なので最もよく合う確率 p は 0.7 ですが、近い値でも同じ得点は出ます。各候補を重み付けするため、結果を見る前に各区間に与える重みを決めます。一様な事前分布 Beta(1,1) は 0 から 1 まで同じ幅に同じ重みを与えます。',
           ),
         },
         {
@@ -118,6 +123,11 @@ export default {
             'Each possible p predicts its own chance for the next arrow. Weight these predictions by the posterior. A beta distribution has mean a divided by a + b. Under this model the next arrow has a two-thirds chance of hitting. A different prior could change that prediction.',
             'Chaque p possible prédit sa propre chance pour la prochaine flèche. Pondérons ces prédictions par la loi a posteriori. La moyenne d’une loi bêta est a divisé par a + b. Avec ce modèle la chance de succès est de deux tiers. Un autre choix initial pourrait la modifier.',
             'p の各候補がそれぞれ次の 1 本の的中確率を予測します。事後分布で重みをつけて平均します。ベータ分布の平均は a を a + b で割った値です。このモデルで次に当たる確率は 3 分の 2。別の事前分布を選べばこの予測は変わり得ます。',
+          ),
+          note: t(
+            'The 89% answers “How likely is p above one half?” The ⅔ answers “How likely is a hit on the next shot?” Even an archer with p above one half can miss.',
+            'Les 89 % répondent à « Quelle chance que p dépasse un demi ? » Les ⅔ répondent à « Quelle chance de réussir le prochain tir ? » Un archer dont p dépasse un demi peut encore manquer la cible.',
+            '約 89% は「p が半分より大きい確率」、⅔ は「次の 1 本が当たる確率」です。p が半分より大きい射手でも外すことがあります。',
           ),
           formula: 'P(X_{11}=1\\mid K=7)=\\frac{8}{8+4}=\\frac23',
         },
