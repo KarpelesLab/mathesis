@@ -738,6 +738,9 @@ impl Value {
                 let mut text = String::from("\\texttt{");
                 for c in s.chars() {
                     match c {
+                        // Identify returns labels such as π/4. KaTeX's
+                        // typewriter font has no Greek letter metrics.
+                        'π' => text.push_str("}\\pi\\texttt{"),
                         '\\' => text.push_str("\\textbackslash{}"),
                         '^' => text.push_str("\\textasciicircum{}"),
                         '~' => text.push_str("\\textasciitilde{}"),
