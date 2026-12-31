@@ -237,4 +237,98 @@ export default [
     ),
     'w^2=u^4+v^4',
   ),
+
+  worked(
+    'matrices',
+    1,
+    '{Inverse[{{1,1},{0,1}}],Dot[{{1,-1},{0,1}},{{5},{2}}]}',
+    t('How can we undo a slant?', 'Comment annuler une inclinaison ?', '傾きを元に戻すには？'),
+    t(
+      'A shear adds height to the horizontal coordinate. The inverse subtracts that same height. Apply it to the column (5,2) and the starting position (3,2) reappears.',
+      'Un cisaillement ajoute la hauteur à l’abscisse. Son inverse soustrait cette même hauteur. Appliquez-le à la colonne (5,2) pour retrouver la position (3,2).',
+      'せん断は横座標に高さを加えます。逆行列は同じ高さを引きます。列 (5,2) に掛けると元の位置 (3,2) に戻ります。',
+    ),
+  ),
+  worked(
+    'linear',
+    3,
+    '{BKZReduce[{{3,1},{2,2}},2],SieveBKZ[{{3,1},{2,2}},2]}',
+    t(
+      'Does changing the tile change the area?',
+      'Une nouvelle tuile change-t-elle l’aire ?',
+      '基本のタイルを変えると面積は？',
+    ),
+    t(
+      'Compare two descriptions of the same two-dimensional floor. The original tile spans (3,1) and (2,2). The returned tile spans (−1,1) and (2,2). Both determinants have magnitude four. The sign changes because the orientation flips.',
+      'Comparez deux descriptions du même sol. La tuile initiale repose sur (3,1) et (2,2). La nouvelle utilise (−1,1) et (2,2). Les déterminants ont pour valeur absolue quatre. Le signe change car l’orientation s’inverse.',
+      '同じ平面の敷き方を比べます。元のタイルの辺は (3,1) と (2,2)。新しい辺は (−1,1) と (2,2) です。向きは反転しますが行列式の絶対値はどちらも4です。',
+    ),
+  ),
+  worked(
+    'trigonometry',
+    3,
+    'PolarPlot[1+Cos[t],{t,0,2*Pi}]',
+    t(
+      'How does a rotating arm draw a heart?',
+      'Comment dessiner un cœur en tournant ?',
+      '回る腕でハートを描くには？',
+    ),
+    t(
+      'Extend the arm as it turns right. At angle zero its length is two. At π it shrinks to zero and the path touches the origin. The sharp tip marks that meeting point.',
+      'Allongez le bras vers la droite. À l’angle zéro il mesure deux. À π il se rétracte entièrement et le tracé touche l’origine. La pointe marque cette rencontre.',
+      '右を向くと腕が伸びます。角度0で長さ2、πで0になり原点に触れます。そこが尖った点です。',
+    ),
+  ),
+  worked(
+    'waves',
+    3,
+    'FourierDrawing[{{0,2},{1,0},{3,0},{1,-1},{2,-3},{0,-2},{-2,-3},{-1,-1},{-3,0},{-1,0}}]',
+    t(
+      'Can a chain of circles draw a star?',
+      'Des cercles peuvent-ils dessiner une étoile ?',
+      '円の連なりで星を描ける？',
+    ),
+    t(
+      'Treat the ten corners as equally spaced moments on a trip. A discrete Fourier transform gives rotating arms whose tips add up to each corner in order. Watch the bends between the samples as you vary the number of arms.',
+      'Prenez les dix sommets à intervalles de temps égaux. Une transformée de Fourier discrète donne des bras tournants dont la somme passe par chaque sommet. Observez les virages en changeant le nombre de bras.',
+      '10頂点を等しい時間間隔で通ります。離散フーリエ変換で回転する腕を求めると、和が順番に各頂点を通ります。腕の本数を変え、間の曲がり方を見ます。',
+    ),
+  ),
+  worked(
+    'dynamics',
+    3,
+    'VectorPlot[{-y,x},{x,-3,3},{y,-2,2}]',
+    t('What keeps a whirlpool turning?', 'Pourquoi le tourbillon tourne-t-il ?', '渦が回り続けるのはなぜ？'),
+    t(
+      'At (1,0) the arrow points straight up. At (0,1) it points left. The direction (−y,x) is always perpendicular to the radius, so following the flow keeps the distance to the centre fixed.',
+      'En (1,0) la flèche monte. En (0,1) elle va à gauche. La direction (−y,x) reste perpendiculaire au rayon, donc la distance au centre ne change pas.',
+      '(1,0) で矢印は上、(0,1) で左を向きます。(−y,x) は半径に直交するので流れに沿っても中心との距離は変わりません。',
+    ),
+  ),
+  worked(
+    'topology',
+    1,
+    'Plot3D[x^2-y^2,{x,-2,2},{y,-2,2}]',
+    t(
+      'Can a pass be both uphill and downhill?',
+      'Un col peut-il monter et descendre ?',
+      '上り坂と下り坂が交わる？',
+    ),
+    t(
+      'Rotate the surface to look along each axis. Leave the centre along x and the ground rises like x². Leave along y and it falls like −y². A flat tangent at the pass hides both behaviours.',
+      'Tournez la surface pour regarder suivant chaque axe. Depuis le centre, le sol monte comme x² selon x et descend comme −y² selon y. Le plan tangent horizontal du col cache ces deux comportements.',
+      '曲面を回して両軸から見ます。中心から x 方向に進むと x² で上がり、y 方向なら −y² で下がります。峠の水平な接平面には両方が隠れています。',
+    ),
+  ),
+  worked(
+    'topology',
+    1,
+    'ContourPlot[x^2-y^2,{x,-3,3},{y,-2,2}]',
+    t('How does a saddle look on a map?', 'Comment reconnaître un col sur une carte ?', '鞍点は地図でどう見える？'),
+    t(
+      'Slice the surface with horizontal planes. Positive contours open left and right. Negative ones open up and down. The zero contour is the pair of diagonals where the squares cancel.',
+      'Coupez la surface par des plans horizontaux. Les niveaux positifs s’ouvrent à gauche et à droite. Les négatifs vers le haut et le bas. Au niveau zéro, les carrés s’annulent sur les deux diagonales.',
+      '水平面で切ると正の等高線は左右に、負は上下に開きます。高さ0は二乗が打ち消し合う2本の対角線です。',
+    ),
+  ),
 ]

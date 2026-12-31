@@ -67,6 +67,9 @@ const palette: Record<string, string[]> = {
   divisors: ['#221d39', '#b19afc', '#7be4dc'],
   recurrences: ['#132f38', '#8ae3ca', '#fabc8a'],
   cubes: ['#1a2945', '#77e3da', '#ffc480'],
+  factorizations: ['#182c39', '#72e0c9', '#efbd81'],
+  matrixfunctions: ['#241d3e', '#ffa999', '#aa9cff'],
+  iteration: ['#132939', '#77e3d3', '#fbbf8a'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -1196,6 +1199,34 @@ function mobius(v: number) {
       <g v-for="i in 2" :transform="i === 1 ? 'translate(-50 11)' : 'translate(93 20) scale(.5)'">
         <path d="M-64 -32L0 -64L64 -32V32L0 64L-64 32Z" :fill="colors[i]" />
         <path d="M-64 -32L0 0L64 -32M0 0V64" stroke="#153047" stroke-width="3" />
+      </g>
+    </g>
+    <g v-if="id === 'factorizations'">
+      <g v-for="k in [-1, 1]" :transform="'translate(' + k * 77 + ' 0) scale(' + k + ' ' + k + ')'">
+        <path d="M-63 -63H63V63Z" :fill="colors[k > 0 ? 1 : 2]" opacity=".4" />
+        <g v-for="i in 5">
+          <circle v-for="j in i" :cx="(i - 3) * 26" :cy="(j - 3) * 26" r="6" :fill="colors[k > 0 ? 1 : 2]" />
+        </g>
+      </g>
+    </g>
+    <g v-if="id === 'matrixfunctions'">
+      <rect
+        v-for="i in 13"
+        x="-44"
+        y="-44"
+        width="88"
+        height="88"
+        fill="none"
+        :stroke="gradient"
+        :transform="'translate(' + (i - 7) * 16 + ' 0) rotate(' + i * 12 + ')'"
+        stroke-width="2.3"
+        :opacity="i * 0.075"
+      />
+    </g>
+    <g v-if="id === 'iteration'">
+      <g transform="rotate(-15)">
+        <ellipse v-for="i in 9" :rx="i * 17" :ry="i * 7" :stroke="colors[1]" stroke-width="1.5" opacity=".48" />
+        <path d="M-130 29L-76 -46L-47 25L-32 -22L-9 9L0 0" :stroke="colors[2]" stroke-width="3" />
       </g>
     </g>
   </svg>

@@ -110,6 +110,10 @@ import recurrences from './components/learn/boards/recurrences'
 
 import cubes from './components/learn/boards/cubes'
 
+import factorizations from './components/learn/boards/factorizations'
+import matrixfunctions from './components/learn/boards/matrixfunctions'
+import iteration from './components/learn/boards/iteration'
+
 interface Subject {
   id: string
   title: Text
@@ -258,6 +262,11 @@ export const subjects: Subject[] = [
     id: 'transformations',
     title: text('Changing coordinates', 'Changer de coordonnées', '座標を変える'),
     courses: [cubes],
+  },
+  {
+    id: 'matrixmethods',
+    title: text('Working with large matrices', 'Calculer avec de grandes matrices', '大きな行列を扱う'),
+    courses: [factorizations, matrixfunctions, iteration],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

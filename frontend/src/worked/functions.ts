@@ -236,4 +236,142 @@ export default [
     ),
     'n^{n^2/2+n/2+1/12}e^{-n^2/4}',
   ),
+
+  worked(
+    'bessel',
+    1,
+    '{BesselJ[0,1],BesselY[0,1],BesselI[0,1],BesselK[0,1]}',
+    t('What changes if a drum has a hole?', 'Et si le tambour était percé ?', '膜の中央に穴があったら？'),
+    t(
+      'J and Y are two possible radial wave profiles. At a solid centre Y diverges, so we keep J. On an annulus both are allowed. Reverse the sign of the wave term and the corresponding pair I and K grows and decays instead of oscillating.',
+      'J et Y sont deux profils d’onde radiale. Au centre plein Y diverge, donc on garde J. Sur un anneau les deux conviennent. Changez le signe du terme d’onde et les profils I et K croissent ou décroissent sans osciller.',
+      'J と Y は円形の波の2つの形です。中心で Y は発散するので J を使います。輪なら両方使えます。波の項の符号を変えると I と K が振動せず増減します。',
+    ),
+  ),
+  worked(
+    'special',
+    2,
+    '{LogGamma[5],RealFunction["ln_gamma",{5}],PolyGamma[1],RealFunction["digamma",{1}],RealFunction["polygamma",{1,1}]}',
+    t('How quickly do factorials grow?', 'À quelle vitesse croît la factorielle ?', '階乗の成長率は？'),
+    t(
+      'At 5 the gamma function gives 4! = 24, so its log is about 3.178. The derivative of log gamma is digamma. At 1 its value is −γ. One more derivative gives the trigamma value π²/6 there.',
+      'En 5, gamma vaut 4! = 24, son logarithme vaut donc environ 3,178. La dérivée du logarithme est digamma. En 1 elle vaut −γ. Une dérivée de plus donne trigamma, qui vaut π²/6 en ce point.',
+      '5でガンマ関数は4! = 24なので対数は約3.178。対数の導関数がディガンマで、1では−γです。さらに微分したトリガンマは1でπ²/6です。',
+    ),
+  ),
+  worked(
+    'special',
+    3,
+    '{Erf[1],Erfc[1],RealFunction["erf",{1}],RealFunction["erfc",{1}],RealFunction["erfcx",{1}]}',
+    t(
+      'How much of a soft spot fits in the sensor?',
+      'Quelle part de la tache atteint le capteur ?',
+      '光のにじみはどれだけセンサーに入る？',
+    ),
+    t(
+      'For a line of light with brightness proportional to exp(−x²), the interval from −1 to 1 catches 84.27%. The complementary error function counts the two tails directly. Scaling by exp(x²) gives erfcx, useful when the tails are tiny.',
+      'Pour un trait de lumière de profil exp(−x²), la zone de −1 à 1 reçoit 84,27 %. La fonction complémentaire mesure directement les deux queues. Le facteur exp(x²) donne erfcx, utile pour les petites queues.',
+      '強度が exp(−x²) に比例する光の線は−1から1に84.27%入ります。相補誤差関数は両側の裾を直接測ります。exp(x²) 倍の erfcx は小さな裾に便利です。',
+    ),
+  ),
+  worked(
+    'special',
+    3,
+    '{RealFunction["erf_inv",{9/10}],RealFunction["erfc_inv",{1/10}]}',
+    t('How wide should the sensor be?', 'Quelle largeur pour le capteur ?', 'センサーの必要な幅は？'),
+    t(
+      'Catching 90% in the middle means losing 10% in the tails. Inverting either area gives the same half-width of about 1.163. Double it for the full sensor width.',
+      'Capter 90 % au centre revient à perdre 10 % aux extrémités. Les deux inversions donnent la même demi-largeur, environ 1,163. Doublez-la pour la largeur totale.',
+      '中央に90%入れば両端で失うのは10%です。どちらの逆関数でも半幅は約1.163。2倍がセンサーの全幅です。',
+    ),
+  ),
+  worked(
+    'special',
+    3,
+    '{RealFunction["erfi",{1}],RealFunction["dawson",{1}]}',
+    t(
+      'Can a growing integral stay manageable?',
+      'Peut-on maîtriser une intégrale croissante ?',
+      '急増する積分を扱うには？',
+    ),
+    t(
+      'Reverse the sign in the Gaussian exponent. The area under exp(t²) grows quickly. Erfi multiplies it by 2/√π. Dawson’s function scales the same area down by the endpoint height. At one it gives about 0.538.',
+      'Inversez le signe de l’exposant gaussien. L’aire sous exp(t²) croît vite. Erfi la multiplie par 2/√π. La fonction de Dawson divise cette même aire par la hauteur finale. En un elle vaut environ 0,538.',
+      'ガウス関数の指数の符号を変えると exp(t²) の面積は急増します。erfi はそれを2/√π倍します。ドーソン関数は同じ面積を終点の高さで割り、1で約0.538です。',
+    ),
+    'D(x)=e^{-x^2}\\int_0^x e^{t^2}dt',
+  ),
+  worked(
+    'arrivals',
+    2,
+    '{RealFunction["lower_incomplete_gamma",{3,1}],RealFunction["upper_incomplete_gamma",{3,1}],RealFunction["gamma_p",{3,1}],RealFunction["gamma_q",{3,1}]}',
+    t(
+      'Will the third call arrive within an hour?',
+      'Le troisième appel arrivera-t-il avant une heure ?',
+      '3件目は1時間以内に来る？',
+    ),
+    t(
+      'At one call per hour in a Poisson process, split the waiting-time curve at one. The two incomplete gamma areas sum to Γ(3)=2. Divide by two for probabilities. About 8.03% arrive by then and 91.97% later.',
+      'À un appel par heure dans un processus de Poisson, coupez la courbe d’attente à un. Les aires gamma incomplètes totalisent Γ(3)=2. Divisez par deux pour les probabilités. Environ 8,03 % avant et 91,97 % après.',
+      '1時間平均1件のポアソン過程で待ち時間の曲線を1で区切ります。不完全ガンマの2領域の和は Γ(3)=2。2で割ると1時間以内は約8.03%、それより後は約91.97%です。',
+    ),
+  ),
+
+  worked(
+    'arrivals',
+    2,
+    '{RealFunction["gamma_p_inv",{2,1/2}],RealFunction["gamma_q_inv",{2,1/2}]}',
+    t(
+      'When do half the second calls arrive?',
+      'Quand la moitié des seconds appels sont-ils arrivés ?',
+      '2件目の待ち時間の中央値は？',
+    ),
+    t(
+      'At unit rate, invert the area for two arrivals. Half of all waits take less than 1.678 time units. Asking for half the waits to take longer gives the same median.',
+      'À taux unitaire, inversez l’aire pour deux arrivées. La moitié des attentes durent moins de 1,678 unité. Exiger que la moitié dure plus donne la même médiane.',
+      '単位時間平均1件で2件目までの面積を逆算します。半分は約1.678より短く、半分はそれより長いので両方の逆関数が同じ中央値を返します。',
+    ),
+  ),
+  worked(
+    'fitting',
+    3,
+    '{Beta[2,3],RealFunction["incomplete_beta",{2,3,1/2}],RealFunction["regularized_beta",{2,3,1/2}],RealFunction["regularized_beta_complement",{2,3,1/2}]}',
+    t(
+      'How likely is a rate below half?',
+      'Quelle chance pour un taux inférieur à la moitié ?',
+      '割合が半分以下の確率は？',
+    ),
+    t(
+      'After one success and two failures with a uniform prior, the weight at rate x is proportional to x(1−x)². The total area is 1/12. Divide the area up to ½ by that total. The lower part holds 11/16 of the probability and the rest holds 5/16.',
+      'Après un succès et deux échecs avec un a priori uniforme, le poids du taux x est proportionnel à x(1−x)². L’aire totale vaut 1/12. Divisez l’aire jusqu’à ½ par ce total. La partie basse contient 11/16 de la probabilité, le reste 5/16.',
+      '一様事前分布で成功1回、失敗2回なら割合 x の重みは x(1−x)² に比例します。全体の面積1/12で½までの面積を割ると下側が11/16、残りは5/16です。',
+    ),
+  ),
+  worked(
+    'fitting',
+    3,
+    '{RealFunction["regularized_beta_inv",{2,3,11/16}],RealFunction["regularized_beta_complement_inv",{2,3,5/16}]}',
+    t('Can an area tell us the cutoff?', 'Une aire peut-elle donner le seuil ?', '面積から境界を逆算できる？'),
+    t(
+      'Slide a vertical cut through a Beta(2,3) curve. Stop with 11/16 of the area on the left, or 5/16 on the right. Both inverse functions put the line at ½. For a median, replace both probabilities with ½.',
+      'Déplacez une coupure dans une loi bêta(2,3). Laissez 11/16 de l’aire à gauche ou 5/16 à droite. Les deux inverses placent le trait à ½. Pour la médiane, donnez ½ aux deux fonctions.',
+      'ベータ(2,3) の面積を左11/16、または右5/16になるように切ります。逆関数はどちらも½を返します。中央値なら両方の確率を½に変えます。',
+    ),
+  ),
+  worked(
+    'dynamics',
+    3,
+    '{RealFunction["airy_ai",{-2}],RealFunction["airy_bi",{-2}],RealFunction["airy_ai",{2}],RealFunction["airy_bi",{2}]}',
+    t(
+      'When does a wave stop oscillating?',
+      'Quand une onde cesse-t-elle d’osciller ?',
+      '波が振動しなくなる場所は？',
+    ),
+    t(
+      'Left of zero the curvature points back toward the axis and solutions oscillate. Right of zero it points away. Ai fades and Bi grows. Compare their values at 2, about 0.035 and 3.30.',
+      'À gauche de zéro la courbure ramène vers l’axe et les solutions oscillent. À droite elle éloigne de l’axe. Ai décroît et Bi augmente. En 2 elles valent environ 0,035 et 3,30.',
+      '0の左では曲がり方が軸に向かうので解は振動します。右では軸から離れる向きで、Ai は減衰し Bi は成長します。2での値は約0.035と3.30です。',
+    ),
+    "y''(x)=x\\,y(x)",
+  ),
 ]
