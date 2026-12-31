@@ -31,6 +31,11 @@ export default {
             '各帯の最小と最大の高さを探します。ここでは右上がりなので両端を見れば十分です。緑の長方形はすべて板の内側。金色の部分を足すと板全体を覆います。答えは二つの合計の間にあります。',
           ),
           formula: '\\frac{7}{32}\\le A\\le\\frac{15}{32}',
+          note: t(
+            'With four strips each width is 1/4. For the first strip the height rises from 0 to 1/16. Its area is between 0 and 1/64.',
+            'Avec quatre bandes la largeur vaut 1/4. Sur la première, la hauteur va de 0 à 1/16. Son aire est comprise entre 0 et 1/64.',
+            '4 分割なら幅は 1/4。最初の帯の高さは 0 から 1/16 なので、面積は 0 以上 1/64 以下です。',
+          ),
         },
         {
           heading: t('Watch the gap shrink', 'Observer l’écart se réduire', '隙間が縮まる'),
@@ -40,6 +45,11 @@ export default {
             '金色の部分はどれも幅が 1/n で、高さを全部足すと全体の高低差 1 m になります。32 本なら上下の差はわずか 1/32 リットルです。帯の途中に山がある曲線では、その山も丸め誤差も含めて範囲を求める必要があります。',
           ),
           formula: 'U_n-L_n=\\frac{1}{n}',
+          note: t(
+            'The notebook gives lower and upper bounds as fractions. The final input 8 asks for an error of at most 2⁻⁸, or 1/256, on either side of the central estimate.',
+            'Le carnet donne les deux bornes sous forme de fractions. Le dernier argument 8 demande une erreur d’au plus 2⁻⁸, soit 1/256, de chaque côté de l’estimation centrale.',
+            'ノートは上下の境界を分数で返します。最後の引数 8 は中心の推定値から上下それぞれの誤差を 2⁻⁸、つまり 1/256 以下にする指定です。',
+          ),
         },
       ],
     },
@@ -52,9 +62,9 @@ export default {
         {
           heading: t('Bend a strip through three pins', 'Courber une latte entre trois points', '3 点を通る放物線'),
           body: t(
-            'Try a panel shaped like x to the fourth power. Mark the two ends and the midpoint. A unique parabola passes through all three marks. We can integrate this simpler curve exactly, counting any part below the axis as negative area.',
-            'Essayons le profil x puissance quatre. Marquons les deux extrémités et le milieu. Une seule parabole passe par ces trois points. Son intégrale se calcule exactement, en comptant négativement la partie sous l’axe.',
-            '次は x の 4 乗の形の板です。両端と中央に印をつけます。この 3 点を通る放物線が一つだけあります。軸より下を負の面積として数えると、この放物線は正確に積分できます。',
+            'Rectangles replace the changing height by a flat top. Could a bent top do better? On a panel shaped like x⁴ the heights at the left, middle and right are 0, 1/16 and 1. Fit a parabola through these three marks. We can integrate it exactly, counting parts below the axis as negative.',
+            'Les rectangles remplacent la courbe par des segments horizontaux. Une courbe ferait-elle mieux ? Sur un panneau de profil x⁴ les hauteurs à gauche, au milieu et à droite sont 0, 1/16 et 1. Traçons la parabole passant par ces points. Son intégrale se calcule exactement, les parties sous l’axe comptant négativement.',
+            '長方形では高さの変化を水平な線に置き換えました。曲線ならどうでしょう。x⁴ の板の左端、中央、右端の高さは 0、1/16、1。この 3 点を通る放物線を使えば軸より下を負として正確に積分できます。',
           ),
           formula: 'q(x)=\\tfrac74 x^2-\\tfrac34 x',
         },
@@ -75,6 +85,11 @@ export default {
             '曲線の間の細い部分は左右で符号が逆です。滑らかな関数をこの幅 1 の区間で積分すると、真の面積から推定値を引いた差は、ある内点での 4 階微分を −2880 で割った値です。今回はどこでも 24 なので補正量が正確に分かります。',
           ),
           formula: 'A=S-\\frac{24}{2880}=\\frac15',
+          note: t(
+            'A derivative measures a rate of change. Differentiate x⁴ four times and the successive answers are 4x³, 12x², 24x and 24. That last number controls the error.',
+            'Une dérivée mesure une vitesse de variation. Les quatre dérivées successives de x⁴ sont 4x³, 12x², 24x et 24. Ce dernier nombre détermine l’erreur.',
+            '導関数は変化の速さを表します。x⁴ を 4 回微分すると順に 4x³、12x²、24x、24。最後の数が誤差を決めます。',
+          ),
         },
       ],
     },
@@ -87,9 +102,9 @@ export default {
         {
           heading: t('Free the outer pins', 'Libérer les points extérieurs', '端の測定点を内側へ'),
           body: t(
-            'Keep three measurements but let the outer two move inward together. Measure position u from the center with the ends at −1 and 1. Give the two moving points equal weights. Every odd power of u cancels in pairs, just as it does in the integral.',
-            'Gardons trois mesures, mais rapprochons les points extérieurs du centre. Mesurons la position u depuis le milieu, avec les bords en −1 et 1. Donnons le même poids aux deux points mobiles. Chaque puissance impaire de u s’annule par symétrie, comme dans l’intégrale.',
-            '測定は 3 点のまま、外側の 2 点を対称に内へ動かします。中央を原点、両端を −1 と 1 とする座標 u を使います。外側の 2 点は同じ重みとします。奇数乗は対称な位置で打ち消し合い、積分と同じ結果になります。',
+            'Simpson’s three readings use the ends and the middle. Can three readings capture x⁴ exactly if we move the outer two inward together? Use a coordinate u with the middle at zero and the ends at −1 and 1. Equal weights at opposite positions make any odd power cancel.',
+            'Les trois mesures de Simpson se prennent aux extrémités et au milieu. Peut-on intégrer x⁴ exactement en rapprochant les deux mesures extrêmes du centre ? Posons u égal à zéro au milieu et à −1 et 1 aux extrémités. Avec des poids égaux à des positions opposées, toute puissance impaire s’annule.',
+            'シンプソン則では両端と中央で測ります。外の 2 点を同じだけ内側へ動かせば x⁴ も正確に積分できるでしょうか。中央を 0、両端を −1 と 1 とする座標 u を使います。反対の位置に同じ重みをつければ奇数乗は打ち消し合います。',
           ),
           formula: 'u=2x-1,\\qquad u\\in[-1,1]',
         },
@@ -101,6 +116,11 @@ export default {
             'u の 2 乗と 4 乗の平均は 1/3 と 1/5 です。±a の各点での重みを w とし、下の式を上の式で割ると a² = 3/5 です。外側は各 5/18、中央は残りの 8/18 となります。このガウス則は 5 次以下のすべての多項式を正確に積分します。',
           ),
           formula: '2wa^2=\\tfrac13,\\quad 2wa^4=\\tfrac15',
+          note: t(
+            'The centre contributes zero to both powers. That is why each equation has just two equal contributions.',
+            'Au centre, les deux puissances valent zéro. Chaque équation ne garde donc que deux contributions égales.',
+            '中央ではどちらのべきも 0。だから各式には等しい二つの寄与だけが残ります。',
+          ),
         },
         {
           heading: t('Test the first missing power', 'Tester le premier degré manquant', '初めてずれる次数で試す'),

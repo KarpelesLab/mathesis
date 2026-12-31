@@ -31,6 +31,11 @@ export default {
             'x の 2 乗の形では両端が上がり、平均も変わります。区間での平均は 3 分の 1。その分だけ下げれば、外側二つの面積と中央のくぼみが釣り合います。',
           ),
           formula: '\\frac12\\int_{-1}^1x^2\\,dx=\\frac13',
+          note: t(
+            'Average height is the signed area divided by the width, here two. A dip below zero contributes negative area.',
+            'La hauteur moyenne est l’aire signée divisée par la largeur, ici deux. Un creux sous zéro apporte une aire négative.',
+            '平均の高さは符号付き面積を幅で割ったもの。ここでは幅は 2 です。0 より下のくぼみは負の面積として数えます。',
+          ),
         },
         {
           heading: t('Test for interference', 'Vérifier l’indépendance', '干渉を調べる'),
@@ -40,6 +45,11 @@ export default {
             '右端が 1 になるように倍率を調整したものが 2 次のルジャンドル多項式です。傾きの x を掛けると左右が打ち消し合います。積の積分が 0 になるとき、二つの形は直交するといいます。',
           ),
           formula: 'P_2=\\frac{3x^2-1}{2},\\quad\\int_{-1}^1xP_2(x)\\,dx=0',
+          note: t(
+            'This makes the two adjustments independent. Adding more bowl changes neither the average height nor the amount of tilt.',
+            'Les deux réglages deviennent indépendants. Renforcer la cuvette ne change ni la hauteur moyenne ni l’inclinaison globale.',
+            '二つの調整は独立です。くぼみを深くしても平均の高さや全体の傾きは変わりません。',
+          ),
         },
       ],
     },
@@ -52,18 +62,18 @@ export default {
         {
           heading: t('A curve with a straight part', 'Une droite dans une courbe', '曲線に含まれる直線'),
           body: t(
-            'Try to match the S-shaped profile x cubed with a line through zero. The curve is flat at the middle and steep at the ends. Which slope makes the total squared vertical error smallest?',
-            'Approchons le profil en S de x au cube par une droite passant par zéro. Le milieu est plat, les bords sont raides. Quelle pente minimise l’intégrale des écarts verticaux au carré ?',
-            'S 字型の x の 3 乗に、原点を通る直線を合わせます。中央は平らで端は急です。縦のずれの 2 乗を積分した値が最も小さいのはどの傾きでしょうか。',
+            'Use this cancellation to measure how much tilt hides in the bend x³. Fit a line ax through zero. At each position the vertical gap is x³ − ax. Square it so gaps above and below the line both count. Which slope a makes the total smallest?',
+            'Utilisons cette compensation pour mesurer la pente cachée dans la courbe x³. Ajustons une droite ax passant par zéro. À chaque position l’écart vertical vaut x³ − ax. Son carré compte les écarts des deux côtés. Quelle pente a minimise leur somme continue ?',
+            '打ち消し合いを利用して曲線 x³ に隠れた傾きを測ります。原点を通る直線 ax との縦のずれは x³ − ax。上下どちらも数えるため 2 乗します。合計が最小になる傾き a はいくつでしょう。',
           ),
           formula: 'E(a)=\\int_{-1}^1(x^3-ax)^2\\,dx',
         },
         {
           heading: t('Turn the dial to balance', 'Régler la pente', '釣り合う傾きにする'),
           body: t(
-            'Changing the slope a slightly changes the error at each point in proportion to x. At the minimum the residual times x must integrate to zero. Solve for a by dividing two integrals. This operation is a projection.',
-            'Une petite variation de la pente a modifie l’écart en proportion de x. Au minimum, le résidu multiplié par x doit avoir une intégrale nulle. Deux intégrales donnent a par division. Cette opération est une projection.',
-            '傾き a を少し変えると各点のずれは x に比例して変わります。最小のときは残差に x を掛けて積分すると 0。二つの積分の比で傾きが決まります。これが射影です。',
+            'Call the gap the residual. Increasing the slope by a tiny amount raises the line at x by that amount times x. If the integral of residual times x were positive, a steeper line would help. If negative, a flatter one would help. At the best fit it is zero. This way of extracting a component is called projection.',
+            'Appelons l’écart résidu. Une petite hausse de la pente relève la droite en x de cette hausse multipliée par x. Si l’intégrale du résidu multiplié par x était positive, il faudrait accentuer la pente. Si elle était négative, il faudrait l’adoucir. Au meilleur ajustement elle est nulle. Cette extraction d’une composante est une projection.',
+            'ずれを残差と呼びます。傾きを少し増やすと、位置 x の高さは増加分に x を掛けただけ変わります。残差に x を掛けた積分が正なら傾きを増やし、負なら減らせば改善できます。最適なときは 0。このように成分を取り出すのが射影です。',
           ),
           formula: 'a=\\frac{\\int_{-1}^1x^4dx}{\\int_{-1}^1x^2dx}=\\frac35',
         },
@@ -87,9 +97,9 @@ export default {
         {
           heading: t('A different purpose', 'Un autre objectif', '目的を変える'),
           body: t(
-            'Suppose a machine must stay within tolerance everywhere. The largest absolute error now matters most. The least-squares line misses by 0.4 at each endpoint. Tilting it more reduces that miss but enlarges the interior one.',
-            'Une machine doit respecter une tolérance partout. C’est le plus grand écart absolu qui compte. La droite des moindres carrés manque de 0,4 aux extrémités. Augmenter sa pente réduit cet écart mais agrandit celui de l’intérieur.',
-            'どの位置でも許容範囲に収める機械なら、ずれの絶対値の最大が重要です。最小二乗の直線は両端で 0.4 ずれます。傾きを増やすと端のずれは減り、内側のずれは増えます。',
+            'A line of slope 3/5 best fits x³ on [−1, 1] when we add squared gaps. Suppose a machine must stay within tolerance at every point. Now only the worst gap matters. The line misses by 0.4 at both ends. Making it steeper reduces that miss while increasing one inside.',
+            'Sur [−1, 1] la droite de pente 3/5 approche le mieux x³ pour les carrés des écarts. Si une machine doit respecter une tolérance en tout point, seul le plus grand écart compte. Aux deux bouts il vaut 0,4. Accentuer la pente le réduit mais agrandit un écart intérieur.',
+            '[−1, 1] で x³ とのずれの平方を合計するなら傾き 3/5 の直線が最適です。機械がどの位置でも許容範囲に収まる必要があれば、最大のずれが問題です。両端のずれは 0.4。傾きを増すと端のずれは減りますが内側のずれが増えます。',
           ),
         },
         {
@@ -100,6 +110,11 @@ export default {
             '傾きを 3/4 にすると残差は 4 点で交互に ±1/4 に達します。残差の 4 倍がチェビシェフ多項式 T₃ です。x = cos θ とすると cos 3θ になるので帯から出られません。',
           ),
           formula: 'x^3-\\frac34x=\\frac14T_3(x)',
+          note: t(
+            'Check x = −1, −1/2, 1/2, 1. The four signed gaps are −1/4, +1/4, −1/4, +1/4.',
+            'Prenons x = −1, −1/2, 1/2, 1. Les quatre écarts signés sont −1/4, +1/4, −1/4, +1/4.',
+            'x = −1、−1/2、1/2、1 と順に入れると符号付きのずれは −1/4、+1/4、−1/4、+1/4 です。',
+          ),
         },
         {
           heading: t('Why nobody beats the band', 'Pourquoi la bande est optimale', 'これより狭くできない理由'),

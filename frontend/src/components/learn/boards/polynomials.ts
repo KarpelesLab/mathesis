@@ -32,6 +32,11 @@ export default {
           ),
           formula: 'P(x)=x^3+2x+3',
           animated: true,
+          note: t(
+            'The length can change while the counts stay fixed. Two rods give 2x, whatever their common length x.',
+            'La longueur peut varier sans modifier le nombre de pièces. Deux barres donnent 2x, quelle que soit leur longueur commune x.',
+            '長さを変えても本数は同じです。長さ x の棒が 2 本なら、どの長さでも 2x です。',
+          ),
         },
         {
           heading: t('Leave an empty slot', 'Laisser une case vide', '空の欄を残す'),
@@ -48,16 +53,22 @@ export default {
       id: 'division',
       title: t('Divide with the coefficients', 'Diviser avec les coefficients', '係数だけで割る'),
       references: ['PolynomialQuotientRemainder', 'PolynomialDivideExact', 'FactorList'],
-      expression: '{PolynomialQuotientRemainder[x^3+2*x+3,x+1,x],PolynomialDivideExact[x^3+2*x+3,x+1],FactorList[x^3+2*x+3,x]}',
+      expression:
+        '{PolynomialQuotientRemainder[x^3+2*x+3,x+1,x],PolynomialDivideExact[x^3+2*x+3,x+1],FactorList[x^3+2*x+3,x]}',
       steps: [
         {
           heading: t('Test a possible factor', 'Essayer un facteur', '因数の候補を試す'),
           body: t(
-            'Could the total always split into groups of x + 1? Divide the polynomial by x + 1. Its remainder must be constant because the divisor has degree one. Put x = −1 in the identity. The whole product vanishes, exposing the remainder. We can use a negative input as an algebraic test even though a length is positive.',
-            'Peut-on toujours faire des groupes de x + 1 blocs ? Divisons par x + 1. Le diviseur est de degré un, donc le reste est constant. En remplaçant x par −1, le produit disparaît et révèle le reste. Même si une longueur est positive, le calcul algébrique permet ce test négatif.',
-            '合計をいつでも x + 1 個ずつの組に分けられるでしょうか。多項式を x + 1 で割ります。割る式が 1 次なので余りは定数です。等式に x = −1 を代入すると積が消え、余りだけが残ります。実際の長さは正でも、式の検査には負の数を使えます。',
+            'Our list [3, 2, 0, 1] describes the total P(x) = x³ + 2x + 3. Can we always pack it into groups of x + 1? Write the total as full groups plus a remainder. Set x to −1 so the full-group term vanishes. This is an algebraic test, even though a physical length must be positive.',
+            'La liste [3, 2, 0, 1] représente le total P(x) = x³ + 2x + 3. Peut-on toujours le répartir en groupes de x + 1 ? Écrivons le total comme des groupes entiers plus un reste. Posons x = −1 pour annuler le terme des groupes. Ce test algébrique reste possible même si une longueur doit être positive.',
+            '列 [3, 2, 0, 1] は合計 P(x) = x³ + 2x + 3 を表します。いつでも x + 1 個ずつの組にできるでしょうか。合計を組の分と余りで書き、x に −1 を入れると組の項が消えます。実際の長さは正でも式を調べるためには負の数も使えます。',
           ),
           formula: 'P(x)=(x+1)Q(x)+r,\\quad r=P(-1)',
+          note: t(
+            'Q is the quotient, the number of groups. A remainder must have lower degree than the divisor. Here x + 1 has degree one, so the remainder is a constant.',
+            'Le quotient Q représente le nombre de groupes. Le reste est de degré inférieur à celui du diviseur. Comme x + 1 est de degré un, le reste est constant.',
+            '商 Q は組の数です。余りの次数は割る式より低くなります。x + 1 は 1 次なので余りは定数です。',
+          ),
         },
         {
           heading: t('Multiply, then add', 'Multiplier puis ajouter', '掛けてから足す'),
@@ -88,11 +99,16 @@ export default {
         {
           heading: t('Compare two collections', 'Comparer deux collections', '二つの集まりを比べる'),
           body: t(
-            'A second collection has a square sheet, three rods and two loose blocks. Its count is B. We want the highest-degree polynomial that divides both counts exactly. At x = 2 the two totals are 15 and 12. Their shared groups of three are a clue, but one length cannot prove a polynomial identity.',
-            'Une autre collection contient une plaque carrée, trois barres et deux blocs isolés. Appelons son total B. Cherchons le polynôme de plus haut degré qui divise exactement les deux totaux. En x = 2, on obtient 15 et 12. Les groupes de trois sont un indice, mais une seule longueur ne prouve pas une identité.',
-            'もう一組には正方形の板 1 枚、棒 3 本、ばらの積み木 2 個があります。合計を B とします。両方の式を割り切る多項式のうち最も次数の高いものを探します。x = 2 なら合計は 15 と 12。3 個ずつに分けられるのは手がかりですが、一つの長さだけでは恒等式は証明できません。',
+            'The first total P(x) = x³ + 2x + 3 divides into groups of x + 1. A second collection B has a square sheet, three rods and two loose blocks. What is the highest-degree polynomial dividing both totals exactly?',
+            'Le premier total P(x) = x³ + 2x + 3 se répartit en groupes de x + 1. La seconde collection B a une plaque carrée, trois barres et deux cubes isolés. Quel polynôme de plus haut degré divise exactement les deux totaux ?',
+            '最初の合計 P(x) = x³ + 2x + 3 は x + 1 個ずつに分けられます。別の集まり B は正方形の板 1 枚、棒 3 本、ばらのブロック 2 個。両方を割り切る最も次数の高い多項式は何でしょうか。',
           ),
           formula: 'B(x)=x^2+3x+2',
+          note: t(
+            'At x = 2 the totals 15 and 12 both split into threes. A common polynomial factor has to work at every length.',
+            'En x = 2 les totaux 15 et 12 se répartissent en groupes de trois. Un facteur polynomial commun doit fonctionner pour toute longueur.',
+            'x = 2 では 15 も 12 も 3 個ずつに分けられます。共通の多項式因子ならどの長さでも成り立つ必要があります。',
+          ),
         },
         {
           heading: t('Keep the remainder', 'Garder le reste', '余りを残す'),
@@ -111,6 +127,11 @@ export default {
             '有理数係数では余りを 9 で割って最高次係数を 1 にできます。B はこの x + 1 で割り切れます。最後の 0 でない余りをこのように整えたものが、最高次係数 1 の最大公約多項式です。多項式に対するユークリッドの互除法です。',
           ),
           formula: 'B=(x+2)(x+1),\\quad\\gcd(P,B)=x+1',
+          note: t(
+            'Monic simply means that the highest power has coefficient one. This fixes a single answer among multiples such as x + 1 and 9x + 9.',
+            'Un polynôme unitaire a pour premier coefficient un au terme de plus haut degré. Cette convention donne une seule réponse parmi des multiples comme x + 1 et 9x + 9.',
+            '最高次の係数が 1 の式をモニックと呼びます。こう決めておけば、x + 1 や 9x + 9 のような定数倍の中から答えを一つ選べます。',
+          ),
         },
       ],
     },

@@ -39,6 +39,11 @@ export default {
             '長さ 1 から 6 の帯でも繰り返すと、1、9、28、73、126、252 です。各列が一つの約数和です。6 列を足すと累計は 489 です。',
           ),
           formula: '\\sum_{n=1}^6\\sigma_3(n)=489',
+          note: t(
+            'For the column at four, only 1, 2 and 4 fit. Their cubes sum to 1 + 8 + 64 = 73.',
+            'Dans la colonne de quatre, seuls 1, 2 et 4 conviennent. Leurs cubes donnent 1 + 8 + 64 = 73.',
+            '4 の列では 1、2、4 だけがぴったりです。立方数の和は 1 + 8 + 64 = 73 です。',
+          ),
         },
       ],
     },
@@ -51,18 +56,18 @@ export default {
         {
           heading: t('A place for every length', 'Une place pour chaque longueur', '長さごとに置き場を作る'),
           body: t(
-            'Attach qⁿ to the entry for length n. A divisor d contributes its cube at every multiple of d. Read one row across for a geometric series, or add down a column to recover a divisor sum.',
-            'Attachons qⁿ à la longueur n. Le diviseur d apporte son cube à chaque multiple de d. Une ligne donne une série géométrique, une colonne redonne une somme de diviseurs.',
-            '長さ n の値に qⁿ をつけます。約数 d は d の倍数の列すべてに 3 乗を足します。横に読むと等比級数、縦に足すと約数和です。',
+            'Keep track of the cube totals by giving the column for length n a label qⁿ. A tile of length two fits at 2, 4, 6 and every later even length. Its row is 8q² + 8q⁴ + 8q⁶ + … . Each row is geometric. Adding down the columns gives the divisor sums again.',
+            'Suivons les volumes en donnant à la colonne de longueur n l’étiquette qⁿ. Un carreau de longueur deux convient en 2, 4, 6 et à chaque longueur paire suivante. Sa ligne est 8q² + 8q⁴ + 8q⁶ + … . Chaque ligne est géométrique. Additionner par colonne redonne les sommes de diviseurs.',
+            '立方体の体積を記録するため、長さ n の列に qⁿ という印をつけます。長さ 2 のタイルは 2、4、6 と偶数の長さに合い、行は 8q² + 8q⁴ + 8q⁶ + … と続きます。各行は等比級数で、列ごとに足すと約数和に戻ります。',
           ),
           formula: '\\sum_{n\\ge1}\\sigma_3(n)q^n=\\sum_{d\\ge1}\\frac{d^3q^d}{1-q^d}',
         },
         {
           heading: t('Why the number 240?', 'Pourquoi 240 ?', 'なぜ 240 倍？'),
           body: t(
-            'Choose the weight-four Eisenstein series normalized to start at one. This convention multiplies our positive-index entries by 240. Thus 9 becomes 2160. A second convention keeps the first coefficient at one and divides the constant by 240.',
-            'Prenons la série d’Eisenstein de poids quatre normalisée par un terme constant égal à un. Cette convention multiplie nos entrées d’indices positifs par 240. Ainsi 9 devient 2160. Une autre convention garde le premier coefficient égal à un et divise la constante par 240.',
-            '重さ 4 のアイゼンシュタイン級数で定数項を 1 とする規約では、正の次数の係数を 240 倍します。9 は 2160 です。別の規約では 1 次係数を 1 に保ち、定数項を 240 で割ります。',
+            'To make a modular form, the constant term has to fit the same symmetry as the other terms. For the weight-four Eisenstein series, keeping the coefficient of q at one requires a constant of 1/240. Multiply the whole series by 240 to start at one. The 9 at q² becomes 2160.',
+            'Dans une forme modulaire, la constante doit respecter la même symétrie que les autres termes. Pour la série d’Eisenstein de poids quatre, fixer à un le coefficient de q impose une constante de 1/240. Multiplions toute la série par 240 pour commencer par un. Le 9 de q² devient 2160.',
+            'モジュラー形式では定数項も他の項と同じ対称性を満たす必要があります。重さ 4 のアイゼンシュタイン級数で q の係数を 1 とすると定数項は 1/240。全体を 240 倍すれば定数項が 1 になり、q² の 9 は 2160 になります。',
           ),
           formula: 'E_4(q)=1+240q+2160q^2+\\cdots',
         },
@@ -86,9 +91,9 @@ export default {
         {
           heading: t('Reach twelve in two ways', 'Atteindre douze de deux façons', '二通りの 12 の作り方'),
           body: t(
-            'E₄ and E₆ transform with powers four and six under modular changes of coordinates. Multiplying forms adds their weights. Three copies of E₄ and two of E₆ therefore give two forms of weight twelve.',
-            'E₄ et E₆ se transforment avec les puissances quatre et six lors des changements modulaires de coordonnées. Multiplier les formes additionne leurs poids. Trois E₄ ou deux E₆ donnent donc le poids douze.',
-            'E₄ と E₆ はモジュラー変換でそれぞれ 4 乗と 6 乗の係数がつきます。積では重さが足されます。E₄ を三つ掛けても、E₆ を二つ掛けても重さは 12 です。',
+            'Our cube sums built E₄. Replacing cubes by fifth powers and changing the scale gives E₆. The subscripts are their weights, the exponents in a symmetry rule. Products add those exponents. Three copies of E₄ and two of E₆ therefore have matching weight twelve.',
+            'Les sommes de cubes ont donné E₄. En passant aux puissances cinq et en ajustant l’échelle, on obtient E₆. Les indices sont leurs poids, les exposants d’une règle de symétrie. Un produit additionne ces exposants. Trois E₄ et deux E₆ donnent ainsi le même poids douze.',
+            '立方数の和で E₄ ができました。5 乗に替えて倍率を調整すると E₆ になります。添字は重さ、つまり対称性の規則に出る指数です。積では指数が足されるので、E₄ 三つと E₆ 二つはどちらも重さ 12 です。',
           ),
           formula: '3\\times4=2\\times6=12',
         },
@@ -100,6 +105,11 @@ export default {
             '二つの積を引きます。どちらも定数項が 1 なので q = 0 で消えます。1 次係数は 720 から −1008 を引いた値です。レベル 1 で重さ 12 の尖点形式は Δ の定数倍なので、この係数で倍率が決まります。',
           ),
           formula: 'E_4^3-E_6^2=1728\\Delta',
+          note: t(
+            'For the q term choose it from just one copy. Three choices give 3 × 240 = 720. Two choices give 2 × (−504) = −1008.',
+            'Pour obtenir q, il faut le choisir dans une seule copie. Trois choix donnent 3 × 240 = 720 et deux choix donnent 2 × (−504) = −1008.',
+            'q の項は一つの因子だけから取ります。3 通りなら 3 × 240 = 720、2 通りなら 2 × (−504) = −1008 です。',
+          ),
         },
         {
           heading: t('Cancel the weight', 'Annuler le poids', '重さを打ち消す'),
@@ -109,6 +119,11 @@ export default {
             'E₄ の 3 乗を Δ で割ると等しい重さが消え、不変量 j ができます。Δ は q から始まるので商は q⁻¹ からです。定数項 744 は 720 に、Δ の 2 番目の項を打ち消す 24 を加えたものです。',
           ),
           formula: 'j(q)=\\frac{E_4^3}{\\Delta}=q^{-1}+744+\\cdots',
+          note: t(
+            'The notebook’s list for j starts at power −1. Its first entry belongs to 1/q and its second is the constant.',
+            'La liste du carnet pour j commence à la puissance −1. La première entrée accompagne 1/q et la deuxième est la constante.',
+            'ノートの j の列は −1 乗からです。最初の項は 1/q の係数で、次が定数項です。',
+          ),
         },
       ],
     },

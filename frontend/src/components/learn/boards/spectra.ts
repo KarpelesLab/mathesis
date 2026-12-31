@@ -41,6 +41,11 @@ export default {
             'フーリエ係数は回る矢印と測定値がどれほど合うかを表します。1 回転の重みは 1、−i、−1、i。測定値を掛けて足すと左右が消え、下向きになります。回転を逆にすると鏡に映したように上を向きます。',
           ),
           formula: 'X_1=2-3i-2+i=-2i,\\quad X_3=2i',
+          note: t(
+            'Use i for an arrow pointing straight up. Clockwise quarter turns from the right give right, down, left and up. Each reading stretches the arrow for its turn.',
+            'La flèche i pointe vers le haut. À partir de la droite, des quarts de tour horaires donnent droite, bas, gauche et haut. Chaque mesure allonge la flèche du tour correspondant.',
+            'i は真上を向く矢印です。右から時計回りに 90 度ずつ回すと右、下、左、上の順になります。各測定値に応じてそのときの矢印を伸ばします。',
+          ),
         },
         {
           heading: t('Watch the vertical parts cancel', 'Voir les hauteurs s’annuler', '上下の成分が消える'),
@@ -69,9 +74,9 @@ export default {
         {
           heading: t('A mirror at each edge', 'Un miroir à chaque bord', '両端に鏡を置く'),
           body: t(
-            'Suppose the wave reflects evenly across each wall. Its height can be nonzero there, with a flat tangent. Measure at the centres of four equal cells. The heights 3,1,1,3 match a baseline of 2 plus a cosine crest at each wall.',
-            'Supposons une réflexion symétrique sur chaque paroi. La hauteur peut y être non nulle, avec une tangente horizontale. Mesurons au centre de quatre cases égales. Les hauteurs 3,1,1,3 correspondent à un niveau 2 et à une crête de cosinus sur chaque paroi.',
-            '両壁で波を鏡のように折り返します。壁での高さは 0 でなくてもよく、接線が水平です。区間を 4 等分した中心で測ると 3、1、1、3。基準 2 に壁で山となる余弦波を足した形です。',
+            'The four-beat Fourier model joined the last beat to the first. A tank has walls. Suppose the wave mirrors evenly across each wall, with a level tangent there. Measure at the centres of four equal cells. Heights 3, 1, 1, 3 fit a baseline of 2 plus a cosine with a crest at each wall.',
+            'Le modèle de Fourier sur quatre temps reliait le dernier au premier. Un bassin a des parois. Supposons une réflexion symétrique de l’onde à chaque paroi, avec une tangente horizontale. Mesurons au centre de quatre cases égales. Les hauteurs 3, 1, 1, 3 suivent une base de 2 plus un cosinus avec une crête à chaque paroi.',
+            '4 拍のフーリエモデルでは最後と最初をつなぎました。水槽には壁があります。波が各壁で左右対称に映り、そこで接線が水平になる場合を考えます。4 等分した区間の中心で測ると 3、1、1、3。基準の高さ 2 に両壁で山になる余弦波を足した形です。',
           ),
           formula: 'x_j=(j+\\tfrac12)/4,\\quad f(x)=2+\\sqrt2\\cos(2\\pi x)',
           animated: true,
@@ -123,9 +128,9 @@ export default {
         {
           heading: t('Blur a small image', 'Flouter une petite image', '小さな画像をぼかす'),
           body: t(
-            'Put sixteen brightness values into a square. Apply the cosine transform across rows and then down columns. The first coefficient in both directions is the sum, 48. Keep just this one and invert. Every pixel becomes the mean, 3. Restore the other coefficients to bring back the pattern.',
-            'Plaçons seize luminosités en carré. Appliquons les cosinus sur les lignes puis les colonnes. Le premier coefficient dans les deux directions est la somme, 48. Gardons seulement celui-ci et inversons. Chaque pixel prend la moyenne 3. Rétablir les autres coefficients restitue le motif.',
-            '明るさ 16 個を正方形に並べ、行と列に順に余弦変換を使います。両方向で最初の係数は合計の 48。これだけを残して逆変換すると、すべての画素が平均の 3 になります。他の係数を戻すと模様も復元します。',
+            'A row of readings gave us one set of wave strengths. For a square of sixteen brightness values, repeat the cosine transform across each row and then down each column. The coefficient for zero waves in both directions is the sum, 48. Keep only this one and invert. Every pixel becomes the mean, 3.',
+            'Une ligne de mesures donnait les amplitudes des ondes. Pour un carré de seize intensités, répétons la transformée en cosinus sur chaque ligne puis sur chaque colonne. Le coefficient de fréquence nulle dans les deux directions est la somme, 48. Gardons-le seul et inversons. Chaque pixel prend la moyenne, 3.',
+            '一列の測定値から波の強さが分かりました。明るさを並べた 16 マスの正方形では、各行に余弦変換を行い、次に各列で繰り返します。両方向とも周波数 0 の係数は総和 48。これだけ残して逆変換すると全画素が平均の 3 になります。',
           ),
           formula: '\\bar f=C_{0,0}/(4\\cdot4)=3',
           animated: true,
@@ -138,9 +143,9 @@ export default {
         {
           heading: t('A membrane with fixed edges', 'Une membrane aux bords fixes', '周囲を固定した膜'),
           body: t(
-            'Stretch the string into a square membrane. Multiply the three interior readings along one axis by the same three along the other. Where either string has zero height, a whole line stays still. The four moving patches meet at a quiet cross.',
-            'Élargissons la corde en membrane carrée. Multiplions les trois mesures intérieures d’un axe par les trois de l’autre. Là où l’une s’annule, toute une ligne reste immobile. Les quatre zones mobiles se rejoignent sur une croix fixe.',
-            '弦を正方形の膜に広げます。一方の軸の内部 3 点ともう一方の内部 3 点の値を掛けます。どちらかが 0 になる場所では線全体が静止します。動く 4 区画の境目には静かな十字ができます。',
+            'For a square membrane held still at all four edges, use sine waves. Take the interior heights 1, 0, −1 along each axis. Multiply the horizontal and vertical readings at each crossing. A zero in either direction gives a whole still line. The four moving patches meet at a quiet cross.',
+            'Pour une membrane carrée fixée aux quatre bords, prenons des sinus. Les hauteurs intérieures sont 1, 0, −1 sur chaque axe. À chaque croisement multiplions les mesures horizontale et verticale. Un zéro dans l’une des directions immobilise une ligne entière. Les quatre zones mobiles se rejoignent sur une croix immobile.',
+            '四辺を固定した正方形の膜では正弦波を使います。各軸の内側 3 点の高さを 1、0、−1 とし、交点ごとに縦と横の値を掛けます。どちらかが 0 なら線全体が静止します。四つの動く領域が静かな十字で接します。',
           ),
           formula: 'f(x,y)=\\sin(2\\pi x)\\sin(2\\pi y)',
           animated: true,

@@ -40,6 +40,11 @@ export default {
             '辺の長さをメートル単位で x とします。3 乗して 2 になる唯一の実数が 2 の立方根です。ノートでは RealRadical で直接求められます。AlgebraicRoot では x³ − 2 の係数を定数項から並べ、実根の 1 番目を選びます。表示は小数近似でも値は正確です。',
           ),
           formula: 'x^3-2=0,\\qquad x=\\sqrt[3]{2}',
+          note: t(
+            'An equation together with a choice of root identifies the length exactly. That lets us compare it with the size of a box without choosing how many decimals to keep.',
+            'Une équation et le choix de la racine déterminent la longueur exacte. On peut alors la comparer à la taille d’une boîte sans choisir le nombre de décimales à garder.',
+            '方程式とどの根かを指定すれば長さが正確に決まります。何桁まで残すか決めずに箱の寸法と比べられます。',
+          ),
         },
       ],
     },
@@ -53,9 +58,9 @@ export default {
         {
           heading: t('Two identical readings', 'Deux lectures identiques', '同じ表示の二つの長さ'),
           body: t(
-            'Our box has an inside edge of exactly 1.26 metres. Keep the cube’s faces parallel to the walls. To the nearest centimetre the cube also measures 1.26 metres. Equal readings leave open three possibilities. The cube may fit loosely, fit exactly or be too large.',
-            'Notre boîte mesure exactement 1,26 mètre de côté à l’intérieur. Gardons les faces du cube parallèles aux parois. Au centimètre près, le cube mesure aussi 1,26 mètre. Il peut rester du jeu, y avoir contact exact ou manquer de place.',
-            '箱の内寸は一辺ちょうど 1.26 メートル。立方体の面を箱の壁と平行にします。センチメートル単位に丸めると立方体も 1.26 メートルです。同じ表示でも、隙間がある、ぴったり、入らない、の 3 通りが考えられます。',
+            'The cube made from two cubic metres of wax has edge x = ∛2 metres. Our box has an inside edge of exactly 1.26 metres. Keep the cube’s faces parallel to the walls. To the nearest centimetre the cube also measures 1.26 metres. Equal readings leave open three possibilities. The cube may fit loosely, fit exactly or be too large.',
+            'Le cube de deux mètres cubes de cire a pour arête x = ∛2 mètres. Notre boîte mesure exactement 1,26 mètre de côté à l’intérieur. Gardons les faces du cube parallèles aux parois. Au centimètre près, le cube mesure aussi 1,26 mètre. Il peut rester du jeu, y avoir contact exact ou manquer de place.',
+            '体積 2 立方メートルのろうの立方体の一辺は x = ∛2 メートルです。箱の内寸は一辺ちょうど 1.26 メートル。立方体の面を箱の壁と平行にします。センチメートル単位に丸めると立方体も 1.26 メートルです。同じ表示でも、隙間がある、ぴったり、入らない、の 3 通りが考えられます。',
           ),
           formula: 'x\\approx1.26,\\qquad b=1.26',
         },
@@ -66,9 +71,9 @@ export default {
             '2 センチメートルを単位にする',
           ),
           body: t(
-            'Fifty of these units span a metre. The box is exactly 63 units wide. The cube is 50x units wide. Compare their volumes in these smaller units. The box has 47 little cubes of space to spare. For cubes, the greater volume means the longer edge.',
-            'Cinquante de ces unités font un mètre. La boîte en mesure exactement 63 et le cube 50x. Comparons leurs volumes dans ces petites unités. La boîte offre 47 petits cubes de plus. Pour deux cubes, le plus grand volume correspond à la plus longue arête.',
-            '1 メートルはこの単位で 50 個分です。箱の幅はちょうど 63、立方体は 50x。小さな立方体を単位に体積を比べると、箱の方が 47 個分多く入ります。立方体同士なら、体積が大きい方が辺も長くなります。',
+            'Use a two-centimetre unit. Fifty units make one metre, so the box is exactly 63 units wide and the cube is 50x units wide. Compare volumes in cubes of this unit. The box has room for 47 more. Since both shapes are cubes, the larger volume also has the longer edge.',
+            'Prenons une unité de deux centimètres. Cinquante unités font un mètre. La boîte mesure donc exactement 63 unités et le cube 50x. Comparons les volumes en petits cubes de cette unité. La boîte en contient 47 de plus. Pour deux cubes, le plus grand volume a aussi la plus longue arête.',
+            '2 センチメートルを 1 単位にします。50 単位で 1 メートルなので、箱の幅はちょうど 63 単位、立方体は 50x 単位です。この単位の小さな立方体で体積を比べると箱が 47 個分大きくなります。両方とも立方体なので体積が大きい方が一辺も長くなります。',
           ),
           formula: '63^3=250047,\\quad(50x)^3=125000\\cdot2=250000',
         },
@@ -93,9 +98,9 @@ export default {
         {
           heading: t('Leave room under the cube', 'Glisser une cale sous le cube', '底に薄板を入れる'),
           body: t(
-            'Slide a flat spacer under the cube. A tenth of a millimetre would leave 1.2599 metres of headroom. Compare the cube with this new limit. The sign is positive, so the spacer is too thick. We have trapped the gap between zero and a tenth of a millimetre.',
-            'Plaçons une cale plate sous le cube. Avec un dixième de millimètre, il resterait 1,2599 mètre de hauteur. Le signe de la différence est positif. La cale est trop épaisse. Le jeu est compris entre zéro et un dixième de millimètre.',
-            '底に薄板を入れます。厚さ 0.1 ミリメートルなら、残る高さは 1.2599 メートルです。立方体からこの上限を引くと正なので、板が厚すぎます。隙間は 0 より大きく 0.1 ミリメートルより小さいと分かりました。',
+            'The cube fits inside a box 1.26 metres high. How much space is left? A spacer 0.1 millimetres thick would leave 1.2599 metres for the cube. The positive sign below means the cube is taller. The gap must be less than 0.1 millimetres.',
+            'Le cube entre dans la boîte de 1,26 mètre de haut. Quel espace reste-t-il ? Une cale de 0,1 millimètre laisserait 1,2599 mètre au cube. Le signe positif indique que le cube est plus haut. Le jeu est donc inférieur à 0,1 millimètre.',
+            '高さ 1.26 メートルの箱に立方体は収まります。隙間はどれくらいでしょう。厚さ 0.1 ミリメートルの板を入れると残りは 1.2599 メートルです。下の符号が正なので立方体の方が高く、隙間は 0.1 ミリメートル未満です。',
           ),
           formula: '10000x-12599>0',
         },
@@ -106,9 +111,9 @@ export default {
             '0.01 ミリメートルまで拡大する',
           ),
           body: t(
-            'There are 100,000 of these tiny units in one metre. The inner height of the box is now 126,000 units. A spacer seven units thick leaves 125,993. One eight units thick leaves 125,992. The cube is shorter than the first opening and taller than the second.',
-            'Un mètre contient 100 000 de ces unités. La hauteur de la boîte vaut donc 126 000. Une cale de sept unités en laisse 125 993. Une cale de huit en laisse 125 992. Le cube est moins haut que la première ouverture et plus haut que la seconde.',
-            '1 メートルはこの小さな単位で 100,000 個分。箱の高さは 126,000 個分です。厚さ 7 の板なら 125,993、厚さ 8 なら 125,992 が残ります。立方体は前者の隙間より低く、後者より高いと判定できます。',
+            'Zoom in to hundredths of a millimetre. There are 100,000 per metre, so the box is 126,000 units high. A spacer seven units thick leaves 125,993. A spacer eight units thick leaves 125,992. The cube is shorter than the first opening and taller than the second.',
+            'Passons aux centièmes de millimètre. Un mètre en contient 100 000, donc la boîte mesure 126 000 unités. Une cale de sept unités en laisse 125 993, une cale de huit en laisse 125 992. Le cube est moins haut que la première ouverture et plus haut que la seconde.',
+            '0.01 ミリメートル単位に拡大します。1 メートルは 100,000 単位なので箱の高さは 126,000 単位。厚さ 7 単位の板なら残りは 125,993、8 単位なら 125,992。立方体の高さは前者より小さく後者より大きいです。',
           ),
           formula: '125992<100000x<125993',
         },

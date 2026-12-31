@@ -32,6 +32,11 @@ export default {
           ),
           formula: '\\Lambda(1)=\\int_{-\\infty}^{\\infty}y\\,\\Delta(iy)\\,dx',
           animated: true,
+          note: t(
+            'The symbol i marks a quarter turn. For instance, 2i is the point two units above zero. We use the positive height y to choose the point where Δ is evaluated.',
+            'Le symbole i marque un quart de tour. Par exemple, 2i se trouve deux unités au-dessus de zéro. La hauteur positive y indique où évaluer Δ.',
+            'i は 90 度の回転を表します。例えば 2i は 0 から上に 2 の点です。正の高さ y で Δ を測る位置を選びます。',
+          ),
         },
         {
           heading: t('Raise the weight to six', 'Passer à la puissance six', '6 乗の重みに変える'),
@@ -41,6 +46,11 @@ export default {
             'y⁶ を使うと面積は約 0.001545。これが完備 L 関数の 6 での値です。通常の L 関数の値は約 0.7921。指数関数の項を積分するときに現れる係数を掛けると完備化できます。ノートで三つの値を確認できます。',
           ),
           formula: '\\Lambda(6)=\\frac{5!}{(2\\pi)^6}L(\\Delta,6)',
+          note: t(
+            'In Λ(s) the number s tells us to multiply the original height by yˢ. For instance, at y = 2 the sixth weight is 64 and at y = 1/2 it is 1/64.',
+            'Dans Λ(s), le nombre s indique que la hauteur initiale est multipliée par yˢ. En y = 2 le sixième poids vaut 64, en y = 1/2 il vaut 1/64.',
+            'Λ(s) の s は元の高さに yˢ を掛ける指定です。6 乗なら y = 2 で重み 64、y = 1/2 で 1/64 です。',
+          ),
         },
       ],
     },
@@ -53,9 +63,9 @@ export default {
         {
           heading: t('Trade halves for doubles', 'Échanger moitiés et doubles', '半分と 2 倍を交換する'),
           body: t(
-            'Return to a weight of y². Fold the picture at one. A half moves to two, a quarter moves to four. Every point y meets its reciprocal. On our horizontal scale the two points are equally far from the fold.',
-            'Revenons au poids y². Plions l’image en un. Un demi rejoint deux et un quart rejoint quatre. Chaque point y rencontre son inverse. Sur notre échelle les deux points sont à égale distance du pli.',
-            '重みを y² に戻します。1 で折ると 1/2 は 2 に、1/4 は 4 に重なります。各点 y がその逆数と出会います。この目盛りでは折り目からの距離が等しいのです。',
+            'Compare areas built from the same hill Δ(iy) with different weights. Start with y². On the logarithmic scale fold at y = 1. A half moves to two and a quarter to four. Each point meets its reciprocal because their logarithms have opposite signs.',
+            'Comparons les aires de la même colline Δ(iy) avec des poids différents. Partons de y². Sur l’échelle logarithmique plions en y = 1. Un demi rejoint deux et un quart rejoint quatre. Chaque point rencontre son inverse car leurs logarithmes sont opposés.',
+            '同じ山 Δ(iy) に違う重みをつけた面積を比べます。まず y²。対数目盛りを y = 1 で折ると 1/2 が 2 に、1/4 が 4 に重なります。対数の符号が反対なので各点が逆数と出会います。',
           ),
           formula: '\\ln(1/y)=-\\ln y',
         },
@@ -93,11 +103,16 @@ export default {
         {
           heading: t('Give the integral a detour', 'Faire un détour', '積分を遠回りさせる'),
           body: t(
-            'Think of our imaginary axis as a path from zero straight up to infinity. For these integrals of Δ we can also go around an arc to one, then straight up. Modular transformations turn both pieces back into integrals along the original axis. Expanding powers gives linear equations between periods.',
-            'L’axe imaginaire trace un chemin de zéro vers l’infini. Pour ces intégrales de Δ, on peut aussi suivre un arc jusqu’à un puis monter. Des transformations modulaires ramènent chaque morceau à l’axe initial. Développer les puissances donne des équations linéaires entre périodes.',
-            '虚軸を 0 から真上に無限遠まで進む道と見ます。Δ のこの積分では、1 まで円弧に沿い、そこから上がる道も使えます。モジュラー変換で二つの区間が元の軸に戻ります。べきを展開すると周期どうしの一次方程式が得られます。',
+            'Reflection pairs equal areas. Another symmetry links different areas. For these integrals of Δ we can go straight up from zero or detour along an arc to one before going up. Modular transformations return both pieces to the vertical axis. Expanding powers now gives linear equations between periods.',
+            'La réflexion associe des aires égales. Une autre symétrie relie des aires différentes. Pour ces intégrales de Δ, montons depuis zéro ou suivons un arc jusqu’à un avant de monter. Des transformations modulaires ramènent les deux morceaux à l’axe vertical. Développer les puissances relie les périodes par des équations linéaires.',
+            '鏡映は等しい面積を結びます。別の対称性で大きさの違う面積も結べます。Δ のこの積分では 0 から真上に進む代わりに 1 まで円弧をたどってから上がれます。モジュラー変換で両区間を縦軸に戻し、べきを展開すると周期どうしの一次方程式が得られます。',
           ),
           formula: 'C_j=\\int_0^{i\\infty}z^j\\Delta(z)\\,dz=i^{j+1}\\Lambda(j+1)',
+          note: t(
+            'The letter z tracks the path. On the vertical path z = iy and dz = i dy. Since dx = dy/y on the log scale, integrating zʲ gives the same weights as the period with index j + 1, up to a power of i.',
+            'La lettre z suit le chemin. Sur la verticale z = iy et dz = i dy. Comme dx = dy/y sur l’échelle logarithmique, le facteur zʲ donne les poids de la période d’indice j + 1, à une puissance de i près.',
+            'z は道に沿って動きます。縦の道では z = iy、dz = i dy。対数目盛りで dx = dy/y なので、zʲ の重みは i のべきの分を除けば添字 j + 1 の周期に対応します。',
+          ),
         },
         {
           heading: t('Sort odd from even', 'Séparer pairs et impairs', '奇数と偶数に分ける'),
@@ -107,6 +122,11 @@ export default {
             'i のべきで実部と虚部が分かれます。得られるマニン関係式では、偶数側の自由度は一つ、奇数側は二つ。さらにヘッケ作用素 T₂ が Δ を −24 倍する性質から式が加わります。',
           ),
           formula: 'T_2\\Delta=-24\\Delta',
+          note: t(
+            'One free scale means that choosing the first area fixes all the others in that group. Two degrees of freedom would leave one further choice.',
+            'Un seul facteur libre signifie que choisir la première aire fixe toutes les autres du groupe. Deux degrés de liberté laisseraient encore un choix.',
+            '自由度が一つならグループの最初の面積を決めると残りも決まります。二つならもう一つ選ぶ必要があります。',
+          ),
         },
         {
           heading: t('Measure relative to one', 'Prendre un comme référence', '1 を基準に測る'),

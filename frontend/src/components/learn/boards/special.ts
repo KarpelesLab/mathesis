@@ -55,9 +55,9 @@ export default {
         {
           heading: t('Start with one unit of area', 'Commencer par une aire de un', '面積 1 から始める'),
           body: t(
-            'Imagine a quantity that loses the same fraction in each unit of time. Choose units so that its rate of loss equals its current amount. The curve starts at one and approaches zero. Its area adds up everything lost, exactly one. This gives our starting value F(0).',
-            'Imaginons une quantité qui perd la même proportion à chaque unité de temps. Choisissons des unités où sa vitesse de perte égale sa valeur. La courbe part de un et tend vers zéro. Son aire additionne toutes les pertes, soit exactement un. Voici F(0).',
-            '一定時間ごとに同じ割合で減る量を考えます。減る速さが今の量に等しくなる時間単位を選びます。曲線は 1 から 0 に近づき、面積は減った量の合計、つまりちょうど 1。これが出発点 F(0) です。',
+            'We want a curve that starts at 0! = 1 and keeps the factorial rule between integers. Try building each value as an area. Start with one unit of a substance whose rate of loss equals the amount left. The rate falls towards zero. Its total area counts the entire unit lost.',
+            'Cherchons une courbe qui part de 0! = 1 et garde la règle factorielle entre les entiers. Construisons chaque valeur comme une aire. Une substance part d’une unité et se perd à un rythme égal à la quantité restante. Ce rythme tend vers zéro. Son aire totale mesure l’unité perdue.',
+            '0! = 1 から始まり、整数の間でも階乗の規則を保つ曲線が目標です。値を面積で作ってみます。初めに量が 1 で、残量と同じ速さで減る物質を考えます。減る速さは 0 に近づき、そのグラフの面積は失った全量 1 です。',
           ),
           formula: 'F(0)=\\int_0^\\infty e^{-t}\\,dt=1',
           animated: true,
@@ -71,13 +71,18 @@ export default {
           ),
           formula: 'F(x)=\\int_0^\\infty t^x e^{-t}\\,dt\\quad(x>-1)',
           animated: true,
+          note: t(
+            'The two letters play different roles. The clock t runs from zero onwards. The fixed exponent x chooses which factorial to measure.',
+            'Les deux lettres ont des rôles distincts. Le temps t s’écoule à partir de zéro. L’exposant fixe x choisit la factorielle à mesurer.',
+            '文字の役割を分けます。時刻 t は 0 から進み、固定した指数 x が求めたい階乗を選びます。',
+          ),
         },
         {
           heading: t('Why the rule survives', 'Pourquoi la règle tient', '規則が成り立つ理由'),
           body: t(
-            'Compare the gold and mint curves. Their difference is the derivative of t³e⁻ᵗ. That function starts and ends at zero, so the areas where one curve wins exactly cancel the areas where the other wins. This gives F(3) = 3F(2). The same product rule works for fractional powers.',
-            'Comparons les courbes or et menthe. Leur différence est la dérivée de t³e⁻ᵗ. Cette fonction part et revient à zéro. L’aire où une courbe domine compense donc exactement celle où l’autre domine. Ainsi F(3) = 3F(2). La même règle du produit vaut aux puissances fractionnaires.',
-            '金色とミント色の曲線の差は t³e⁻ᵗ の導関数です。この関数は 0 から始まり 0 に戻るので、片方が上にある部分と、もう片方が上にある部分の面積が一致します。よって F(3) = 3F(2)。積の微分則は分数の指数でも使えます。',
+            'Gold measures three copies of F(2) and mint measures F(3). Subtract the heights. The difference is the rate of change of t³e⁻ᵗ. Adding up a rate gives the net change. Here the function starts at zero and returns towards zero, so the two areas agree. The same argument works for fractional exponents.',
+            'En or on mesure trois fois F(2), en vert F(3). La différence des hauteurs est la vitesse de variation de t³e⁻ᵗ. Cumuler une vitesse donne la variation totale. La fonction part de zéro et tend vers zéro, donc les deux aires coïncident. Ce raisonnement vaut aussi pour les exposants fractionnaires.',
+            '金色の面積は F(2) の 3 倍、緑は F(3)。高さの差は t³e⁻ᵗ の変化の速さです。変化の速さを積み上げると全体の変化になります。初めは 0、最後も 0 に近づくので面積は一致します。分数の指数でも同じ考えが使えます。',
           ),
           formula: "(t^3e^{-t})'=3t^2e^{-t}-t^3e^{-t}",
           note: t(
@@ -97,9 +102,9 @@ export default {
         {
           heading: t('Turn a half power into a bell', 'Une demi-puissance devient une cloche', '半乗から釣り鐘へ'),
           body: t(
-            'Our rule gives F(½) = ½ F(−½). To find the second area, substitute t = u². The troublesome factor 1/√t becomes 1/u and the width dt becomes 2u du. The u cancels. Twice the area on the positive side is the whole symmetric bell.',
-            'La règle donne F(½) = ½ F(−½). Pour la seconde aire, posons t = u². Le facteur 1/√t devient 1/u et la largeur dt vaut 2u du. Les u se simplifient. Deux fois l’aire du côté positif donne la cloche symétrique entière.',
-            '規則より F(½) = ½ F(−½)。後者の面積で t = u² と置くと、1/√t は 1/u に、幅 dt は 2u du になります。u が消え、正の側の面積の 2 倍、つまり左右対称な釣り鐘全体の面積が残ります。',
+            'To find half a factorial, take one step back in the rule F(x) = xF(x − 1). We need half the area F(−½). This area has a factor 1/√t. Let t = u² so that the width dt becomes 2u du. The u cancels, leaving twice the right half of a symmetric bell.',
+            'Pour trouver la factorielle de ½, reculons d’un pas dans la règle F(x) = xF(x − 1). Il faut la moitié de l’aire F(−½). Elle contient un facteur 1/√t. Posons t = u². La largeur dt devient 2u du. Les u se simplifient et il reste deux fois la moitié droite d’une cloche symétrique.',
+            '1/2 の階乗を求めるため F(x) = xF(x − 1) で一歩戻ります。必要なのは F(−½) の面積の半分です。面積の式には 1/√t があります。t = u² と置くと幅 dt が 2u du になり、u が消えて左右対称な釣り鐘の右半分の 2 倍になります。',
           ),
           formula: 'A=F(-\\tfrac12)=\\int_{-\\infty}^\\infty e^{-u^2}\\,du',
           animated: true,
@@ -127,6 +132,11 @@ export default {
           ),
           formula: 'A^2=\\int_0^\\infty 2\\pi r e^{-r^2}\\,dr=\\pi',
           animated: true,
+          note: t(
+            'Since A is positive, A² = π means A = √π. The extra factor ½ comes from the factorial rule, giving Γ(3/2) = √π/2.',
+            'A est positif, donc A² = π donne A = √π. Le facteur ½ vient de la règle factorielle et donne Γ(3/2) = √π/2.',
+            'A は正なので A² = π から A = √π。階乗の規則でさらに 1/2 を掛けて Γ(3/2) = √π/2 です。',
+          ),
         },
       ],
     },

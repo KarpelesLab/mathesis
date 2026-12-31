@@ -28,6 +28,11 @@ export default {
           ),
           formula: 'V=\\int_0^1 x^2\\,dx',
           animated: true,
+          note: t(
+            'For example, a constant rate of one litre per hour for fifteen minutes delivers a quarter of a litre. The same multiplication works on tiny time slices when the rate changes.',
+            'Par exemple, un débit constant d’un litre par heure pendant quinze minutes fournit un quart de litre. On fait le même produit sur de très petits intervalles quand le débit varie.',
+            '例えば毎時 1 リットルの流量が 15 分続くと 1/4 リットルです。流量が変わるときもごく短い時間ごとに同じ掛け算をします。',
+          ),
         },
         {
           heading: t(
@@ -45,9 +50,9 @@ export default {
         {
           heading: t('Two readings that balance', 'Deux mesures bien placées', '2 点でつり合わせる'),
           body: t(
-            'Place the readings the same distance d either side of the midpoint. Their average is ¼ + d². Choose d² = 1/12 so this becomes the correct ⅓ litre. Symmetry also balances odd powers about the middle. This two-point Gauss rule works for every cubic.',
-            'Plaçons les mesures à distance égale d du milieu. Leur moyenne vaut ¼ + d². Prenons d² = 1/12 pour obtenir le bon tiers de litre. La symétrie équilibre aussi les puissances impaires autour du milieu. Cette règle de Gauss à deux points convient à tout polynôme de degré au plus trois.',
-            '中点から左右に同じ距離 d だけ離すと、平均は ¼ + d² です。d² = 1/12 なら正しい ⅓ リットルになります。中心からの奇数乗も左右でつり合います。この 2 点ガウス公式は 3 次以下のすべての多項式に使えます。',
+            'The exact area is 1/3 since x³/3 has derivative x². Take readings at 1/2 − d and 1/2 + d. Squaring and averaging cancels the terms in d, leaving 1/4 + d². We need d² = 1/12. Symmetry also cancels odd powers about the middle, so this two-point Gauss rule works through degree three.',
+            'L’aire exacte vaut 1/3 car la dérivée de x³/3 est x². Mesurons en 1/2 − d et 1/2 + d. La moyenne des carrés annule les termes en d et laisse 1/4 + d². Il faut d² = 1/12. La symétrie annule aussi les puissances impaires autour du milieu. Cette règle de Gauss à deux points est donc exacte jusqu’au degré trois.',
+            'x³/3 の導関数は x² なので正確な面積は 1/3。1/2 − d と 1/2 + d で測って平方を平均すると、d の 1 次の項が消え 1/4 + d² になります。必要なのは d² = 1/12。対称性で中央からの奇数乗も消えるため、この 2 点のガウス則は 3 次まで正確です。',
           ),
           formula: 'x_{1,2}=\\tfrac12\\pm\\tfrac{1}{2\\sqrt3}',
           animated: true,
@@ -69,9 +74,9 @@ export default {
         {
           heading: t('Mark a known corner', 'Signaler un coude connu', '分かっている折れ目で切る'),
           body: t(
-            'A different pump slows to zero at a quarter hour and speeds up again. Put a boundary at that instant. Each side is now a straight ramp. The two triangles have areas 1/32 and 9/32, so together they carry 5/16 litre.',
-            'Une autre pompe ralentit jusqu’à s’arrêter au quart d’heure puis repart. Fixons une limite à cet instant. Chaque côté devient une droite. Les triangles ont pour aires 1/32 et 9/32, soit 5/16 de litre en tout.',
-            '別のポンプは 15 分で流量が 0 になり、また増え始めます。そこで区間を切れば両側が直線です。二つの三角形の面積は 1/32 と 9/32 なので、合わせて 5/16 リットルです。',
+            'Two well-placed readings can capture a smooth cubic. A sharp turn calls for another idea. A different pump slows to zero at a quarter hour and speeds up again. Put a boundary at that instant. Each side is now a straight ramp. The two triangles have areas 1/32 and 9/32, so together they carry 5/16 litre.',
+            'Deux mesures bien placées suffisent pour un polynôme de degré trois. Un changement brusque de pente demande une autre idée. Une autre pompe ralentit jusqu’à s’arrêter au quart d’heure puis repart. Fixons une limite à cet instant. Chaque côté devient une droite. Les triangles ont pour aires 1/32 et 9/32, soit 5/16 de litre en tout.',
+            '3 次多項式なら適切な 2 点で十分です。急に傾きが変わるときは別の工夫が必要です。別のポンプは 15 分で流量が 0 になり、また増え始めます。そこで区間を切れば両側が直線です。二つの三角形の面積は 1/32 と 9/32 なので、合わせて 5/16 リットルです。',
           ),
           formula: 'f(x)=\\vert x-1/4\\vert',
           note: t(
@@ -93,13 +98,18 @@ export default {
           ),
           formula: 'f(x)=\\frac{1}{1+400(x-3/4)^2}',
           animated: true,
+          note: t(
+            'Both estimates cover the same interval. The second uses every reading from the first, so the comparison costs only eight new measurements.',
+            'Les deux estimations couvrent le même intervalle. La seconde reprend toutes les mesures de la première. Huit nouvelles mesures suffisent pour comparer.',
+            'どちらも同じ区間の推定です。二つ目は最初の測定をすべて再利用するので、比較に必要な追加測定は 8 回だけです。',
+          ),
         },
         {
           heading: t('Spend readings near the peak', 'Concentrer les mesures sur le pic', '山の近くに測定を集める'),
           body: t(
-            'Cut the panel with the largest gap in half and repeat. After the first split the estimates actually disagree more. Another split lays out the peak clearly. With five panels the estimate settles near 0.143881 litre. A thin spike between all the readings could still be missed.',
-            'Coupons en deux la partie où l’écart est maximal et recommençons. Après la première coupe, le désaccord augmente. La coupe suivante révèle mieux le pic. Avec cinq parties, on approche 0,143881 litre. Une pointe étroite entre les mesures pourrait encore passer inaperçue.',
-            '差が最大の区間を半分にして繰り返します。最初の分割ではかえって差が大きくなり、次の分割で山の形が見えてきます。5 区間で約 0.143881 リットルに落ち着きますが、すべての測定点の間に隠れた細い山は見逃し得ます。',
+            'Call each time interval a panel. Halve the panel where the two rules disagree most, then add the estimates on the smaller panels. The first split actually increases the disagreement. A second split reveals the peak. With five panels the volume settles near 0.143881 litre. A narrow spike between readings could still escape detection.',
+            'Appelons panneau chaque intervalle de temps. Coupons en deux celui où les deux règles divergent le plus et additionnons les nouvelles estimations. Le premier partage augmente même l’écart. Le second révèle le pic. Avec cinq panneaux on obtient environ 0,143881 litre. Un pic étroit entre les mesures pourrait toujours passer inaperçu.',
+            '時間を小区間に分け、二つの方法で最も差が大きい区間を半分にします。各区間の推定値を足すと最初の分割では逆に差が拡大します。次の分割で山が見え、5 区間で約 0.143881 リットルに落ち着きます。測定点の間の細い山は見逃す可能性が残ります。',
           ),
           formula: '\\widehat e=\\sum_j\\vert K_{15,j}-G_{7,j}\\vert',
           animated: true,
@@ -125,9 +135,9 @@ export default {
         {
           heading: t('An endless height, a finite area', 'Hauteur infinie, aire finie', '高さが無限でも面積は有限'),
           body: t(
-            'Consider the idealized rate 1/√x. It shoots up at zero. Write x = t² so a tiny step dt covers width 2t dt. The growing height 1/t cancels the shrinking width factor. The new height is just 2, giving area 2.',
-            'Prenons le débit idéal 1/√x. Il s’envole près de zéro. Posons x = t². Un petit pas dt couvre une largeur 2t dt. La hauteur 1/t compense le rétrécissement. La nouvelle hauteur vaut simplement 2 et l’aire aussi.',
-            '理想化した流量 1/√x は 0 の近くで限りなく大きくなります。x = t² とすると、小さな刻み dt は幅 2t dt に対応します。高さ 1/t と縮む幅の係数が打ち消し合い、新しい高さも面積も 2 です。',
+            'Extra readings helped with a narrow surge. What if the flow rises without bound right at the start? For the model 1/√x change the time scale to x = t². Near zero the width 2t dt shrinks just as the height 1/t grows. Their product is 2 dt. A flat strip of height two replaces the spike.',
+            'Des mesures supplémentaires aidaient pour une pointe étroite. Et si le débit devenait infini au départ ? Pour le modèle 1/√x changeons l’échelle du temps en posant x = t². Près de zéro la largeur 2t dt diminue tandis que la hauteur 1/t augmente. Leur produit vaut 2 dt. La pointe devient une bande de hauteur deux.',
+            '幅の狭い山には測定を増やしました。初めの流量に上限がなければどうでしょう。1/√x というモデルで x = t² と時間の目盛りを変えます。0 に近づくと高さ 1/t が増す一方、幅 2t dt が縮みます。積は 2 dt で、山は高さ 2 の平らな帯になります。',
           ),
           formula: '\\int_0^1\\frac{dx}{\\sqrt{x}}=\\int_0^1 2\\,dt',
         },

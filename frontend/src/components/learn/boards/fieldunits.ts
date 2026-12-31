@@ -31,6 +31,11 @@ export default {
             '両座標が整数の点 a + bi を考えます。i 倍は格子を 90 度回し、各点の座標は整数のままです。あと 3 回で元の位置に戻ります。',
           ),
           formula: 'i^4=1',
+          note: t(
+            'Here i is one step up. Since i² = −1, multiplying twice turns a rightward step into a leftward step.',
+            'Ici i représente un pas vers le haut. Puisque i² = −1, multiplier deux fois transforme un pas vers la droite en un pas vers la gauche.',
+            'ここで i は上に 1 歩です。i² = −1 なので、2 回掛けると右への 1 歩が左への 1 歩になります。',
+          ),
         },
         {
           heading: t('Exactly four options', 'Quatre possibilités seulement', '四つしかない理由'),
@@ -53,9 +58,9 @@ export default {
         {
           heading: t('Try the golden ratio', 'Essayer le nombre d’or', '黄金比を試す'),
           body: t(
-            'Move to the algebraic integers built from the square root of five. The golden ratio φ satisfies φ² = φ + 1. Subtract φ to get an inverse using only subtraction. So φ is a unit.',
-            'Passons aux entiers algébriques du corps de racine de cinq. Le nombre d’or φ vérifie φ² = φ + 1. En retranchant φ on obtient son inverse par simple soustraction. C’est une unité.',
-            '5 の平方根から作る体の代数的整数を考えます。黄金比 φ は φ² = φ + 1 を満たします。φ を引けば、引き算だけで逆数が作れます。よって φ は単数です。',
+            'A quarter turn can be undone. Can a stretch be undone too? Work with numbers a + bφ for integers a and b, where φ = (1 + √5)/2 is the golden ratio. Because φ² = φ + 1, the inverse of φ is simply φ − 1. Both belong to this ring, so φ is a unit.',
+            'On peut annuler un quart de tour. Et un étirement ? Prenons les nombres a + bφ avec a et b entiers et φ = (1 + √5)/2, le nombre d’or. Comme φ² = φ + 1, l’inverse de φ est φ − 1. Tous deux appartiennent à cet anneau, donc φ est une unité.',
+            '90 度の回転は元に戻せました。引き伸ばしても戻せるでしょうか。黄金比 φ = (1 + √5)/2 と整数 a、b を使った数 a + bφ を考えます。φ² = φ + 1 なので φ の逆数は φ − 1。どちらも環に入り、φ は単元です。',
           ),
           formula: '\\varphi(\\varphi-1)=1',
         },
@@ -67,6 +72,11 @@ export default {
             '平方根の正負の両方で φ を読みます。φ 倍は横を約 1.618 倍、縦を反転して約 0.618 倍にします。符号を含む倍率の積、つまりノルムは −1 で面積は変わりません。',
           ),
           formula: '\\frac{1+\\sqrt5}{2}\\frac{1-\\sqrt5}{2}=-1',
+          note: t(
+            'Both (1 + √5)/2 and (1 − √5)/2 solve the same equation x² = x + 1. Plotting these two readings together lets us see the stretch and the shrink at once.',
+            'Les deux nombres (1 + √5)/2 et (1 − √5)/2 vérifient x² = x + 1. Les prendre comme coordonnées permet de voir ensemble l’étirement et la contraction.',
+            '(1 + √5)/2 も (1 − √5)/2 も x² = x + 1 を満たします。この二つの読み方を座標にすると伸びと縮みを同時に見られます。',
+          ),
         },
         {
           heading: t('A single generating step', 'Un seul pas générateur', '基本の一歩'),
@@ -88,9 +98,9 @@ export default {
         {
           heading: t('Multiplication spreads the marks', 'Des repères qui s’écartent', '掛け算で広がる目盛り'),
           body: t(
-            'Mark the positive powers and their reciprocals on an ordinary ruler. The ratio from one mark to the next is constant. Their gaps widen toward the right and shrink toward zero.',
-            'Plaçons les puissances positives et leurs inverses sur une règle ordinaire. Le rapport entre voisins est constant. Les écarts grandissent à droite et diminuent vers zéro.',
-            '正のべきとその逆数を普通の物差しに記します。隣り合う点の比は一定ですが、右に行くほど間隔が広がり、0 に向かうほど狭くなります。',
+            'Repeated stretches by the golden ratio φ ≈ 1.618 produce infinitely many reversible multipliers. Mark 1, φ, φ² and their reciprocals on a ruler. Neighbouring marks always have ratio φ. Their gaps widen to the right and shrink towards zero. Can we make the pattern evenly spaced?',
+            'Les étirements successifs par le nombre d’or φ ≈ 1,618 donnent une infinité de multiplicateurs réversibles. Marquons 1, φ, φ² et leurs inverses sur une règle. Le rapport entre voisins vaut toujours φ. Les écarts grandissent vers la droite et diminuent vers zéro. Comment les rendre réguliers ?',
+            '黄金比 φ ≈ 1.618 での伸縮を繰り返すと、元に戻せる倍率が無限にできます。1、φ、φ² とその逆数に印をつけます。隣同士の比はいつも φ ですが間隔は右で広く、0 に近づくと狭くなります。等間隔に並べるにはどうしましょう。',
           ),
           formula: '\\varphi^{k+1}/\\varphi^k=\\varphi',
         },

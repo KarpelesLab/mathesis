@@ -32,6 +32,11 @@ export default {
           ),
           formula: 'h=(1,\\tfrac12)',
           animated: true,
+          note: t(
+            'The first entry tells us what arrives immediately. The next tells us what arrives one beat after the original pulse.',
+            'La première case donne ce qui arrive tout de suite. La suivante indique ce qui arrive un temps après l’impulsion initiale.',
+            '最初の項はすぐに届く音、次の項は元の音から 1 拍後に届く音です。',
+          ),
         },
         {
           heading: t('Reserve room for the tail', 'Prévoir la fin de l’écho', '余韻の場所を残す'),
@@ -53,9 +58,9 @@ export default {
         {
           heading: t('Stamp a copy at each beat', 'Une copie à chaque temps', '拍ごとに複製する'),
           body: t(
-            'Now send three pulses of strengths 1, 2 and 1. Each makes its own copy of the response, scaled by its strength and shifted to its starting beat.',
-            'Envoyez trois impulsions de forces 1, 2 et 1. Chacune crée sa réponse, multipliée par sa force et décalée à son instant de départ.',
-            '今度は強さ 1、2、1 の三つの音を送ります。それぞれの応答を音の大きさに合わせて伸ばし、出発した拍までずらします。',
+            'A single clap gives a direct sound and a half-strength echo one beat later. Send three claps of strengths 1, 2 and 1. The middle clap is twice as strong, so it creates an echo of strength one. Stack the three responses, each starting on its own beat.',
+            'Un claquement produit le son direct puis un écho deux fois plus faible un temps après. Envoyons trois claquements de forces 1, 2 et 1. Celui du milieu a une force double, donc son écho a une force de un. Superposons les trois réponses, chacune à partir de son propre temps.',
+            '手を 1 回たたくと直接音と 1 拍後に半分の強さの反響音が届きます。強さ 1、2、1 で 3 回たたくと、中央の音は 2 倍なので反響音の強さは 1。それぞれの拍を起点に三つの応答を重ねます。',
           ),
           formula: 'x=(1,2,1)',
           animated: true,
@@ -68,6 +73,11 @@ export default {
             '二拍目には最初の反射音と二番目の直接音が届き、2 に半分を足します。三拍目は強い反射音と最後の直接音がそれぞれ 1 です。',
           ),
           formula: 'y_1=\\tfrac12+2,\\quad y_2=1+1',
+          note: t(
+            'We count beats from zero. The second arrival time has index 1 and the third has index 2.',
+            'On commence à compter à zéro. Le deuxième temps porte l’indice 1 et le troisième l’indice 2.',
+            '拍は 0 から数えます。2 拍目の添字は 1、3 拍目は 2 です。',
+          ),
         },
         {
           heading: t('Read every column', 'Lire toutes les colonnes', '全ての列を読む'),
@@ -89,9 +99,9 @@ export default {
         {
           heading: t('Make a circular clock safe', 'Préparer le cadran', '一周しても重ならないように'),
           body: t(
-            'A four-point Fourier transform treats four beats as a repeating clock. Pad both lists to four with zeros so the last echo stays inside one turn. With only three slots that echo would wrap to the first beat.',
-            'La transformée à quatre points rend les quatre temps périodiques. Complétez les listes par des zéros jusqu’à quatre pour garder le dernier écho dans le tour. À trois cases il reviendrait au début.',
-            '四点フーリエ変換は四拍で繰り返す時計として扱います。両方のリストを 0 で四枠まで埋めると最後の反射音も一周に収まります。三枠だけでは先頭に重なります。',
+            'Adding the shifted echoes gives four totals. Another route uses the Fourier transform to describe the same signal as repeating waves. Its four beats form a clock. Add zeros to the signal and echo lists so the final echo fits in one turn. With three slots that echo would wrap to the first beat.',
+            'Les échos décalés donnent quatre totaux. Une autre voie utilise la transformée de Fourier pour décrire ce signal par des ondes périodiques. Les quatre temps forment un cadran. Complétons les deux listes par des zéros pour loger le dernier écho dans un tour. À trois cases il reviendrait au premier temps.',
+            'ずらした反響音を足すと四つの合計が出ます。別の方法はフーリエ変換で同じ音を周期的な波に分けることです。4 拍が時計の一周です。二つの列に 0 を補うと最後の反響音まで一周に収まります。3 枠だと最初の拍に戻ってしまいます。',
           ),
           formula: 'x=(1,2,1,0),\\quad h=(1,\\tfrac12,0,0)',
         },
@@ -103,6 +113,11 @@ export default {
             '周波数番号 1 では一拍遅れると矢印が時計回りに 90° 回ります。直接音は 1、反射音は −i/2。入力の矢印 −2i にその和を掛けます。各周波数は独立に扱えます。',
           ),
           formula: '(-2i)(1-i/2)=-1-2i',
+          note: t(
+            'The symbol i is an upward arrow. For a wave turning once in four beats the directions are right, down, left, up. The input arrow is 1 − 2i − 1 + 0i = −2i.',
+            'Le symbole i est une flèche vers le haut. Pour un tour en quatre temps, les directions sont droite, bas, gauche, haut. La flèche d’entrée vaut 1 − 2i − 1 + 0i = −2i.',
+            'i は上向きの矢印です。4 拍で一周する波では右、下、左、上の順です。入力の矢印は 1 − 2i − 1 + 0i = −2i です。',
+          ),
         },
         {
           heading: t('Bring back the beats', 'Retrouver les temps', '拍に戻す'),

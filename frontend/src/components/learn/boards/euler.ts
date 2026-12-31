@@ -17,9 +17,9 @@ export default {
         {
           heading: t('Start with one tile', 'Partir d’un carreau', 'タイル 1 枚から始める'),
           body: t(
-            'Copy the whole pile. One tile becomes two. Copy again to get four, then eight. Zero copies leaves one. The little exponent counts how many times we doubled.',
-            'Copions toute la pile. Un carreau donne deux, puis quatre, puis huit. Sans copie, il reste un carreau. Le petit exposant compte les doublements.',
-            '山全体を複製します。1 枚が 2 枚になり、次は 4 枚、さらに 8 枚になります。複製が 0 回なら 1 枚。小さな指数が何回 2 倍したかを表します。',
+            'Start with one tile. Each time you copy the whole pile and add the copy, the size doubles. After three doublings you have eight tiles. The little exponent counts the doublings, so exponent zero leaves the original tile.',
+            'Partons d’un carreau. Chaque fois qu’on copie tout le tas et qu’on ajoute la copie, la taille double. Au bout de trois fois on a huit carreaux. Le petit exposant compte les doublements. À l’exposant zéro il reste le carreau initial.',
+            'タイル 1 枚から始めます。山全体を複製して加えるたびに 2 倍になり、3 回で 8 枚です。右上の小さな指数は 2 倍にした回数。0 回なら初めの 1 枚です。',
           ),
           formula: '2^0=1,\\quad2^1=2,\\quad2^2=4,\\quad2^3=8',
         },
@@ -40,6 +40,11 @@ export default {
             '列全体を 4 で割ると、各項が元の列の次の項と一致します。ずらした列を引くと 1 だけ残ります。この等比級数の和が指数 2 での素数 2 のオイラー因子です。',
           ),
           formula: 'S-\\tfrac14 S=1\\ \\Rightarrow\\ S=\\tfrac43',
+          note: t(
+            'A prime is a whole number above one divisible only by one and itself. Its Euler factor is the sum of the weights of its powers, including the zeroth power.',
+            'Un nombre premier est un entier supérieur à un divisible seulement par un et lui-même. Son facteur eulérien additionne les poids de ses puissances, puissance zéro comprise.',
+            '素数は 1 より大きく 1 と自分だけで割り切れる整数です。そのべきの重みを 0 乗から足したものがオイラー因子です。',
+          ),
         },
       ],
     },
@@ -52,9 +57,9 @@ export default {
         {
           heading: t('Let three climb the rows', 'Faire monter les puissances de trois', '縦には 3 倍ずつ進む'),
           body: t(
-            'Move right to double, down to triple. Two steps right and one down land at twelve. Multiplying the two geometric sums gives one term per cell. Its weight is the reciprocal square of the number in that cell.',
-            'Vers la droite, doublons. Vers le bas, triplons. Deux pas à droite et un en bas mènent à douze. Le produit des deux sommes géométriques donne un terme par case, pondéré par l’inverse du carré de son nombre.',
-            '右へ進むと 2 倍、下へ進むと 3 倍です。右に 2 歩、下に 1 歩で 12。二つの等比級数の積には各マスに対応する項があり、重みはその数の 2 乗の逆数です。',
+            'The row for two sums to 4/3. Tripling gives another row, with weights 1, 1/9, 1/81 and so on, totalling 9/8. Cross the two rows to make a grid. Move right to double, down to triple. Two steps right and one down land at twelve. Multiplying the two geometric sums gives one term per cell. Its weight is the reciprocal square of the number in that cell.',
+            'La ligne de deux vaut 4/3. En triplant on obtient les poids 1, 1/9, 1/81 et ainsi de suite, de somme 9/8. Croisons ces deux lignes pour former une grille. Vers la droite, doublons. Vers le bas, triplons. Deux pas à droite et un en bas mènent à douze. Le produit des deux sommes géométriques donne un terme par case, pondéré par l’inverse du carré de son nombre.',
+            '2 の列の和は 4/3。3 倍する列の重みは 1、1/9、1/81 と続き、和は 9/8。二つの列を交差させて表を作ります。右へ進むと 2 倍、下へ進むと 3 倍です。右に 2 歩、下に 1 歩で 12。二つの等比級数の積には各マスに対応する項があり、重みはその数の 2 乗の逆数です。',
           ),
           formula: '\\frac1{4^2}\\frac1{3^2}=\\frac1{12^2}',
         },
@@ -74,6 +79,11 @@ export default {
             '素数を順に加えます。どの正の整数も有限個の素数を使ってちょうど一度現れます。重みは正で級数は収束するので、まとめ直すとゼータ関数の 2 でのオイラー積になります。',
           ),
           formula: '\\zeta(2)=\\prod_{p\\ \\mathrm{prime}}\\frac1{1-p^{-2}}',
+          note: t(
+            'The symbol ∏ means multiply. The product on the right collects the same weights as the single sum 1 + 1/4 + 1/9 + 1/16 + …',
+            'Le symbole ∏ signifie multiplier. Le produit de droite regroupe les mêmes poids que la somme 1 + 1/4 + 1/9 + 1/16 + …',
+            '記号 ∏ は掛け合わせる意味です。右の積は 1 + 1/4 + 1/9 + 1/16 + … と同じ重みを集めます。',
+          ),
         },
       ],
     },
@@ -86,9 +96,9 @@ export default {
         {
           heading: t('Switch each factor upside down', 'Retourner chaque facteur', '各因子を逆数にする'),
           body: t(
-            'Taking the reciprocal replaces each infinite row by two choices. Skip a prime with weight +1 or take it once with a minus sign. Taking both two and three gives a plus at six. Four never appears because we cannot take two twice.',
-            'Passer à l’inverse remplace chaque rangée infinie par deux choix. Ignorer un nombre premier donne +1, le prendre une fois donne un signe moins. Choisir deux et trois donne un plus en six. Quatre manque, car on ne peut pas reprendre deux.',
-            '逆数を取ると各素数について選択肢は二つです。選ばなければ +1、1 回選べば負号がつきます。2 と 3 を選ぶと 6 は正です。2 は二度選べないので 4 は出てきません。',
+            'For a prime p the geometric row adds up to 1/(1 − p⁻ˢ). Keep s = 2 for the reciprocal-square example. Taking the reciprocal replaces each infinite row by two choices. Skip a prime with weight +1 or take it once with a minus sign. Taking both two and three gives a plus at six. Four never appears because we cannot take two twice.',
+            'Pour un nombre premier p, la ligne géométrique vaut 1/(1 − p⁻ˢ). Gardons s = 2 pour les inverses de carrés. Passer à l’inverse remplace chaque rangée infinie par deux choix. Ignorer un nombre premier donne +1, le prendre une fois donne un signe moins. Choisir deux et trois donne un plus en six. Quatre manque, car on ne peut pas reprendre deux.',
+            '素数 p の等比級数は 1/(1 − p⁻ˢ) です。平方の逆数の例では s = 2 として読みます。逆数を取ると各素数について選択肢は二つです。選ばなければ +1、1 回選べば負号がつきます。2 と 3 を選ぶと 6 は正です。2 は二度選べないので 4 は出てきません。',
           ),
           formula: '(1-2^{-s})(1-3^{-s})=1-2^{-s}-3^{-s}+6^{-s}',
         },
@@ -100,6 +110,11 @@ export default {
             '係数がメビウス関数 μ です。同じ素因数が重なれば 0、それ以外は選んだ素数の個数で符号が交互に変わります。0 以外の項の個数は平方因子のない数の個数で、符号つきの和はメルテンス関数です。',
           ),
           formula: '\\sum_{n\\le12}\\mu(n)=-2',
+          note: t(
+            'At 12 we have 2 × 2 × 3, so μ(12) = 0. At 10 we have two different primes, so μ(10) = +1.',
+            'Comme 12 = 2 × 2 × 3, on a μ(12) = 0. Pour 10 les deux nombres premiers sont distincts, donc μ(10) = +1.',
+            '12 は 2 × 2 × 3 なので μ(12) = 0。10 では異なる二つの素数を使うので μ(10) = +1 です。',
+          ),
         },
         {
           heading: t('Pair the divisors', 'Associer les diviseurs', '約数を組にする'),

@@ -38,9 +38,9 @@ export default {
         {
           heading: t('Read the jumps', 'Lire les écarts', '増えた分を読む'),
           body: t(
-            'Record the total after one, two, three and four floors. The jump from 14 to 30 is the last square, 16. To count a much taller pyramid we need a formula whose jump at every new floor is exactly that square.',
-            'Notons le total après un, deux, trois et quatre étages. Le saut de 14 à 30 donne le dernier carré, 16. Pour une pyramide très haute, cherchons une formule dont chaque saut donne exactement le nouveau carré.',
-            '1 段から 4 段までの合計を順に書きます。14 から 30 への増分は最後の正方形の 16 個です。高いピラミッドを数えるため、毎回の増分がちょうど新しい段の個数になる式を探します。',
+            'Record the total after one, two, three and four floors. The jump from 14 to 30 is the last square, 16. To count a much taller pyramid we need a formula whose jump at every new floor is exactly that square. The letter S stands for the running total. Going from k − 1 to k adds only the new base tray.',
+            'Notons le total après un, deux, trois et quatre étages. Le saut de 14 à 30 donne le dernier carré, 16. Pour une pyramide très haute, cherchons une formule dont chaque saut donne exactement le nouveau carré. La lettre S représente le total cumulé. En passant de k − 1 à k, on ajoute seulement le nouveau plateau de base.',
+            '1 段から 4 段までの合計を順に書きます。14 から 30 への増分は最後の正方形の 16 個です。高いピラミッドを数えるため、毎回の増分がちょうど新しい段の個数になる式を探します。S は累計です。k − 1 段から k 段になるときに増えるのは新しい底の一皿だけです。',
           ),
           formula: 'S(k)-S(k-1)=k^2,\\qquad S(0)=0',
           note: t(
@@ -61,9 +61,9 @@ export default {
         {
           heading: t('Grow a cube by one', 'Agrandir un cube d’une unité', '立方体を一回り大きく'),
           body: t(
-            'Try the jump from x³ to (x + 1)³. The new shell has three square faces of x² cubes, three strips of x and one corner. With x = 2 that adds 12 + 6 + 1 = 19. The square we want is in there, three times.',
-            'Essayons le saut de x³ à (x + 1)³. La nouvelle couche a trois faces de x² cubes, trois bandes de x et un coin. Pour x = 2, cela ajoute 12 + 6 + 1 = 19 cubes. Notre carré s’y retrouve trois fois.',
-            'x³ から (x + 1)³ への増分を調べます。新しい層は x² 個の面が 3 枚、x 個の辺が 3 本、角が 1 個です。x = 2 なら 12 + 6 + 1 = 19 個。欲しい正方形が 3 枚含まれています。',
+            'A counting formula for the pyramid must grow by x² when we add a tray of width x. A cube suggests a way to make that jump. Try the jump from x³ to (x + 1)³. The new shell has three square faces of x² cubes, three strips of x and one corner. With x = 2 that adds 12 + 6 + 1 = 19. The square we want is in there, three times.',
+            'La formule de la pyramide doit augmenter de x² à chaque nouveau plateau de largeur x. Un cube suggère comment produire ce saut. Essayons le saut de x³ à (x + 1)³. La nouvelle couche a trois faces de x² cubes, trois bandes de x et un coin. Pour x = 2, cela ajoute 12 + 6 + 1 = 19 cubes. Notre carré s’y retrouve trois fois.',
+            'ピラミッドの合計を表す式は、幅 x の皿を足すと x² 増えるはずです。この増え方を立方体から作ります。x³ から (x + 1)³ への増分を調べます。新しい層は x² 個の面が 3 枚、x 個の辺が 3 本、角が 1 個です。x = 2 なら 12 + 6 + 1 = 19 個。欲しい正方形が 3 枚含まれています。',
           ),
           formula: '(x+1)^3-x^3=3x^2+3x+1',
           animated: true,
@@ -71,9 +71,9 @@ export default {
         {
           heading: t('Remove the strips and corner', 'Retirer les bandes et le coin', '辺と角を取り除く'),
           body: t(
-            'The jump in x² is 2x + 1. Subtract one and a half of that jump to remove 3x. This takes half a cube too much, so put back half the jump in x. The corrected cubic is the third Bernoulli polynomial.',
-            'Le saut de x² vaut 2x + 1. Soustrayons une fois et demie ce saut pour enlever 3x. On a ôté un demi-cube de trop. Rendons la moitié du saut de x. Le polynôme corrigé est le troisième polynôme de Bernoulli.',
-            'x² の増分は 2x + 1 です。これの 1.5 倍を引けば 3x が消えます。半個引きすぎるので、x の増分の半分を戻します。こうしてできるのが 3 次のベルヌーイ多項式です。',
+            'The unwanted pieces are 3x + 1. A square grows by 2x + 1 when its side increases by one. Subtracting one and a half times that growth removes 3x + 1½. Restore the extra half by adding half the growth of x. The resulting formula is the third Bernoulli polynomial.',
+            'Les morceaux en trop valent 3x + 1. Un carré gagne 2x + 1 quand son côté augmente de un. En retranchant une fois et demie ce gain, on retire 3x + 1,5. Rendons la moitié en trop grâce à la moitié du saut de x. On obtient le troisième polynôme de Bernoulli.',
+            '余分なのは 3x + 1。正方形の一辺を 1 増やすと面積は 2x + 1 増えます。その 1.5 倍を引くと 3x + 1.5 が消えます。余分に引いた 0.5 を x の増加分の半分で戻します。こうして 3 次のベルヌーイ多項式が得られます。',
           ),
           formula: 'B_3(x)=x^3-\\tfrac32x^2+\\tfrac12x',
           note: t(
@@ -108,9 +108,9 @@ export default {
         {
           heading: t('Two teams of builders', 'Deux équipes de bâtisseurs', '二つのチーム'),
           body: t(
-            'The mint team supplies the first and third trays. The coral team supplies the second and fourth. To find the difference between their workloads, alternate plus and minus signs. The coral team supplied ten more cubes.',
-            'L’équipe verte fournit les premier et troisième plateaux. L’équipe corail apporte les deuxième et quatrième. Pour comparer leur travail, alternons les signes. L’équipe corail a fourni dix cubes de plus.',
-            '緑のチームは 1 段目と 3 段目、赤のチームは 2 段目と 4 段目を担当します。仕事量の差はプラスとマイナスを交互にして求められ、赤が 10 個多くなります。',
+            'We counted all thirty cubes by adding square trays. Now divide the work between two teams. Mint supplies the first and third trays, coral the second and fourth. Subtract coral’s supply from mint’s by alternating plus and minus. The negative total means coral supplied ten more.',
+            'Les plateaux carrés donnaient trente cubes en tout. Répartissons le travail. L’équipe verte fournit les plateaux un et trois, l’équipe corail les plateaux deux et quatre. Alternons plus et moins pour retirer la part corail de la part verte. Le total négatif dit que l’équipe corail a fourni dix cubes de plus.',
+            '正方形の皿を足して合計 30 個と分かりました。今度は二組で分担します。緑組は 1 段目と 3 段目、赤組は 2 段目と 4 段目。プラスとマイナスを交互にして緑から赤の分を引きます。結果が負なので赤組の方が 10 個多く運びました。',
           ),
           formula: '1^2-2^2+3^2-4^2=10-20=-10',
         },
@@ -123,6 +123,11 @@ export default {
           ),
           formula: 'E_2(x)+E_2(x+1)=2x^2',
           animated: true,
+          note: t(
+            'The first square contributes E₂(1) + E₂(2) to twice our total. The next contributes −E₂(2) − E₂(3). The two copies of E₂(2) disappear. Only E₂(1) − E₂(5) = −20 survives after four trays.',
+            'Le premier carré apporte E₂(1) + E₂(2) au double du total, le suivant −E₂(2) − E₂(3). Les deux E₂(2) s’annulent. Après quatre plateaux il reste E₂(1) − E₂(5) = −20.',
+            '合計の 2 倍を考えると、最初の平方は E₂(1) + E₂(2)、次は −E₂(2) − E₂(3) です。二つの E₂(2) が消え、4 段のあとには E₂(1) − E₂(5) = −20 だけが残ります。',
+          ),
         },
         {
           heading: t('Read an Euler number', 'Lire un nombre d’Euler', 'オイラー数を読む'),

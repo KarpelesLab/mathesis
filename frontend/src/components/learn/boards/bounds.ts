@@ -32,6 +32,11 @@ export default {
             '中心は 2 です。左右に 1 メートルずつ広げると同じ範囲になります。中心からの距離が半径以下の点の集まりを閉球と呼びます。直線上の閉球は区間です。',
           ),
           formula: '\\lvert x-2\\rvert\\le1\\quad\\Longleftrightarrow\\quad x\\in[1,3]',
+          note: t(
+            'Read [1, 3] as two endpoints. Read 2 ± 1 as a centre and a maximum distance. Both include lengths such as 2.4 metres.',
+            '[1, 3] donne les deux extrémités. Dans 2 ± 1, on lit le centre et la distance maximale. Les deux écritures admettent par exemple 2,4 mètres.',
+            '[1, 3] は両端、2 ± 1 は中心と最大距離を示します。例えば 2.4 メートルはどちらにも含まれます。',
+          ),
         },
         {
           heading: t('Join two boards end to end', 'Mettre deux planches bout à bout', '板を 2 枚つなぐ'),
@@ -53,9 +58,9 @@ export default {
         {
           heading: t('Two sides of a garden', 'Deux côtés du potager', '花壇の二辺'),
           body: t(
-            'Set one board along each side of a right angle. Opposite sides will match. Both lengths can still vary independently from one to three metres. Every possible far corner of the garden lies in the marked square.',
-            'Plaçons deux planches à angle droit. Les côtés opposés auront les mêmes longueurs. Chaque planche peut mesurer de un à trois mètres, indépendamment de l’autre. Le coin opposé du potager se trouve donc dans le carré indiqué.',
-            '2 枚を直角に置き、向かい側にも同じ長さの板を置きます。縦と横はそれぞれ独立に 1〜3 メートルの間を動けます。向かいの角は印を付けた正方形の中にあります。',
+            'Turn one of the two boards through a right angle. Now we multiply lengths to find the area of a rectangular garden. Each side can independently measure one to three metres. The shaded square shows every possible location of the opposite corner.',
+            'Tournons une des deux planches à angle droit. Pour connaître l’aire du potager rectangulaire, on multiplie les longueurs. Chaque côté peut mesurer de un à trois mètres, indépendamment de l’autre. Le carré coloré montre toutes les positions possibles du coin opposé.',
+            '2 枚の板の一方を直角に曲がるように置きます。今度は長さを掛けて長方形の花壇の面積を求めます。縦と横は独立に 1〜3 メートル。向かいの角がとりうる位置全体が色付きの正方形です。',
           ),
           formula: 'A=xy,\\qquad x,y\\in[1,3]',
           animated: true,
@@ -89,9 +94,9 @@ export default {
         {
           heading: t('One board measured twice', 'La même planche deux fois', '同じ板を 2 回測る'),
           body: t(
-            'A length minus itself is zero. But subtracting the interval from itself lets the two copies vary separately. It allows three minus one and one minus three. The answer still contains zero, yet it is wider than necessary. This is the dependency problem.',
-            'Une longueur moins elle-même donne zéro. Mais soustraire l’intervalle de lui-même laisse varier les deux copies séparément. Trois moins un et un moins trois deviennent possibles. Le résultat contient zéro, mais il est trop large. C’est le problème de dépendance.',
-            '長さから同じ長さを引けば 0。ところが区間同士で引くと、二つを別々に動かせるので 3 − 1 や 1 − 3 も含まれます。結果に 0 は含まれますが、必要以上に広くなります。これが依存性の問題です。',
+            'Checking four corners assumes either side can change independently. What if we measure one side twice? Its length minus itself is zero. But subtracting [1, 3] from [1, 3] also allows 3 − 1 and 1 − 3. Losing the link between copies makes the interval too wide. This is the dependency problem.',
+            'Les quatre coins supposent deux côtés indépendants. Et si l’on mesure deux fois le même côté ? Sa longueur moins elle-même vaut zéro. Or soustraire [1, 3] de [1, 3] autorise aussi 3 − 1 et 1 − 3. Oublier le lien élargit trop l’intervalle. C’est le problème de dépendance.',
+            '四隅を調べたときは両辺を別々に選べました。同じ辺を二度使う場合はどうでしょう。長さからそれ自身を引けば 0 ですが、[1, 3] から [1, 3] を引くと 3 − 1 や 1 − 3 も許します。二つの値のつながりを忘れると区間が広がりすぎます。これが依存性の問題です。',
           ),
           formula: '[1,3]-[1,3]=[-2,2]',
         },
@@ -104,6 +109,11 @@ export default {
           ),
           formula: 'y=4-x,\\qquad A=x(4-x)',
           animated: true,
+          note: t(
+            'The pair (3, 3) once gave nine square metres. It would need twelve metres of edging, so it is out of reach now.',
+            'La paire (3, 3) donnait neuf mètres carrés. Il faudrait douze mètres de bordure, donc ce choix est désormais exclu.',
+            '以前は (3, 3) で 9 平方メートルでした。周囲は 12 メートルになるので今回は選べません。',
+          ),
         },
         {
           heading: t('Measure departure from a square', 'Mesurer l’écart au carré', '正方形からのずれを測る'),

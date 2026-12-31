@@ -57,7 +57,7 @@ const d = computed(() => {
     (mode === 0
       ? 1 + (1 - profile) * (swing - 1)
       : mode === 1
-        ? swing
+        ? Math.cos((clock * second) / first)
         : show + (1 - show) * Math.cos((clock * lobe) / first))
   const span = first + extend * (6.2 - first) - scale * (6.2 - second)
   const graph = radial.map((u) => [83 + 429 * u, 250 - 165 * bessel(span * u)].join(',')).join(' ')

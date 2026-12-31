@@ -41,6 +41,11 @@ export default {
             '各点に距離の 2 乗を指数とした q のべきをつけ、同じものを集めます。このテータ級数の q⁵ の係数は 8。0 には 1 点、1 には 4 点、3 には点がありません。ノートでは 0 から順に並びます。',
           ),
           formula: '\\Theta(q)=1+4q+4q^2+4q^4+8q^5+\\cdots',
+          note: t(
+            'The letter q acts as a label holder. In 8q⁵, the upper 5 names the circle and the 8 in front counts its points.',
+            'La lettre q sert à ranger les étiquettes. Dans 8q⁵, le 5 du haut identifie le cercle et le 8 devant compte ses points.',
+            'q は目印です。8q⁵ なら右上の 5 が円を指定し、前の 8 が点の数です。',
+          ),
         },
       ],
     },
@@ -53,9 +58,9 @@ export default {
         {
           heading: t('Name the step', 'Nommer le pas', '一歩に名前をつける'),
           body: t(
-            'Write a step to the right as 1 and a step up as i. Our first point is 2 + i. Multiplying it by i turns it a quarter turn to −1 + 2i. Complex numbers with integer coordinates are called Gaussian integers.',
-            'Notons 1 un pas à droite et i un pas vers le haut. Notre point est 2 + i. Le multiplier par i le tourne d’un quart de tour vers −1 + 2i. Ces nombres complexes à coordonnées entières sont les entiers de Gauss.',
-            '右への 1 歩を 1、上への 1 歩を i と書くと最初の点は 2 + i です。i を掛けると 4 分の 1 回転して −1 + 2i になります。座標がどちらも整数の複素数をガウス整数といいます。',
+            'Of the eight grid points at squared distance five, choose (2, 1). Write a step right as 1 and a step up as i, so the point becomes 2 + i. Multiplying by i turns the rightward step up and the upward step left since i² = −1. Numbers with these integer coordinates are Gaussian integers.',
+            'Parmi les huit points à distance au carré cinq, choisissons (2, 1). Un pas à droite vaut 1 et un pas vers le haut i, d’où 2 + i. Multiplier par i tourne la droite vers le haut et le haut vers la gauche car i² = −1. Ces nombres à coordonnées entières sont les entiers de Gauss.',
+            '距離の平方が 5 の 8 点から (2, 1) を選びます。右へ 1 歩を 1、上へ 1 歩を i と書くと 2 + i です。i² = −1 なので i を掛けると右は上へ、上は左へ回ります。こうして整数の座標で表せる数がガウス整数です。',
           ),
           formula: 'i(2+i)=-1+2i',
         },
@@ -67,6 +72,11 @@ export default {
             '直交する二つの歩みを辺にして面積 5 の正方形を作ります。前後に整数回ずつ進むと、2 + i のガウス整数倍をすべて集めた格子になります。この集合を単項イデアルといいます。',
           ),
           formula: '(2+i)(a+bi)=(2a-b)+(a+2b)i',
+          note: t(
+            'Principal means one starting number generates the entire set by multiplication. Here that generator is 2 + i.',
+            '« Principal » signifie qu’un seul nombre de départ engendre tout l’ensemble par multiplication. Ici ce générateur est 2 + i.',
+            '単項とは、一つの数にいろいろな数を掛ければ全体を作れるという意味です。ここでの生成元は 2 + i です。',
+          ),
         },
         {
           heading: t('Separate the two tilts', 'Séparer les deux inclinaisons', '傾きで二つに分ける'),
@@ -89,9 +99,9 @@ export default {
         {
           heading: t('A repeating sign rule', 'Une règle périodique de signes', '繰り返す符号の規則'),
           body: t(
-            'The Gaussian integers have discriminant −4. It selects the character χ that repeats +1, 0, −1, 0 from index one. A counting theorem for sums of two squares gives the number of ideals of norm n by adding χ over divisors of n.',
-            'Le discriminant des entiers de Gauss est −4. Il désigne le caractère χ qui répète +1, 0, −1, 0 à partir de un. Un théorème sur les sommes de deux carrés donne le nombre d’idéaux de norme n en additionnant χ sur les diviseurs de n.',
-            'ガウス整数の判別式は −4 です。これに対応する指標 χ は 1 番から +1、0、−1、0 を繰り返します。二平方和の定理によると、n の約数について χ を足せばノルム n のイデアルの個数になります。',
+            'Eight points gave two tilted grids of area five. Can we count those grids for any positive area n? The Gaussian integers come with the number −4, their discriminant. It selects a repeating rule called a character χ. Starting at one, read +1, 0, −1, 0 and repeat. Add the entries at divisors of n to count the ideals.',
+            'Huit points donnaient deux grilles de maille d’aire cinq. Comment les compter pour toute aire entière positive n ? Aux entiers de Gauss est associé le nombre −4, leur discriminant. Il fixe une règle périodique appelée caractère χ. Dès l’indice un, répétons +1, 0, −1, 0. La somme aux diviseurs de n compte les idéaux.',
+            '8 点から一マスの面積が 5 の格子が二つできました。面積が正の整数 n のときも数えられるでしょうか。ガウス整数には判別式 −4 が付随し、指標 χ という周期的な規則を決めます。1 番目から +1、0、−1、0 を繰り返し、n の約数の位置を足せばイデアルの数です。',
           ),
           formula: 'a(n)=\\sum_{d\\mid n}\\chi(d)',
         },
@@ -112,6 +122,11 @@ export default {
             '個数に 2 乗の逆数の重みをつけて足すと、ガウス有理数体のデデキントゼータ関数の 2 での値になります。約数の和は通常のゼータ関数と指標の L 関数を掛けてできる係数です。ノートで両辺を別々に計算します。',
           ),
           formula: '\\zeta_{\\mathbb Q(i)}(2)=\\zeta(2)L(2,\\chi)\\approx1.5067',
+          note: t(
+            'One series gives 1/m² and the other gives χ(d)/d². A product contributes to 1/n² exactly when md = n. Those d are precisely the divisors we counted.',
+            'Une série donne 1/m², l’autre χ(d)/d². Le produit contribue au terme en 1/n² quand md = n. Ces d sont exactement les diviseurs considérés.',
+            '一方の級数の項は 1/m²、もう一方は χ(d)/d²。積が 1/n² の項に寄与する条件は md = n。該当する d が先ほどの約数です。',
+          ),
         },
       ],
     },

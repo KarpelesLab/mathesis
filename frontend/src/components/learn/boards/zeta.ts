@@ -40,6 +40,11 @@ export default {
             '符号を交互にします。進んでは戻ることで、続く二つの到着点が終点を挟みます。この周期的な変更で級数は 2 の自然対数に収束します。',
           ),
           formula: '1-\\tfrac12+\\tfrac13-\\tfrac14+\\cdots=\\ln2',
+          note: t(
+            'The first two landings are 1 and 1/2. The next two, 5/6 and 7/12, narrow the interval. The remaining uncertainty never exceeds the next step.',
+            'Les deux premières positions sont 1 et 1/2. Les deux suivantes, 5/6 et 7/12, resserrent l’intervalle. L’incertitude restante ne dépasse jamais le pas suivant.',
+            '最初の二つの位置は 1 と 1/2。次の 5/6 と 7/12 で区間が狭くなります。残りの誤差は次の歩幅を超えません。',
+          ),
         },
       ],
     },
@@ -52,9 +57,9 @@ export default {
         {
           heading: t('Turn up the exponent', 'Augmenter l’exposant', '指数を上げる'),
           body: t(
-            'Keep all signs positive and raise each denominator to a power s. At two the sum settles near 1.645. It converges for every real s greater than one. We call that sum ζ(s).',
-            'Gardons les signes positifs et élevons les dénominateurs à une puissance s. En deux, la somme approche 1,645. Elle converge pour tout réel s supérieur à un. Cette somme s’appelle ζ(s).',
-            '符号をすべて正にして分母を s 乗します。2 乗なら和は約 1.645。実数 s が 1 より大きければ収束します。この和を ζ(s) と呼びます。',
+            'Changing direction made our walk settle. Could we keep moving forwards and shorten the steps instead? Raise each denominator to a power s. At s = 2 the distance settles near 1.645 metres. The sum has a finite limit for every real s above one. We call it ζ(s), read “zeta of s”.',
+            'Changer de direction a limité la marche. Et si l’on avançait toujours en raccourcissant les pas ? Élevons chaque dénominateur à une puissance s. Pour s = 2 la distance se stabilise vers 1,645 mètre. La somme a une limite finie pour tout réel s supérieur à un. On l’appelle ζ(s), « zêta de s ».',
+            '向きを変えると行き先が定まりました。前進だけでも歩幅をもっと縮めればどうでしょう。各分母を s 乗します。s = 2 なら距離は約 1.645 メートルに近づきます。1 より大きい実数 s では常に和に有限の極限があり、ζ(s) と書いてゼータ関数と呼びます。',
           ),
           formula: '\\zeta(s)=\\sum_{n=1}^{\\infty}n^{-s}',
         },
@@ -66,6 +71,11 @@ export default {
             '各整数 n から幅 1、高さ n の −s 乗の長方形を描きます。右下がりの曲線はその下にあり、面積は 1/(s − 1)。s が上から 1 に近づくとこの部分は限りなく増えます。これが極の項です。',
           ),
           formula: '\\int_1^\\infty x^{-s}\\,dx=\\frac1{s-1}',
+          note: t(
+            'At s = 1.1 the area under the curve alone is 10. At 1.01 it is 100. The staircase has to be taller still.',
+            'En s = 1,1 la courbe à elle seule couvre déjà une aire de 10. En 1,01 l’aire vaut 100. L’escalier couvre encore davantage.',
+            's = 1.1 で曲線の下の面積だけでも 10。1.01 なら 100。階段の面積はそれより大きくなります。',
+          ),
         },
         {
           heading: t('Keep only the caps', 'Ne garder que les écarts', 'はみ出た部分を残す'),
@@ -88,9 +98,9 @@ export default {
         {
           heading: t('Change the scale', 'Changer d’échelle', '尺度を変える'),
           body: t(
-            'A symmetry appears after multiplying by a scale factor built from the gamma function. The result is called completed zeta, Λ. At two the factor is 1/π, so the value becomes π/6.',
-            'Une symétrie apparaît après multiplication par un facteur construit avec la fonction gamma. On obtient la fonction zêta complétée Λ. En deux le facteur vaut 1/π, ce qui donne π/6.',
-            'ガンマ関数で作った係数を掛けると対称性が現れます。得られるのは完備ゼータ関数 Λ です。2 では係数が 1/π なので値は π/6 です。',
+            'The sum for ζ(s) works to the right of one. To discover what happens on the other side, first change its scale. The gamma function Γ extends factorials, with Γ(1) = 1. At s = 2 the scale is 1/π, turning ζ(2) = π²/6 into π/6. This rescaled function is completed zeta, Λ.',
+            'La somme de ζ(s) fonctionne à droite de un. Pour découvrir l’autre côté, changeons d’abord l’échelle. La fonction gamma Γ prolonge les factorielles, avec Γ(1) = 1. En s = 2 le facteur 1/π transforme ζ(2) = π²/6 en π/6. On obtient la fonction zêta complétée Λ.',
+            'ζ(s) の和が使えるのは 1 より右側です。反対側を調べる準備に尺度を変えます。ガンマ関数 Γ は階乗を広げた関数で Γ(1) = 1。s = 2 では 1/π 倍するので ζ(2) = π²/6 が π/6 になります。これが完備ゼータ関数 Λ です。',
           ),
           formula: '\\Lambda(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)',
         },
@@ -102,6 +112,11 @@ export default {
             '解析接続で、級数が収束する範囲の外にも関数を延ばせます。関数等式は 1/2 から等距離の点を結びます。2 を映すと −1。完備した値は一致しますが、正の整数をそのまま足す級数は発散します。',
           ),
           formula: '\\Lambda(1-s)=\\Lambda(s)',
+          note: t(
+            'Think of extending a curve by matching its local power series wherever the next piece overlaps. The new rule must agree with the old one wherever both work.',
+            'Imaginez une courbe prolongée par des séries locales qui coïncident à chaque chevauchement. Là où les deux règles fonctionnent, elles doivent donner la même valeur.',
+            '局所的なべき級数を重なる範囲で一致させながら曲線を延ばすと考えます。新旧の規則が両方使える場所では値が一致します。',
+          ),
         },
         {
           heading: t('The slopes point opposite ways', 'Les pentes s’opposent', '傾きは反対向きに'),

@@ -22,6 +22,11 @@ export default {
             '軽い棒の先に小さなおもりをつけ、そっと放します。最下点を 2 回通って元の側に戻るまでの時間が周期です。摩擦は無視します。',
           ),
           animated: true,
+          note: t(
+            'A trip to the other side is half a period. Coming back completes the cycle.',
+            'Le trajet jusqu’à l’autre côté dure une demi-période. Le retour complète le cycle.',
+            '反対側までの時間は半周期です。戻ってきて 1 周期になります。',
+          ),
         },
         {
           heading: t('Try a longer rod', 'Allonger la tige', '棒を長くする'),
@@ -53,9 +58,9 @@ export default {
         {
           heading: t('Follow the pull', 'Suivre la force', '引き戻す力を見る'),
           body: t(
-            'Gravity points straight down. Only the part along the arc changes the speed. Relative to the full pull, its size is the sine of the angle from vertical. The rod balances the radial component at release.',
-            'La pesanteur tire vers le bas. Seule la composante le long de l’arc change la vitesse. Sa part du total est le sinus de l’angle à la verticale. Au départ la tige équilibre la composante radiale.',
-            '重力は真下に働きます。速さを変えるのは弧に沿う成分だけです。その割合は鉛直からの角度のサインです。放した瞬間、半径方向の成分は棒の力と釣り合います。',
+            'Why does the short-swing formula ignore the release angle? Look at gravity’s downward pull. The rod blocks motion along its length. Only the component along the arc changes the speed. Its fraction of the full pull is the sine of the angle θ from vertical. The minus sign points back towards the bottom.',
+            'Pourquoi la formule des petites oscillations ignore-t-elle l’angle de départ ? La pesanteur tire vers le bas. La tige empêche tout déplacement dans sa longueur. Seule la composante le long de l’arc change la vitesse. Sa part vaut le sinus de l’angle θ avec la verticale. Le signe moins indique un retour vers le bas.',
+            '小さな振れの式に出発角がない理由を重力から見ます。重力は真下に引きますが棒の長さ方向には動けません。速さを変える円弧方向の成分の割合は鉛直からの角度 θ の正弦です。負号は最下点へ戻す向きを示します。',
           ),
           formula: 'a_{\\mathrm{tan}}=-g\\sin\\theta',
         },
@@ -67,6 +72,11 @@ export default {
             'ラジアンで測った小さな角度とサインはほぼ同じです。10 度では約 0.5% の差ですが、90 度ではサインが 1、角度は約 1.57 です。同じとみなすと引き戻す力を大きく見積もります。',
           ),
           formula: '\\sin\\theta\\approx\\theta\\quad(\\theta\\approx0)',
+          note: t(
+            'For a tiny swing, twice the angle means roughly twice the distance to travel and twice the restoring acceleration. These effects balance, leaving the period nearly unchanged.',
+            'Pour une petite oscillation, doubler l’angle double presque la distance à parcourir et l’accélération de rappel. Les deux effets se compensent et la période change à peine.',
+            '小さな振れなら角度を 2 倍にすると進む距離も引き戻す加速度もほぼ 2 倍。効果が釣り合い周期はほとんど変わりません。',
+          ),
         },
         {
           heading: t('Let the clocks drift', 'Regarder les pendules se décaler', '二つのずれを見る'),
@@ -93,9 +103,9 @@ export default {
             '同じ時間でも進む距離は違う',
           ),
           body: t(
-            'Break the first quarter of a swing into equal time intervals. The marks crowd near the release point, where the weight moves slowly. To add the times exactly we have to account for the changing speed.',
-            'Découpons le premier quart d’oscillation en temps égaux. Les marques se resserrent au départ, là où le poids est lent. Pour additionner les durées exactement, il faut tenir compte de la vitesse variable.',
-            '最初の 4 分の 1 周期を等しい時間に分けます。動きの遅い出発点のそばでは印が密になります。時間を正確に足すには、速さの変化を考えます。',
+            'To account for a large swing’s delay, follow a release from 90° down to the bottom. Break the first quarter of a swing into equal time intervals. The marks crowd near the release point, where the weight moves slowly. To add the times exactly we have to account for the changing speed.',
+            'Pour comprendre le retard d’une grande oscillation, suivons la descente depuis 90° jusqu’au point le plus bas. Découpons le premier quart d’oscillation en temps égaux. Les marques se resserrent au départ, là où le poids est lent. Pour additionner les durées exactement, il faut tenir compte de la vitesse variable.',
+            '大きな振れで生じる遅れを考えるため、90° から放して最下点までを追います。最初の 4 分の 1 周期を等しい時間に分けます。動きの遅い出発点のそばでは印が密になります。時間を正確に足すには、速さの変化を考えます。',
           ),
         },
         {
@@ -106,6 +116,11 @@ export default {
             'エネルギー保存から各高さでの速さが分かります。変数を変えると、√(L/g) を単位とする 4 分の 1 周期が色の面積になります。これが完全楕円積分 K です。引数 m は初期角の半分のサインを 2 乗した値です。',
           ),
           formula: 'K(m)=\\int_0^{\\pi/2}\\frac{du}{\\sqrt{1-m\\sin^2u}}',
+          note: t(
+            'Time for a short arc is distance divided by speed. The new coordinate u stretches the slow part into view. Green gives the small-angle time, gold the extra time from starting higher.',
+            'Sur un petit arc, le temps vaut la distance divisée par la vitesse. La nouvelle coordonnée u rend la partie lente visible. Le vert donne le temps aux petits angles et l’or le supplément dû au départ plus haut.',
+            '短い円弧を進む時間は距離を速さで割ったものです。新しい座標 u で遅い部分を見やすくします。緑は小さな振れの時間、金色は高い位置から放したことで増える時間です。',
+          ),
         },
         {
           heading: t('Correct the clock', 'Corriger l’horloge', '時計を補正する'),

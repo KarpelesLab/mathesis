@@ -42,6 +42,11 @@ export default {
             'もう一つの条件は面積です。横の長さで 6 を割ると必要な縦の長さになります。これが金色の曲線です。角は両方の線上になければなりません。二つの交点が庭の二つの向きを表しています。',
           ),
           formula: 'xy=6\\quad\\Rightarrow\\quad y=6/x',
+          note: t(
+            'Read one crossing as a pair of numbers. At width 2 the fence gives height 5 − 2 and the area gives height 6 ÷ 2. Both say 3.',
+            'Une intersection donne deux nombres. À la largeur 2 la clôture impose la hauteur 5 − 2 et l’aire impose 6 ÷ 2. Toutes deux donnent 3.',
+            '交点一つが数の組です。幅 2 なら柵から決まる高さは 5 − 2、面積からは 6 ÷ 2。どちらも 3 です。',
+          ),
         },
       ],
     },
@@ -54,9 +59,9 @@ export default {
         {
           heading: t('One dial is enough', 'Un seul réglage suffit', '一つ決めれば十分'),
           body: t(
-            'Choose the height y. The fence rule determines the width as 5 − y. Substitute that expression into the area. The result depends on the height alone. We have eliminated x.',
-            'Choisissons la hauteur y. La clôture impose alors une largeur de 5 − y. Remplaçons la largeur dans le produit. L’aire ne dépend plus que de la hauteur. Nous avons éliminé x.',
-            '縦の長さ y を選べば、柵の条件から横は 5 − y に決まります。これを面積の式に代入すると、縦の長さだけの式になります。変数 x を消去できました。',
+            'Can we find the two crossings without measuring a drawing? For a garden with perimeter ten, choosing the height y fixes the width at 5 − y. Put that expression in place of x in the area xy. One unknown is left.',
+            'Peut-on retrouver les deux intersections sans les mesurer sur le dessin ? Pour un potager de périmètre dix, choisir la hauteur y fixe la largeur à 5 − y. Remplaçons x par cette expression dans l’aire xy. Il ne reste qu’une inconnue.',
+            '図を測らずに二つの交点を求められるでしょうか。周囲が 10 の花壇で高さ y を選ぶと幅は 5 − y。面積 xy の x をこの式で置き換えると未知数は一つです。',
           ),
           formula: 'A(y)=(5-y)y',
         },
@@ -68,6 +73,11 @@ export default {
             '新しい横軸に選んだ縦の長さを、縦軸にはそのときの面積を取ります。両辺が同じ長さのときに頂点になります。面積 6 の水平線が頂点の前後で 1 回ずつ弧を横切ります。',
           ),
           formula: 'y^2-5y+6=0',
+          note: t(
+            'The notebook subtracts six from the area. The displayed equation changes every sign so the squared term is positive. Both have the same zeros.',
+            'Le carnet retire six à l’aire. Dans l’équation affichée on change tous les signes pour avoir un carré positif. Les deux expressions s’annulent aux mêmes points.',
+            'ノートでは面積から 6 を引きます。表示した式は 2 次の係数を正にするため全体の符号を変えています。零点は同じです。',
+          ),
         },
         {
           heading: t('Recover the width', 'Retrouver la largeur', '横の長さを戻す'),
@@ -89,18 +99,23 @@ export default {
         {
           heading: t('Line up matching terms', 'Aligner les termes semblables', '同じ項をそろえる'),
           body: t(
-            'Write both rules with zero on the right. Rank terms by the exponent of x first, breaking ties with y. This is lexicographic order. The leading terms are x and xy. Multiply the first row by y, then subtract the second. The two copies of xy cancel.',
-            'Écrivons les deux règles avec zéro à droite. Classons les termes par exposant de x, puis de y en cas d’égalité. C’est l’ordre lexicographique. Les termes dominants sont x et xy. Multiplions la première ligne par y et retirons la seconde. Les deux xy s’annulent.',
-            '両方の条件を右辺 0 の式にします。x の指数を先に、同じなら y の指数を比べる辞書式順序を使います。先頭の項は x と xy です。第 1 式を y 倍して第 2 式を引くと、二つの xy が消えます。',
+            'Substitution removed x. We can achieve the same cancellation by lining up terms. Write the fence and area rules as x + y − 5 = 0 and xy − 6 = 0. Multiply the first by y to produce the same xy as in the second. Subtract to leave just y and its powers.',
+            'La substitution a éliminé x. On y arrive aussi en alignant les termes. Écrivons les règles de clôture et d’aire sous la forme x + y − 5 = 0 et xy − 6 = 0. Multiplions la première par y pour faire apparaître le même xy. Par soustraction on ne garde qu’un polynôme en y.',
+            '代入で x を消しましたが、項をそろえてもできます。柵と面積の条件を x + y − 5 = 0 と xy − 6 = 0 と書きます。最初の式に y を掛けると同じ xy が現れ、引けば y の多項式だけが残ります。',
           ),
           formula: 'y(x+y-5)-(xy-6)=y^2-5y+6',
+          note: t(
+            'To choose which terms to cancel first, compare powers of x, then powers of y in a tie. This dictionary-like rule is called lexicographic order.',
+            'Pour choisir les termes à éliminer, comparons les exposants de x, puis ceux de y en cas d’égalité. C’est l’ordre lexicographique, comme dans un dictionnaire.',
+            '消去の順を決めるにはまず x の指数を比べ、同じなら y の指数を比べます。辞書の並びに似たこの決め方を辞書式順序と呼びます。',
+          ),
         },
         {
           heading: t('Keep a better pair', 'Garder une meilleure paire', '扱いやすい組に変える'),
           body: t(
-            'Keep the fence equation and the new quadratic. We can reverse the subtraction to recover the old area equation. Their leading terms x and y² share no variable, so this pair is already a Gröbner basis. Its replacement rules reduce any polynomial to a unique remainder of the form a + by.',
-            'Gardons l’équation de la clôture et le nouveau trinôme. La soustraction est réversible et redonne l’équation de l’aire. Les termes dominants x et y² n’ont aucune variable commune. Cette paire forme donc une base de Gröbner. Ses règles ramènent tout polynôme à un reste unique de forme a + by.',
-            '柵の式と新しい二次式を残します。引き算を逆にすれば元の面積の式が戻ります。先頭の項 x と y² は共通の変数を持たないので、この組は既にグレブナー基底です。この規則でどんな多項式も a + by の形の一意の余りに簡約できます。',
+            'Keep the fence rule and the equation in y. Use the first to replace x and the second to replace y². Their leading terms share no variable, so the two rules always agree on the final remainder. Such a set of equations is a Gröbner basis. Here every remainder is a constant plus a multiple of y.',
+            'Gardons la règle de clôture et l’équation en y. La première remplace x et la seconde remplace y². Leurs termes dominants n’ont aucune variable commune. Les deux règles donnent donc toujours le même reste final. Cet ensemble est une base de Gröbner. Ici le reste est une constante plus un multiple de y.',
+            '柵の条件と y の式を残します。一方は x、もう一方は y² の置換に使います。先頭の項に共通の変数がないので、どちらから始めても最後の余りは一致します。これがグレブナー基底です。ここでは余りは定数と y の定数倍の和になります。',
           ),
           formula: 'x\\mapsto5-y,\\qquad y^2\\mapsto5y-6',
         },

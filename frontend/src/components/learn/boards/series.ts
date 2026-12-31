@@ -32,6 +32,11 @@ export default {
             'ほんの少し回すと、印はほぼ真上に進みます。高さは弧の長さとほとんど同じです。横に進んだ距離、縦に高さを取ると、直線と正弦曲線は 0 から同じ傾きで出発します。',
           ),
           formula: '\\sin x\\approx x',
+          note: t(
+            'Slope tells how much height we gain per unit of horizontal travel. A slope of one means equal changes at that instant.',
+            'La pente mesure le gain de hauteur par unité de déplacement horizontal. Une pente de un indique des variations égales à cet instant.',
+            '傾きは横の進み方に対する高さの変化の割合です。傾き 1 なら、その瞬間は両方が同じ速さで変わります。',
+          ),
         },
         {
           heading: t('Bend the line back', 'Recourber la droite', '直線を曲げ戻す'),
@@ -53,9 +58,9 @@ export default {
         {
           heading: t('Match one detail at a time', 'Accorder un détail à la fois', '一つずつ性質を合わせる'),
           body: t(
-            'Write a polynomial as a row of adjustable coefficients, one per power. Match the value at zero first. This sets the constant to zero. Match the slope and the coefficient of x becomes one. Higher powers have zero slope at the center, so later adjustments keep this match.',
-            'Écrivons un polynôme avec un coefficient réglable par puissance. Égalons d’abord la valeur en zéro. La constante vaut donc zéro. En égalant les pentes, le coefficient de x devient un. Les puissances supérieures ont une pente nulle au centre et préservent ces choix.',
-            '各べきに係数をつけて多項式を書きます。まず 0 での値を合わせると定数項は 0。傾きを合わせると x の係数は 1 です。より高いべきは中心での傾きが 0 なので、後で係数を決めてもこの一致は保たれます。',
+            'To explain the sine correction x³/6, build a polynomial one power at a time. Sine starts at zero, so the constant is zero. Its initial slope is one, so the coefficient of x is one. Every higher power has zero slope there and leaves this match intact.',
+            'Pour expliquer la correction x³/6 du sinus, construisons un polynôme puissance par puissance. Le sinus part de zéro, donc la constante est nulle. Sa pente initiale vaut un, donc le coefficient de x vaut un. Les puissances supérieures ont une pente nulle à l’origine et préservent cet accord.',
+            '正弦の補正が x³/6 になる理由を調べるため、べきごとに多項式を作ります。正弦は 0 から始まるので定数項は 0。最初の傾きは 1 なので x の係数は 1。もっと高いべきの傾きは原点で 0 なので、この一致は崩れません。',
           ),
           formula: 'P(x)=a_0+a_1x+a_2x^2+\\cdots',
         },
@@ -76,6 +81,11 @@ export default {
             '正弦を微分していくと余弦、負の正弦、負の余弦、そして正弦に戻ります。0 での 3 階微分は −1 なので、3 次の係数は −1/6。n 次では n 階微分の値を 1 から n までの積、つまり n の階乗で割ります。これが 0 を中心とするテイラー係数です。',
           ),
           formula: 'a_n=\\frac{f^{(n)}(0)}{n!},\\qquad 0!=1',
+          note: t(
+            'Read the notebook list from power zero upward. The zeros at positions for x² and x⁴ reflect the sign change when we turn the wheel backwards.',
+            'Lisez la liste du carnet à partir de la puissance zéro. Les zéros en x² et x⁴ traduisent le changement de signe du sinus quand la roue tourne en sens inverse.',
+            'ノートの列は 0 乗から順に読みます。x² と x⁴ の係数が 0 なのは、逆向きに回すと正弦の符号が反転するためです。',
+          ),
         },
       ],
     },
@@ -92,9 +102,9 @@ export default {
         {
           heading: t('Bracket the height', 'Encadrer la hauteur', '高さを挟み込む'),
           body: t(
-            'At x = 1 the nonzero terms alternate signs and shrink to zero. Adding each one moves the estimate to the other side of the answer. The cubic estimate is low. Adding 1/120 gives an upper bound. The first omitted term limits the error here.',
-            'En x = 1, les termes non nuls alternent et diminuent en valeur absolue vers zéro. Chaque ajout fait passer de l’autre côté de la réponse. L’estimation cubique est trop basse. Ajoutons 1/120 pour obtenir une borne haute. Le premier terme omis limite ici l’erreur.',
-            'x = 1 では 0 でない項は符号が交互に変わり、絶対値は 0 に向かって減ります。項を足すたびに推定値は答えの反対側へ移ります。3 次の値は低めで、1/120 を足すと上限になります。ここでは最初に省いた項で誤差を抑えられます。',
+            'The coefficients tell us what to add. How much do we lose by stopping? At one radian the sine series starts 1 − 1/6 + 1/120. The terms keep alternating and shrinking to zero. Each new sum crosses the answer by a smaller amount, so the cubic and fifth-degree estimates bracket it.',
+            'Les coefficients nous disent quoi ajouter. Que perd-on en s’arrêtant ? À un radian le sinus commence par 1 − 1/6 + 1/120. Les termes alternent et tendent vers zéro en valeur absolue décroissante. La somme passe de part et d’autre du résultat. Les degrés trois et cinq l’encadrent.',
+            '係数から足す項が分かりました。途中で止めるとどれほどずれるでしょう。1 ラジアンの正弦は 1 − 1/6 + 1/120 から始まります。符号が交互に変わり大きさは 0 へ減るため、和は真の値を交互にまたぎます。3 次と 5 次で挟めます。',
           ),
           formula: '\\frac56\\le\\sin(1)\\le\\frac56+\\frac1{120}',
         },
@@ -119,6 +129,11 @@ export default {
             '別の関数 1/(1 − x) の 0 でのテイラー係数はすべて 1 です。部分和に 1 − x を掛けると途中の項が打ち消し合い、1 から x の n + 1 乗を引いたものが残ります。残ったべきは x = 1/2 で小さくなり、x = 2 で大きくなります。収束するのは半径 1 の内側だけです。',
           ),
           formula: '(1-x)\\sum_{k=0}^{n}x^k=1-x^{n+1}',
+          note: t(
+            'Convergence means that adding enough terms can make the error as small as we wish. At x = 2 even the next single term keeps getting bigger.',
+            'Converger signifie que l’on peut rendre l’erreur aussi petite que voulu en prenant assez de termes. En x = 2 chaque nouveau terme grossit.',
+            '収束するとは、十分に多くの項を足せば誤差をいくらでも小さくできることです。x = 2 では次に足す項がどんどん大きくなります。',
+          ),
         },
       ],
     },

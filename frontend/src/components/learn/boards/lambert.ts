@@ -31,6 +31,11 @@ export default {
             '装置が通す割合はだんだん小さくなります。1 秒ごとに 1/e 倍、約 0.368 倍になります。増える入力にこの割合を掛けると出力です。',
           ),
           formula: 'h(t)=t\\,e^{-t}',
+          note: t(
+            'At two seconds the input is 2 and the fraction left is about 0.135. The output is about 0.271, just above a quarter.',
+            'Au bout de deux secondes l’entrée vaut 2 et la fraction restante environ 0,135. La sortie vaut environ 0,271, juste au-dessus d’un quart.',
+            '2 秒では入力は 2、残る割合は約 0.135。出力は約 0.271 で 1/4 を少し上回ります。',
+          ),
         },
         {
           heading: t('One pulse, two crossings', 'Une impulsion, deux passages', '一つの山、二つの交点'),
@@ -56,9 +61,9 @@ export default {
             '二度出てくるものに名前をつける',
           ),
           body: t(
-            'The unknown appears both outside and inside the exponential. Taking a logarithm leaves another unknown term. Multiply the equation by minus one and set w = −t. The outside factor and the exponent now agree.',
-            'L’inconnue apparaît dans l’exponentielle et devant elle. Un logarithme laisse encore deux termes inconnus. Multiplions par moins un et posons w = −t. Le facteur et l’exposant coïncident alors.',
-            '未知数が指数関数の内と外の両方にあります。対数を取っても未知数を含む項が二つ残ります。式を −1 倍して w = −t とおくと、前の係数と指数が一致します。',
+            'When does the fading pulse t e⁻ᵗ reach 1/4? Taking a logarithm gives log t − t, with t still in two places. Multiply the original equation by −1 and call −t by a new name w. Now the number in front and the exponent are identical.',
+            'Quand l’impulsion t e⁻ᵗ atteint-elle 1/4 ? Prendre le logarithme donne log t − t, avec t encore à deux endroits. Multiplions l’équation initiale par −1 et appelons w la quantité −t. Le facteur devant l’exponentielle et l’exposant sont désormais identiques.',
+            '弱まる信号 t e⁻ᵗ が 1/4 になるのはいつでしょう。対数を取っても log t − t と t が二か所に残ります。元の式に −1 を掛けて −t を w と置くと、手前の数と指数が一致します。',
           ),
           formula: 'w e^w=-\\tfrac14',
         },
@@ -79,6 +84,11 @@ export default {
             '−1/4 には二つの入力があります。まず w が −1 以上の右上がりの側をたどります。これが主枝 W₀ です。符号を戻すと早い方の時刻になります。',
           ),
           formula: 't_1=-W_0(-1/4)\\approx0.3574',
+          note: t(
+            'A branch chooses one answer consistently. On this branch the allowed times run from zero to the peak at one second.',
+            'Une branche choisit une réponse de manière cohérente. Ici les temps possibles vont de zéro au sommet à une seconde.',
+            '枝とは複数の答えの一つを一貫して選ぶ規則です。この枝での時刻は 0 から頂点の 1 秒までです。',
+          ),
         },
       ],
     },
@@ -91,9 +101,9 @@ export default {
         {
           heading: t('The other branch', 'L’autre branche', 'もう一つの枝'),
           body: t(
-            'The part with w at most −1 gives a second inverse called W₋₁. Its value is about −2.1533. Change the sign and the late crossing occurs about 1.796 seconds after the first.',
-            'La partie où w vaut au plus −1 donne la deuxième branche W₋₁. Sa valeur est proche de −2,1533. En changeant le signe on retrouve le passage tardif, environ 1,796 seconde après le premier.',
-            'w が −1 以下の側からはもう一つの枝 W₋₁ が得られます。値は約 −2.1533 です。符号を戻すと、遅い方は早い方の約 1.796 秒後です。',
+            'The pulse t e⁻ᵗ first reaches 1/4 near 0.3574 seconds. For the later crossing t exceeds one, so w = −t is below −1. Follow this second branch, W₋₁, at −1/4. It gives −2.1533. Reverse the sign and the delay between crossings is about 1.796 seconds.',
+            'Le signal t e⁻ᵗ atteint 1/4 vers 0,3574 seconde. Au second passage t dépasse un, donc w = −t est sous −1. La seconde branche W₋₁ donne −2,1533 en −1/4. En changeant le signe on trouve environ 1,796 seconde entre les deux passages.',
+            '信号 t e⁻ᵗ が初めて 1/4 に届くのは約 0.3574 秒です。次の時刻 t は 1 より大きいので w = −t は −1 未満。二つ目の枝 W₋₁ に −1/4 を入れると −2.1533 です。符号を戻すと二つの時刻の差は約 1.796 秒です。',
           ),
           formula: 't_2=-W_{-1}(-1/4)\\approx2.1533',
         },

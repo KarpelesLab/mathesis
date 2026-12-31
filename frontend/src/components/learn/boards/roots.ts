@@ -22,6 +22,11 @@ export default {
             '横の位置が数 x を表します。2 乗した高さを描き、曲線全体を 1 下げます。高さがゼロになる 2 か所を根と呼びます。どちらも二つの因数のうち一つをゼロにします。',
           ),
           formula: 'x^2-1=(x+1)(x-1)',
+          note: t(
+            'A factor is a piece of a product. At x = −1 the piece x + 1 is zero, so the whole product is zero.',
+            'Un facteur est un élément d’un produit. En x = −1 le facteur x + 1 vaut zéro et le produit entier s’annule.',
+            '因数は掛け算を作る一つ一つの式です。x = −1 で x + 1 が 0 になるため積全体が 0 です。',
+          ),
         },
         {
           heading: t('Add a third factor', 'Ajouter un troisième facteur', '三つ目の因数を加える'),
@@ -40,6 +45,11 @@ export default {
             '新しい因数を x から x − 1 に変えます。中央の根が右へ移動し、隣の根と重なります。そこで曲線は軸に接するだけです。同じ因数が二つあるので重複度は 2。符号の変化だけを探すと見落とします。',
           ),
           formula: '(x+1)(x-1)^2=x^3-x^2-x+1',
+          note: t(
+            'Read the notebook rows as left end, right end and multiplicity. Here the equal ends locate a root exactly.',
+            'Chaque ligne du carnet donne la borne gauche, la borne droite et la multiplicité. Ici les bornes coïncident, donc la position est exacte.',
+            'ノートの各行は左端、右端、重複度の順です。ここでは両端が一致し、根の位置が正確に分かります。',
+          ),
         },
       ],
     },
@@ -52,9 +62,9 @@ export default {
         {
           heading: t('Lift the parabola', 'Remonter la parabole', '放物線を持ち上げる'),
           body: t(
-            'Remove the extra factor. Lift the original parabola one unit. Its two roots meet at zero. Lift it one more unit and every real input gives a positive height. Did both roots disappear?',
-            'Retirons le facteur ajouté. Remontons la parabole initiale d’une unité. Ses deux racines se rencontrent en zéro. Encore une unité et la hauteur est positive pour toute entrée réelle. Les deux racines ont-elles disparu ?',
-            '追加した因数を外します。元の放物線を 1 持ち上げると二つの根は 0 で出会います。さらに 1 持ち上げると、どんな実数を入れても高さは正です。二つの根は消えたのでしょうか。',
+            'Two roots can meet when a factor moves. What if we move the whole curve instead? Start with x² − 1 and lift it one unit. Its two roots meet at zero. Lift it again and every real input gives a positive height. Where did the roots go?',
+            'Deux racines peuvent se rejoindre quand un facteur change. Que devient ce phénomène si l’on déplace toute la courbe ? Montons x² − 1 d’une unité. Les racines se rejoignent en zéro. Encore une unité et toutes les hauteurs deviennent positives. Où sont passées les racines ?',
+            '因数を動かすと二つの根が重なります。曲線全体を動かしたらどうでしょう。x² − 1 を 1 だけ上げると二つの根が 0 で重なります。もう 1 上げると実数のどこでも高さは正。根はどこへ行ったのでしょう。',
           ),
           formula: 'x^2+1>0\\quad(x\\in\\mathbb R)',
         },
@@ -70,6 +80,11 @@ export default {
             '高さのグラフを消して、実数の入力を表す横軸を残します。縦の方向は 2 乗すると −1 になる新しい数 i の倍数です。ここに入力 z を描きます。上下どちらへ 1 歩進んでも、2 乗すれば足した 1 を打ち消せます。',
           ),
           formula: 'i^2=(-i)^2=-1',
+          note: t(
+            'A dot one step up now means the input i. Its output under z² + 1 is zero.',
+            'Un point une unité plus haut représente maintenant l’entrée i. Sa valeur par z² + 1 est zéro.',
+            '上へ 1 進んだ点は今度は入力 i を表します。z² + 1 に入れた結果は 0 です。',
+          ),
         },
         {
           heading: t('Follow the whole journey', 'Suivre tout le trajet', '移動の全体を見る'),
@@ -92,9 +107,9 @@ export default {
         {
           heading: t('An answer with a remainder', 'Une réponse avec un reste', '代入したときのずれ'),
           body: t(
-            'Increase the constant to 2. The roots move to ±i times the square root of two. A numerical solver returns approximations. Try 1.41i. Substitution leaves a residual of 0.0119. It measures the error in the equation. We want the distance to the true root.',
-            'Portons la constante à 2. Les racines se placent en ±i fois la racine de deux. Un solveur numérique fournit des approximations. Essayons 1,41i. La substitution laisse un résidu de 0,0119. Il mesure l’erreur dans l’équation. Ce qui nous intéresse est la distance à la vraie racine.',
-            '定数を 2 にすると根は ±i√2 に移ります。数値計算で得るのは近似値です。試しに 1.41i を代入すると残差は 0.0119。これは方程式のずれです。知りたいのは真の根までの距離です。',
+            'For z² + 1 the roots are exactly one step above and below zero. Change 1 to 2 and their distance becomes √2. A calculator might place the upper root at 1.41i. Substitution leaves 0.0119, called the residual. How far is the dot itself from the exact root?',
+            'Pour z² + 1 les racines se situent à une unité au-dessus et au-dessous de zéro. Remplaçons 1 par 2 et leur distance à zéro devient √2. Une calculatrice pourrait placer la racine du haut à 1,41i. En remplaçant, il reste 0,0119, le résidu. À quelle distance le point est-il de la vraie racine ?',
+            'z² + 1 の根は 0 の真上と真下に 1 ずつ離れています。1 を 2 に変えると距離は √2。計算で上の根を 1.41i と置くと、代入して残る 0.0119 を残差と呼びます。点そのものは真の根からどれほど離れているでしょう。',
           ),
           formula: '(1.41i)^2+2=0.0119',
         },

@@ -17,9 +17,9 @@ export default {
         {
           heading: t('Anchor two ends', 'Fixer les deux bouts', '両端を固定する'),
           body: t(
-            'Pluck a string held at both ends. In its simplest vibration the middle moves farthest. All the points pass their resting heights together. The ends stay put.',
-            'Pinçons une corde fixée aux extrémités. Dans la vibration la plus simple, le milieu se déplace le plus. Tous les points retrouvent ensemble leur hauteur de repos. Les bouts restent fixes.',
-            '両端を固定した弦をはじきます。いちばん単純な振動では中央の動きが最大です。どの点も同時に元の高さに戻り、両端は動きません。',
+            'A plucked string can vibrate in several patterns at once. Watch just the simplest pattern, called its first mode. The middle moves farthest. All the points pass their resting heights together. The ends stay fixed.',
+            'Une corde pincée peut vibrer de plusieurs façons à la fois. Isolons le motif le plus simple, son premier mode. Le milieu se déplace le plus. Tous les points repassent ensemble par leur position de repos. Les bouts restent fixes.',
+            '弦をはじくと複数の振動が重なります。いちばん単純な振動の形を取り出しましょう。これが第 1 モードです。中央がいちばん大きく動き、各点は同時に元の高さを通ります。両端は固定です。',
           ),
           animated: true,
         },
@@ -40,6 +40,11 @@ export default {
             '均一な理想の膜では、この振動のとき中心から等距離の点は同じ動きをします。一本の曲線で全方向の形が分かります。ベッセル関数 J₀ の横の尺度を縁に合わせるとこの曲線になります。',
           ),
           formula: 'J_0(0)=1',
+          note: t(
+            'Read J₀ as a height chart. A value of 1 means the full centre height at this instant. A value of 0 means the skin is at its resting height.',
+            'Lisez J₀ comme un relevé des hauteurs. La valeur 1 donne la hauteur du centre à cet instant. La valeur 0 place la peau à sa hauteur de repos.',
+            'J₀ を高さの表として読みます。1 はこの瞬間の中心の高さ、0 は膜が静止しているときの高さです。',
+          ),
         },
       ],
     },
@@ -53,9 +58,9 @@ export default {
         {
           heading: t('Extend the curve', 'Prolonger la courbe', '曲線を延ばす'),
           body: t(
-            'The first two crossings of J₀ are near 2.405 and 5.520. To keep the rim still we must land on a zero. The notebook gives tiny residuals because we enter rounded locations.',
-            'Les deux premiers zéros de J₀ sont près de 2,405 et 5,520. Pour que le bord reste fixe, il faut y placer un zéro. Dans le carnet, les positions arrondies laissent de petits résidus.',
-            'J₀ の最初の二つの零点は約 2.405 と 5.520 です。縁が静止するには、そこに零点を置きます。ノートでは丸めた位置を使うため小さな残差が出ます。',
+            'The fixed rim tells us where to stop the height chart. Follow J₀ outwards. Its graph first crosses height zero near 2.405, then again near 5.520. Either crossing can be lined up with the rim. The rounded inputs in the notebook leave tiny traces of height.',
+            'Le bord fixe indique où arrêter le profil. Suivons J₀ vers l’extérieur. La courbe passe par zéro vers 2,405 puis vers 5,520. On peut placer chacune de ces intersections sur le bord. Les positions arrondies du carnet laissent de très petites hauteurs.',
+            '固定された縁で高さのグラフを止めます。J₀ を外へたどると最初は約 2.405、次は約 5.520 で高さ 0 を横切ります。どちらを縁に合わせてもかまいません。ノートでは位置を丸めるためわずかに高さが残ります。',
           ),
         },
         {
@@ -88,9 +93,9 @@ export default {
         {
           heading: t('Split the drum in two', 'Partager la peau en deux', '膜を二つに分ける'),
           body: t(
-            'Another vibration has two lobes. The right half rises while the left falls. A diameter stays still. The center lies on that diameter, so a profile starting at height one cannot describe this motion.',
-            'Une autre vibration comporte deux lobes. La moitié droite monte quand la gauche descend. Un diamètre reste fixe. Le centre s’y trouve, donc un profil commençant à la hauteur un ne convient pas.',
-            '別の振動では右半分が上がるとき左半分が下がります。一本の直径が動きません。中心もそこにあるので、高さ 1 から始まる曲線は使えません。',
+            'So far still points have formed circles. They can also form a straight line through the centre. Another vibration has two lobes. The right half rises while the left falls. A diameter stays still. The center lies on that diameter, so a profile starting at height one cannot describe this motion.',
+            'Les points immobiles formaient des cercles. Ils peuvent aussi tracer une droite passant par le centre. Une autre vibration comporte deux lobes. La moitié droite monte quand la gauche descend. Un diamètre reste fixe. Le centre s’y trouve, donc un profil commençant à la hauteur un ne convient pas.',
+            'これまで動かない点は円を作りました。中心を通る直線になることもあります。別の振動では右半分が上がるとき左半分が下がります。一本の直径が動きません。中心もそこにあるので、高さ 1 から始まる曲線は使えません。',
           ),
           animated: true,
         },
@@ -106,13 +111,18 @@ export default {
             '半径方向に J₁ を使います。0 から始まり約 3.832 で 0 に戻ります。右向きから測った角度の余弦を掛けます。静止する直径を境に符号が変わるので、積である瞬間の形が分かります。',
           ),
           formula: 'u(r,\\theta)\\approx J_1(3.832\\,r)\\cos\\theta',
+          note: t(
+            'Along the rightward radius cosine equals 1. At the top and bottom it vanishes. On the leftward radius it equals −1. This single multiplier creates both lobes.',
+            'Sur le rayon vers la droite le cosinus vaut 1. En haut et en bas il s’annule. Sur le rayon de gauche il vaut −1. Ce seul multiplicateur forme les deux lobes.',
+            '右向きの半径では余弦は 1、上下では 0、左向きでは −1。この一つの倍率が二つのふくらみを作ります。',
+          ),
         },
         {
           heading: t('Compare the clocks', 'Comparer les rythmes', '振動の速さを比べる'),
           body: t(
-            'On the same ideal drum, frequency is proportional to the chosen Bessel zero. The two-lobed vibration runs about 1.59 times as fast as the simplest vibration. On an ideal string each harmonic would instead be a whole-number multiple of the lowest frequency.',
-            'Sur le même tambour idéal, la fréquence est proportionnelle au zéro choisi. Le mode à deux lobes vibre environ 1,59 fois plus vite que le fondamental. On s’écarte des rapports simples des harmoniques d’une corde.',
-            '同じ理想の膜なら周波数は選んだベッセル関数の零点に比例します。二つに分かれる振動は最も単純な振動の約 1.59 倍の速さです。理想の弦のような整数倍の関係から外れます。',
+            'Frequency counts complete vibrations per second. On the same ideal drum, frequency is proportional to the chosen Bessel zero. The two-lobed vibration runs about 1.59 times as fast as the simplest vibration. On an ideal string each harmonic would instead be a whole-number multiple of the lowest frequency.',
+            'La fréquence compte les vibrations complètes par seconde. Sur le même tambour idéal, la fréquence est proportionnelle au zéro choisi. Le mode à deux lobes vibre environ 1,59 fois plus vite que le fondamental. On s’écarte des rapports simples des harmoniques d’une corde.',
+            '振動数は 1 秒間の振動回数です。同じ理想の膜なら周波数は選んだベッセル関数の零点に比例します。二つに分かれる振動は最も単純な振動の約 1.59 倍の速さです。理想の弦のような整数倍の関係から外れます。',
           ),
           formula: '\\frac{f_{1,1}}{f_{0,1}}\\approx\\frac{3.832}{2.405}\\approx1.59',
           animated: true,
