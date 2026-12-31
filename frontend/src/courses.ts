@@ -104,6 +104,12 @@ import ideals from './components/learn/boards/ideals'
 import fieldunits from './components/learn/boards/fieldunits'
 import lambert from './components/learn/boards/lambert'
 
+import clocks from './components/learn/boards/clocks'
+import divisors from './components/learn/boards/divisors'
+import recurrences from './components/learn/boards/recurrences'
+
+import cubes from './components/learn/boards/cubes'
+
 interface Subject {
   id: string
   title: Text
@@ -242,6 +248,16 @@ export const subjects: Subject[] = [
     id: 'objects',
     title: text('Hidden structure', 'Structures cachées', '隠れた構造'),
     courses: [ideals, fieldunits, lambert],
+  },
+  {
+    id: 'integerpatterns',
+    title: text('Clocks, counts & sequences', 'Horloges, comptages et suites', '時計と数え方と数列'),
+    courses: [clocks, divisors, recurrences],
+  },
+  {
+    id: 'transformations',
+    title: text('Changing coordinates', 'Changer de coordonnées', '座標を変える'),
+    courses: [cubes],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

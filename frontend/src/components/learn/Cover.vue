@@ -63,6 +63,10 @@ const palette: Record<string, string[]> = {
   ideals: ['#142a3c', '#79e6d0', '#fbc278'],
   fieldunits: ['#262139', '#fca86f', '#bca7ff'],
   lambert: ['#132c39', '#fcc580', '#6aefd3'],
+  clocks: ['#13283c', '#88dfc8', '#ffbc7f'],
+  divisors: ['#221d39', '#b19afc', '#7be4dc'],
+  recurrences: ['#132f38', '#8ae3ca', '#fabc8a'],
+  cubes: ['#1a2945', '#77e3da', '#ffc480'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -1160,6 +1164,39 @@ function mobius(v: number) {
         stroke-width="2"
         :opacity="i * 0.19"
       />
+    </g>
+    <g v-if="id === 'clocks'">
+      <g v-for="i in 12" :transform="'rotate(' + i * 30 + ')'">
+        <circle cy="-67" r="6" :fill="colors[i % 3 ? 1 : 2]" />
+      </g>
+      <path d="M-50 -30L0 0L38 -38" :stroke="colors[2]" stroke-width="4" />
+    </g>
+    <g v-if="id === 'divisors'">
+      <g v-for="i in 4" :transform="'translate(0 ' + (i * 41 - 102.5) + ')'">
+        <rect
+          v-for="j in i * 3"
+          :x="((j - 1) * 288) / (3 * i) - 144"
+          width="19"
+          height="24"
+          rx="4"
+          :fill="colors[1 + (i % 2)]"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'recurrences'">
+      <path
+        v-for="(v, i) in [1, 1, 2, 3, 5, 8, 13, 21, 34]"
+        :d="'M' + (i - 4) * 30 + ' 63v' + -4 * v"
+        :stroke="gradient"
+        stroke-width="18"
+        stroke-linecap="round"
+      />
+    </g>
+    <g v-if="id === 'cubes'">
+      <g v-for="i in 2" :transform="i === 1 ? 'translate(-50 11)' : 'translate(93 20) scale(.5)'">
+        <path d="M-64 -32L0 -64L64 -32V32L0 64L-64 32Z" :fill="colors[i]" />
+        <path d="M-64 -32L0 0L64 -32M0 0V64" stroke="#153047" stroke-width="3" />
+      </g>
     </g>
   </svg>
 </template>

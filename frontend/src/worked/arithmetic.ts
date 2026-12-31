@@ -174,4 +174,67 @@ export default [
       '半回転はπラジアンです。1/6、1/3、1/4で30、60、45度を表します。逆関数で高さ、幅、傾きからこの分数に戻れます。',
     ),
   ),
+
+  worked(
+    'elliptic',
+    1,
+    '{ECPointQ[2,2,17,{5,1}],ECOrder[2,2,17],ECPointOrder[2,2,17,{5,1}]}',
+    t(
+      'How many dots are on a clockwork curve?',
+      'Combien de points sur une courbe modulo 17 ?',
+      '17で巡る曲線には何点ある？',
+    ),
+    t(
+      'On a 17 by 17 board, keep pairs whose two sides of the equation have the same remainder. At (5,1), 137 leaves 1. Eighteen dots plus the point at infinity give 19. Adding (5,1) repeatedly visits all 19 before starting over.',
+      'Sur une grille de 17 par 17, gardez les couples donnant le même reste des deux côtés. En (5,1), 137 donne 1. Dix-huit points et celui à l’infini font 19. En ajoutant (5,1) on parcourt les 19 avant de recommencer.',
+      '17×17の盤で両辺の余りが等しい組を残します。(5,1) では137の余りが1。18点と無限遠点で19点です。(5,1) を繰り返し足すと19点すべてを巡ります。',
+    ),
+    'y^2\\equiv x^3+2x+2\\pmod {17}',
+  ),
+  worked(
+    'elliptic',
+    1,
+    '{ECDiscriminant[2,2],ECjInvariant[2,2],ECDiscriminant[32,128],ECjInvariant[32,128]}',
+    t(
+      'What survives rescaling the axes?',
+      'Que conserve un changement d’échelle ?',
+      '軸を拡大しても変わらないものは？',
+    ),
+    t(
+      'Replace x by 4x and y by 8y. The coefficients become 32 and 128. The discriminant scales by 4096, preserving its nonzero status and hence smoothness. The j-invariant cancels the scale completely.',
+      'Multipliez x par 4 et y par 8. Les coefficients deviennent 32 et 128. Le discriminant est multiplié par 4096. Il reste non nul, donc la courbe est lisse. L’invariant j élimine toute trace de l’échelle.',
+      'x を4倍、y を8倍にすると係数は32と128です。判別式は4096倍ですがゼロでないので滑らかです。j 不変量は倍率が完全に消えます。',
+    ),
+  ),
+  worked(
+    'cubes',
+    3,
+    'ECDescent[-2,0,10]',
+    t(
+      'How can a search give a proof of rank?',
+      'Comment prouver le rang à partir d’une recherche ?',
+      '探索から階数を証明するには？',
+    ),
+    t(
+      'Finding an infinite-order point supplies a lower bound. Descent also restricts the possible classes on two linked curves. Read the first pair as lower and upper rank bounds. Here both are 1. Different bounds would leave the exact rank open.',
+      'Un point d’ordre infini fournit une borne inférieure. La descente restreint les classes possibles sur deux courbes liées. Le premier couple donne les bornes du rang. Elles valent toutes deux 1. Deux valeurs différentes laisseraient le rang exact ouvert.',
+      '無限位数の点から下限が分かります。降下法は関係する2曲線の類も制限します。最初の組が階数の下限と上限です。今回は両方1。違っていれば階数はまだ確定しません。',
+    ),
+  ),
+  worked(
+    'cubes',
+    3,
+    'QuarticPoints[{1,0,0,0,1},4]',
+    t(
+      'Can a sum of fourth powers be square?',
+      'Une somme de puissances quatrièmes peut-elle être un carré ?',
+      '4乗の和は平方数になる？',
+    ),
+    t(
+      'Try coprime coordinates with absolute values up to four. Both displayed triples have a zero coordinate. For (1,1) the sum would be 2, which misses every integer square. A bounded check alone says nothing about larger pairs.',
+      'Essayez des coordonnées premières entre elles de valeur absolue au plus quatre. Les deux triplets affichés ont une coordonnée nulle. Pour (1,1) la somme serait 2, qui n’est pas un carré. La recherche bornée ne tranche pas les cas plus grands.',
+      '絶対値4以内で互いに素な組を探すと表示される2組には0があります。(1,1) なら和は2で平方数になりません。この範囲の探索だけでは大きな組について結論できません。',
+    ),
+    'w^2=u^4+v^4',
+  ),
 ]
