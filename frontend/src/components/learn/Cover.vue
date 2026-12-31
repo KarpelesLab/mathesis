@@ -45,6 +45,12 @@ const palette: Record<string, string[]> = {
   euler: ['#162c35', '#65dece', '#eec377'],
   zeta: ['#23213b', '#b3a2ff', '#fcb679'],
   quadratic: ['#142d40', '#6beed4', '#ffc47d'],
+  normalforms: ['#172a39', '#79ecd3', '#f8b47f'],
+  kernel: ['#212142', '#b59bff', '#79e1ed'],
+  integralbasis: ['#142c3b', '#6fead5', '#ffc476'],
+  confidence: ['#162940', '#80e4dd', '#ffd08b'],
+  diagnostics: ['#251f3b', '#bbabff', '#ffa17c'],
+  classification: ['#10333a', '#75ecd3', '#fbb580'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -947,6 +953,76 @@ function mobius(v: number) {
         />
       </g>
       <circle r="68.5" :stroke="colors[2]" stroke-width="2" />
+    </g>
+    <g v-if="id === 'normalforms'">
+      <g v-for="i in 5" :transform="'translate(0 ' + (i - 3) * 30 + ')'">
+        <rect
+          v-for="j in 5"
+          :x="(j - 3) * 44 - 17"
+          y="-12"
+          width="34"
+          height="24"
+          rx="4"
+          :fill="colors[i === j ? 2 : 1]"
+          :opacity="i === j ? 1 : 0.18"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'kernel'">
+      <path
+        v-for="i in 11"
+        :transform="'translate(' + (i - 6) * 31 + ' 0)'"
+        d="M-92 70L92 -70"
+        :stroke="colors[i === 6 ? 2 : 1]"
+        :opacity="i === 6 ? 1 : 0.35"
+        stroke-width="2"
+      />
+      <circle v-for="i in 5" :cx="(i - 3) * 40" :cy="(3 - i) * 30" :fill="colors[2]" r="6" />
+    </g>
+    <g v-if="id === 'integralbasis'">
+      <g v-for="i in 7" :transform="'translate(' + (i % 2) * 20 + ' ' + (i - 4) * 25 + ')'">
+        <circle v-for="j in 8" :cx="(j - 4.75) * 40" r="4.5" :fill="colors[(i % 2) + 1]" />
+      </g>
+      <path
+        d="M-70 50L-30 50L30 -25L-10 -25Z"
+        :stroke="colors[1]"
+        stroke-width="3"
+        :fill="colors[1]"
+        fill-opacity=".25"
+      />
+    </g>
+    <g v-if="id === 'confidence'">
+      <path d="M0 -84V84" :stroke="colors[1]" stroke-width="2" stroke-dasharray="3 6" />
+      <g
+        v-for="(x, i) in [-42, 25, 59, -15, -88, 22]"
+        :transform="'translate(' + x + ' ' + (i * 26 - 65) + ')'"
+        :stroke="colors[i === 4 ? 2 : 1]"
+      >
+        <path d="M-69 -5V5M-69 0H69M69 -5V5" stroke-width="2" />
+        <circle r="5" :fill="colors[i === 4 ? 2 : 1]" />
+      </g>
+    </g>
+    <g v-if="id === 'diagnostics'">
+      <polyline :points="curve((x) => 64 - 130 * Math.exp((-x * x) / 6900))" stroke-width="3" :stroke="colors[1]" />
+      <path
+        v-for="i in 15"
+        :d="'M' + (i - 8) * 20 + ' 64v' + (-8 - (110 + 18 * Math.cos(17 * i)) * Math.exp(-((i - 8) ** 2) / 17))"
+        :stroke="colors[2]"
+        stroke-width="11"
+        opacity=".65"
+      />
+    </g>
+    <g v-if="id === 'classification'">
+      <path d="M-61 90L61 -90" stroke-width="3" stroke="#fff9" />
+      <g v-for="k in [-1, 1]">
+        <circle
+          v-for="i in 24"
+          :cx="k * 87 + 58 * Math.sin(9 * i)"
+          :cy="49 * Math.cos(i * i) - k * 15"
+          r="5"
+          :fill="colors[k === 1 ? 1 : 2]"
+        />
+      </g>
     </g>
   </svg>
 </template>

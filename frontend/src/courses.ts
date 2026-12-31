@@ -80,6 +80,14 @@ import euler from './components/learn/boards/euler'
 import zeta from './components/learn/boards/zeta'
 import quadratic from './components/learn/boards/quadratic'
 
+import normalforms from './components/learn/boards/normalforms'
+import kernel from './components/learn/boards/kernel'
+import integralbasis from './components/learn/boards/integralbasis'
+
+import confidence from './components/learn/boards/confidence'
+import diagnostics from './components/learn/boards/diagnostics'
+import classification from './components/learn/boards/classification'
+
 interface Subject {
   id: string
   title: Text
@@ -188,6 +196,16 @@ export const subjects: Subject[] = [
     id: 'zetas',
     title: text('From primes to zeta functions', 'Des nombres premiers aux fonctions zêta', '素数からゼータ関数へ'),
     courses: [euler, zeta, quadratic],
+  },
+  {
+    id: 'integerbases',
+    title: text('Integer coordinates', 'Coordonnées entières', '整数座標'),
+    courses: [normalforms, kernel, integralbasis],
+  },
+  {
+    id: 'predictions',
+    title: text('Decisions from data', 'Décider à partir des données', 'データで判断する'),
+    courses: [confidence, diagnostics, classification],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)
