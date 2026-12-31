@@ -537,3 +537,17 @@ test('a worked question survives sharing, notebook evaluation and returning to i
   await page.locator('.active .worked-run').waitFor()
   assert.equal(page.url(),link)
 })
+
+test('method search maps a Rust API name to the right mathematical worked example',async t=>{
+  const page=await open(t,'#courses',390)
+  const methods=page.locator('.method-index')
+  await methods.locator('summary').click()
+  await methods.locator('input').fill('solve_sylvester')
+  assert.equal(await methods.locator('a').count(),1)
+  const link=await methods.locator('a').getAttribute('href')
+  assert.match(link,/matrixfunctions\/skew\//)
+  await page.locator('.filter input').fill('solve_sylvester')
+  assert.equal(await page.locator('.topic').first().getAttribute('href'),link)
+  await methods.locator('a').click()
+  await page.locator('.board[data-lesson="skew"] svg').waitFor()
+})

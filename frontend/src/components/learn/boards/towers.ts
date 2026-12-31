@@ -110,7 +110,7 @@ export default {
             'La somme élimine b. Le produit utilise b² = 3. Les deux résultats vivent dans le corps intermédiaire. Ce sont la trace et la norme relatives, calculées par relative_trace et relative_norm pour le plongement choisi.',
             '足すと b が消え、掛けると b² = 3 が使えます。どちらも中間体の数です。これを相対トレースと相対ノルムと呼び、選んだ埋め込みの relative_trace と relative_norm で計算します。',
           ),
-          formula: '\\operatorname{Tr}_{L/K}=2+2a,\\quad N_{L/K}=(1+a)^2-3=2a',
+          formula: '\\operatorname{Tr}_{L/K}(1+a+b)=2+2a,\\quad N_{L/K}(1+a+b)=2a',
         },
         {
           heading: t('Take the last step', 'Franchir la dernière marche', '最後の一段を下りる'),

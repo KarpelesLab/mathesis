@@ -27,7 +27,7 @@ export const enginePaths: Record<string, Path> = {
   dyadic: math('binary', 'DyadicParts', 'decimal'),
   elliptic: math('elliptic', 'ECAdd', 'cubes'),
   ffi: host('bridges'),
-  fft: math('convolution', 'ListConvolve', 'echo', 'waves', 'heating', 'interpolation'),
+  fft: math('convolution', 'ListConvolve', 'spectra', 'echo', 'waves', 'heating', 'interpolation'),
   float: math(
     'binary',
     'RealFunction',
@@ -50,6 +50,7 @@ export const enginePaths: Record<string, Path> = {
   int: math(
     'integers',
     'IntegerBytes',
+    'powersums',
     'numbers',
     'primes',
     'bitwise',
@@ -60,7 +61,7 @@ export const enginePaths: Record<string, Path> = {
     'randomart',
     'sorting',
   ),
-  integral: math('integral', 'CertifiedIntegral', 'orthogonal'),
+  integral: math('integral', 'CertifiedIntegral', 'quadrature', 'orthogonal'),
   interval: math('bounds', 'IntervalBounds', 'integral', 'roots'),
   lattice: math('linear', 'LatticeReduce', 'constants'),
   lfunctions: math(

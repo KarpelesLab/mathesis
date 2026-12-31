@@ -102,8 +102,10 @@ const d = computed(() => {
         <rect x="182" :width="(widths[i] - 0.15) * 4620" height="26" y="-13" fill="#337768" rx="5" />
         <text x="494" class="sun">{{ widths[i].toFixed(5) }}</text>
       </g>
-      <path d="M413 72V409" class="guide" />
-      <text x="300" y="447" class="sun">A = 0.16 → x = 0.2</text>
+      <path d="M182 79V401M413 79V401" class="guide" />
+      <text x="182" y="415" class="small">0.15</text>
+      <text x="413" y="415" class="small">0.20</text>
+      <text x="300" y="462" class="sun">A = 0.16 → x = 0.2</text>
     </g>
     <g :opacity="d.fraction * (1 - d.compare)">
       <text x="300" y="51" class="sun">{{ s < 6.5 ? 'eˣ' : '(1 − x/2 + x²/12) eˣ' }}</text>

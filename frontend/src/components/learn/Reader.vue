@@ -9,6 +9,9 @@ import { heart } from '../../drawing'
 import { connections, subjects } from '../../courses'
 
 const boards = {
+  spectra: defineAsyncComponent(() => import('./boards/SpectraBoard.vue')),
+  powersums: defineAsyncComponent(() => import('./boards/PowersumsBoard.vue')),
+  quadrature: defineAsyncComponent(() => import('./boards/QuadratureBoard.vue')),
   approximants: defineAsyncComponent(() => import('./boards/ApproximantsBoard.vue')),
   towers: defineAsyncComponent(() => import('./boards/TowersBoard.vue')),
   certificates: defineAsyncComponent(() => import('./boards/CertificatesBoard.vue')),
@@ -135,7 +138,14 @@ const rows = computed(() => {
     const steps = lesson.steps.map((item: Step, i) => ({ item, lesson, n, i, example: 0 }))
     const extra = props.chapter === lesson.id && lesson.examples?.[selected - 1]
     if (extra) {
-      const item = { heading: extra.question, body: extra.explanation, formula: extra.formula }
+      // The last construction stays on the board during a worked question.
+      // Keep its clock as well, or an animated diagram freezes at time zero.
+      const item = {
+        heading: extra.question,
+        body: extra.explanation,
+        formula: extra.formula,
+        animated: lesson.steps[steps.length - 1].animated,
+      }
       steps.push({ item, lesson, n, i: steps.length - 1, example: selected })
     }
     return steps
@@ -435,7 +445,11 @@ onBeforeUnmount(() => {
             </div>
             <details v-if="!example && i === lesson.steps.length - 1 && lesson.examples" class="worked">
               <summary>{{ practice[lang] }} · {{ lesson.examples.length }}</summary>
-              <a v-for="(entry, k) in lesson.examples" :key="k" :href="url(lesson.id) + '?example=' + (k + 1)"
+              <a
+                v-for="(entry, k) in lesson.examples"
+                :key="k"
+                :href="url(lesson.id) + '?example=' + (k + 1)"
+                @click.exact="rows[j + 1]?.example === k + 1 && jump(j + 1)"
                 >{{ entry.question[lang] }} →</a
               >
             </details>

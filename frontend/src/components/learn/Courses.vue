@@ -7,6 +7,8 @@ import { text, type Course } from '../../courseTypes'
 import type { Lang } from '../../i18n'
 import { heart, drawingCourse } from '../../drawing'
 import FeatureIndex from './FeatureIndex.vue'
+import MethodIndex from './MethodIndex.vue'
+import { nativeGuide } from '../../nativeGuide'
 import { featuresOf } from '../../enginePaths'
 import Reader from './Reader.vue'
 import Cover from './Cover.vue'
@@ -55,6 +57,13 @@ const filtered = computed(() => {
             if (level.value && level.value !== difficulty) return []
             const href = hrefFor(course.id === 'drawing' ? heart.route : '#course/' + course.id + '/' + lesson.id)
             const matches = (s: string) => s.toLowerCase().includes(q)
+            const native =
+              q &&
+              nativeGuide.find(
+                (g) =>
+                  g.lesson === lesson && (g.names.some((n) => n.toLowerCase() === q) || g.task.toLowerCase() === q),
+              )
+            if (native) return [{ title: native.title, level: difficulty, href: native.href }]
             if (
               !q ||
               [
@@ -62,6 +71,7 @@ const filtered = computed(() => {
                 course.subtitle[lang.value],
                 ...(course.applicationOf ? connections(course).map((c) => c.title[lang.value]) : []),
                 ...featuresOf(course.id),
+                ...nativeGuide.filter((g) => g.lesson === lesson).flatMap((g) => [g.task, ...g.names]),
                 lesson.title[lang.value],
                 lesson.expression,
                 ...lesson.references,
@@ -137,8 +147,13 @@ const jump = text('Jump to the fractal', 'Voir la fractale', 'フラクタルへ
       >
         {{ branch.title[lang] }}
       </button>
+      <select class="subject-picker" v-model="subject" :aria-label="anySubject[lang]">
+        <option value="">{{ anySubject[lang] }}</option>
+        <option v-for="branch of subjects" :key="branch.id" :value="branch.id">{{ branch.title[lang] }}</option>
+      </select>
     </nav>
     <FeatureIndex />
+    <MethodIndex />
     <section class="branch" v-for="branch in filtered" :key="branch.id" :data-subject="branch.id">
       <h2>{{ branch.title[lang] }}</h2>
       <div class="course-grid">
@@ -307,6 +322,19 @@ input::placeholder {
 }
 .subjects button:hover {
   border-color: #80e4d4;
+}
+.subject-picker {
+  display: none;
+}
+@media (max-width: 980px) {
+  .subjects button:nth-of-type(n + 4) {
+    display: none;
+  }
+  .subject-picker {
+    display: block;
+    flex: 1 1 15rem;
+    max-width: 100%;
+  }
 }
 .subjects button[aria-pressed='true'] {
   background: #80e4d4;

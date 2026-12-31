@@ -1,3 +1,4 @@
+import { catalogue as methodCatalogue } from './methodCatalogue.js'
 // Audit the actual locked library, including flags outside its default set.
 import { strict as assert } from 'node:assert'
 import { execFileSync } from 'node:child_process'
@@ -24,6 +25,16 @@ test('every locked puremp feature has a known scope, with working paths for ever
   assert.equal(dependencies.length, 1, 'the notebook and solver must use the same puremp')
   const [engine] = dependencies
   assert.equal(engine.version, engineVersion)
+  const { nativeGuide } = await server.ssrLoadModule('/src/nativeGuide.ts')
+  const guide = methodCatalogue(engine.manifest_path)
+  assert.deepEqual(Object.fromEntries(nativeGuide.map((g) => [g.task, g.names])), guide)
+  for (const g of nativeGuide) {
+    assert.ok(g.lesson && g.names.length > 0, g.task)
+    const target = new URL(g.href, 'https://example.org/')
+    const index = target.searchParams.get('example')
+    if (index) assert.equal(g.lesson.examples?.[Number(index) - 1]?.question, g.title, g.task)
+  }
+  t.diagnostic(`${nativeGuide.length} native method tasks with ${Object.values(guide).flat().length} API names`)
   assert.deepEqual(Object.keys(enginePaths).sort(), Object.keys(engine.features).sort())
   const enabled = metadata.resolve.nodes.find((n) => n.id === engine.id).features
   const names = new Set(CATEGORIES.flatMap((c) => c.fns.map((f) => f.name)))

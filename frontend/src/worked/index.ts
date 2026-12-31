@@ -1,3 +1,5 @@
+import transforms from './transforms'
+import structures from './structures'
 import native from './native'
 import numerics from './numerics'
 import statmethods from './statmethods'
@@ -26,6 +28,8 @@ export const examples: WorkedExample[] = [
   ...statmethods,
   ...numerics,
   ...native,
+  ...structures,
+  ...transforms,
 ]
 
 export function attachExamples(courses: Course[]) {

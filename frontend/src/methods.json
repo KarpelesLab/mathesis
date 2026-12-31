@@ -1,0 +1,296 @@
+{
+  "Compute several derivatives at once": [
+    "Taylor::variable",
+    "derivatives"
+  ],
+  "Expand powers and roots": [
+    "Taylor::pow_ratio",
+    "rootn",
+    "cbrt"
+  ],
+  "Expand a linear ODE solution": [
+    "solve_linear_ode",
+    "solve_second_order_ode"
+  ],
+  "Expand an implicit function": [
+    "solve_implicit",
+    "lambert_w",
+    "lambert_wm1"
+  ],
+  "Invert or approximate a Taylor series": [
+    "revert",
+    "pade"
+  ],
+  "Differentiate a function of several variables": [
+    "dual::gradient",
+    "jacobian",
+    "hessian",
+    "hessian_vector_product",
+    "directional_derivatives"
+  ],
+  "Simplify or differentiate a polynomial": [
+    "Expr",
+    "derivative",
+    "substitute"
+  ],
+  "Convert physical quantities": [
+    "Unit",
+    "Quantity",
+    "Dimension"
+  ],
+  "Multiply polynomials": [
+    "Poly::mul_fft"
+  ],
+  "Eliminate variables": [
+    "MultiPoly<T>",
+    "groebner_basis"
+  ],
+  "Optimize with rational constraints": [
+    "LinearProgram",
+    "simplex"
+  ],
+  "Transform real or complex samples": [
+    "fft",
+    "ifft",
+    "rfft",
+    "irfft",
+    "dct",
+    "idct"
+  ],
+  "Transform interior or midpoint samples": [
+    "dst_i",
+    "idst_i",
+    "dst_ii",
+    "idst_ii"
+  ],
+  "Solve Poisson or heat equations": [
+    "poisson2",
+    "Dirichlet2Plan"
+  ],
+  "Transform rectangular matrices": [
+    "fft2",
+    "ifft2",
+    "rfft2",
+    "irfft2",
+    "dct2",
+    "idct2"
+  ],
+  "Interpolate irregular samples": [
+    "CubicSpline"
+  ],
+  "Fit one polynomial or a rational function": [
+    "BarycentricInterpolator::polynomial",
+    "floater_hormann"
+  ],
+  "Differentiate tabulated samples": [
+    "FiniteDifference",
+    "finite_difference_weights_exact"
+  ],
+  "Compare or filter signals": [
+    "convolve",
+    "convolve_real",
+    "correlate_real",
+    "autocorrelate_real"
+  ],
+  "Filter many signals with one kernel": [
+    "RealConvolutionPlan"
+  ],
+  "Interpolate a smooth function": [
+    "ChebyshevSeries::interpolate",
+    "interpolate_lobatto",
+    "interpolate_adaptive"
+  ],
+  "Reuse a cosine grid": [
+    "ChebyshevPlan::new",
+    "ChebyshevPlan::lobatto"
+  ],
+  "Find a symmetric tridiagonal spectrum": [
+    "tridiagonal_eigenvalues",
+    "tridiagonal_eigen"
+  ],
+  "Solve a tridiagonal system": [
+    "tridiagonal_lu"
+  ],
+  "Fit one or more observation vectors": [
+    "least_squares_matrix",
+    "ridge_least_squares_matrix",
+    "Svd::solve",
+    "Svd::solve_ridge"
+  ],
+  "Build or transpose a dense matrix": [
+    "Matrix::from_fn",
+    "transpose_in_place",
+    "into_transpose",
+    "into_vec"
+  ],
+  "Decompose a real matrix": [
+    "qr",
+    "svd",
+    "symmetric_eigen"
+  ],
+  "Estimate rank or fit a dense model": [
+    "pivoted_qr",
+    "qr_least_squares"
+  ],
+  "Analyze a nonsymmetric real matrix": [
+    "schur",
+    "eigenvalues",
+    "eigen"
+  ],
+  "Factor a complex matrix": [
+    "complex_qr",
+    "complex_cholesky",
+    "complex_svd",
+    "complex_schur",
+    "complex_eigen"
+  ],
+  "Solve A x = λ B x": [
+    "generalized_symmetric_eigen",
+    "generalized_hermitian_eigen",
+    "generalized_eigen",
+    "complex_generalized_eigen"
+  ],
+  "Compute a complex matrix function": [
+    "complex_matrix_exp",
+    "complex_matrix_log",
+    "complex_matrix_sqrt"
+  ],
+  "Compute a matrix function": [
+    "matrix_exp",
+    "matrix_log",
+    "matrix_sqrt",
+    "matrix_pow",
+    "matrix_powi"
+  ],
+  "Compute matrix sines and cosines": [
+    "matrix_sin_cos",
+    "matrix_sinh_cosh"
+  ],
+  "Differentiate a matrix function": [
+    "matrix_frechet",
+    "matrix_exp_frechet",
+    "matrix_log_frechet",
+    "matrix_sqrt_frechet"
+  ],
+  "Solve A X + X B = C": [
+    "solve_sylvester"
+  ],
+  "Bound the error in A x = b": [
+    "solve_refined"
+  ],
+  "Solve a dense system": [
+    "lu",
+    "cholesky",
+    "inverse"
+  ],
+  "Fit linear models": [
+    "least_squares",
+    "pseudoinverse",
+    "condition_number"
+  ],
+  "Store mostly zero data": [
+    "SparseMatrix<T>",
+    "SparsePoly<T>"
+  ],
+  "Solve a sparse system": [
+    "conjugate_gradient",
+    "bicgstab",
+    "gmres",
+    "gmres_preconditioned",
+    "sparse_lu"
+  ],
+  "Fit a sparse linear model": [
+    "lsqr",
+    "lsmr"
+  ],
+  "Multiply sparse matrices": [
+    "checked_mul",
+    "checked_mul_vec"
+  ],
+  "Refine a sparse solution": [
+    "sparse_solve_refined",
+    "SparseRefiner"
+  ],
+  "Solve a sparse positive definite system": [
+    "sparse_cholesky",
+    "conjugate_gradient_preconditioned"
+  ],
+  "Minimize a differentiable function": [
+    "minimize_bfgs",
+    "minimize_lbfgs",
+    "minimize_bounded"
+  ],
+  "Minimize with an explicit Hessian": [
+    "minimize_trust_region"
+  ],
+  "Minimize with smooth constraints": [
+    "minimize_constrained"
+  ],
+  "Solve nonlinear equations or fit residuals": [
+    "solve_nonlinear",
+    "levenberg_marquardt",
+    "constrained_least_squares"
+  ],
+  "Find polynomial roots": [
+    "polynomial_roots",
+    "complex_roots"
+  ],
+  "Compute with exact real roots": [
+    "SturmSequence",
+    "Algebraic",
+    "RealRootTable"
+  ],
+  "Bound real roots": [
+    "isolate_real_roots",
+    "isolate_float_roots"
+  ],
+  "Bound complex roots": [
+    "isolate_complex_roots",
+    "isolate_gaussian_roots"
+  ],
+  "Bound a zero of a continuous function": [
+    "Interval::bisect_root",
+    "Interval::newton_root"
+  ],
+  "Integrate across jumps or infinite tails": [
+    "integrate_piecewise"
+  ],
+  "Integrate repeatedly against one weight": [
+    "GaussRule"
+  ],
+  "Integrate or solve a system of ODEs": [
+    "integrate",
+    "solve_ivp",
+    "ode_dopri5",
+    "ode_dopri5_system"
+  ],
+  "Summarize data in chunks": [
+    "StreamingStats",
+    "StreamingCovariance"
+  ],
+  "Estimate uncertainty": [
+    "bootstrap_interval",
+    "bootstrap_mean_interval"
+  ],
+  "Summarize observations": [
+    "mean",
+    "variance",
+    "sample_variance",
+    "covariance",
+    "correlation",
+    "quantile"
+  ],
+  "Evaluate probability tails": [
+    "checked_sf",
+    "checked_isf",
+    "checked_logsf"
+  ],
+  "Predict binary outcomes": [
+    "LogisticRegression::predict_log_odds",
+    "predict_probabilities",
+    "predict_log_probabilities"
+  ],
+  "Fit a distribution": [
+    "fit_mle"
+  ]
+}

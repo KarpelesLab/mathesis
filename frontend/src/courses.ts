@@ -129,6 +129,11 @@ import approximants from './components/learn/boards/approximants'
 import towers from './components/learn/boards/towers'
 import certificates from './components/learn/boards/certificates'
 
+import powersums from './components/learn/boards/powersums'
+import quadrature from './components/learn/boards/quadrature'
+
+import spectra from './components/learn/boards/spectra'
+
 interface Subject {
   id: string
   title: Text
@@ -297,6 +302,11 @@ export const subjects: Subject[] = [
     id: 'certification',
     title: text('Approximation, extensions & proof', 'Approximation, extensions et preuve', '近似・拡大・証明'),
     courses: [approximants, towers, certificates],
+  },
+  {
+    id: 'numericaltools',
+    title: text('Sums, areas & spectra', 'Sommes, aires et spectres', '和・面積・スペクトル'),
+    courses: [powersums, quadrature, spectra],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

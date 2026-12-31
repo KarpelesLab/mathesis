@@ -81,6 +81,9 @@ const palette: Record<string, string[]> = {
   approximants: ['#152941', '#7df3de', '#f9ba78'],
   towers: ['#271d39', '#a6abff', '#ffad8a'],
   certificates: ['#122c38', '#7ce4ce', '#f7c17d'],
+  powersums: ['#172740', '#7cf0d5', '#fdbc78'],
+  quadrature: ['#18293b', '#6ac5ff', '#ffd48c'],
+  spectra: ['#211e38', '#fdad71', '#b29dff'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -1355,6 +1358,41 @@ function mobius(v: number) {
       <circle v-for="x in [-118, -28, 28, 118]" :cx="x" cy="60" :fill="colors[2]" r="9" />
       <circle v-for="x in [-73, 73]" :cx="x" cy="1" :fill="colors[1]" r="11" />
       <circle cy="-62" :fill="colors[2]" r="15" />
+    </g>
+    <g v-if="id === 'powersums'">
+      <g v-for="i of 9">
+        <rect
+          v-for="j of i"
+          :x="(i - 5) * 31 - 13"
+          :y="87 - 18 * j"
+          width="25"
+          height="14"
+          rx="2"
+          :fill="colors[1 + ((i + j) % 2)]"
+          :opacity="0.5 + j / 19"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'quadrature'">
+      <rect
+        v-for="i in 14"
+        :x="(i - 8) * 20"
+        :y="60 - 124 * Math.exp(-((i - 7.5) ** 2) / 16)"
+        width="18"
+        :height="124 * Math.exp(-((i - 7.5) ** 2) / 16)"
+        :fill="colors[1]"
+        opacity=".55"
+      />
+      <polyline :points="curve((x) => 60 - 124 * Math.exp((-x * x) / 6400))" :stroke="colors[2]" stroke-width="3" />
+    </g>
+    <g v-if="id === 'spectra'">
+      <g v-for="j in 7" :transform="'translate(0 ' + (j - 4) * 22 + ')'">
+        <polyline
+          :points="curve((x) => -10 * Math.sin((j * Math.PI * (x + 152)) / 304))"
+          :stroke="colors[1 + (j % 2)]"
+          stroke-width="2.5"
+        />
+      </g>
     </g>
   </svg>
 </template>
