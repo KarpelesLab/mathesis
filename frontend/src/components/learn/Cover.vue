@@ -73,6 +73,8 @@ const palette: Record<string, string[]> = {
   modular: ['#172841', '#7eddcc', '#f5c572'],
   eisenstein: ['#282141', '#baa0ff', '#fbbb8c'],
   periods: ['#142c40', '#75e9d8', '#87b5ff'],
+  echo: ['#222144', '#88e7dc', '#ffb67b'],
+  heating: ['#172840', '#fe926c', '#75d6ff'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -1256,6 +1258,34 @@ function mobius(v: number) {
           :stroke="colors[j]"
           stroke-width="2"
           :opacity="i * 0.13"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'echo'">
+      <path
+        v-for="i in 32"
+        :d="
+          'M' +
+          (i - 16) * 10 +
+          ' ' +
+          -50 * Math.exp(-((i - 10) ** 2) / 22) * Math.sin(i * 3.51) +
+          'V' +
+          -44 * Math.exp(-((i - 23) ** 2) / 22) * Math.sin((i - 13) * 3.51)
+        "
+        :stroke="colors[i > 16 ? 2 : 1]"
+        stroke-width="5"
+      />
+    </g>
+    <g v-if="id === 'heating'">
+      <g v-for="j in 8" :transform="'translate(0 ' + (j - 5) * 18 + ')'">
+        <rect
+          v-for="i in 16"
+          :x="(i - 9) * 18"
+          width="16"
+          height="16"
+          rx="3"
+          :fill="colors[1 + ((i + j) % 2)]"
+          :opacity="0.12 + 0.88 * Math.exp(-((i - 8.5) ** 2 + (j - 4.5) ** 2) / 14)"
         />
       </g>
     </g>

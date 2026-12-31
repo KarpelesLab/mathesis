@@ -118,6 +118,9 @@ import modular from './components/learn/boards/modular'
 import eisenstein from './components/learn/boards/eisenstein'
 import periods from './components/learn/boards/periods'
 
+import echo from './components/learn/boards/echo'
+import heating from './components/learn/boards/heating'
+
 interface Subject {
   id: string
   title: Text
@@ -265,7 +268,7 @@ export const subjects: Subject[] = [
   {
     id: 'transformations',
     title: text('Changing coordinates', 'Changer de coordonnées', '座標を変える'),
-    courses: [cubes],
+    courses: [cubes, echo, heating],
   },
   {
     id: 'matrixmethods',
