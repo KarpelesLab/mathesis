@@ -106,9 +106,9 @@ export default {
           animated: true,
           heading: t('A tangent emerges', 'La tangente apparaît', '接線が現れる'),
           body: t(
-            'Expand the cube and cancel the common factor h while the gap is still positive. Two terms shrink to zero as the dots meet. The slope approaches 3. The line it settles on is the tangent, and its slope is the derivative at one second.',
-            'Développons le cube et simplifions par h tant que l’écart est positif. Deux termes tendent vers zéro quand les points se rejoignent. La pente tend vers 3. La droite limite est la tangente. Sa pente est la dérivée à une seconde.',
-            '間隔 h がまだ正のうちに 3 乗を展開し、共通の因子 h を約分します。2 点が近づくと後ろの 2 項が 0 に近づき、傾きは 3 に近づきます。極限で得られる直線が接線で、その傾きが 1 秒のときの微分係数です。',
+            'Expand (1 + h)³ by multiplying three copies of (1 + h). That gives 1 + 3h + 3h² + h³. Subtract the starting position 1, then divide each remaining term by h while h is nonzero. As the dots meet, the terms 3h and h² vanish. The line approaches the tangent. Its slope, 3 metres per second, is the derivative at one second.',
+            'Multiplions trois fois le facteur (1 + h). On obtient 1 + 3h + 3h² + h³. Retirons la position initiale 1, puis divisons chaque terme restant par h tant que h est non nul. Quand les points se rejoignent, 3h et h² tendent vers zéro. La droite se rapproche de la tangente. Sa pente, 3 mètres par seconde, est la dérivée à une seconde.',
+            '(1 + h) を三つ掛け合わせると 1 + 3h + 3h² + h³ です。出発位置の 1 を引き、h が 0 になる前に残りの各項を h で割ります。2 点が近づくと、3h と h² は 0 に近づき、直線は接線に近づきます。その傾きである秒速 3 メートルが、1 秒の時点での微分係数です。',
           ),
           formula: '\\frac{(1+h)^3-1}{h}=3+3h+h^2',
           note: t(
@@ -139,9 +139,9 @@ export default {
           animated: true,
           heading: t('Turn speed into distance', 'De la vitesse à la distance', '速さを距離に変える'),
           body: t(
-            'Now the vertical axis shows speed. At 1.5 seconds the marble moves at 6.75 metres per second. If it kept that speed for one second, it would go 6.75 metres. That distance is the area of the highlighted rectangle.',
-            'L’axe vertical indique maintenant la vitesse. À 1,5 seconde, la bille avance à 6,75 mètres par seconde. À cette vitesse pendant une seconde, elle parcourrait 6,75 mètres. Cette distance correspond à l’aire du rectangle coloré.',
-            '今度は縦軸が速さです。1.5 秒のとき、ビー玉は毎秒 6.75 メートルで進みます。その速さが 1 秒間続くと進む距離は 6.75 メートル。色の付いた長方形の面積がこの距離を表します。',
+            'We read speed from position. Can we get the original eight metres back from the rule v(t) = 3t² alone? Now the vertical axis shows speed. At 1.5 seconds the marble moves at 6.75 metres per second. If it kept that speed for one second, it would go 6.75 metres. That distance is the area of the highlighted rectangle.',
+            'On a lu la vitesse à partir de la position. Peut-on retrouver les huit mètres à partir de la seule règle v(t) = 3t² ? L’axe vertical indique maintenant la vitesse. À 1,5 seconde, la bille avance à 6,75 mètres par seconde. À cette vitesse pendant une seconde, elle parcourrait 6,75 mètres. Cette distance correspond à l’aire du rectangle coloré.',
+            '位置から速さを求めました。逆に v(t) = 3t² だけから、元の 8 メートルを取り戻せるでしょうか。今度は縦軸が速さです。1.5 秒のとき、ビー玉は毎秒 6.75 メートルで進みます。その速さが 1 秒間続くと進む距離は 6.75 メートル。色の付いた長方形の面積がこの距離を表します。',
           ),
           formula: '6.75\\,\\mathrm{m/s}\\times1\\,\\mathrm{s}=6.75\\,\\mathrm{m}',
           note: t(
@@ -157,6 +157,11 @@ export default {
             'The speed keeps changing. Use the speed at the middle of each second as a stand-in for that whole second. Adding the two rectangles estimates the distance. It falls short because this curve bends upward.',
             'La vitesse change sans cesse. Prenons la vitesse au milieu de chaque seconde pour représenter la seconde entière. La somme des deux aires estime la distance. Elle est trop petite car la courbe se creuse vers le haut.',
             '実際には速さは変わり続けます。そこで各 1 秒間の真ん中の速さを、その区間の代表にします。二つの長方形の面積を足すと道のりの近似値になります。曲線が上向きに反るため、少し小さめの値です。',
+          ),
+          note: t(
+            'The midpoints are 0.5 and 1.5 seconds. Put each into 3t² to get 0.75 and 6.75 metres per second. Each strip is one second wide.',
+            'Les milieux sont à 0,5 et 1,5 seconde. En remplaçant t dans 3t², on trouve 0,75 et 6,75 mètres par seconde. Chaque bande a une largeur d’une seconde.',
+            '中点は 0.5 秒と 1.5 秒です。3t² に代入すると秒速 0.75 メートルと秒速 6.75 メートルです。どちらの帯も幅は 1 秒です。',
           ),
           formula: '0.75+6.75=7.5\\,\\mathrm{m}',
         },

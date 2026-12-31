@@ -46,6 +46,11 @@ export default {
             'Appliquer r deux fois s’écrit r². Après trois rotations chaque étiquette revient à sa place initiale. L’effet est celui du mouvement qui ne change rien, l’identité e. Tout nombre de rotations se ramène au reste de sa division par trois.',
             'r を 2 回行うことを r² と書きます。3 回で印はすべて元の位置に戻り、何もしない操作と同じ結果になります。この操作が恒等変換 e です。何回転させても、回数を 3 で割った余りだけ行えば同じ結果です。',
           ),
+          note: t(
+            'For eight turns, set aside two complete groups of three. The two turns left over determine where the labels end up.',
+            'Sur huit rotations, retirons deux groupes de trois. Les deux rotations qui restent déterminent la position finale des lettres.',
+            '8 回のうち、元に戻る 3 回分を 2 組取り除きます。残りの 2 回で文字の位置が決まります。',
+          ),
           formula: 'r^3=e,\\qquad r^8=r^2',
         },
       ],
@@ -60,9 +65,9 @@ export default {
           animated: true,
           heading: t('Turn the tile over', 'Retourner la pièce', '裏返してみる'),
           body: t(
-            'Flip the tile over the vertical line through its top corner. Call this reflection s. It keeps A fixed, and B and C swap sides. No rotation moves just those two corners. A reflection reverses their circular order.',
-            'Retournons la pièce autour de la ligne verticale qui passe par la pointe du haut. Cette réflexion s fixe A et échange B et C. Aucune rotation ne déplace seulement ces deux sommets. La réflexion inverse leur ordre circulaire.',
-            '頂点を通る縦の線を軸にタイルを裏返します。この鏡映を s とします。A は動かず、B と C が入れ替わります。回転だけではこの二つだけを交換できません。鏡映では角をたどる順序が逆になります。',
+            'So far A, B and C have kept the same order around the rim. Can a move change that order and still fit? Flip the tile over the vertical line through its top corner. Call this reflection s. It keeps A fixed, and B and C swap sides. No rotation moves just those two corners. A reflection reverses their circular order.',
+            'Jusqu’ici, A, B et C ont gardé le même ordre autour du triangle. Peut-on changer cet ordre sans sortir du contour ? Retournons la pièce autour de la ligne verticale qui passe par la pointe du haut. Cette réflexion s fixe A et échange B et C. Aucune rotation ne déplace seulement ces deux sommets. La réflexion inverse leur ordre circulaire.',
+            'ここまで A、B、C が周りに並ぶ順番は変わりませんでした。この順番を変えても枠に収まるでしょうか。頂点を通る縦の線を軸にタイルを裏返します。この鏡映を s とします。A は動かず、B と C が入れ替わります。回転だけではこの二つだけを交換できません。鏡映では角をたどる順序が逆になります。',
           ),
           note: t(
             'Flip across the same line twice and the original tile returns.',
@@ -120,6 +125,11 @@ export default {
             'Appliquez le geste de la colonne, puis celui de la ligne. La case donne leur composition. Chaque résultat figure parmi les six gestes. On dit que l’ensemble est stable par composition. Sélectionnez une case pour observer l’effet sur la pièce.',
             '列の操作を先に、行の操作を後に行います。交差するマスが合成した結果です。どの答えも六つの操作のどれかです。これを合成について閉じているといいます。マスを選ぶとタイルの変化が分かります。',
           ),
+          note: t(
+            'Find column r and row s. The entry r²s says the same final arrangement can be made by flipping first and then turning twice.',
+            'Cherchez la colonne r et la ligne s. La case r²s dit qu’on peut aussi obtenir ce résultat en retournant la pièce puis en la tournant deux fois.',
+            '列 r と行 s の交点を見ます。そこにある r²s は、先に裏返してから 2 回回しても同じ配置になるという意味です。',
+          ),
           formula: 'sr=r^2s',
         },
         {
@@ -132,11 +142,7 @@ export default {
           formula: 'r^{-1}=r^2,\\quad s^{-1}=s',
         },
         {
-          heading: t(
-            'Grouping without reordering',
-            'Regrouper sans changer l’ordre',
-            '順番を保ったまままとめる',
-          ),
+          heading: t('Grouping without reordering', 'Regrouper sans changer l’ordre', '順番を保ったまままとめる'),
           body: t(
             'In a string of three moves, combine the first two or the last two. The tile follows exactly the same instructions in the same order. This is associativity. Closure, associativity, an identity and inverses make these symmetries a group, called the dihedral group of the triangle.',
             'Pour trois gestes, combinons les deux premiers ou les deux derniers. La pièce suit les mêmes instructions dans le même ordre. C’est l’associativité. Stabilité, associativité, identité et inverses font de ces symétries un groupe, le groupe diédral du triangle.',

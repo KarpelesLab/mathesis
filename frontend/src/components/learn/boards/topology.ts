@@ -13,8 +13,7 @@ export default {
       id: 'surfaces',
       title: t('What counts as a hole?', 'Qu’est-ce qu’un trou ?', '穴とは何だろう？'),
       references: ['ParametricPlot', 'Manipulate'],
-      expression:
-        'Manipulate[ParametricPlot[{Sin[a]*Cos[t],Sin[a]*Sin[t]},{t,0,2*Pi}],{a,1.2,0.01,1.57,0.01}]',
+      expression: 'Manipulate[ParametricPlot[{Sin[a]*Cos[t],Sin[a]*Sin[t]},{t,0,2*Pi}],{a,1.2,0.01,1.57,0.01}]',
       steps: [
         {
           heading: t('Live on the surface', 'Vivre à la surface', '表面に住んでみる'),
@@ -67,9 +66,9 @@ export default {
             '頂点から辺を引き、面を足す',
           ),
           body: t(
-            'A cube has eight corners, called vertices. Twelve edges connect them and six square faces fill the gaps. Write V, E and F for those three counts. Subtract edges from vertices, then add faces. The result is called the Euler characteristic, written χ.',
-            'Le cube a huit sommets, douze arêtes et six faces carrées. Notons V, E et F ces trois nombres. Du nombre de sommets, retirons celui des arêtes, puis ajoutons les faces. Le résultat se nomme caractéristique d’Euler et se note χ.',
-            '立方体には頂点が 8 個、それを結ぶ辺が 12 本、正方形の面が 6 枚あります。順に V、E、F と書きます。頂点の数から辺の数を引いて面の数を足すと、オイラー標数と呼ばれる数 χ が得られます。',
+            'A trapped loop told us the ring was different. Can we spot the difference by counting? Start with the box again. A cube has eight corners, called vertices. Twelve edges connect them and six square faces fill the gaps. Write V, E and F for those three counts. Subtract edges from vertices, then add faces. The result is called the Euler characteristic, written χ.',
+            'Une boucle impossible à resserrer distinguait le tore de la sphère. Peut-on voir la différence en comptant ? Reprenons la boîte. Le cube a huit sommets, douze arêtes et six faces carrées. Notons V, E et F ces trois nombres. Du nombre de sommets, retirons celui des arêtes, puis ajoutons les faces. Le résultat se nomme caractéristique d’Euler et se note χ.',
+            '縮められない輪がドーナツと球の違いを教えてくれました。数えるだけでも違いは分かるでしょうか。箱に戻ります。立方体には頂点が 8 個、それを結ぶ辺が 12 本、正方形の面が 6 枚あります。順に V、E、F と書きます。頂点の数から辺の数を引いて面の数を足すと、オイラー標数と呼ばれる数 χ が得られます。',
           ),
           formula: '\\chi=V-E+F=8-12+6=2',
         },
@@ -116,9 +115,9 @@ export default {
         {
           heading: t('Colour the long edges', 'Colorier les bords longs', '長い辺を塗り分ける'),
           body: t(
-            'Take a strip of paper. Colour one long edge gold and the other pink. Keep an eye on those colours as we bring the two short ends together.',
-            'Prenez une bande de papier. Coloriez un bord long en jaune et l’autre en rose. Suivez ces couleurs lorsque nous rapprocherons les deux petits côtés.',
-            '細長い紙を用意して、長い辺の片方を金色に、もう一方を桃色に塗ります。短い辺どうしを合わせるときに、色がどうつながるか見てみましょう。',
+            'Neither the sphere nor the torus has a rim where our ant must stop. What changes when the surface has a boundary? Take a strip of paper. Colour one long edge gold and the other pink. Keep an eye on those colours as we bring the two short ends together.',
+            'Ni la sphère ni le tore n’ont de bord qui arrête notre fourmi. Que se passe-t-il si la surface a un bord ? Prenez une bande de papier. Coloriez un bord long en jaune et l’autre en rose. Suivez ces couleurs lorsque nous rapprocherons les deux petits côtés.',
+            '球面にもドーナツの表面にも、アリが行き止まりになる縁はありません。縁がある面ではどうでしょうか。細長い紙を用意して、長い辺の片方を金色に、もう一方を桃色に塗ります。短い辺どうしを合わせるときに、色がどうつながるか見てみましょう。',
           ),
         },
         {
@@ -152,9 +151,9 @@ export default {
           animated: true,
           heading: t('Which way is up?', 'Où est le haut ?', '表はどちら？'),
           body: t(
-            'Move an arrow along the centre line, keeping it perpendicular to the paper. After one trip its base is back where it started, but the arrow points the other way. There is no consistent choice of an outside face. Mathematicians call this non-orientability.',
-            'Déplaçons une flèche le long de la ligne centrale en la gardant perpendiculaire au papier. Après un tour, son pied revient au départ mais la flèche pointe dans l’autre sens. Impossible de choisir partout une face extérieure cohérente. C’est la non-orientabilité.',
-            '紙に垂直に立てた矢印を中央の線に沿って動かします。1 周すると根元は元の位置に戻りますが、矢印は逆向きです。どこでも矛盾なく表を選ぶことができません。これを向き付け不可能といいます。',
+            'We counted one edge. Does the paper still have two sides? Move an arrow along the centre line, keeping it perpendicular to the paper. After one trip its base is back where it started, but the arrow points the other way. There is no consistent choice of an outside face. Mathematicians call this non-orientability.',
+            'On a trouvé un seul bord. Le papier a-t-il encore deux faces ? Déplaçons une flèche le long de la ligne centrale en la gardant perpendiculaire au papier. Après un tour, son pied revient au départ mais la flèche pointe dans l’autre sens. Impossible de choisir partout une face extérieure cohérente. C’est la non-orientabilité.',
+            '縁は一つでした。では、紙にはまだ表と裏があるでしょうか。紙に垂直に立てた矢印を中央の線に沿って動かします。1 周すると根元は元の位置に戻りますが、矢印は逆向きです。どこでも矛盾なく表を選ぶことができません。これを向き付け不可能といいます。',
           ),
         },
       ],

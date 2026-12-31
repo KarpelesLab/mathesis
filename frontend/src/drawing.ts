@@ -49,9 +49,9 @@ const stories = [
     '一つの腕が時計回りに回転します。長さは変わらないので中心からペンまでの距離は一定。円に沿ってペンを動かしてみましょう。',
   ),
   text(
-    'The second arm starts at the tip of the first. It turns three times while the long arm turns once. Its extra pushes flatten two sides and stretch the others.',
-    'Le deuxième bras part du bout du premier. Il fait trois tours pendant que le grand bras en fait un. Ses poussées aplatissent deux côtés et allongent les autres.',
-    '二つ目の腕は最初の腕の先端から伸び、長い腕が 1 周する間に 3 周します。二方向に縮み、別の二方向に伸びます。',
+    'To bend the circular trace, move the pen to the tip of a second arm. The second arm starts at the tip of the first. It turns three times while the long arm turns once. Its extra pushes flatten two sides and stretch the others.',
+    'Pour déformer le cercle, plaçons le stylo au bout d’un deuxième bras. Le deuxième bras part du bout du premier. Il fait trois tours pendant que le grand bras en fait un. Ses poussées aplatissent deux côtés et allongent les autres.',
+    '円の形を変えるため、ペンを 2 本目の腕の先に移します。二つ目の腕は最初の腕の先端から伸び、長い腕が 1 周する間に 3 周します。二方向に縮み、別の二方向に伸びます。',
   ),
   text(
     'The next two arms spin at the same speed in opposite directions. Their sideways motions cancel. Their vertical motions add up, pulling the top down into a dip.',
@@ -59,9 +59,9 @@ const stories = [
     '次の二つは同じ速さで逆向きに回ります。横の動きは打ち消し合い、縦の動きが重なって上部にくぼみを作ります。',
   ),
   text(
-    'Four shorter arms sharpen the tip. Adding rotations like these is a Fourier series. The reverse problem is just as useful. A fast Fourier transform (FFT) finds the spinning arms hidden in a list of points. Try it with your own drawing.',
-    'Quatre petits bras affinent la pointe. Cette somme de rotations est une série de Fourier. À l’inverse, une transformée de Fourier rapide retrouve les bras cachés dans une liste de points. Essayez votre propre dessin.',
-    '短い腕を四つ加えると先がとがります。このような回転の和がフーリエ級数です。逆に、点の列から腕を見つけるのが高速フーリエ変換。自分の絵でも試してみましょう。',
+    'We have the dip at the top. The bottom still looks too round. Four shorter arms sharpen the tip. Adding rotations like these is a Fourier series. The reverse problem is just as useful. A fast Fourier transform (FFT) finds the spinning arms hidden in a list of points. Try it with your own drawing.',
+    'Le creux est en place, mais le bas est encore trop rond. Quatre petits bras affinent la pointe. Cette somme de rotations est une série de Fourier. À l’inverse, une transformée de Fourier rapide retrouve les bras cachés dans une liste de points. Essayez votre propre dessin.',
+    '上のくぼみはできました。下はまだ丸すぎます。短い腕を四つ加えると先がとがります。このような回転の和がフーリエ級数です。逆に、点の列から腕を見つけるのが高速フーリエ変換。自分の絵でも試してみましょう。',
   ),
 ]
 const names = [

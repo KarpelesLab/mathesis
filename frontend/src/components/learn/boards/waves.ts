@@ -96,6 +96,11 @@ export default {
             'Gardons la note grave. Ajoutons une onde trois fois plus rapide et trois fois moins haute. Additionnons leurs hauteurs à chaque instant. Quand l’une monte et l’autre descend, elles peuvent se compenser. Le sommet commence à s’aplatir.',
             '低い音に、速さが 3 倍、高さが 3 分の 1 の波を加えます。各時刻で下向きを負として高さを足します。逆向きの部分は打ち消し合い、合計の波の上部が平らになってきます。',
           ),
+          note: t(
+            'Here t measures the angle of the slow wheel. When it turns through t, the faster wheel turns through 3t. Dividing its height by three makes a smaller wave.',
+            'Ici t mesure l’angle de la roue lente. Quand elle tourne de t, la roue rapide tourne de 3t. Diviser sa hauteur par trois donne une onde plus petite.',
+            't は遅い車輪の回転角です。遅い車輪が t だけ回ると速い車輪は 3t 回ります。その高さを 3 で割ると小さな波になります。',
+          ),
           formula: '\\sin t+\\tfrac13\\sin(3t)',
         },
         {
@@ -114,6 +119,11 @@ export default {
             'Keep adding odd multiples with smaller amplitudes. After scaling the result by 4/π, the plateaus approach +1 and −1. The ripples crowd into the edges. Their overshoot near a jump persists. This is the Gibbs phenomenon.',
             'Ajoutons les multiples impairs avec des amplitudes décroissantes. Après multiplication par 4/π, les plateaux tendent vers +1 et −1. Les oscillations se resserrent au bord mais le dépassement persiste. C’est le phénomène de Gibbs.',
             '奇数倍の波を小さくしながら足し、全体に 4/π を掛けると、平らな部分は +1 と −1 に近づきます。端の波打ちは狭くなっても、はみ出しは残ります。これがギブズ現象です。',
+          ),
+          note: t(
+            'The Σ sign collects the layers. Read k as the speed multiplier. For k = 5 the wave runs five times as fast and reaches one fifth of the height.',
+            'Le signe Σ additionne les couches. Le nombre k multiplie la vitesse. Pour k = 5, l’onde va cinq fois plus vite et atteint un cinquième de la hauteur.',
+            'Σ は各層を足す記号です。k は速さが何倍かを表します。k = 5 なら速さは 5 倍、高さは 5 分の 1 の波です。',
           ),
           formula: '\\frac4\\pi\\sum_{k=1,3,5,\\ldots}\\frac{\\sin(kt)}k',
         },

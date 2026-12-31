@@ -101,14 +101,19 @@ export default {
             'Réduisons le triangle 3–4–5 pour que son grand côté mesure un. Fixons une extrémité et tournons ce côté comme une aiguille. La pointe suit le cercle unité. Son abscisse est le cosinus et son ordonnée le sinus.',
             '辺の長さが 3、4、5 の三角形を、斜辺が 1 になるまで縮めます。一端を固定して時計の針のように回すと、先端は半径 1 の単位円を描きます。横の座標がコサイン、縦の座標がサインです。',
           ),
+          note: t(
+            'Divide every side by five. The tip is now 4/5 to the right and 3/5 up. These are exactly the two ratios we called cosine and sine.',
+            'Divisons chaque côté par cinq. La pointe est à 4/5 vers la droite et 3/5 vers le haut. On retrouve exactement les deux rapports appelés cosinus et sinus.',
+            '各辺を 5 で割ると、先端は右に 4/5、上に 3/5 の位置です。これは先ほどコサイン、サインと呼んだ二つの比そのものです。',
+          ),
           formula: '(x,y)=(\\cos\\theta,\\sin\\theta)',
         },
         {
           heading: t('Past a quarter turn', 'Au-delà d’un quart de tour', '4 分の 1 回転を超えると'),
           body: t(
-            'Measure turns counterclockwise from the right. Reflect the point across the vertical axis. It stays just as high but moves to the left. Its sine stays positive and its cosine becomes negative. The distance to the centre is still one.',
-            'Comptons les angles depuis la droite, dans le sens inverse des aiguilles d’une montre. Le reflet du point à gauche de l’axe vertical reste à la même hauteur. Son sinus reste positif, son cosinus devient négatif. La distance au centre vaut encore un.',
-            '右向きを起点に反時計回りに角度を測ります。縦軸を鏡にして点を移すと、高さは変わらず左側に来ます。サインは正のまま、コサインは負になります。中心からの距離はいつも 1 です。',
+            'Measure turns counterclockwise from the right. Reflect the point across the vertical axis. It stays just as high but moves to the left. Its sine stays positive and its cosine becomes negative. The distance to the centre is still one. Apply the Pythagorean theorem to the two coordinates. The square of the radius is 1.',
+            'Comptons les angles depuis la droite, dans le sens inverse des aiguilles d’une montre. Le reflet du point à gauche de l’axe vertical reste à la même hauteur. Son sinus reste positif, son cosinus devient négatif. La distance au centre vaut encore un. Appliquons le théorème de Pythagore aux deux coordonnées. Le carré du rayon vaut 1.',
+            '右向きを起点に反時計回りに角度を測ります。縦軸を鏡にして点を移すと、高さは変わらず左側に来ます。サインは正のまま、コサインは負になります。中心からの距離はいつも 1 です。二つの座標に三平方の定理を使うと、半径の 2 乗は 1 です。',
           ),
           formula: '\\cos^2\\theta+\\sin^2\\theta=1',
         },

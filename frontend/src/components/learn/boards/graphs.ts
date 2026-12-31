@@ -61,9 +61,9 @@ export default {
         {
           heading: t('Pair the way in with the way out', 'Associer entrée et sortie', '行きと帰りを組にする'),
           body: t(
-            'A painter wants to cross each bridge exactly once. Every time she visits an island in the middle of her walk, she uses one bridge to arrive and another to leave. Those bridges come in pairs. At A both bridges form a single pair.',
-            'Une peintre veut traverser chaque pont exactement une fois. À chaque visite intermédiaire, elle prend un pont pour arriver et un autre pour repartir. Les ponts vont donc par paires. À A, les deux ponts forment une paire.',
-            '塗装職人がすべての橋を 1 回ずつ渡る道を探しています。途中で島に寄るたびに、入る橋と出る橋を 1 本ずつ使います。A では 2 本の橋がちょうど一組です。',
+            'Keep the bridge counts next to the islands. Those numbers will tell us where a walk can start and finish. A painter wants to cross each bridge exactly once. Every time she visits an island in the middle of her walk, she uses one bridge to arrive and another to leave. Those bridges come in pairs. At A both bridges form a single pair.',
+            'Gardons près de chaque île le nombre de ponts qui y mènent. Il va nous indiquer où commencer et finir une promenade. Une peintre veut traverser chaque pont exactement une fois. À chaque visite intermédiaire, elle prend un pont pour arriver et un autre pour repartir. Les ponts vont donc par paires. À A, les deux ponts forment une paire.',
+            'それぞれの島に橋の本数を書いておきます。この数で、どこから歩き始めてどこで終われるかが分かります。塗装職人がすべての橋を 1 回ずつ渡る道を探しています。途中で島に寄るたびに、入る橋と出る橋を 1 本ずつ使います。A では 2 本の橋がちょうど一組です。',
           ),
         },
         {
@@ -108,17 +108,13 @@ export default {
         {
           heading: t('Put minutes on the bridges', 'Chronométrer les ponts', '橋に時間を書き込む'),
           body: t(
-            'Back on the original five bridges, how quickly can we get from A to D? A number on each bridge shows how many minutes it takes. We call that number its weight. The quickest route may use more bridges.',
-            'Revenons aux cinq ponts d’origine. Combien de temps faut-il pour aller de A à D ? Le nombre inscrit sur chaque pont indique la durée en minutes. On l’appelle le poids de l’arête. Le chemin le plus rapide peut emprunter plus de ponts.',
-            '元の五つの橋で A から D へ何分で帰れるでしょう。橋の数字は渡るのにかかる時間です。こうした数を辺の重みといいます。橋を多く渡るほうが早いこともあります。',
+            'The painter needed every bridge. On the way home, we can skip as many as we like. Back on the original five bridges, how quickly can we get from A to D? A number on each bridge shows how many minutes it takes. We call that number its weight. The quickest route may use more bridges.',
+            'Pour la peinture il fallait emprunter chaque pont. Pour rentrer, on peut en éviter autant qu’on veut. Revenons aux cinq ponts d’origine. Combien de temps faut-il pour aller de A à D ? Le nombre inscrit sur chaque pont indique la durée en minutes. On l’appelle le poids de l’arête. Le chemin le plus rapide peut emprunter plus de ponts.',
+            '塗装のためにはすべての橋を渡る必要がありました。帰り道では、どの橋を省いてもかまいません。元の五つの橋で A から D へ何分で帰れるでしょう。橋の数字は渡るのにかかる時間です。こうした数を辺の重みといいます。橋を多く渡るほうが早いこともあります。',
           ),
         },
         {
-          heading: t(
-            'Choose the nearest stop',
-            'Choisir le voisin le plus proche',
-            'いちばん近い島から確定する',
-          ),
+          heading: t('Choose the nearest stop', 'Choisir le voisin le plus proche', 'いちばん近い島から確定する'),
           body: t(
             'Starting at A we can reach C in one minute and B in four. Keep those times beside the islands. C has the smallest time. No detour can beat it because every bridge takes a nonnegative amount of time.',
             'Depuis A, on atteint C en une minute et B en quatre. Notons ces temps près des îles. C a le plus petit temps. Aucun détour ne peut faire mieux puisque les durées de trajet ne sont jamais négatives.',
@@ -131,6 +127,11 @@ export default {
             'From C, another two minutes reaches B. Replace four by three. We can also reach D through C in nine minutes. Of those two unsettled times, three is smaller. We now know that the fastest arrival at B takes three minutes.',
             'Depuis C, deux minutes de plus suffisent pour atteindre B. Remplaçons quatre par trois. On atteint aussi D via C en neuf minutes. Des deux durées encore provisoires, trois est la plus petite. Le meilleur temps pour B est donc trois minutes.',
             'C からさらに 2 分で B へ着きます。B の 4 分を 3 分に更新します。C 経由で D へは 9 分です。未確定の二つの記録で小さいのは 3 分なので、B までの最短時間は 3 分と確定します。',
+          ),
+          note: t(
+            'An unsettled time is our best route so far. We can still replace it if a new shortcut appears.',
+            'Un temps provisoire correspond au meilleur trajet trouvé jusqu’ici. Un nouveau raccourci peut encore l’améliorer.',
+            '仮の所要時間は、今までに見つかった最短の時間です。近道が見つかれば、さらに短くなります。',
           ),
           formula: '1+2=3<4',
         },

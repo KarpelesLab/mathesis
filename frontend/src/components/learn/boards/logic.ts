@@ -44,9 +44,9 @@ export default {
         {
           heading: t('Either, including both', 'L’un, l’autre ou les deux', '少なくとも一方に入る数'),
           body: t(
-            'Now light up the whole of either circle. This is their union. The word “or” includes numbers in both. Adding six and four would count the two shared numbers twice, so subtract those two copies.',
-            'Éclairons les deux disques entiers. C’est leur union. Le « ou » inclut les nombres communs. Additionner six et quatre compterait deux fois les deux nombres communs. Retirons donc ces deux doubles.',
-            'どちらかの円に入る数をすべて光らせます。これが和集合です。「または」には両方に入る数も含みます。6 個と 4 個を足すと共通の 2 個を二度数えるので、重複を引きます。',
+            'Now light up the whole of either circle. This is their union. The word “or” includes numbers in both. Adding six and four would count the two shared numbers twice, so subtract those two copies. We write this combined set as A ∪ B.',
+            'Éclairons les deux disques entiers. C’est leur union. Le « ou » inclut les nombres communs. Additionner six et quatre compterait deux fois les deux nombres communs. Retirons donc ces deux doubles. On note cette réunion A ∪ B.',
+            'どちらかの円に入る数をすべて光らせます。これが和集合です。「または」には両方に入る数も含みます。6 個と 4 個を足すと共通の 2 個を二度数えるので、重複を引きます。この和集合を A ∪ B と書きます。',
           ),
           formula: '6+4-2=8',
         },
@@ -75,9 +75,9 @@ export default {
         {
           heading: t('A circle inside a circle', 'Un cercle dans un autre', '円の中の円'),
           body: t(
-            'Let P stand for “the number is a multiple of four” and Q for “the number is even”. Every member of P is inside Q. In words, if P holds, then Q holds. The arrow ⇒ expresses this implication.',
-            'P signifie « le nombre est multiple de quatre » et Q « le nombre est pair ». Tout élément de P est dans Q. Autrement dit, si P est vraie, alors Q est vraie. La flèche ⇒ exprime cette implication.',
-            'P を「4 の倍数である」、Q を「偶数である」とします。P に入る数はすべて Q にも入ります。これを「P ならば Q」と読み、記号 ⇒ で表します。',
+            'Our two circles overlapped. What would it mean for one to fit entirely inside the other? Let P stand for “the number is a multiple of four” and Q for “the number is even”. Every member of P is inside Q. In words, if P holds, then Q holds. The arrow ⇒ expresses this implication.',
+            'Nos deux cercles se recoupaient. Que signifierait un cercle tout entier à l’intérieur de l’autre ? P signifie « le nombre est multiple de quatre » et Q « le nombre est pair ». Tout élément de P est dans Q. Autrement dit, si P est vraie, alors Q est vraie. La flèche ⇒ exprime cette implication.',
+            '二つの円が重なっていました。片方がもう一方にすっぽり入ったら、何を意味するでしょうか。P を「4 の倍数である」、Q を「偶数である」とします。P に入る数はすべて Q にも入ります。これを「P ならば Q」と読み、記号 ⇒ で表します。',
           ),
           formula: 'P\\Rightarrow Q',
         },
@@ -125,9 +125,9 @@ export default {
         {
           heading: t('Read one row at a time', 'Lire ligne par ligne', '一行ずつ読む'),
           body: t(
-            'Four friends, A to D, have marked the songs they like. Each row belongs to one person. Every row contains a check mark, so each friend likes at least one song. The song can be different for each friend.',
-            'Quatre amis, de A à D, ont coché les chansons qu’ils aiment. Chaque ligne représente un ami. Toutes les lignes ont au moins une coche. Chacun aime donc une chanson, qui peut varier d’une personne à l’autre.',
-            'A から D の 4 人が、好きな曲に印を付けました。各行が一人の好みを表します。どの行にも印があるので、誰もが少なくとも 1 曲は好きです。人によって別の曲でもかまいません。',
+            'Reversing a rule changed its meaning. See what happens when we swap “everyone” and “someone”. Four friends, A to D, have marked the songs they like. Each row belongs to one person. Every row contains a check mark, so each friend likes at least one song. The song can be different for each friend.',
+            'Inverser une règle en a changé le sens. Et si on échangeait « pour tout » et « il existe » ? Quatre amis, de A à D, ont coché les chansons qu’ils aiment. Chaque ligne représente un ami. Toutes les lignes ont au moins une coche. Chacun aime donc une chanson, qui peut varier d’une personne à l’autre.',
+            '先ほどは条件を入れ替えると意味が変わりました。「すべて」と「ある」の順序を入れ替えたらどうでしょうか。A から D の 4 人が、好きな曲に印を付けました。各行が一人の好みを表します。どの行にも印があるので、誰もが少なくとも 1 曲は好きです。人によって別の曲でもかまいません。',
           ),
           formula: '\\forall p\\;\\exists s\\; L(p,s)',
           note: t(
