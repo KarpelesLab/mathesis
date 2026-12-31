@@ -53,9 +53,9 @@ export default {
         {
           heading: t('Let x be a length', 'Une longueur inconnue', '今度の x は長さ'),
           body: t(
-            'Now a different puzzle. A square of side x and a strip of width six along one edge cover 40 tiles together. The square contributes x times x, and the strip contributes six copies of x.',
-            'Autre énigme. Un carré de côté x et une bande de largeur six sur un bord couvrent ensemble 40 carreaux. Le carré apporte x fois x et la bande six fois x.',
-            '別の問題です。一辺 x の正方形と、辺に沿った幅 6 の帯が合わせてタイル 40 枚分。正方形は x の二乗、帯は x の 6 倍です。',
+            'Keep the rule of the balance. Both sides of an equation must describe the same amount. Now x is a length. A square of side x and a strip of width six along one edge cover 40 tiles together. The square covers x times x tiles, the strip six times x.',
+            'Gardons la règle de la balance. Les deux membres de l’équation doivent donner la même quantité. Cette fois x est une longueur. Un carré de côté x et une bande de largeur six le long d’un côté couvrent ensemble 40 carreaux. Le carré en couvre x fois x et la bande six fois x.',
+            '天びんのときと同じく、等式の両辺は同じ量です。今度は長さを x とします。1 辺が x の正方形と、辺に沿った幅 6 の帯を合わせるとタイル 40 枚分です。正方形は x × x 枚分、帯は 6 × x 枚分です。',
           ),
           formula: 'x^2+6x=40',
         },
@@ -75,6 +75,11 @@ export default {
             'Le trou mesure trois sur trois. Neuf carreaux en plus donnent 49. Le grand côté vaut sept, l’ancien quatre. C’est la mise sous forme canonique par complétion du carré.',
             '隙間は 3 × 3。9 枚足すと全体は 49 枚です。新しい一辺は 7 なので元の長さは 4。この方法を平方完成といいます。',
           ),
+          note: t(
+            'The new side is x + 3. To recover x, take the extra three off seven.',
+            'Le nouveau côté mesure x + 3. Pour retrouver x, on retire à sept les trois unités ajoutées.',
+            '新しい正方形の 1 辺は x + 3 です。7 から足した分の 3 を引くと x が分かります。',
+          ),
           formula: '(x+3)^2=40+9=49',
         },
       ],
@@ -88,9 +93,9 @@ export default {
         {
           heading: t('Release the length restriction', 'Au-delà des longueurs', '長さという制限を外す'),
           body: t(
-            'A physical side must be positive. An equation can also accept negative numbers. Both seven and negative seven square to 49. So x plus three can have either sign.',
-            'Une longueur est positive. Une équation accepte aussi les nombres négatifs. Sept et moins sept ont pour carré 49. La quantité x plus trois peut donc avoir les deux signes.',
-            '図形の長さは正ですが、式には負の数も使えます。7 も −7 も二乗すると 49。つまり x に 3 を足した数はどちらの符号でもよいのです。',
+            'Completing the square gave us (x + 3)² = 49. A physical side must be positive. An equation can also accept negative numbers. Both seven and negative seven square to 49. So x plus three can have either sign. The symbol ± keeps both choices in view.',
+            'En complétant le carré, on a obtenu (x + 3)² = 49. Une longueur est positive. Une équation accepte aussi les nombres négatifs. Sept et moins sept ont pour carré 49. La quantité x plus trois peut donc avoir les deux signes. Le signe ± rappelle ces deux possibilités.',
+            '平方完成で (x + 3)² = 49 となりました。図形の長さは正ですが、式には負の数も使えます。7 も −7 も二乗すると 49。つまり x に 3 を足した数はどちらの符号でもよいのです。± という記号で二つの可能性をまとめて書きます。',
           ),
           formula: 'x+3=\\pm7',
         },

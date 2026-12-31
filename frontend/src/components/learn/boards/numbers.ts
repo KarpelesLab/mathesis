@@ -65,6 +65,11 @@ export default {
             'Délimitez un carré de côté 18. Tout diviseur de 24 et 18 divise leur différence, six. Inversement, un diviseur de six et 18 divise leur somme. Le problème réduit a les mêmes réponses.',
             '一辺 18 の正方形を取ると幅 6 が残ります。24 と 18 の両方を割り切る数は差の 6 も割り切り、6 と 18 を割り切る数は和の 24 も割り切ります。小さい問題に置き換えられました。',
           ),
+          note: t(
+            'A tile side must divide both dimensions. The largest whole number that does this is their greatest common divisor, written gcd.',
+            'Le côté d’un carreau doit diviser les deux dimensions. Le plus grand entier qui convient est leur plus grand commun diviseur (PGCD), noté ici gcd.',
+            'タイルの 1 辺は縦も横も割り切れる長さです。そのような整数で最大のものを最大公約数といい、ここでは gcd と書きます。',
+          ),
           formula: '\\gcd(24,18)=\\gcd(18,6)',
         },
         {
@@ -87,9 +92,9 @@ export default {
         {
           heading: t('Bend the row into a dial', 'Courber la rangée', '一列を丸くする'),
           body: t(
-            'Keep the 24 marks along the top of the floor and wrap them around a clock. Label the first zero. Moving 24 places brings us home. We only need the remainder after dividing by 24.',
-            'Gardons les 24 repères du haut et enroulons-les sur un cadran. Partons de zéro. Avancer de 24 cases ramène au départ. Seul compte le reste de la division par 24.',
-            '上辺の 24 個の印を丸く並べて時計を作ります。最初は 0。24 進むと元に戻るので、24 で割った余りだけで位置が決まります。',
+            'Keep the 24 marks along the top of the floor and wrap them around a clock. Label the first zero. Moving 24 places brings us home. We only need the remainder after dividing by 24. The sign ≡ says two counts land on the same mark. One step and 25 steps both land on 1.',
+            'Gardons les 24 repères du haut et enroulons-les sur un cadran. Partons de zéro. Avancer de 24 cases ramène au départ. Seul compte le reste de la division par 24. Le signe ≡ dit que deux trajets finissent sur la même marque. Un pas et 25 pas mènent tous deux à 1.',
+            '上辺の 24 個の印を丸く並べて時計を作ります。最初は 0。24 進むと元に戻るので、24 で割った余りだけで位置が決まります。記号 ≡ は同じ目盛りに着くことを表します。1 歩でも 25 歩でも、着くのは 1 です。',
           ),
           formula: '25\\equiv1\\pmod{24}',
         },
@@ -99,6 +104,11 @@ export default {
             'Starting at zero, an 18-step jump lands at 18, the next at 12, then six, then zero. The common factor six from our floor survives every jump and every wrap. It confines us to four marks.',
             'Depuis zéro, les sauts de 18 mènent à 18, puis 12, six et zéro. Le facteur commun six du carrelage subsiste à chaque saut et à chaque tour. Seuls quatre repères sont accessibles.',
             '0 から 18 ずつ進むと 18、12、6、0。先ほどの公約数 6 は、18 を足しても 24 を引いても残ります。届くのは 4 か所だけです。',
+          ),
+          note: t(
+            'One jump takes us three tiles forward on a dial four tiles long. That is the same as one tile back.',
+            'Un saut fait avancer de trois carreaux sur un cadran long de quatre carreaux. Cela revient à reculer d’un carreau.',
+            'タイル 4 枚分で 1 周の時計を、1 回で 3 枚分進みます。これは 1 枚分戻るのと同じです。',
           ),
           formula: '24/\\gcd(24,18)=4',
         },

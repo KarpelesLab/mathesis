@@ -53,9 +53,9 @@ export default {
         {
           heading: t('Keep only matching mornings', 'Garder les matins comparables', '同じ予報の日だけ集める'),
           body: t(
-            'You have an alert today. Pull all the gold tiles out of the diary, including the dry ones. These are the mornings with the same information you have now.',
-            'L’appli vous alerte aujourd’hui. Sortez toutes les cases dorées du journal, même les vides. C’est sur ces matins-là que vous aviez la même information qu’aujourd’hui.',
-            '今朝は雨マーク。空の枠も含め、金色の枠を全て取り出します。今と同じ情報を持っていた朝が集まりました。',
+            'You have an alert today. Pull all the gold tiles out of the diary, including the dry ones. These are the mornings with the same information you have now. Count eight gold tiles with a drop and eighteen without. That gives us 26 mornings to compare.',
+            'L’appli vous alerte aujourd’hui. Sortez toutes les cases dorées du journal, même les vides. C’est sur ces matins-là que vous aviez la même information qu’aujourd’hui. On compte huit cases dorées avec une goutte et dix-huit sans goutte. On a donc 26 matins à comparer.',
+            '今朝は雨マーク。空の枠も含め、金色の枠を全て取り出します。今と同じ情報を持っていた朝が集まりました。金色の枠で、しずくがあるのは 8 日、ないのは 18 日。合わせて 26 日を比べます。',
           ),
           formula: '8+18=26',
           animated: true,
@@ -93,9 +93,9 @@ export default {
         {
           heading: t('Set your own price', 'Choisir son propre coût', '自分の物差しを決める'),
           body: t(
-            'Suppose lugging an umbrella around is one nuisance point. A walk in wet shoes costs four. Assume the umbrella keeps you dry. Compare both plans over the same 26 alerts.',
-            'Porter le parapluie vaut un point de gêne. Marcher avec des chaussures mouillées en vaut quatre. Supposons que le parapluie vous garde au sec. Comparons les choix sur les 26 alertes.',
-            '傘を持つ手間を 1 点、ぬれた靴で歩く不便を 4 点とし、傘があればぬれないとします。同じ 26 回の雨予報で二つの選択を比べます。',
+            'Is a roughly one-in-three chance of rain enough to carry an umbrella? Suppose lugging an umbrella around is one nuisance point. A walk in wet shoes costs four. Assume the umbrella keeps you dry. Compare both plans over the same 26 alerts.',
+            'Un risque de pluie d’environ une chance sur trois suffit-il pour prendre un parapluie ? Porter le parapluie vaut un point de gêne. Marcher avec des chaussures mouillées en vaut quatre. Supposons que le parapluie vous garde au sec. Comparons les choix sur les 26 alertes.',
+            '雨の確率がおよそ 3 分の 1 なら、傘を持っていきますか。傘を持つ手間を 1 点、ぬれた靴で歩く不便を 4 点とし、傘があればぬれないとします。同じ 26 回の雨予報で二つの選択を比べます。',
           ),
         },
         {

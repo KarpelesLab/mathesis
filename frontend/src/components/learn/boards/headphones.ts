@@ -90,6 +90,11 @@ export default {
             'Arrêtons l’horloge. Traçons un quadrillage où l’aiguille mesure cinq pas. La pointe rose est à trois pas à droite et quatre en haut. Écrivons 3 + 4i, où i marque un pas vers le haut. Ce nombre complexe garde à la fois la longueur et la direction de la flèche. La hauteur seule ne dit pas dans quel sens elle va évoluer.',
             '時計を止め、針の長さが 5 目盛りになるように方眼を重ねます。ピンクの矢印の先は右に 3、上に 4。上向きの 1 歩を i として 3 + 4i と書きます。これが複素数です。矢印の長さと向きが両方入っています。高さだけでは、この先上がるのか下がるのか分かりません。',
           ),
+          note: t(
+            'A tip at the same height on the left would be moving down. The rightward part tells us the pressure is rising here.',
+            'À la même hauteur à gauche, la pointe descendrait. Ici, sa position à droite indique que la pression monte.',
+            '同じ高さでも、左側なら先端は下がっていきます。今は右側なので、圧力は上昇中だと分かります。',
+          ),
           formula: 'z=3+4i,\\quad \\vert z\\vert=5',
         },
         {
@@ -124,6 +129,11 @@ export default {
             'Walk along the arrows again. The green tip misses the center. The gold arrow from the center to that tip measures what remains. It is about 62% as long as the original. That compares peak pressure changes. Perceived loudness has its own scale.',
             'Suivons les flèches à nouveau. La pointe verte manque le centre. La flèche dorée qui relie le centre à cette pointe mesure ce qui reste. Elle vaut environ 62 % de la longueur initiale. On compare ici les variations maximales de pression. Le volume perçu suit sa propre échelle.',
             'もう一度矢印をたどります。緑の先端は中心からずれます。中心からそこまでの金色の矢印が残る音を表し、長さは元の約 62% です。ここで比べたのは圧力変化の最大の大きさです。耳で感じる音の大きさには別の尺度があります。',
+          ),
+          note: t(
+            'To read 62%, imagine a ruler that marks the original arrow as 100 units. The gap between the two ends measures about 62 of those units.',
+            'Sur une règle où la flèche de départ mesure 100 unités, l’écart entre le départ et l’arrivée en mesure environ 62.',
+            '元の矢印の長さを 100 目盛りとする物差しを考えます。出発点から終点までのすき間は約 62 目盛りです。',
           ),
         },
         {

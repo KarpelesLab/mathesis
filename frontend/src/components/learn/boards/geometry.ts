@@ -61,9 +61,9 @@ export default {
         {
           heading: t('A length we cannot count', 'Une longueur à découvrir', 'マスを数えても分からない長さ'),
           body: t(
-            'The room measures four metres by three. Its walls meet at a right angle, a quarter turn. How far apart are opposite corners? Call the diagonal c. In a right triangle this longest side is called the hypotenuse.',
-            'La pièce mesure quatre mètres sur trois. Ses murs forment un angle droit, un quart de tour. Quelle distance sépare deux coins opposés ? Appelons c la diagonale. Ce grand côté du triangle rectangle s’appelle l’hypoténuse.',
-            '部屋は横 4 メートル、縦 3 メートル。壁が作る角は 4 分の 1 回転にあたる直角です。向かい合う角の距離を c とします。直角三角形でいちばん長いこの辺が斜辺です。',
+            'We used the diagonal to find an area. Can we use that area to find the diagonal’s length? The room measures four metres by three. Its walls meet at a right angle, a quarter turn. How far apart are opposite corners? Call the diagonal c. In a right triangle this longest side is called the hypotenuse.',
+            'La diagonale nous a permis de trouver une aire. Cette aire peut-elle nous donner la longueur de la diagonale ? La pièce mesure quatre mètres sur trois. Ses murs forment un angle droit, un quart de tour. Quelle distance sépare deux coins opposés ? Appelons c la diagonale. Ce grand côté du triangle rectangle s’appelle l’hypoténuse.',
+            '対角線で切って面積を求めました。今度はその面積から対角線の長さを求められるでしょうか。部屋は横 4 メートル、縦 3 メートル。壁が作る角は 4 分の 1 回転にあたる直角です。向かい合う角の距離を c とします。直角三角形でいちばん長いこの辺が斜辺です。',
           ),
         },
         {
@@ -93,6 +93,11 @@ export default {
             'Appelons a et b les deux côtés de l’angle droit. Le grand carré a pour aire a² + 2ab + b². Les quatre triangles occupent exactement 2ab. Le centre a donc pour aire a² + b², mais aussi c². C’est le théorème de Pythagore.',
             '直角を挟む 2 辺の長さを a、b とします。大きな正方形の面積は a² + 2ab + b²。三角形四つの面積 2ab を引くと、中央の面積は a² + b² です。これは c² でもあります。これが三平方の定理です。',
           ),
+          note: t(
+            'Each triangle has area ½ab, so four give 2ab. Subtract this from (a + b)² and only the two squares a² and b² remain.',
+            'Chaque triangle a pour aire ½ab, donc les quatre couvrent 2ab. En retirant 2ab de (a + b)², il reste les deux carrés a² et b².',
+            '三角形の面積は一つが ab の半分なので、四つで 2ab です。(a + b)² から 2ab を引けば a² と b² だけが残ります。',
+          ),
           formula: 'a^2+b^2=c^2',
         },
       ],
@@ -107,9 +112,9 @@ export default {
           animated: true,
           heading: t('One revolution', 'Un tour de roue', '車輪が 1 回転すると'),
           body: t(
-            'Mark a wheel where it touches the road. Roll it without slipping until the mark touches again. It travels just over three wheel widths. The exact ratio of the distance around a circle to its width is called pi, written π.',
-            'Marquez une roue au point de contact avec la route. Faites-la rouler sans glisser jusqu’au retour de la marque au sol. Elle parcourt un peu plus de trois diamètres. Le rapport exact du tour du cercle à son diamètre se nomme pi et s’écrit π.',
-            '車輪が地面に触れる点に印を付けます。滑らずに転がして印が再び下に来るまでに進む距離は、直径の 3 倍より少し長くなります。円周を直径で割った値が円周率 π です。',
+            'Moving pieces let us measure a diagonal. Can we straighten a curved edge to measure it, too? Mark a wheel where it touches the road. Roll it without slipping until the mark touches again. It travels just over three wheel widths. The exact ratio of the distance around a circle to its width is called pi, written π.',
+            'En déplaçant des pièces, on a mesuré une diagonale. Peut-on aussi redresser un bord courbe pour le mesurer ? Marquez une roue au point de contact avec la route. Faites-la rouler sans glisser jusqu’au retour de la marque au sol. Elle parcourt un peu plus de trois diamètres. Le rapport exact du tour du cercle à son diamètre se nomme pi et s’écrit π.',
+            '並べ替えて対角線の長さが分かりました。曲がった縁もまっすぐにすれば測れるでしょうか。車輪が地面に触れる点に印を付けます。滑らずに転がして印が再び下に来るまでに進む距離は、直径の 3 倍より少し長くなります。円周を直径で割った値が円周率 π です。',
           ),
           note: t(
             'The radius r goes from centre to rim. A full width is two radii.',
@@ -137,11 +142,7 @@ export default {
         },
         {
           animated: true,
-          heading: t(
-            'Where π enters the area',
-            'Pourquoi π apparaît dans l’aire',
-            'なぜ面積にも π が出てくる？',
-          ),
+          heading: t('Where π enters the area', 'Pourquoi π apparaît dans l’aire', 'なぜ面積にも π が出てくる？'),
           body: t(
             'Cut ever thinner slices. The bumps shrink and the row approaches a rectangle. Its width approaches half the circumference, πr, and its height approaches the radius r. Multiply them for the exact area of the disc.',
             'Découpez des parts toujours plus fines. Les bosses s’aplanissent et la rangée tend vers un rectangle. Sa largeur tend vers un demi-tour, πr, et sa hauteur vers le rayon r. Leur produit donne l’aire exacte du disque.',

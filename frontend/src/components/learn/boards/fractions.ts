@@ -35,9 +35,9 @@ export default {
         {
           heading: t('A new name for the same length', 'Deux noms, une longueur', '同じ長さに別の名前'),
           body: t(
-            'Unfold it. Divide each half in two again. The gold length still ends at the first crease. The bottom number counts equal pieces in the whole. The top counts how many we took.',
-            'Dépliez et partagez chaque moitié en deux. La longueur dorée s’arrête toujours au premier pli. Le nombre du bas compte les parts égales du ruban, celui du haut les parts prises.',
-            '開いてそれぞれの半分をさらに二等分します。金色の部分は元の折り目まで。分母は全体を何等分したか、分子はそのうち何個取ったかを示します。',
+            'Unfold it. Divide each half in two again. The gold length still ends at the first crease. The bottom number counts equal pieces in the whole. The top counts how many we took. Those two counts have names. The bottom number is the denominator and the top is the numerator.',
+            'Dépliez et partagez chaque moitié en deux. La longueur dorée s’arrête toujours au premier pli. Le nombre du bas compte les parts égales du ruban, celui du haut les parts prises. Ces deux nombres ont un nom. Celui du bas est le dénominateur et celui du haut le numérateur.',
+            '開いてそれぞれの半分をさらに二等分します。金色の部分は元の折り目まで。分母は全体を何等分したか、分子はそのうち何個取ったかを示します。この二つの数には名前があります。下の数が分母、上の数が分子です。',
           ),
           formula: '\\frac12=\\frac24',
         },
@@ -60,9 +60,9 @@ export default {
         {
           heading: t('Make the marks agree', 'Faire coïncider les repères', '目盛りをそろえる'),
           body: t(
-            'Try six equal steps. Three steps land at the halfway mark. Two land at a third. Six is the smallest positive whole number divisible by both two and three.',
-            'Essayez six pas égaux. Trois pas mènent à la moitié, deux au tiers. Six est le plus petit entier positif divisible à la fois par deux et par trois.',
-            '6 等分すると、3 目盛りで半分、2 目盛りで 3 分の 1 に届きます。6 は 2 と 3 の両方で割り切れる最小の正の整数です。',
+            'We renamed a half as two quarters. Can we rename both lengths using the same size piece? Try six equal steps. Three steps land at the halfway mark. Two land at a third. Six is the smallest positive whole number divisible by both two and three.',
+            'On a déjà écrit un demi comme deux quarts. Peut-on exprimer les deux longueurs avec des morceaux de même taille ? Essayez six pas égaux. Trois pas mènent à la moitié, deux au tiers. Six est le plus petit entier positif divisible à la fois par deux et par trois.',
+            '半分を 4 分の 2 と書き換えました。今度は両方の長さを同じ大きさのひと切れで表せるでしょうか。6 等分すると、3 目盛りで半分、2 目盛りで 3 分の 1 に届きます。6 は 2 と 3 の両方で割り切れる最小の正の整数です。',
           ),
           formula: '\\tfrac12=\\tfrac36,\\qquad\\tfrac13=\\tfrac26',
         },
@@ -95,9 +95,9 @@ export default {
         {
           heading: t('Measure the gap instead', 'Mesurer le vide', '隙間を測る'),
           body: t(
-            'After three cuts the gap is an eighth. After six it is one sixty-fourth. Each time we halve the gap we multiply its length by ½. After n cuts we have multiplied n times.',
-            'Après trois coupes, le vide vaut un huitième. Après six, un soixante-quatrième. Chaque coupe multiplie le vide par ½. Au bout de n coupes, on l’a fait n fois.',
-            '3 回切ると隙間は 8 分の 1、6 回なら 64 分の 1。半分にするたびに長さを ½ 倍します。n 回切れば n 回掛けたことになります。',
+            'After three cuts the gap is an eighth. After six it is one sixty-fourth. Each time we halve the gap we multiply its length by ½. After n cuts we have multiplied n times. Call the length we have taken Sₙ. It is the whole ribbon minus that gap.',
+            'Après trois coupes, le vide vaut un huitième. Après six, un soixante-quatrième. Chaque coupe multiplie le vide par ½. Au bout de n coupes, on l’a fait n fois. On appelle Sₙ la longueur déjà prise. C’est le ruban entier moins ce qui reste.',
+            '3 回切ると隙間は 8 分の 1、6 回なら 64 分の 1。半分にするたびに長さを ½ 倍します。n 回切れば n 回掛けたことになります。切り取った長さの合計を Sₙ と書きます。リボン全体の長さ 1 から残りを引いた長さです。',
           ),
           formula: 'S_n=1-\\left(\\tfrac12\\right)^n',
         },
@@ -107,6 +107,11 @@ export default {
             'No finite cut closes the gap. But choose any positive margin, however tiny. Enough halvings put the gap below it forever. That is what it means for the sums to approach one. Their limit is the value of this infinite series.',
             'Aucune coupe ne ferme le vide. Mais fixez une marge positive aussi petite que vous voulez. Après assez de coupes, le vide reste sous cette marge. Les sommes tendent donc vers un. Cette limite donne la valeur de la série.',
             '何回切っても隙間は消えません。でもどんなに小さな正の幅を決めても、何度か半分にすれば以後ずっとその幅を下回ります。和が 1 に近づくとはこのことです。この極限が無限級数の値です。',
+          ),
+          note: t(
+            'Read Σ as “add”. Start at k = 1. Each term 2⁻ᵏ means 1 divided by 2 exactly k times. The ∞ says to keep going.',
+            'Le signe Σ demande d’additionner à partir de k = 1. Pour obtenir le terme 2⁻ᵏ, on part de 1 et on divise k fois par 2. Le symbole ∞ indique qu’on continue indéfiniment.',
+            'Σ は「足し合わせる」という合図です。k = 1 から始め、各項 2⁻ᵏ は 1 を 2 で k 回割った数です。∞ はどこまでも続けるという意味です。',
           ),
           formula: '\\sum_{k=1}^{\\infty}2^{-k}=1',
         },

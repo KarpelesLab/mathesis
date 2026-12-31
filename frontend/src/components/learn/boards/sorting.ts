@@ -81,6 +81,11 @@ export default {
             'Le lecteur peut imprimer les quatre choix à l’avance. Plaçons le premier tout à droite de l’étiquette, puis chaque nouveau choix une place plus à gauche. On écrit ainsi treize sous la forme 1101 en binaire, une façon de compter avec 0 et 1. Chaque aiguillage lit et retire le chiffre de droite.',
             '進路を先にラベルに印刷できます。最初の進路を右端に置き、次の進路を一つずつ左に並べます。こうして 13 は 1101 と書けます。0 と 1 だけで数を表す二進法です。分岐ごとに一番右の数字を読んで取り除きます。',
           ),
+          note: t(
+            'A pair of pairs counts four dots. A pair of those groups counts eight. That gives the label its place values, from 1 on the right to 8 on the left.',
+            'Une paire de paires vaut quatre points. Deux de ces groupes en valent huit. On lit donc les valeurs 1, 2, 4 et 8 en partant de la droite.',
+            'ペアを二つ集めると点は 4 個。その組を二つ集めると 8 個です。だからラベルの各桁は右から順に 1、2、4、8 を表します。',
+          ),
           formula: '13=1\\times8+1\\times4+0\\times2+1',
           animated: true,
         },

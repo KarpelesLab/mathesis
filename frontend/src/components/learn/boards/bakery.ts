@@ -36,9 +36,9 @@ export default {
         {
           heading: t('Try only buns', 'Essayer les brioches seules', '菓子パンだけなら'),
           body: t(
-            'Buns take just ten minutes but use two scoops per tray. Six trays use every scoop and earn €12. The oven still has an hour free. Can we put the spare time and spare flour together?',
-            'Les brioches cuisent en dix minutes et prennent deux mesures par plaque. Six plaques épuisent la farine et rapportent 12 €. Il reste une heure de four. Peut-on mieux répartir ces deux ressources ?',
-            '菓子パンは 10 分ですが、粉を 2 杯分使います。6 枚で粉を使い切り、利益は 12 ユーロ。時間は 1 時間も余ります。余る時間と粉をうまく使えないでしょうか。',
+            'Buns earn €2 per tray. They take just ten minutes but use two scoops per tray. Six trays use every scoop and earn €12. The oven still has an hour free. Could mixing the recipes put both the oven and the flour to better use?',
+            'Une plaque de brioches rapporte 2 €. Elle cuit en dix minutes mais demande deux mesures de farine. Six plaques épuisent la farine et rapportent 12 €. Il reste une heure de four. Peut-on mieux utiliser le four et la farine en combinant les recettes ?',
+            '菓子パンは 1 枚で 2 ユーロの利益です。焼くのは 10 分ですが、粉を 2 杯使います。6 枚で粉を使い切り、利益は 12 ユーロ。オーブンはあと 1 時間使えます。2 種類を組み合わせると、オーブンも粉ももっとよく使えるでしょうか。',
           ),
           formula: '6\\times2=12',
         },
@@ -100,14 +100,19 @@ export default {
             'Écartons les commandes dépassant douze mesures, puis celles dépassant douze créneaux de dix minutes. Tous les menus réalisables sont encore allumés.',
             '粉を 12 杯分より多く使う計画を消し、次に 10 分の枠を 12 個より多く使う計画も消します。作れる計画は全て明るく残ります。',
           ),
+          note: t(
+            'Call the tray counts x for rolls and y for buns. A roll tray takes two oven slots, a bun tray one. That is where 2x + y comes from. The sign ≤ means “at most”.',
+            'On note x le nombre de plaques de petits pains et y celui de brioches. Une plaque de petits pains occupe deux créneaux de cuisson, une de brioches un seul. D’où 2x + y. Le signe ≤ signifie « au plus ».',
+            '丸パンの枚数を x、菓子パンの枚数を y とします。オーブンを使う時間は丸パンなら 2 枠、菓子パンなら 1 枠なので合計 2x + y 枠。記号 ≤ は「以下」です。',
+          ),
           formula: 'x+2y\\le12,\\qquad2x+y\\le12',
         },
         {
           heading: t('The last light', 'La dernière lumière', '最後に残る光'),
           body: t(
-            'Raise the profit target. Every dot below the line earns too little. At €20 only our four-and-four order remains. No lit dot reaches €21. Choosing the best mix under limits is called optimization.',
-            'Augmentons le bénéfice visé. Les points sous la droite rapportent trop peu. À 20 €, seul le menu quatre et quatre reste. Aucun point allumé n’atteint 21 €. Choisir le meilleur mélange sous contraintes, c’est optimiser.',
-            '目標利益を上げます。線より下の点は目標に届きません。20 ユーロで残るのは 4 枚ずつの計画だけ。21 ユーロに届く点はありません。制限の中で一番よい組み合わせを選ぶことを最適化といいます。',
+            'Each tray of rolls contributes €3 and each tray of buns €2, so a dot earns 3x + 2y euros. Raise the profit target. Every dot below the line earns too little. At €20 only our four-and-four order remains. No lit dot reaches €21. Choosing the best mix under limits is called optimization.',
+            'Chaque plaque de petits pains rapporte 3 € et chaque plaque de brioches 2 €. Un point rapporte donc 3x + 2y euros. Augmentons le bénéfice visé. Les points sous la droite rapportent trop peu. À 20 €, seul le menu quatre et quatre reste. Aucun point allumé n’atteint 21 €. Choisir le meilleur mélange sous contraintes, c’est optimiser.',
+            '丸パン 1 枚で 3 ユーロ、菓子パン 1 枚で 2 ユーロなので、各点の利益は 3x + 2y ユーロです。目標利益を上げます。線より下の点は目標に届きません。20 ユーロで残るのは 4 枚ずつの計画だけ。21 ユーロに届く点はありません。制限の中で一番よい組み合わせを選ぶことを最適化といいます。',
           ),
           formula: '3x+2y=20',
           animated: true,

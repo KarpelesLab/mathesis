@@ -66,9 +66,9 @@ export default {
         {
           heading: t('The frame covers the edges', 'Le cadre recouvre les bords', '額縁が紙の端を覆う'),
           body: t(
-            'The sheet in the window frame is 22 centimetres wide and 28 tall. The frame covers 3 centimetres along each edge. The crew wants the entire picture to show, including the little stars near the top.',
-            'La feuille du cadre mesure 22 centimètres de large et 28 de haut. Le cadre recouvre 3 centimètres sur chaque bord. L’équipage tient à voir toute l’image, jusqu’aux petites étoiles en haut.',
-            '窓に掛ける額の中の用紙は幅 22 センチ、高さ 28 センチ。額縁が四辺を 3 センチずつ覆います。絵の上の小さな星まで全部見せたいところです。',
+            'Our print is 16 by 20 centimetres. How much of the paper will we actually see? The sheet in the window frame is 22 centimetres wide and 28 tall. The frame covers 3 centimetres along each edge. The crew wants the entire picture to show, including the little stars near the top.',
+            'Notre tirage mesure 16 cm sur 20. Quelle partie de la feuille verra-t-on ? La feuille du cadre mesure 22 centimètres de large et 28 de haut. Le cadre recouvre 3 centimètres sur chaque bord. L’équipage tient à voir toute l’image, jusqu’aux petites étoiles en haut.',
+            '印刷する絵は幅 16 cm、高さ 20 cm です。用紙のどこまでが見えるでしょうか。窓に掛ける額の中の用紙は幅 22 センチ、高さ 28 センチ。額縁が四辺を 3 センチずつ覆います。絵の上の小さな星まで全部見せたいところです。',
           ),
         },
         {
@@ -134,6 +134,11 @@ export default {
             'The printer needs this rule for many points. List the rightward distance first, then the downward distance, then a fixed 1. The first row doubles the first input, ignores the second and adds 3 times the 1. The second row doubles the downward distance and adds 4. This table of numbers is called a matrix.',
             'L’imprimante applique la règle à de nombreux points. Inscrivons le déplacement vers la droite, celui vers le bas puis un 1 fixe. La première ligne double la première distance, ignore la seconde et ajoute 3 fois le 1. La seconde ligne double la distance vers le bas et ajoute 4. Ce tableau de nombres est une matrice.',
             '同じ規則を多くの点に使います。右への距離、下への距離、毎回同じ 1 をこの順に並べます。上の行では右への距離を 2 倍し、下への距離は使わず、1 の 3 倍を足します。下の行では下への距離を 2 倍して 4 を足します。このような数の表を行列と呼びます。',
+          ),
+          note: t(
+            'Why the 1? A point at (0, 0) still needs to move. The last column gives it the same shift as every other point.',
+            'Pourquoi ce 1 ? Même le point (0, 0) doit bouger. La dernière colonne lui donne le même décalage qu’à tous les autres points.',
+            'なぜ 1 を付けるのでしょうか。(0, 0) も移動するからです。最後の列で、どの点にも同じ余白の分を足せます。',
           ),
           formula:
             '\\begin{pmatrix}2&0&3\\\\0&2&4\\end{pmatrix}\\begin{pmatrix}6\\\\3\\\\1\\end{pmatrix}=\\begin{pmatrix}15\\\\10\\end{pmatrix}',
