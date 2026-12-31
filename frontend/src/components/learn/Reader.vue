@@ -9,6 +9,9 @@ import { heart } from '../../drawing'
 import { connections, subjects } from '../../courses'
 
 const boards = {
+  modular: defineAsyncComponent(() => import('./boards/ModularBoard.vue')),
+  eisenstein: defineAsyncComponent(() => import('./boards/EisensteinBoard.vue')),
+  periods: defineAsyncComponent(() => import('./boards/PeriodsBoard.vue')),
   factorizations: defineAsyncComponent(() => import('./boards/FactorizationsBoard.vue')),
   matrixfunctions: defineAsyncComponent(() => import('./boards/MatrixfunctionsBoard.vue')),
   iteration: defineAsyncComponent(() => import('./boards/IterationBoard.vue')),

@@ -1,3 +1,5 @@
+import { CATEGORIES } from '../docs'
+import analytic from './analytic'
 import counting from './counting'
 import functions from './functions'
 import stats from './stats'
@@ -6,7 +8,8 @@ import type { Course } from '../courseTypes'
 import type { WorkedExample } from './types'
 import arithmetic from './arithmetic'
 
-export const examples: WorkedExample[] = [...counting, ...functions, ...stats, ...exact, ...arithmetic]
+// Append new collections to preserve existing ?example= links.
+export const examples: WorkedExample[] = [...arithmetic, ...exact, ...functions, ...stats, ...counting, ...analytic]
 
 export function attachExamples(courses: Course[]) {
   for (const item of examples) {
@@ -17,12 +20,15 @@ export function attachExamples(courses: Course[]) {
   }
 }
 
-// Ignore names inside strings except for the operation selector of RealFunction.
+const constants = new Set(CATEGORIES.find((c) => c.id === 'constants')!.fns.map((f) => f.name))
+
+// Match complete tokens. A variable named e or a string containing "Sin["
+// must not earn credit for a function that the example never calls.
 export function operations(expression: string) {
   const names: string[] = []
-  for (const token of expression.matchAll(/"[^"]*"|\bRealFunction\[\s*"([a-z0-9_]+)"|\b[A-Za-z]\w*/g)) {
+  for (const token of expression.matchAll(/"(?:\\.|[^"\\])*"|\bRealFunction\[\s*"([a-z0-9_]+)"|\b[A-Za-z]\w*/g)) {
     if (token[1]) names.push('RealFunction', token[1])
-    else if (!token[0].startsWith('"')) names.push(token[0])
+    else if (constants.has(token[0]) || expression[token.index + token[0].length] === '[') names.push(token[0])
   }
   return names
 }

@@ -114,6 +114,10 @@ import factorizations from './components/learn/boards/factorizations'
 import matrixfunctions from './components/learn/boards/matrixfunctions'
 import iteration from './components/learn/boards/iteration'
 
+import modular from './components/learn/boards/modular'
+import eisenstein from './components/learn/boards/eisenstein'
+import periods from './components/learn/boards/periods'
+
 interface Subject {
   id: string
   title: Text
@@ -267,6 +271,11 @@ export const subjects: Subject[] = [
     id: 'matrixmethods',
     title: text('Working with large matrices', 'Calculer avec de grandes matrices', '大きな行列を扱う'),
     courses: [factorizations, matrixfunctions, iteration],
+  },
+  {
+    id: 'forms',
+    title: text('Modular forms & periods', 'Formes modulaires et périodes', 'モジュラー形式と周期'),
+    courses: [modular, eisenstein, periods],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

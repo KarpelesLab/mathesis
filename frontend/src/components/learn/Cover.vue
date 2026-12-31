@@ -70,6 +70,9 @@ const palette: Record<string, string[]> = {
   factorizations: ['#182c39', '#72e0c9', '#efbd81'],
   matrixfunctions: ['#241d3e', '#ffa999', '#aa9cff'],
   iteration: ['#132939', '#77e3d3', '#fbbf8a'],
+  modular: ['#172841', '#7eddcc', '#f5c572'],
+  eisenstein: ['#282141', '#baa0ff', '#fbbb8c'],
+  periods: ['#142c40', '#75e9d8', '#87b5ff'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -1227,6 +1230,33 @@ function mobius(v: number) {
       <g transform="rotate(-15)">
         <ellipse v-for="i in 9" :rx="i * 17" :ry="i * 7" :stroke="colors[1]" stroke-width="1.5" opacity=".48" />
         <path d="M-130 29L-76 -46L-47 25L-32 -22L-9 9L0 0" :stroke="colors[2]" stroke-width="3" />
+      </g>
+    </g>
+    <g v-if="id === 'modular'">
+      <g v-for="i in 14" :transform="'translate(' + (i - 7.5) * 21 + ' 0)'">
+        <path :d="'M0 0v' + 70 * Math.sin(i * i * 2)" stroke-width="12" :stroke="colors[(i % 2) + 1]" />
+      </g>
+      <path d="M-167 0H167" stroke="#fff9" />
+    </g>
+    <g v-if="id === 'eisenstein'">
+      <g v-for="i in 9" :transform="'translate(' + (i - 5) * 7 + ' ' + (i - 5) * 18 + ')'">
+        <circle
+          v-for="j in 13"
+          :cx="(j - 7) * 24"
+          :r="1 + 6 / (1 + 0.14 * ((i - 5) ** 2 + (j - 7) ** 2))"
+          :fill="colors[1 + ((i + j) % 2)]"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'periods'">
+      <g v-for="j in 2" :transform="'scale(' + (j === 1 ? 1 : -1) + ' 1)'">
+        <polyline
+          v-for="i in 7"
+          :points="curve((x) => 65 - 130 * Math.exp(-((x - i * 12) ** 2) / (1150 + i * 90)))"
+          :stroke="colors[j]"
+          stroke-width="2"
+          :opacity="i * 0.13"
+        />
       </g>
     </g>
   </svg>

@@ -108,12 +108,12 @@ export default [
   worked(
     'dynamics',
     2,
-    '{RealFunction["exp2",{3}],RealFunction["exp10",{3}],RealFunction["ln",{2}],Ln2,RealFunction["ln2",{}]}',
+    '{RealFunction["exp2",{3}],RealFunction["exp10",{3}],RealFunction["ln",{2}],Ln2,RealFunction["ln2",{}],RealFunction["e",{}]}',
     t('How long until the colony doubles?', 'Quand la colonie double-t-elle ?', '何時間で倍になる？'),
     t(
-      'Three doublings produce eight cells from one. Three tenfold increases would give a thousand. If size follows exp(t), the first doubling occurs when t is the natural log of two, about 0.693.',
-      'Trois doublements donnent huit cellules à partir d’une. Trois facteurs dix en donneraient mille. Sous la loi exp(t), le premier doublement arrive au logarithme naturel de deux, environ 0,693.',
-      '1個の細胞が3回倍になると8個、3回10倍なら1000個。exp(t) に従うと初めて倍になるのは2の自然対数、約0.693です。',
+      'Three doublings produce eight cells from one. Three tenfold increases would give a thousand. If size follows exp(t) with base e ≈ 2.718, the first doubling occurs when t is the natural log of two, about 0.693.',
+      'Trois doublements donnent huit cellules à partir d’une. Trois facteurs dix en donneraient mille. Sous la loi exp(t) de base e ≈ 2,718, le premier doublement arrive au logarithme naturel de deux, environ 0,693.',
+      '1個の細胞が3回倍になると8個、3回10倍なら1000個。底 e ≈ 2.718 の exp(t) に従うと初めて倍になるのは2の自然対数、約0.693です。',
     ),
   ),
   worked(
