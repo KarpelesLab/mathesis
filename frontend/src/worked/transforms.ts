@@ -209,4 +209,178 @@ export default [
       '1/(1+x²) の全実数での積分を 0 で分けます。右半分は x = (1−t)/t と置くとこの滑らかな関数になり、積分は π/2 です。左半分も対称性で同じ有限値なので、合わせて π です。',
     ),
   ),
+  worked(
+    'spectra',
+    1,
+    '{Fourier[{1,-1,1,-1}],Fourier[{1,0,0,0,0}]}',
+    t('Why save the original length?', 'Pourquoi conserver la longueur d’origine ?', '元の長さを保存する理由は？'),
+    t(
+      'The first spectrum is (0,0,4,0). The alternating pattern contributes only to index 2, the Nyquist frequency. The five-point impulse gives five ones. Native rfft keeps just the first three bins in either case. Only the original length tells irfft whether the final stored bin is its own mirror.',
+      'Le premier spectre vaut (0,0,4,0). L’alternance alimente seulement l’indice 2, fréquence de Nyquist. L’impulsion à cinq points donne cinq uns. La fonction rfft garde les trois premiers termes dans les deux cas. La longueur initiale indique à irfft si le dernier terme est son propre reflet.',
+      '最初のスペクトルは (0,0,4,0)。交互の波はナイキスト周波数の番号 2 にだけ現れます。5 点のインパルスではすべて 1。どちらも rfft が保存するのは最初の 3 個です。irfft は元の長さから最後の係数が自分自身の鏡像かを判定します。',
+    ),
+  ),
+  worked(
+    'spectra',
+    1,
+    '{Fourier[{1,2,0,0}],Fourier[{0,1,2,0}],ListConvolve[{0,1,2},{2,1}]}',
+    t(
+      'How can we spot a signal delayed by one step?',
+      'Comment repérer un signal décalé d’un pas ?',
+      '1 歩遅れた信号を見つけるには？',
+    ),
+    t(
+      'The second sequence starts one step later. The Fourier magnitudes stay fixed as the phases change. Convolving with the reversed short pattern (2,1) scores the overlaps. Its largest score 5 occurs one slot after the zero-lag position. Native correlate_real handles the reversal and autocorrelate_real compares a signal with itself.',
+      'La seconde suite commence un pas plus tard. Les modules de Fourier restent fixes tandis que les phases changent. Le produit de convolution avec le motif inversé (2,1) mesure les recouvrements. Le maximum 5 suit d’un cran la position de retard nul. La fonction correlate_real effectue l’inversion et autocorrelate_real compare le signal à lui-même.',
+      '二つ目の列は 1 歩遅れます。フーリエ係数は大きさが同じで位相が変わります。短い模様を逆にした (2,1) と畳み込むと、遅れ 0 の位置の一つ後で最大値 5。correlate_real は反転も行い、autocorrelate_real は同じ信号どうしを比べます。',
+    ),
+  ),
+  worked(
+    'spectra',
+    1,
+    '{ListConvolve[{1,2,3,4,5},{1,-1}],4-2+1}',
+    t(
+      'How do small transform blocks filter a long signal?',
+      'Comment filtrer un long signal par petits blocs ?',
+      '長い信号を小さなブロックで処理するには？',
+    ),
+    t(
+      'The kernel (1,−1) records adjacent differences, including the jumps from and to zero. The tiny imaginary parts here come from rounding. A length-four transform has room for three new outputs with this two-tap kernel. Native RealConvolutionPlan reuses the kernel spectrum and overlaps blocks to keep the boundary contributions.',
+      'Le noyau (1,−1) donne les différences successives, avec les sauts depuis et vers zéro. Les minuscules parties imaginaires viennent des arrondis. Une transformée de longueur quatre fournit trois nouvelles sorties pour ce noyau à deux termes. RealConvolutionPlan réutilise son spectre et fait se chevaucher les blocs pour conserver les contributions aux bords.',
+      'カーネル (1,−1) で隣り合う差を取り、両端では 0 からの差も含めます。微小な虚部は丸め誤差です。長さ 4 の変換に 2 項のカーネルなら新しい出力は 3 個。RealConvolutionPlan はカーネルのスペクトルを再利用し、ブロックを重ねて境界の寄与を保ちます。',
+    ),
+    'N-m+1=3',
+  ),
+  worked(
+    'spectra',
+    2,
+    '{(8+2*(2*Sqrt[2])*Cos[Pi/4])/4,(8+2*(2*Sqrt[2])*Cos[3*Pi/4])/4}',
+    t(
+      'How do we get the first two readings back?',
+      'Comment retrouver les deux premières mesures ?',
+      '最初の 2 点を復元するには？',
+    ),
+    t(
+      'The inverse cosine transform divides the constant 8 by four. It doubles the higher coefficient 2√2 before dividing by four. At the first two cell centres the cosine has opposite signs. Add the two contributions and the results are 3 and 1.',
+      'La transformée inverse en cosinus divise la constante 8 par quatre. Elle double le coefficient 2√2 avant de le diviser par quatre. Aux deux premiers milieux le cosinus change de signe. L’addition des contributions redonne 3 et 1.',
+      '逆余弦変換では定数 8 を 4 で割り、高い方の係数 2√2 は 2 倍してから 4 で割ります。最初の 2 区間の中央では余弦の符号が逆になるので、足すと 3 と 1 に戻ります。',
+    ),
+  ),
+  worked(
+    'spectra',
+    2,
+    '{Cos[3*Pi/8],-Cos[9*Pi/8],Sin[Pi/8],Sin[3*Pi/8]}',
+    t(
+      'Can cosine machinery measure a sine?',
+      'Peut-on mesurer un sinus avec les cosinus ?',
+      '余弦変換で正弦波を測れる？',
+    ),
+    t(
+      'At the first two midpoints the cosine values with frequency index three equal the first sine mode after reversing every other sign. In general, negating odd-indexed readings and reversing cosine coefficient order gives the midpoint sine transform. This lets DctPlan share work.',
+      'Aux deux premiers milieux, le cosinus d’indice trois donne le premier mode sinus en inversant un signe sur deux. En général, on change le signe des mesures d’indice impair puis on inverse l’ordre des coefficients cosinus. DctPlan peut ainsi partager les calculs.',
+      '最初の二つの中点では番号 3 の余弦の符号を交互に変えると第 1 正弦モードになります。一般にも奇数番の値を反転し、余弦係数の順を逆にすれば中点の正弦変換です。DctPlan はこの関係で計算を共有します。',
+    ),
+  ),
+  worked(
+    'spectra',
+    3,
+    '{Fourier[{1,2}],Fourier[{3,4}],Fourier[{3,7}],Fourier[{-1,-1}]}',
+    t(
+      'How does a two-dimensional Fourier transform begin?',
+      'Comment commence une transformée de Fourier à deux dimensions ?',
+      '2 次元フーリエ変換を始めるには？',
+    ),
+    t(
+      'First transform each row, getting (3,−1) and (7,−1). Transform their columns to get (10,−4) and (−2,0). The top left value 10 is the brightness sum. Native fft2 and ifft2 follow both axes. A real input lets rfft2 keep only half the horizontal frequencies plus the zero column for even widths.',
+      'Transformons les lignes pour obtenir (3,−1) et (7,−1), puis leurs colonnes pour obtenir (10,−4) et (−2,0). Le coin supérieur gauche 10 donne la somme des luminosités. Les fonctions fft2 et ifft2 traitent les deux axes. Pour une largeur paire et des valeurs réelles, rfft2 garde la moitié des fréquences horizontales plus la colonne zéro.',
+      'まず各行を変換して (3,−1) と (7,−1)、次に列を変換して (10,−4) と (−2,0) です。左上の 10 は明るさの合計。fft2 と ifft2 は両軸を扱います。実数入力で幅が偶数なら rfft2 は横方向の周波数の半分と番号 0 の列を保持します。',
+    ),
+  ),
+  worked(
+    'spectra',
+    3,
+    '{Fourier[{0,1,0,-1}],InverseFourier[{0,-I,0,I}]}',
+    t(
+      'Can we edit a real image spectrum one cell at a time?',
+      'Peut-on modifier le spectre d’une image réelle case par case ?',
+      '実画像のスペクトルを 1 成分ずつ変えてよい？',
+    ),
+    t(
+      'Consider the column of zero horizontal frequency in a four-row spectrum. Its vertical bins 1 and 3 are −2i and 2i. Halve them together, preserving conjugacy. The recovered amplitudes become ±½. Native irfft2 checks this symmetry in the zero column and the Nyquist column when present.',
+      'Pour la fréquence horizontale nulle d’une image à quatre lignes, les termes verticaux 1 et 3 valent −2i et 2i. Divisons-les ensemble par deux en gardant la conjugaison. Les amplitudes reviennent à ±½. La fonction irfft2 vérifie cette symétrie dans la colonne zéro et dans celle de Nyquist si elle existe.',
+      '4 行の画像で横の周波数が 0 の列を考えます。縦の番号 1 と 3 は −2i と 2i。共役を保って両方を半分にすると、復元した振幅は ±½ です。irfft2 は 0 列と、ある場合はナイキスト列でこの対称性を確認します。',
+    ),
+    'X_{u,v}=\\overline{X_{-u\\bmod m,-v\\bmod n}}',
+  ),
+  worked(
+    'quadrature',
+    1,
+    '{NIntegrate[2*(1-u^2),{u,0,Sqrt[2]}]/(2*Sqrt[2]),2*(1/(1+1/2))-1}',
+    t(
+      'What if readings near the right edge matter more?',
+      'Et si les mesures de droite pesaient davantage ?',
+      '右端の測定を重く見ると？',
+    ),
+    t(
+      'The Jacobi weight 1/√(1−x) on [−1,1] puts more mass near 1. Substitute u = √(1−x) to get the weighted mean ⅓. Equivalently, (1+x)/2 has a beta law with shapes 1 and ½. GaussRule::jacobi and GaussRule::beta use these two conventions.',
+      'Le poids de Jacobi 1/√(1−x) sur [−1,1] donne plus de masse près de 1. La substitution u = √(1−x) donne la moyenne pondérée ⅓. Cela revient à donner à (1+x)/2 une loi bêta de paramètres 1 et ½. GaussRule::jacobi et GaussRule::beta utilisent ces deux conventions.',
+      '[−1,1] のヤコビの重み 1/√(1−x) は 1 の近くを重く見ます。u = √(1−x) と置くと加重平均は ⅓。同じことを (1+x)/2 が母数 1 と ½ のベータ分布に従うとも表せます。GaussRule::jacobi と GaussRule::beta はこの二つの規約を使います。',
+    ),
+  ),
+  worked(
+    'quadrature',
+    1,
+    '{Gamma[3],Gamma[4],Gamma[4]/Gamma[3]}',
+    t(
+      'When is a weighted integral an average?',
+      'Quand une intégrale pondérée est-elle une moyenne ?',
+      '重み付き積分が平均になる条件は？',
+    ),
+    t(
+      'For x ≥ 0 the weight x² exp(−x) has total mass Γ(3) = 2. Its first moment Γ(4) is 6. Divide by the mass to obtain mean 3. Native generalized_laguerre keeps the mass while gamma normalizes it. Ordinary laguerre uses just exp(−x).',
+      'Sur x ≥ 0, le poids x² exp(−x) a pour masse Γ(3) = 2 et pour premier moment Γ(4) = 6. La division donne une moyenne de 3. La règle generalized_laguerre conserve la masse, gamma la normalise. La règle laguerre utilise simplement exp(−x).',
+      'x ≥ 0 で重み x² exp(−x) の総量は Γ(3) = 2、一次モーメントは Γ(4) = 6。総量で割れば平均は 3 です。generalized_laguerre は総量を保ち、gamma は規格化します。通常の laguerre の重みは exp(−x) です。',
+    ),
+  ),
+  worked(
+    'quadrature',
+    1,
+    '{NIntegrate[x^2*Exp[-x^2],{x,-7,7}],N[Sqrt[Pi]/2,12]}',
+    t('Which bell does Hermite use?', 'Quelle cloche utilise Hermite ?', 'エルミート公式の釣り鐘形はどれ？'),
+    t(
+      'GaussRule::hermite uses exp(−x²), with total mass √π and normalized variance ½. The whole-line integral of x² against this weight is √π/2. Integrating from −7 to 7 already gives about 0.886227. GaussRule::standard_normal uses a normalized bell of variance 1.',
+      'GaussRule::hermite utilise exp(−x²), de masse √π et de variance normalisée ½. L’intégrale de x² sous ce poids sur la droite vaut √π/2. Entre −7 et 7 on trouve déjà environ 0,886227. GaussRule::standard_normal utilise une cloche normalisée de variance 1.',
+      'GaussRule::hermite の重み exp(−x²) は総量 √π、規格化後の分散は ½。全実数で x² にこの重みを掛けた積分は √π/2 です。−7 から 7 でも約 0.886227 です。GaussRule::standard_normal は分散 1 の規格化した釣り鐘形を使います。',
+    ),
+  ),
+  worked(
+    'quadrature',
+    1,
+    'SymmetricEigensystem[{{0,1},{1,0}}]',
+    t(
+      'Can a matrix choose the measurement sites?',
+      'Une matrice peut-elle choisir les points de mesure ?',
+      '行列で測定点を決められる？',
+    ),
+    t(
+      'For the two-node standard normal rule, the recurrence matrix has eigenvalues −1 and 1. These are the nodes. Square the first entry of each unit eigenvector to get the weights ½ and ½. GaussRule::from_recurrence generalizes this construction, multiplying by the total mass.',
+      'Pour la normale centrée réduite à deux points, la matrice de récurrence a pour valeurs propres −1 et 1. Ce sont les points. Le carré de la première coordonnée de chaque vecteur propre unitaire donne les poids ½ et ½. GaussRule::from_recurrence généralise cette construction en multipliant par la masse totale.',
+      '標準正規分布の 2 点公式では漸化式の行列の固有値 −1 と 1 が節点になります。単位固有ベクトルの先頭成分を二乗すると重みは ½ と ½。GaussRule::from_recurrence は総量を掛けてこの方法を一般化します。',
+    ),
+  ),
+  worked(
+    'spectra',
+    1,
+    '{Part[Fourier[{1,1,1,1,1,1,1,1,1,1,1}],1],2*11-1,2^5}',
+    t(
+      'Does the number of readings have to be a power of two?',
+      'Faut-il une puissance de deux pour le nombre de mesures ?',
+      '測定点の数は 2 の累乗に限られる？',
+    ),
+    t(
+      'Eleven constant readings give a zero-frequency sum of 11, up to rounding. For length 11 puremp uses Bluestein’s method internally. Its convolution needs room for at least 21 entries, so the workspace transform uses 32. The signal itself still has eleven frequencies.',
+      'Onze mesures constantes donnent une somme de fréquence nulle de 11 aux arrondis près. Pour cette longueur puremp utilise la méthode de Bluestein. La convolution demande au moins 21 places, donc la transformée de travail en utilise 32. Le signal conserve onze fréquences.',
+      '一定の値を 11 回測ると、周波数 0 の和は丸め誤差を除き 11 になります。長さ 11 では puremp はブルースタイン法を使います。畳み込みに最低 21 要素必要なので作業用変換は長さ 32。信号の周波数は 11 個のままです。',
+    ),
+  ),
 ]

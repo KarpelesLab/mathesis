@@ -557,6 +557,7 @@ button:disabled {
   outline-offset: -2px;
 }
 .prose {
+  overflow-wrap: anywhere;
   grid-column: 1;
   grid-row: 1;
   min-width: 0;
@@ -668,7 +669,6 @@ h1 + h2 {
 .calculation {
   display: block;
   font: 0.91rem/1.6 var(--font-mono);
-  overflow-wrap: anywhere;
 }
 .worked summary {
   cursor: pointer;

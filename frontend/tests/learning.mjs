@@ -535,19 +535,53 @@ test('a worked question survives sharing, notebook evaluation and returning to i
   await page.locator('.active .worked summary').click()
   await page.locator('.active .worked a').first().click()
   await page.locator('.active .worked-run').waitFor()
-  assert.equal(page.url(),link)
+  assert.equal(page.url(), link)
 })
 
-test('method search maps a Rust API name to the right mathematical worked example',async t=>{
-  const page=await open(t,'#courses',390)
-  const methods=page.locator('.method-index')
+test('method search maps a Rust API name to the right mathematical worked example', async t => {
+  const page = await open(t, '#courses', 390)
+  const picker = page.locator('.subject-picker')
+  await picker.selectOption('transformations')
+  assert.equal(await page.locator('.entry').count(), 3)
+  await picker.selectOption('')
+  const methods = page.locator('.method-index')
   await methods.locator('summary').click()
   await methods.locator('input').fill('solve_sylvester')
-  assert.equal(await methods.locator('a').count(),1)
-  const link=await methods.locator('a').getAttribute('href')
-  assert.match(link,/matrixfunctions\/skew\//)
+  assert.equal(await methods.locator('a').count(), 1)
+  const link = await methods.locator('a').getAttribute('href')
+  assert.match(link, /matrixfunctions\/skew\//)
   await page.locator('.filter input').fill('solve_sylvester')
-  assert.equal(await page.locator('.topic').first().getAttribute('href'),link)
+  assert.equal(await page.locator('.topic').first().getAttribute('href'), link)
   await methods.locator('a').click()
   await page.locator('.board[data-lesson="skew"] svg').waitFor()
+  await page.locator('.active .worked-run').waitFor()
+  assert.equal(await page.locator('.caption .pause').count(), 1)
+})
+
+test('every worked question opens its own passage on a small screen', async t => {
+  const page = await open(t, '#courses', 375)
+  await page.setViewportSize({ width: 375, height: 680 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const urls = await page.locator('.entry[href*="/course/"]').evaluateAll(nodes => nodes.map(a => a.href))
+  let count = 0
+  for (const url of urls) {
+    await page.goto(url)
+    await page.locator('.reader').waitFor()
+    // Check actual links in the reader, including later examples in the same
+    // chapter and the transition to a different chapter within one document.
+    const questions = await page
+      .locator('.worked a')
+      .evaluateAll(nodes => nodes.map(a => [a.href, a.textContent.trim().replace(/ →$/, '')]))
+    for (const [link, title] of questions) {
+      await page.locator('.worked a').evaluateAll((nodes, href) => nodes.find(a => a.href === href).click(), link)
+      await page.waitForFunction(q => document.querySelector('.passage.active h2')?.textContent === q, title)
+      assert.equal(page.url(), link)
+      assert.ok(await page.locator('.passage.active .calculation').isVisible(), link)
+      const fits = await page.locator('.reading').evaluate(el => el.scrollWidth <= el.clientWidth + 1)
+      assert.ok(fits, link)
+      count++
+    }
+  }
+  assert.ok(count > 0)
+  t.diagnostic(`Checked ${count} worked links`)
 })
