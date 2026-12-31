@@ -6,7 +6,7 @@ const p = defineProps<BoardProps>()
 const s = computed(() => position(p) + ({ slide: 0, phase: 3, correlate: 6 }[p.lesson] ?? 0))
 
 const offset = computed(() => reveal(s.value, 0) + reveal(s.value, 1))
-const phase = computed(() => (p.reduced || s.value > 4.5 ? 1 : s.value < 3.5 ? 0 : reveal(p.time % 3, 0.35, 1.5)))
+const phase = computed(() => (s.value < 3.5 ? 0 : p.reduced || s.value > 4.5 ? 1 : reveal(p.time % 3, 0.35, 1.5)))
 </script>
 <template>
   <svg viewBox="0 0 600 500">

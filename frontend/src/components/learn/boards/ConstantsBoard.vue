@@ -32,7 +32,7 @@ const direction = computed(() => angles.value * Math.atan(0.2) - Math.atan(1 / 2
         <circle
           r="63"
           stroke="var(--sun)"
-          transform="rotate(90)"
+          :transform="'rotate(' + (90 - turn * 360) + ')'"
           :stroke-dasharray="progress + ' 400'"
           stroke-width="4"
         />

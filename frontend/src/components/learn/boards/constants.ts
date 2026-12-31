@@ -26,9 +26,9 @@ export default {
         {
           heading: t('Roll without slipping', 'Rouler sans glisser', '滑らずに転がす'),
           body: t(
-            'Roll the wheel. The gold arc that has touched the ground is exactly as long as the line it leaves behind. At one turn the line measures the whole circumference.',
-            'Faites rouler la roue. L’arc doré passé au sol a exactement la longueur de la trace laissée. En un tour, cette trace mesure toute la circonférence.',
-            '転がすと、地面に触れた金色の弧と地面に残った跡は同じ長さです。一周すれば、跡の長さは円周になります。',
+            'Roll the wheel. The gold arc that has touched the ground is exactly as long as the line it leaves behind. At one turn the line measures the whole circumference. The circumference divided by the diameter is called π. Here the diameter is 1, so we can read π straight off the ground.',
+            'Faites rouler la roue. L’arc doré passé au sol a exactement la longueur de la trace laissée. En un tour, cette trace mesure toute la circonférence. Le tour du cercle divisé par son diamètre s’appelle π. Ici le diamètre vaut 1, on peut donc lire π directement au sol.',
+            '転がすと、地面に触れた金色の弧と地面に残った跡は同じ長さです。一周すれば、跡の長さは円周になります。円周を直径で割った値を π と呼びます。直径が 1 なので地面の目盛りがそのまま π を示します。',
           ),
           formula: 'C=\\pi d',
           animated: true,
@@ -53,9 +53,9 @@ export default {
         {
           heading: t('Count smaller steps', 'Compter des pas plus petits', '小さな歩幅で数える'),
           body: t(
-            'Divide each diameter into seven. After 21 small steps we are at three. The next step lands so close to the end that the gap is hard to see.',
-            'Divisez chaque diamètre en sept. Après 21 pas, nous sommes à trois. Le pas suivant tombe si près du bout que l’écart est difficile à voir.',
-            '直径を 7 等分すると、21 歩で 3 に到達します。次の 1 歩は円周の端にとても近く、差はほとんど見えません。',
+            'Can a short fraction capture that extra 0.14159… on our ruler? Divide each diameter into seven. After 21 small steps we are at three. The next step lands so close to the end that the gap is hard to see.',
+            'Une fraction simple peut-elle reproduire le petit supplément de 0,14159… sur la règle ? Divisez chaque diamètre en sept. Après 21 pas, nous sommes à trois. Le pas suivant tombe si près du bout que l’écart est difficile à voir.',
+            '物差しに残った 0.14159… の部分を簡単な分数で表せるでしょうか。直径を 7 等分すると、21 歩で 3 に到達します。次の 1 歩は円周の端にとても近く、差はほとんど見えません。',
           ),
           formula: '\\frac{22}{7}=3+\\frac17',
         },
@@ -88,9 +88,9 @@ export default {
         {
           heading: t('A fingerprint is a clue', 'Une empreinte donne un indice', '値は手掛かり'),
           body: t(
-            'Identify looks for familiar expressions close to a value. Try building a 45° turn from small right triangles. A run of five and a rise of one make an angle a whose tangent is 1/5.',
-            'Identify cherche une expression connue proche d’une valeur. Construisons un angle de 45° avec de petits triangles rectangles. Avancer de cinq et monter de un donne un angle a de tangente 1/5.',
-            'Identify は値に近い既知の式を探します。小さな直角三角形から 45° を作りましょう。右に 5、上に 1 進むと角 a の正接は 1/5 です。',
+            'Even a very close fraction misses π. An exact route uses the fact that 45° is one eighth of a turn, or π/4 radians. Identify looks for familiar expressions close to a value. Try building a 45° turn from small right triangles. A run of five and a rise of one make an angle a whose tangent is 1/5.',
+            'Même une très bonne fraction manque π de peu. Pour un calcul exact, partons de 45°, un huitième de tour, soit π/4 radians. Identify cherche une expression connue proche d’une valeur. Construisons un angle de 45° avec de petits triangles rectangles. Avancer de cinq et monter de un donne un angle a de tangente 1/5.',
+            '精度のよい分数でも π とは少しずれます。正確な式を得るため、1 周の 8 分の 1 にあたる 45° が π/4 ラジアンであることを使います。Identify は値に近い既知の式を探します。小さな直角三角形から 45° を作りましょう。右に 5、上に 1 進むと角 a の正接は 1/5 です。',
           ),
           formula: 'a=\\arctan(1/5)',
         },
@@ -101,6 +101,11 @@ export default {
             'Tournez quatre fois de a. La flèche dépasse un peu la diagonale. À chaque tour, multipliez la direction complexe par 5 + i. Sa longueur change mais le rapport des coordonnées donne la pente exacte.',
             'a だけ四回まわすと矢印が少し対角線を越えます。一回ごとに複素数 5 + i を掛けます。長さも変わりますが、座標の比から傾きが正確に分かります。',
           ),
+          note: t(
+            'Read 5 + i as five steps right and one up. Multiplication adds angles, so its fourth power points at angle 4a. Read the result as 476 steps right and 480 up.',
+            'Le nombre 5 + i indique cinq pas à droite et un en haut. Multiplier additionne les angles. La puissance quatrième pointe donc à l’angle 4a, avec 476 pas à droite et 480 vers le haut.',
+            '5 + i は右に 5、上に 1 進む矢印です。掛け算で角度が加わるので、4 乗の方向は 4a です。計算結果は右に 476、上に 480 を表します。',
+          ),
           formula: '(5+i)^4=476+480i',
           animated: true,
         },
@@ -110,6 +115,11 @@ export default {
             'Relative to the diagonal the sideways step is proportional to 480 − 476 and the forward step to 480 + 476. Their ratio is 1/239. Subtract this small angle. The picture fixes the turn and exact arithmetic verifies the identity.',
             'Par rapport à la diagonale, l’écart latéral est proportionnel à 480 − 476 et l’avancée à 480 + 476. Le rapport vaut 1/239. Retirons ce petit angle. Le dessin situe le tour et le calcul exact vérifie l’identité.',
             '対角線を基準にすると横のずれは 480 − 476、前進は 480 + 476 に比例します。比は 1/239。この小さな角を引きます。図で角の範囲を見て、厳密な計算で等式を確かめます。',
+          ),
+          note: t(
+            'Along the diagonal, a step right and a step up push equally forward. Across it they push in opposite directions. That is why we add for one component and subtract for the other.',
+            'Le long de la diagonale, un pas à droite et un pas vers le haut font autant avancer. Perpendiculairement, ils agissent en sens contraires. D’où la somme dans un sens et la différence dans l’autre.',
+            '右への 1 歩と上への 1 歩は、対角線に沿う方向には同じだけ進み、垂直な方向には逆向きに進みます。だから一方は和、もう一方は差になります。',
           ),
           formula: '4a-\\arctan(1/239)=\\frac{\\pi}{4}',
         },

@@ -59,9 +59,9 @@ export default {
         {
           heading: t('Cover ninety kilometres', 'Parcourir quatre-vingt-dix kilomètres', '90 キロメートル進む'),
           body: t(
-            'A train holds a steady speed of ninety kilometres per hour. Imagine its route straightened out and divided into sixty equal stretches. Each stretch takes a minute because the speed stays the same.',
-            'Un train roule à vitesse constante de 90 kilomètres par heure. Déroulons son trajet en ligne droite et divisons-le en soixante tronçons égaux. Chaque tronçon prend une minute puisque la vitesse est constante.',
-            '列車が時速 90 キロメートルで走ります。1 時間の道のりを一直線に伸ばし、60 等分します。速さが一定なので、一つの区間を通るのに 1 分かかります。',
+            'Now take the real 25-metre carriage as a moving ruler. How long does it take to pass us? A train holds a steady speed of ninety kilometres per hour. Imagine its route straightened out and divided into sixty equal stretches. Each stretch takes a minute because the speed stays the same.',
+            'Prenons le vrai wagon de 25 mètres comme règle mobile. Combien de temps met-il à passer devant nous ? Un train roule à vitesse constante de 90 kilomètres par heure. Déroulons son trajet en ligne droite et divisons-le en soixante tronçons égaux. Chaque tronçon prend une minute puisque la vitesse est constante.',
+            '今度は実物の 25 メートルの車両を動く物差しにします。目の前を通り過ぎるのに何秒かかるでしょうか。列車が時速 90 キロメートルで走ります。1 時間の道のりを一直線に伸ばし、60 等分します。速さが一定なので、一つの区間を通るのに 1 分かかります。',
           ),
           formula: '90\\,\\mathrm{km}=90\\,000\\,\\mathrm m',
           animated: true,
@@ -97,9 +97,9 @@ export default {
         {
           heading: t('A square of carriage floor', 'Un carré sur le plancher', '床の正方形'),
           body: t(
-            'Mark a square metre on the floor. It takes a hundred centimetres across and a hundred down. One row has a hundred small squares, and we need a hundred rows. The scale factor acts once along each direction.',
-            'Marquons un mètre carré au sol. Cent centimètres en largeur et cent en longueur. Une rangée compte cent petits carrés, et il faut cent rangées. Le facteur de conversion intervient une fois par direction.',
-            '床に 1 平方メートルの正方形を描きます。縦も横も 100 センチメートル。小さな正方形が 1 行に 100 個、それが 100 行です。換算の倍率は方向ごとに 1 回ずつ掛かります。',
+            'A carriage length needed one conversion. What happens when we measure in two directions? Mark a square metre on the floor. It takes a hundred centimetres across and a hundred down. One row has a hundred small squares, and we need a hundred rows. The scale factor acts once along each direction.',
+            'Pour la longueur du wagon, une conversion suffisait. Et si on mesure dans deux directions ? Marquons un mètre carré au sol. Cent centimètres en largeur et cent en longueur. Une rangée compte cent petits carrés, et il faut cent rangées. Le facteur de conversion intervient une fois par direction.',
+            '車両の長さは 1 回で換算できました。二つの方向に測る場合はどうでしょうか。床に 1 平方メートルの正方形を描きます。縦も横も 100 センチメートル。小さな正方形が 1 行に 100 個、それが 100 行です。換算の倍率は方向ごとに 1 回ずつ掛かります。',
           ),
           formula: '1\\,\\mathrm m^2=(100\\,\\mathrm{cm})^2=10\\,000\\,\\mathrm{cm}^2',
         },

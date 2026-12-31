@@ -19,6 +19,7 @@ const x = computed(() =>
         (Math.atanh(0.5) - Math.acosh(2)) * reveal(s.value, 7),
 )
 const y = (v: number) => 76 + fall.value * 137 * (Math.cosh(1.55) - Math.cosh(v))
+const baseline = computed(() => y(0) + 137)
 const line = (f: (v: number) => number, from = -1.55, to = 1.55) =>
   Array.from({ length: 121 }, (_, i) => {
     const v = from + ((to - from) * i) / 120
@@ -50,9 +51,9 @@ const angle = computed(() => (-Math.atan(Math.sinh(x.value)) * 180) / Math.PI)
     <polyline :points="line(y)" stroke="#54778b" stroke-width="10" />
     <polyline :points="line(y)" stroke="var(--mint)" stroke-dasharray="4 10" stroke-width="6" />
     <g :opacity="reveal(s, 2)">
-      <path d="M41 404H559 M300 43V420" class="guide" />
+      <path :d="'M41 ' + baseline + 'H559 M300 43V420'" class="guide" />
       <polyline :points="line(y, 0, x)" stroke="var(--sun)" stroke-width="7" />
-      <path :d="'M' + (300 + x * 137) + ' 404V' + y(x)" class="guide" />
+      <path :d="'M' + (300 + x * 137) + ' ' + baseline + 'V' + y(x)" class="guide" />
       <g :transform="'translate(' + (300 + 137 * x) + ' ' + y(x) + ')'">
         <path :transform="'rotate(' + angle + ')'" d="M-130 0H79" stroke="var(--rose)" stroke-width="4" />
         <path v-if="s < 6.5" :d="'M0 0h-65v' + 65 * Math.sinh(x)" stroke="var(--sky)" stroke-width="2.5" />

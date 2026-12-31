@@ -25,9 +25,9 @@ export default {
         {
           heading: t('Multiply matching heights', 'Multiplier les hauteurs', '重なった高さを掛ける'),
           body: t(
-            'Multiply the heights at each tick and add them. With no overlap the score is zero. Shift by one tick and the tall bar touches a short one, scoring two.',
-            'Multipliez les hauteurs à chaque instant puis additionnez. Sans recouvrement le score est nul. Après un cran la grande barre rencontre une petite et donne deux.',
-            '同じ目盛りの高さを掛けて足します。重ならなければ0、1つ動かすと高い棒と低い棒が重なり2です。',
+            'Read the two recordings as [1, 2, 0, 0] and [0, 0, 1, 2]. Slide the first one right. Multiply the heights at each tick and add them. With no overlap the score is zero. Shift by one tick and the tall bar touches a short one, scoring two.',
+            'Lisons les signaux [1, 2, 0, 0] et [0, 0, 1, 2]. Décalons le premier vers la droite. Multipliez les hauteurs à chaque instant puis additionnez. Sans recouvrement le score est nul. Après un cran la grande barre rencontre une petite et donne deux.',
+            '二つの録音は [1, 2, 0, 0] と [0, 0, 1, 2] です。最初の録音を右にずらします。同じ目盛りの高さを掛けて足します。重ならなければ0、1つ動かすと高い棒と低い棒が重なり2です。',
           ),
         },
         {
@@ -50,9 +50,9 @@ export default {
         {
           heading: t('One isolated knock', 'Un seul coup', '1回だけ鳴らす'),
           body: t(
-            'For clarity take one knock in four ticks. Fourier measures the signal against four rotating clocks that make zero, one, two and three turns per recording.',
-            'Prenons un coup en quatre instants. Fourier mesure le signal avec quatre horloges qui font zéro, un, deux et trois tours par enregistrement.',
-            '4目盛りの中で1回だけ鳴らします。フーリエ変換は記録の間に0、1、2、3回転する時計で信号を測ります。',
+            'Sliding by hand works for four samples. For a longer recording we need another way to keep track of a shift. For clarity take one knock in four ticks. Fourier measures the signal against four rotating clocks that make zero, one, two and three turns per recording.',
+            'Pour quatre échantillons, on peut décaler à la main. Pour un long enregistrement, cherchons un autre moyen de suivre le décalage. Prenons un coup en quatre instants. Fourier mesure le signal avec quatre horloges qui font zéro, un, deux et trois tours par enregistrement.',
+            '4 個のデータなら手でずらせます。長い録音でもずれを追える別の方法を考えましょう。4目盛りの中で1回だけ鳴らします。フーリエ変換は記録の間に0、1、2、3回転する時計で信号を測ります。',
           ),
         },
         {
@@ -71,6 +71,11 @@ export default {
             'Les quatre valeurs sont 1, −i, −1 et i. Toutes les longueurs valent encore un. Ignorer les angles ferait perdre l’information temporelle.',
             '新しい値は1、−i、−1、i。矢印の長さは全て1です。角度を無視すると時刻の情報を失います。',
           ),
+          note: t(
+            'Right is 1 and up is i. Clock k = 1 turns a quarter turn clockwise, so it points down to −i. Clock k = 2 turns twice as far and points left to −1.',
+            'La droite vaut 1 et le haut vaut i. L’horloge k = 1 tourne d’un quart de tour dans le sens horaire et pointe vers le bas, en −i. Celle de k = 2 tourne deux fois plus et pointe à gauche, en −1.',
+            '右が 1、上が i です。k = 1 の針は時計回りに 4 分の 1 回転して下の −i を向きます。k = 2 はその 2 倍回り、左の −1 を向きます。',
+          ),
           formula: 'X_k=e^{-2\\pi i k/4}',
         },
       ],
@@ -84,9 +89,9 @@ export default {
         {
           heading: t('Reverse the reference', 'Retourner le modèle', '基準の順を反転する'),
           body: t(
-            'Convolution flips one input as it slides. Reverse the reference beforehand and convolution now compares matching samples. The seven outputs correspond to shifts −3 through 3.',
-            'La convolution retourne une entrée en glissant. Inversez le modèle au préalable pour comparer les échantillons correspondants. Les sept résultats couvrent les décalages de −3 à 3.',
-            '畳み込みは片側を裏返してずらします。先に基準を逆順にすると対応する値を比べられます。7つの出力は−3から3のずれに対応します。',
+            'Return to the two knocks. Keep the delayed list [0, 0, 1, 2] and write the original backwards as [0, 0, 2, 1]. Convolution flips one input as it slides. Reverse the reference beforehand and convolution now compares matching samples. The seven outputs correspond to shifts −3 through 3.',
+            'Reprenons les deux coups. Gardons la liste retardée [0, 0, 1, 2] et écrivons l’originale à l’envers [0, 0, 2, 1]. La convolution retourne une entrée en glissant. Inversez le modèle au préalable pour comparer les échantillons correspondants. Les sept résultats couvrent les décalages de −3 à 3.',
+            '二つのノックに戻ります。遅れた列 [0, 0, 1, 2] はそのまま、元の列は逆順の [0, 0, 2, 1] にします。畳み込みは片側を裏返してずらします。先に基準を逆順にすると対応する値を比べられます。7つの出力は−3から3のずれに対応します。',
           ),
         },
         {
@@ -104,6 +109,11 @@ export default {
             'Multiply transformed lists, then apply the inverse transform. The peak of five sits at shift two. Tiny residuals near zero come from rounding. The Rust operations correlate_real and autocorrelate_real implement these comparisons directly.',
             'Multipliez les listes transformées et appliquez la transformée inverse. Le pic de cinq est au décalage deux. Les petits résidus viennent des arrondis. Les fonctions Rust correlate_real et autocorrelate_real effectuent ces comparaisons.',
             '変換後に掛け、逆変換するとずれ2に高さ5の山が出ます。ゼロ付近の小さな残りは丸めの影響です。Rust の correlate_real と autocorrelate_real はこの比較を直接行います。',
+          ),
+          note: t(
+            'The inverse transform turns the clocks back into scores. The centre entry means no shift. Move two positions right to find the same 5 we got by hand.',
+            'La transformation inverse reconvertit les horloges en scores. La case centrale signifie zéro décalage. Deux cases à droite, on retrouve le 5 du calcul à la main.',
+            '逆変換で時計の読みを得点の列に戻します。中央がずれ 0 です。その右 2 個目に、手で求めたのと同じ 5 があります。',
           ),
         },
       ],

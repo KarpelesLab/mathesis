@@ -9,10 +9,11 @@ const zoom = computed(() => reveal(s.value, 0))
 const gap = computed(() => 0.4 + 33.6 * zoom.value)
 const u = computed(() => (p.reduced || s.value < 4.5 ? 0.01 : 0.015 + 0.005 * Math.sin(p.time * 1.9)))
 const delta = (x: number) => x - Math.log1p(x)
+const magnification = computed(() => 1 + 42 * reveal(s.value, 3))
 const data = computed(() =>
   Array.from({ length: 101 }, (_, i) => {
     const x = i * 0.00024
-    return 83 + 18000 * x + ',' + (386 - 12900 * x + delta(x) * (12900 + 548000 * reveal(s.value, 3)))
+    return 83 + 18000 * x + ',' + (386 - 12900 * x + delta(x) * 12900 * magnification.value)
   }).join(' '),
 )
 </script>
@@ -39,10 +40,10 @@ const data = computed(() =>
       <path d="M83 386L515 76.4" stroke="var(--sky)" stroke-width="4" />
       <polyline :points="data" stroke="var(--mint)" stroke-width="4" />
       <g :transform="'translate(' + (83 + 18000 * u) + ' ' + (386 - 12900 * u) + ')'">
-        <path :d="'M0 0V' + delta(u) * (12900 + 548000 * reveal(s, 3))" stroke="var(--sun)" stroke-width="6" />
+        <path :d="'M0 0V' + delta(u) * 12900 * magnification" stroke="var(--sun)" stroke-width="6" />
         <circle r="6" fill="var(--sky)" />
       </g>
-      <text x="300" y="41" class="sun">{{ s > 3.5 ? 'Δ × 43' : 'ln(1+x)' }}</text>
+      <text x="300" y="41" class="sun">{{ s > 3 ? 'Δ × ' + Math.round(magnification) : 'ln(1+x)' }}</text>
       <text x="300" y="447">x = {{ u.toFixed(4) }}　Δ = −{{ delta(u).toFixed(6) }}</text>
     </g>
     <g v-else>

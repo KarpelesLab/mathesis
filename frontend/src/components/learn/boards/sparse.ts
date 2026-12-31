@@ -59,6 +59,11 @@ export default {
             'Plaçons un jeton en A. Les cinq nombres indiquent combien de trajets finissent à chaque gare. Avant de monter dans un train, le trajet sans déplacement en A compte une fois. La colonne de ces nombres est un vecteur.',
             'A にコマを置きます。路線図の横の五つの数は、今それぞれの駅で終わる経路の数。乗る前は A から動かない経路が一つあります。数を並べたこの列がベクトルです。',
           ),
+          note: t(
+            'The counts run from A to E. The superscript T asks us to turn the written row into a column. The subscript 0 counts hops so far.',
+            'Les nombres vont de A à E. Le T en haut demande de transformer la ligne écrite en colonne. L’indice 0 compte les trajets élémentaires déjà effectués.',
+            '数は A から E の順です。右上の T は横に書いた数を縦に並べる転置を、右下の 0 はこれまでに進んだ区間の数を表します。',
+          ),
           formula: 'v_0=(1,0,0,0,0)^{\\mathsf T}',
         },
         {
@@ -94,6 +99,11 @@ export default {
             'Partons maintenant de B. Le premier trajet mène à A. Au second, on peut rejoindre chaque gare extérieure, B comprise. Il en va de même depuis chaque autre gare extérieure. Chaque couple de gares extérieures admet une seule marche en deux étapes.',
             '今度は B を出発します。1 区間で A、2 区間で B 自身を含む外のどの駅にも着けます。外のどの駅からも同じです。外の駅同士の各組には、2 区間の経路がちょうど一つあります。',
           ),
+          note: t(
+            'The small B on e means one counter at B and none elsewhere. Each M means one hop, so M² applies the same map twice.',
+            'Le B en indice de e place un jeton en B et aucun ailleurs. Chaque M fait avancer d’une liaison. M² applique donc deux fois la même règle.',
+            'e の右下の B は B にだけ印を 1 個置いた状態です。M 一つで 1 区間進むので、M² は同じ規則を 2 回適用します。',
+          ),
           formula: 'M^2e_{\\mathrm B}=(0,1,1,1,1)^{\\mathsf T}',
         },
         {
@@ -106,6 +116,11 @@ export default {
             'The square of the matrix puts those two-hop counts in columns. Four appears at A to A. Sixteen ones fill the outer block. With n outer stations the first matrix has just 2n nonzeros. Its square has n squared plus one. This growth is called fill-in.',
             'Le carré de la matrice range ces comptes en colonnes. Un quatre pour A vers A, seize uns dans le bloc extérieur. Avec n gares extérieures, la matrice a seulement 2n valeurs non nulles et son carré en a n au carré plus une. C’est le phénomène de remplissage.',
             '行列を二乗すると 2 区間の経路数が列ごとに並びます。A から A へは 4、外の駅同士の 16 マスには 1。外の駅が n 個なら元の非零要素は 2n 個ですが、二乗では n の二乗に 1 を足した数になります。これがフィルインです。',
+          ),
+          note: t(
+            'Read the formula from right to left. Leave j for an intermediate station k, then go from k to i. The sum counts one contribution for each possible stop k.',
+            'Lisons le produit de droite à gauche. On va de j à une station intermédiaire k, puis de k à i. La somme compte les possibilités pour chaque arrêt k.',
+            '積を右から左に読みます。出発駅 j から途中駅 k へ、そこから到着駅 i へと進みます。和の記号はすべての途中駅 k について足すという意味です。',
           ),
           formula: '\\left(M^2\\right)_{ij}=\\sum_k M_{ik}M_{kj}',
         },

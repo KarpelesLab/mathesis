@@ -15,7 +15,9 @@ const tiles = computed(() => {
 })
 const n = 20
 const phase = (k: number, i: number) => Math.sin((Math.PI * k * (i + 1)) / (n + 1))
-const factor = (k: number) => Math.exp(-8 * Math.sin((Math.PI * k) / (2 * (n + 1))) ** 2 * t.value * 5)
+// Show a longer time interval on the larger plate, including in the clock label.
+const plateTime = computed(() => 5 * t.value)
+const factor = (k: number) => Math.exp(-8 * Math.sin((Math.PI * k) / (2 * (n + 1))) ** 2 * plateTime.value)
 const field = computed(() =>
   Array.from({ length: n * n }, (_, i) => {
     const a = i % n,
@@ -116,7 +118,7 @@ const field = computed(() =>
                 ? '(28 − 2 − 2) / 24 = 1'
                 : s < 6.5
                   ? 'e⁻²ᵗ　　e⁻⁶ᵗ'
-                  : 't = ' + t.toFixed(2)
+                  : 't = ' + (s < 7.5 ? t : plateTime).toFixed(2)
       }}
     </text>
   </svg>

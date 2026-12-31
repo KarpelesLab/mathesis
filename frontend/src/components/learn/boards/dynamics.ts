@@ -55,9 +55,9 @@ export default {
         {
           heading: t('Let brightness vary smoothly', 'Faire varier la luminosité', '明るさを連続量にする'),
           body: t(
-            'Now measure brightness instead of counting lights. Suppose the rate of increase is always one unit of brightness per unit already present, per second. Freezing the starting rate for a full second would take us from one to two.',
-            'Mesurons la luminosité. Supposons qu’à chaque instant elle augmente d’une unité par seconde pour chaque unité présente. Garder la vitesse initiale une seconde nous mènerait de un à deux.',
-            '光の数を明るさに変えます。どの瞬間も明るさ 1 あたり毎秒 1 の速さで増えるとします。最初の速さのまま 1 秒進むと 1 から 2 になります。',
+            'The lights doubled because each one made a whole copy on the beat. What if new light can start contributing immediately? Now measure brightness instead of counting lights. Suppose the rate of increase is always one unit of brightness per unit already present, per second. Freezing the starting rate for a full second would take us from one to two.',
+            'Les lumières doublaient parce que chacune créait une copie à chaque battement. Et si la lumière nouvelle pouvait contribuer aussitôt ? Mesurons la luminosité. Supposons qu’à chaque instant elle augmente d’une unité par seconde pour chaque unité présente. Garder la vitesse initiale une seconde nous mènerait de un à deux.',
+            '拍ごとに光が一つずつ複製されるので、数は倍になりました。生まれた光がその瞬間から増え始めたらどうでしょうか。光の数を明るさに変えます。どの瞬間も明るさ 1 あたり毎秒 1 の速さで増えるとします。最初の速さのまま 1 秒進むと 1 から 2 になります。',
           ),
           formula: '1+1=2',
         },
@@ -67,6 +67,11 @@ export default {
             'After half a second our estimate is 1.5. Use that brighter value as the new rate. The next half adds 0.75. Updating the rate twice gives 2.25 because the second gain is larger.',
             'Après une demi-seconde, notre estimation vaut 1,5. Prenons cette valeur pour nouvelle vitesse. La demi-seconde suivante ajoute 0,75. On obtient 2,25 car le second gain est plus grand.',
             '半秒で予測値は 1.5。その値を次の速さにすると、次の半秒で 0.75 増えます。後半の増加量が大きくなるので合計は 2.25 です。',
+          ),
+          note: t(
+            'The rate is now 1.5 units per second. Over half a second that adds 1.5 × ½ = 0.75.',
+            'La vitesse d’augmentation est maintenant de 1,5 unité par seconde. Sur une demi-seconde, on gagne 1,5 × ½ = 0,75 unité.',
+            '今の増加率は毎秒 1.5 です。半秒の増加分は 1.5 × ½ = 0.75 になります。',
           ),
           formula: '\\left(1+\\tfrac12\\right)^2=2.25',
         },
@@ -90,9 +95,9 @@ export default {
         {
           heading: t('A rule for the next moment', 'Une règle locale', '次の瞬間の規則'),
           body: t(
-            'Write y for brightness and y′ for its rate of change. At height one, draw a short stroke with slope one. At height two use slope two. These little strokes show how a curve should leave each point.',
-            'Notons y la luminosité et y′ sa vitesse de variation. À hauteur un, traçons un segment de pente un. À hauteur deux, de pente deux. Ces traits indiquent la direction à suivre en chaque point.',
-            '明るさを y、変化の速さを y′ とします。高さ 1 では傾き 1、高さ 2 では傾き 2 の短い線を描きます。各点からどちらへ進むべきかが見えます。',
+            'The curve tells us the brightness after one second, about 2.718. What tells it how to bend along the way? Write y for brightness and y′ for its rate of change. At height one, draw a short stroke with slope one. At height two use slope two. These little strokes show how a curve should leave each point.',
+            'La courbe donne la luminosité au bout d’une seconde, environ 2,718. Qu’est-ce qui fixe sa forme en chemin ? Notons y la luminosité et y′ sa vitesse de variation. À hauteur un, traçons un segment de pente un. À hauteur deux, de pente deux. Ces traits indiquent la direction à suivre en chaque point.',
+            '曲線から 1 秒後の明るさは約 2.718 と分かります。途中の曲がり方は何が決めているのでしょうか。明るさを y、変化の速さを y′ とします。高さ 1 では傾き 1、高さ 2 では傾き 2 の短い線を描きます。各点からどちらへ進むべきかが見えます。',
           ),
           formula: "y'=y",
         },

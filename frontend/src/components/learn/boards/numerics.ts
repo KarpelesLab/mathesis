@@ -53,9 +53,9 @@ export default {
         {
           heading: t('Above and below', 'Au-dessus et en dessous', '上と下'),
           body: t(
-            'Plot the surplus area, x squared minus two. The curve is below zero when the square is too small, above when too large. It is continuous, so opposite signs at the ends guarantee a crossing.',
-            'Traçons l’excès d’aire, x au carré moins deux. La courbe passe sous zéro quand le carré est trop petit et au-dessus quand il est trop grand. Sa continuité garantit un passage par zéro entre deux signes opposés.',
-            '面積から 2 を引いた差を描きます。正方形が小さければ 0 より下、大きければ上。連続な曲線なので、両端の符号が違えば途中で 0 を通ります。',
+            'Our last two sides, 1.25 and 1.5, gave areas on opposite sides of two. Mark that difference with a sign. Plot the surplus area, x squared minus two. The curve is below zero when the square is too small, above when too large. It is continuous, so opposite signs at the ends guarantee a crossing.',
+            'Pour nos deux derniers côtés, 1,25 et 1,5, les aires encadrent 2. Donnons un signe à l’écart. Traçons l’excès d’aire, x au carré moins deux. La courbe passe sous zéro quand le carré est trop petit et au-dessus quand il est trop grand. Sa continuité garantit un passage par zéro entre deux signes opposés.',
+            '直前の辺の長さ 1.25 と 1.5 で、面積は 2 を挟みました。差の符号に注目します。面積から 2 を引いた差を描きます。正方形が小さければ 0 より下、大きければ上。連続な曲線なので、両端の符号が違えば途中で 0 を通ります。',
           ),
           formula: 'f(x)=x^2-2',
         },
@@ -65,6 +65,11 @@ export default {
             'Repeat the same test. Lay each surviving interval below its parent. The crossing stays inside every strip while each strip is half as wide. This is bisection.',
             'Répétons le test. Plaçons chaque intervalle gardé sous le précédent. Tous contiennent la solution et leur largeur diminue de moitié. C’est la dichotomie.',
             '同じ判定を繰り返し、残った区間を一つ前の下に並べます。交点を含んだまま幅は半分ずつになります。これが二分法です。',
+          ),
+          note: t(
+            'The starting interval from 1 to 2 has width 1. After n cuts its width wₙ is 1 divided by 2, n times.',
+            'L’intervalle de 1 à 2 a une largeur de 1. Après n coupes, sa largeur wₙ s’obtient en divisant 1 par 2 à n reprises.',
+            '1 から 2 までの区間の幅は 1 です。n 回切ったあとの幅 wₙ は、1 を 2 で n 回割った数です。',
           ),
           formula: 'w_n=2^{-n}',
         },
@@ -87,9 +92,9 @@ export default {
         {
           heading: t('Use the slope', 'Utiliser la pente', '傾きを使う'),
           body: t(
-            'Go back to x = 2. The surplus is two and the local slope is four. A straight path with that slope must go left by half a unit to fall by two. Its crossing predicts 1.5.',
-            'Revenons à x = 2. L’excès vaut deux et la pente locale quatre. Sur la tangente, pour descendre de deux, on revient d’une demi-unité vers la gauche. Elle prédit 1,5.',
-            'x = 2 に戻ります。差は 2、傾きは 4。この傾きの直線で 2 下がるには左へ 0.5 進みます。接線の交点は 1.5 です。',
+            'Bisection only asked which side of zero we were on. A tangent also tells us how fast the surplus changes. Go back to x = 2. The surplus is two and the local slope is four. A straight path with that slope must go left by half a unit to fall by two. Its crossing predicts 1.5.',
+            'La dichotomie utilisait le signe de l’écart. Une tangente indique aussi la vitesse à laquelle cet écart change. Revenons à x = 2. L’excès vaut deux et la pente locale quatre. Sur la tangente, pour descendre de deux, on revient d’une demi-unité vers la gauche. Elle prédit 1,5.',
+            '二分法では差の符号を使いました。接線を使うと差がどれだけの速さで変わるかも分かります。x = 2 に戻ります。差は 2、傾きは 4。この傾きの直線で 2 下がるには左へ 0.5 進みます。接線の交点は 1.5 です。',
           ),
           formula: '2-\\frac24=1.5',
         },
@@ -100,6 +105,11 @@ export default {
             'En 1,5 la courbe est déjà proche de zéro. Sa pente vaut trois. Divisez l’excès restant par cette pente et repartez à gauche. C’est la méthode de Newton.',
             '1.5 では曲線はもう 0 の近くで、傾きは 3。残った差をこの傾きで割り、もう一度左へ進みます。これがニュートン法です。',
           ),
+          note: t(
+            'For x² − 2 the slope is 2x, written f′(x). Here the surplus is 1.5² − 2 = 0.25, so the next guess is 1.5 − 0.25/3 ≈ 1.4167.',
+            'Pour x² − 2, la pente notée f′(x) vaut 2x. Ici l’excès vaut 1,5² − 2 = 0,25. Le prochain essai est donc 1,5 − 0,25/3 ≈ 1,4167.',
+            'x² − 2 の傾き f′(x) は 2x です。今の超過分は 1.5² − 2 = 0.25 なので、次の予想は 1.5 − 0.25/3 ≈ 1.4167 です。',
+          ),
           formula: "x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}",
         },
         {
@@ -108,6 +118,11 @@ export default {
             'Substitute our quadratic into Newton’s rule and subtract the true root r. The new error contains the old error squared. Near this root the number of accurate digits roughly doubles. A flat tangent elsewhere could fail completely, so keeping a bracket is valuable.',
             'Appliquons la règle à notre carré et soustrayons la racine r. La nouvelle erreur contient l’ancienne au carré. Près de cette racine, le nombre de chiffres fiables double environ. Ailleurs, une tangente horizontale peut bloquer le calcul. L’encadrement reste utile.',
             'この二次式を代入して真の根 r を引くと、前の誤差の二乗が現れます。根の近くでは正確な桁数がほぼ倍になります。別の場所で接線が水平だと進めないこともあり、区間で挟む方法も大切です。',
+          ),
+          note: t(
+            'Use r² = 2. The next guess is (xₙ² + 2)/(2xₙ). Subtracting r leaves xₙ² − 2rxₙ + r² in the numerator, a perfect square.',
+            'On utilise r² = 2. La nouvelle estimation vaut (xₙ² + 2)/(2xₙ). En retirant r, il reste au numérateur xₙ² − 2rxₙ + r², un carré parfait.',
+            'r² = 2 を使います。次の予想は (xₙ² + 2)/(2xₙ) で、r を引くと分子は xₙ² − 2rxₙ + r² となり、(xₙ − r)² にまとまります。',
           ),
           formula: 'x_{n+1}-r=\\frac{(x_n-r)^2}{2x_n}',
         },
