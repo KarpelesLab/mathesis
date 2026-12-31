@@ -72,7 +72,7 @@ test('every locked puremp feature has a known scope, with working paths for ever
           course.title,
           course.subtitle,
           lesson.title,
-          ...lesson.steps.flatMap((s) => [s.heading, s.body]),
+          ...lesson.steps.flatMap((s) => [s.heading, s.body, ...(s.note ? [s.note] : [])]),
         ]) {
           assert.ok(item[lang].trim(), course.id + ' missing ' + lang)
         }

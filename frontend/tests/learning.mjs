@@ -85,6 +85,32 @@ test('short phone screens keep shared steps in view after typesetting and resizi
   assert.equal(page.url(), base + 'course/linear/vectors/')
 })
 
+test('a long passage keeps its board through the last example and links to the next chapter', async t => {
+  const page = await open(t, 'course/quadrature/weights/?step=3', 360)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 360, height: 680 })
+  await page.reload()
+  const board = page.locator('.board[data-lesson=weights][data-step="2"]')
+  await board.locator('svg').first().waitFor()
+  const first = page.locator('.passage[data-index="2"]')
+  await first.locator('summary').click()
+  await first.locator('.worked a').last().evaluate(node => {
+    node.scrollIntoView({ block: 'end' })
+    return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  })
+  assert.equal(await board.count(), 1)
+  const target = await page.locator('.contents a').nth(1).evaluate(a => a.href)
+  await first.locator('.next-chapter').click()
+  await page.locator('.active[data-index="3"]').waitFor()
+  assert.equal(page.url(), target)
+  await page.getByRole('button', { name: 'Previous step' }).click()
+  await board.waitFor()
+  await page.getByRole('button', { name: 'Next step' }).click()
+  await page.locator('.active[data-index="3"]').waitFor()
+  await page.goBack()
+  await board.waitFor()
+})
+
 test('explore all levels, follow the heart and share the construction', async t => {
   const page = await open(t)
   await page.locator('canvas').waitFor()
@@ -147,6 +173,8 @@ test('each course and chapter has a document, a board and runnable examples', as
     await page.locator('.board svg').first().waitFor()
     assert.equal(await page.locator('.board').getAttribute('data-step'), '0')
     const chapters = await page.locator('.contents a').evaluateAll(nodes => nodes.map(a => a.href))
+    const links = await page.locator('.next-chapter').evaluateAll(nodes => nodes.map(a => a.href))
+    assert.deepEqual(links, chapters.slice(1), course)
     for (const [i, url] of chapters.entries()) {
       const response = await page.goto(url)
       assert.equal(response.status(), 200)

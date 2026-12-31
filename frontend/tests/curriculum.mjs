@@ -46,6 +46,9 @@ test('the curriculum exercises notebook functions, real operations and distribut
   let count = 0
   for (const course of subjects.flatMap((s) => s.courses)) {
     for (const [chapter, lesson] of course.lessons.entries()) {
+      for (const { formula } of lesson.steps) {
+        if (formula) katex.renderToString(formula, { throwOnError: true, strict: false })
+      }
       for (const item of [lesson, ...(lesson.examples ?? [])]) {
         const { expression } = item
         const where = course.id + '/' + lesson.id + ' ' + expression

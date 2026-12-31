@@ -173,11 +173,12 @@ const scroll = text(
 )
 const next = text('Next step', 'Étape suivante', '次へ')
 const prev = text('Previous step', 'Étape précédente', '前へ')
+const nextChapter = text('Next chapter', 'Chapitre suivant', '次の章')
 const chapterName = text('Chapter', 'Chapitre', '章')
 const pad = (n: number) => String(n).padStart(2, '0')
 const url = (id: string) =>
   hrefFor(props.course.id === 'drawing' ? heart.route : '#course/' + props.course.id + '/' + id)
-let anchors: number[] = []
+let passages: { start: number; anchor: number; end: number }[] = []
 let measuredWidth = 0,
   measuredHeight = 0
 let frame = 0,
@@ -203,35 +204,40 @@ function measure() {
   // Typesetting and web fonts can change the height of earlier chapters.
   // Keep the current passage under the same point on the screen.
   const i = Math.min(index.value, rows.value.length - 1)
-  const restore = anchors.length > 0 && i > 0
-  anchors = Array.from(prose.value.querySelectorAll<HTMLElement>('.passage'), (node) => {
+  const previous = passages[i]
+  passages = Array.from(prose.value.querySelectorAll<HTMLElement>('.passage'), (node) => {
     const rect = node.getBoundingClientRect()
-    return rect.top - top + el.scrollTop + Math.min(rect.height / 2, (el.clientHeight - cover) * 0.52) - focus
+    const start = rect.top - top + el.scrollTop - focus
+    // On a short screen, land near the heading even for a long passage.
+    // Keep its illustration until the next passage reaches the reading line.
+    const anchor = start + Math.min(rect.height / 2, (el.clientHeight - cover) / 2)
+    return { start, anchor, end: start + rect.height }
   })
-  if (restore) {
+  const { start, anchor, end } = passages[i]
+  if (previous && i > 0 && previous.anchor !== anchor) {
     // A shorter document may already have clamped scrollTop. Restore from
     // the last observed position between paragraphs, not that clamped value.
-    const delta = progress.value - 0.5
-    const neighbor = anchors[i + Math.sign(delta)] ?? anchors[i]
-    el.scrollTop = anchors[i] + delta * Math.abs(neighbor - anchors[i])
+    const delta = 2 * progress.value - 1
+    el.scrollTop = anchor + delta * (delta < 0 ? anchor - start : end - anchor)
   }
   read()
 }
 function read() {
-  if (!props.visible || !anchors.length || !root.value) return
+  if (!props.visible || !passages.length || !root.value) return
   // A resize can dispatch scroll before ResizeObserver supplies new anchors.
   if (root.value.clientWidth !== measuredWidth || root.value.clientHeight !== measuredHeight) return
   const y = root.value.scrollTop
   let i = 0
-  while (i < anchors.length - 1 && y >= (anchors[i] + anchors[i + 1]) / 2) i++
-  const distance = (y < anchors[i] ? anchors[i] - anchors[i - 1] : anchors[i + 1] - anchors[i]) || 1
-  const local = Math.max(0, Math.min(1, 0.5 + (y - anchors[i]) / distance))
+  while (i < passages.length - 1 && y >= passages[i].end) i++
+  const { start, anchor, end } = passages[i]
+  const distance = y < anchor ? anchor - start : end - anchor
+  const local = Math.max(0, Math.min(1, 0.5 + (y - anchor) / (2 * distance || 1)))
   // A font or formula can trigger another measurement during replay.
   // Only a move through the lesson should take control of the board again.
   if (replaying.value && (index.value !== i || Math.abs(progress.value - local) > 0.004)) {
     replaying.value = false
   }
-  const part = (i + local - 0.5) / (anchors.length - 1)
+  const part = (i + local - 0.5) / (passages.length - 1)
   fraction.value = Math.min(1, Math.max(0, part))
   if (index.value !== i) {
     index.value = i
@@ -241,13 +247,17 @@ function read() {
   progress.value = local
 }
 function jump(i: number, smooth = true) {
-  if (!root.value || !anchors.length) return
-  const pos = anchors[Math.max(0, Math.min(anchors.length - 1, i))]
+  if (!root.value || !passages.length) return
+  const pos = passages[Math.max(0, Math.min(passages.length - 1, i))].anchor
   root.value.scrollTo({
     top: i === 0 ? 0 : Math.max(0, pos),
     behavior: smooth && !reduced.value ? 'smooth' : 'instant',
   })
   read()
+}
+function revisit(id: string) {
+  // Links to the current location won't trigger the route watcher.
+  if (props.chapter === id && !props.query) jump(rows.value.findIndex((r) => r.lesson.id === id))
 }
 function openChapter() {
   if (!ready || !props.visible) return
@@ -348,7 +358,7 @@ onBeforeUnmount(() => {
           :key="lesson.id"
           :href="url(lesson.id)"
           :aria-current="row.n === j ? 'location' : undefined"
-          @click="chapter === lesson.id && jump(rows.findIndex((r) => r.lesson.id === lesson.id))"
+          @click.exact="revisit(lesson.id)"
         >
           <span>{{ pad(j + 1) }}</span>{{ lesson.title[lang] }}
         </a>
@@ -400,9 +410,21 @@ onBeforeUnmount(() => {
               {{ paused ? '▶' : 'Ⅱ' }}
             </button>
             <span>{{ pad(index + 1) }} / {{ pad(rows.length) }}</span>
-            <strong>{{ row.item.heading[lang] }}</strong>
-            <button :aria-label="prev[lang]" :disabled="index === 0" @click="jump(index - 1)">↑</button>
-            <button :aria-label="next[lang]" :disabled="index === rows.length - 1" @click="jump(index + 1)">
+            <strong aria-live="polite">{{ row.item.heading[lang] }}</strong>
+            <button
+              :aria-label="prev[lang]"
+              :title="rows[index - 1]?.item.heading[lang]"
+              :disabled="index === 0"
+              @click="jump(index - 1)"
+            >
+              ↑
+            </button>
+            <button
+              :aria-label="next[lang]"
+              :title="rows[index + 1]?.item.heading[lang]"
+              :disabled="index === rows.length - 1"
+              @click="jump(index + 1)"
+            >
               ↓
             </button>
           </div>
@@ -453,6 +475,15 @@ onBeforeUnmount(() => {
                 >{{ entry.question[lang] }} →</a
               >
             </details>
+            <a
+              v-if="rows[j + 1]?.n === n + 1"
+              class="next-chapter"
+              :href="url(rows[j + 1].lesson.id)"
+              @click.exact="revisit(rows[j + 1].lesson.id)"
+            >
+              <span>{{ nextChapter[lang] }} · {{ pad(n + 2) }}</span>
+              {{ rows[j + 1].lesson.title[lang] }} →
+            </a>
           </div>
         </section>
         <div class="connections" v-if="linked.length">
@@ -681,6 +712,20 @@ h1 + h2 {
 .worked a:hover {
   color: var(--amber);
 }
+.next-chapter {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.6rem;
+  color: var(--teal);
+  font: 500 1.3rem/1.25 var(--font-serif);
+}
+.next-chapter span {
+  font: 0.79rem var(--font-mono);
+  color: var(--chalk-dim);
+}
+.next-chapter:hover {
+  color: var(--amber);
+}
 .read-more {
   display: flex;
   gap: 0.8rem;
@@ -778,6 +823,8 @@ h1 + h2 {
   font-weight: 500;
   color: #f1f4ee;
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .caption button {
   width: 35px;
