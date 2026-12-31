@@ -1,3 +1,5 @@
+import native from './native'
+import numerics from './numerics'
 import statmethods from './statmethods'
 import nativeL from './nativeL'
 import matrices from './matrices'
@@ -22,6 +24,8 @@ export const examples: WorkedExample[] = [
   ...matrices,
   ...nativeL,
   ...statmethods,
+  ...numerics,
+  ...native,
 ]
 
 export function attachExamples(courses: Course[]) {

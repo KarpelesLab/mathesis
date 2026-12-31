@@ -36,16 +36,22 @@ test('the reference lists the real-function registry and generates a runnable ex
       menu.dispatchEvent(new Event('change', { bubbles: true }))
       await Promise.resolve()
       const example = menu.closest('.operation').querySelector('.fn-chip').textContent.trim()
-      results.push([option.value, example])
+      const href = menu.closest('.operation').querySelector('.worked-example')?.href
+      results.push([option.value, example, href])
     }
     return results
   })
   assert.deepEqual(examples.map(([signature]) => signature), signatures)
-  for (const [signature, input] of examples) {
+  for (const [signature, input, href] of examples) {
+    assert.ok(href?.includes('/course/'), 'missing course link for ' + signature)
     assert.equal(input.split('"')[1], signature.split('(')[0], input)
     const result = JSON.parse(evaluate(input))
     assert.ok(result.ok, input + ' → ' + result.error)
     katex.renderToString(result.tex, { strict: false, throwOnError: true })
   }
+  await search.fill('gamma_p_inv')
+  await page.locator('.operation .worked-example').click()
+  await page.locator('.passage.active .worked-run').waitFor()
+  assert.match(await page.locator('.passage.active .calculation').innerText(), /gamma_p_inv/)
   t.diagnostic(`Checked ${examples.length} generated real-function examples`)
 })

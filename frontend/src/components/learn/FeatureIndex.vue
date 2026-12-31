@@ -12,6 +12,8 @@ const lang = computed(() => locale.value as Lang)
 const name = ref('integral')
 const path = computed(() => enginePaths[name.value])
 const course = computed(() => courses.find((c) => c.id === path.value.course))
+const further = text('Related courses', 'Cours associés', '関連講座')
+const related = computed(() => path.value.related?.map((id) => courses.find((c) => c.id === id)!))
 const title = text(
   'Find a course by puremp feature',
   'Trouver un cours par fonctionnalité de puremp',
@@ -62,6 +64,10 @@ const groups = Object.entries(scopes).map(([scope, label]) => ({
         <small>{{ t('learn.' + levels[i]) }}</small>{{ lesson.title[lang] }}</a
       >
     </div>
+    <nav v-if="related?.length" class="related" :aria-label="further[lang]">
+      <span>{{ further[lang] }}</span>
+      <a v-for="item in related" :key="item.id" :href="hrefFor('#course/' + item.id)">{{ item.title[lang] }} ↗</a>
+    </nav>
   </details>
 </template>
 <style scoped>
@@ -117,6 +123,19 @@ summary:hover {
 .stages a {
   border-inline-start: 2px solid #486070;
   padding: 0.25rem 0.85rem;
+}
+.related {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 1.15rem;
+  row-gap: 0.7rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.related span {
+  color: var(--amber);
 }
 small {
   display: block;

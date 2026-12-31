@@ -13,7 +13,7 @@ const apiOnly = ['DiscreteLog', 'FactorGNFS', 'IndexCalculus']
 test('the curriculum exercises notebook functions, real operations and distributions in the shipped engine', async (t) => {
   const server = await createServer({
     configFile: false,
-    server: { middlewareMode: true, hmr: false },
+    server: { middlewareMode: true, hmr: false, ws: false },
     optimizeDeps: { noDiscovery: true },
   })
   t.after(() => server.close())
@@ -28,9 +28,18 @@ test('the curriculum exercises notebook functions, real operations and distribut
     .slice(1, -1)
     .split(/(?<=\)), /)
     .map((s) => s.split('(')[0])
-  const families = read('../../src/eval/stats.rs').toString().split('match (name, params) {')[1].split('fn fit(')[0]
+  const stats = read('../../src/eval/stats.rs').toString()
+  const families = stats.split('match (name, params) {')[1].split('fn fit(')[0]
+  const models = (code) => Array.from(code.matchAll(/\("([A-Za-z]+)", /g), (m) => m[1]).sort()
+  const fitted = models(stats.split('fn fit(')[1])
+  const posteriors = models(stats.split('fn posterior(')[1].split('fn distribution(')[0])
+  const fits = new Set(),
+    updates = new Set(),
+    intervals = new Set(),
+    queries = new Set()
   const laws = Array.from(families.matchAll(/\("([A-Za-z]+)", /g), (m) => m[1])
   assert.ok(laws.length >= 22)
+  assert.deepEqual(operations('{"Sin[x]",e,RealFunction["sin",{1}]}'), ['RealFunction', 'sin'])
   const calls = new Set(),
     real = new Set(),
     distributions = new Set()
@@ -55,6 +64,10 @@ test('the curriculum exercises notebook functions, real operations and distribut
         if (result.tex) katex.renderToString(result.tex, { throwOnError: true, strict: false })
         for (const call of operations(expression)) calls.add(call)
         for (const m of expression.matchAll(/\bRealFunction\[\s*"([a-z0-9_]+)"/g)) real.add(m[1])
+        for (const m of expression.matchAll(/\bDistributionFit\[\s*"([A-Za-z]+)"/g)) fits.add(m[1])
+        for (const m of expression.matchAll(/\bConjugatePosterior\[\s*"([A-Za-z]+)"/g)) updates.add(m[1])
+        for (const m of expression.matchAll(/\bConfidenceInterval\[\s*"([A-Za-z]+)"/g)) intervals.add(m[1])
+        for (const m of expression.matchAll(/\bDistribution\["\w+",\s*\{[^\]]*?\},\s*"(\w+)"/g)) queries.add(m[1])
         for (const m of expression.matchAll(/\bDistribution\[\s*"([A-Za-z]+)"/g)) distributions.add(m[1])
       }
     }
@@ -63,6 +76,29 @@ test('the curriculum exercises notebook functions, real operations and distribut
   assert.deepEqual(commands.filter((s) => !calls.has(s)).sort(), apiOnly, 'uncovered notebook functions')
   assert.deepEqual([...real].sort(), names.sort(), 'named RealFunction calls')
   assert.deepEqual([...distributions].sort(), laws.sort(), 'distribution families')
+  assert.deepEqual([...fits].sort(), fitted, 'fitted families')
+  assert.deepEqual([...updates].sort(), posteriors, 'conjugate updates')
+  assert.deepEqual([...intervals].sort(), [
+    'BinomialProportion',
+    'BootstrapMean',
+    'BootstrapMedian',
+    'ExponentialRate',
+    'NormalMean',
+    'PoissonRate',
+  ])
+  assert.deepEqual([...queries].sort(), [
+    'CDF',
+    'ISF',
+    'LogCDF',
+    'LogPDF',
+    'LogPMF',
+    'LogSF',
+    'PDF',
+    'PMF',
+    'Quantile',
+    'SF',
+    'Sample',
+  ])
   t.diagnostic(
     `${commands.length - apiOnly.length}/${commands.length} notebook entries, ${real.size} real operations, ${laws.length} distributions, ${count} supplementary examples. API only: ${apiOnly.join(', ')}`,
   )

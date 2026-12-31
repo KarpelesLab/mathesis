@@ -358,8 +358,11 @@ test('each reference example evaluates in the shipped engine and renders', async
   await page.locator('.fn').first().waitFor()
   const functions = await page.locator('.fn').evaluateAll(nodes => nodes.map(node => ({
     id: node.id,
+    lesson: node.querySelector('.worked-example')?.href,
     examples: [...node.querySelectorAll('.fn-chip')].map(button => button.textContent.trim()),
   })))
+  assert.deepEqual(functions.filter(f=>!f.lesson).map(f=>f.id).sort(),
+    ['docs/DiscreteLog', 'docs/FactorGNFS', 'docs/IndexCalculus'])
   assert.equal(new Set(functions.map(fn => fn.id)).size, functions.length)
   const { readFileSync } = await import('node:fs')
   const { initSync, evaluate } = await import('../src/pkg/mathesis.js')

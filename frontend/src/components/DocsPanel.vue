@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n'
 import signatures from '../realSignatures.txt?raw'
 import {operations as namesIn} from '../worked'
 import {courses} from '../courses'
-import {enginePaths} from '../enginePaths'
 import {hrefFor} from '../routes'
 import { CATEGORIES } from '../docs'
 import type { Lang } from '../i18n'
@@ -20,7 +19,9 @@ const lang = computed(() => locale.value as Lang)
 
 // Link the reference back to the first worked example, keeping direct
 // entry points for experienced readers who arrive via a function name.
-const lessons = new Map<string, { href: string; title: typeof courses[number]['title'] }>()
+type LessonLink = { href: string; title: typeof courses[number]['title'] }
+const lessons = new Map<string, LessonLink>()
+const supplementary = new Map<string, LessonLink>()
 for (const course of courses) {
   for (const lesson of course.lessons) {
     const href = hrefFor('#course/' + course.id + '/' + lesson.id)
@@ -29,15 +30,13 @@ for (const course of courses) {
     }
     lesson.examples?.forEach((example, i) => {
       for (const name of namesIn(example.expression)) {
-        if (!lessons.has(name)) lessons.set(name, { href: href + '?example=' + (i+1), title: example.question })
+        if (!supplementary.has(name)) supplementary.set(name, { href: href + '?example=' + (i+1), title: example.question })
       }
     })
   }
 }
-for (const { reference, course } of Object.values(enginePaths)) {
-  const entry = courses.find(c => c.id === course)
-  if (entry && reference && !lessons.has(reference)) lessons.set(reference, {href: hrefFor('#course/'+entry.id), title:entry.title})
-}
+// Prefer a full chapter over a supplementary calculation in an unrelated course.
+for (const [name, link] of supplementary) if (!lessons.has(name)) lessons.set(name, link)
 
 const operations = signatures.trim().split('\n').sort()
 const term = computed(() => query.value.trim().toLowerCase())

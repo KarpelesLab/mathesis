@@ -359,4 +359,62 @@ export default [
       'ここでは二つの三角行列の積が元の行列と一致します。残差 (4,7) から修正量 (1,2) が求まります。大きな系では ilu0 が新しい位置の要素を省きます。複数回の修正が必要でも、計算が軽くなり gmres_preconditioned に活用できます。',
     ),
   ),
+  worked(
+    'iteration',
+    3,
+    '{LinearSolve[{{2,0},{-1,2}},{0,90}],LinearSolve[{{2,-1},{0,2}},{0,90}]}',
+    t('Why sweep in both directions?', 'Pourquoi parcourir les deux sens ?', '行きと帰りで計算するのはなぜ？'),
+    t(
+      'On our heated bar, a forward triangular solve gives (0,45). Multiply by the diagonal 2 and sweep back through the other triangle for (22.5,45). This passes warmth to both sensors. Native Ssor at relaxation 1 gives this symmetric Gauss–Seidel preconditioner.',
+      'Sur la barre, une résolution triangulaire en avant donne (0,45). Multiplions par la diagonale 2 puis revenons par l’autre triangle pour obtenir (22,5, 45). Les deux capteurs reçoivent de la chaleur. Avec une relaxation de 1, Ssor donne ce préconditionneur de Gauss–Seidel symétrique.',
+      '加熱した棒で三角行列を前向きに解くと (0,45)。対角成分 2 を掛けて後ろ向きに解くと (22.5,45) になり、両方の温度計に熱が伝わります。Ssor で緩和係数を 1 にすると、この対称ガウス・ザイデル前処理になります。',
+    ),
+  ),
+  worked(
+    'iteration',
+    2,
+    '{SparseDot[{{2,-1,0},{-1,2,-1},{0,-1,2}},{{19},{40},{60}}],LinearSolve[{{2,-1,0},{-1,2,-1},{0,-1,2}},{2,-1,0}]}',
+    t(
+      'Can one faulty reading spoil two equations?',
+      'Un capteur faussé peut-il perturber deux équations ?',
+      '測定値のずれ一つで二つの式が狂う？',
+    ),
+    t(
+      'The estimate (19,40,60) gives (−2,1,80) instead of (0,0,80). The residual (2,−1,0) spreads over two rows. Solving for its cause gives just (1,0,0). Native sparse_solve_refined reuses a sparse_lu factorization to make such corrections and bounds the residual.',
+      'L’estimation (19,40,60) donne (−2,1,80) au lieu de (0,0,80). Le résidu (2,−1,0) touche deux lignes. En cherchant sa cause on trouve simplement (1,0,0). La fonction sparse_solve_refined réutilise une factorisation sparse_lu pour ces corrections et borne le résidu.',
+      '予想 (19,40,60) での結果は (−2,1,80) で、目標は (0,0,80)。残差 (2,−1,0) は 2 行に広がっても、修正量は (1,0,0) です。sparse_solve_refined は sparse_lu の分解を再利用してこうした修正を行い、残差に上界を与えます。',
+    ),
+  ),
+  worked(
+    'projection',
+    2,
+    '{(1+I)*(1-I)/2,(1+I)^2/2,Abs[1+I]}',
+    t(
+      'Why flip the imaginary sign before taking a length?',
+      'Pourquoi changer le signe imaginaire avant de mesurer ?',
+      '長さを測る前に虚部の符号を変えるのは？',
+    ),
+    t(
+      'Normalize 1 + i by its length √2. Multiplying by the conjugate gives squared length 1. Squaring the normalized number directly gives i. The same conjugate transpose is needed for the orthonormal columns of complex_qr and the unitary factors of complex_svd.',
+      'Normalisons 1 + i par sa longueur √2. Multiplier par le conjugué donne une longueur au carré de 1. Élever directement le nombre normalisé au carré donne i. La transposée conjuguée sert aussi aux colonnes orthonormées de complex_qr et aux facteurs unitaires de complex_svd.',
+      '1 + i を長さ √2 で割ります。共役を掛けると長さの二乗が 1 になります。正規化した数を直接二乗すると i です。complex_qr の正規直交列や complex_svd のユニタリ因子にも共役転置が必要です。',
+    ),
+    'Q^*Q=I',
+  ),
+  worked(
+    'modes',
+    3,
+    '{1*1+0*0,I*(-I)+1,1*(-I)}',
+    t(
+      'Can complex numbers form a Cholesky triangle?',
+      'Peut-on former un triangle de Cholesky complexe ?',
+      '複素数でもコレスキー分解できる？',
+    ),
+    t(
+      'Take rows (1,0) and (i,1). Their conjugate inner products give diagonal entries 1 and 2 with upper right entry −i. The resulting Hermitian matrix is positive definite. Native complex_cholesky works with this conjugate reflection.',
+      'Prenons les lignes (1,0) et (i,1). Leurs produits scalaires hermitiens donnent les termes diagonaux 1 et 2 et le terme −i en haut à droite. La matrice hermitienne obtenue est définie positive. La fonction complex_cholesky utilise cette symétrie conjuguée.',
+      '行を (1,0) と (i,1) にします。共役を使う内積から対角成分は 1 と 2、右上は −i になります。得られるエルミート行列は正定値です。complex_cholesky ではこの共役を取った対称性を使います。',
+    ),
+    'C=\\begin{pmatrix}1&0\\\\i&1\\end{pmatrix},\\quad A=CC^*',
+  ),
 ]

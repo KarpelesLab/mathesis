@@ -78,6 +78,9 @@ const palette: Record<string, string[]> = {
   interpolation: ['#102c37', '#78dfda', '#f6b471'],
   trajectories: ['#231c3b', '#89b3fc', '#f9a476'],
   gradients: ['#122940', '#6cddcd', '#ffb777'],
+  approximants: ['#152941', '#7df3de', '#f9ba78'],
+  towers: ['#271d39', '#a6abff', '#ffad8a'],
+  certificates: ['#122c38', '#7ce4ce', '#f7c17d'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -1323,6 +1326,35 @@ function mobius(v: number) {
         <ellipse :rx="i * 14" :ry="i * 6.7" :stroke="colors[1]" opacity=".56" stroke-width="2" />
       </g>
       <path d="M115 -16L35 45L44 -5L18 22L4 -3L0 0" :stroke="colors[2]" stroke-width="3" />
+    </g>
+    <g v-if="id === 'approximants'">
+      <polyline
+        v-for="k in 7"
+        :points="curve((x) => -74 * Math.tanh(x / 65) + Math.pow(x / 136, 3) * 6 * k)"
+        :stroke="colors[1 + (k % 2)]"
+        stroke-width="2"
+      />
+    </g>
+    <g v-if="id === 'towers'">
+      <g v-for="k in 4" :transform="'translate(0 ' + (74 - k * 28) + ') scale(' + (1.15 - k * 0.16) + ')'">
+        <path
+          d="M-111 0L0 -39L111 0L0 39Z"
+          :stroke="colors[(k % 2) + 1]"
+          stroke-width="3"
+          :fill="colors[(k % 2) + 1]"
+          fill-opacity=".22"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'certificates'">
+      <path
+        d="M0 -62L-73 1L-118 60M-73 1L-28 60M0 -62L73 1L118 60M73 1L28 60"
+        :stroke="colors[1]"
+        stroke-width="2"
+      />
+      <circle v-for="x in [-118, -28, 28, 118]" :cx="x" cy="60" :fill="colors[2]" r="9" />
+      <circle v-for="x in [-73, 73]" :cx="x" cy="1" :fill="colors[1]" r="11" />
+      <circle cy="-62" :fill="colors[2]" r="15" />
     </g>
   </svg>
 </template>

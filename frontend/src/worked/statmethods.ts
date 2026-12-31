@@ -428,4 +428,65 @@ export default [
       'スコア 20 ならクラス 1 の推定確率は約 0.999999998。両クラスの対数確率はスコア 20 と −20 から直接求められ、低確率の側も約 −20 と読み取れます。puremp の predict_log_probabilities はクラス 0、1 の順で両方を返します。',
     ),
   ),
+  worked(
+    'summaries',
+    3,
+    '{Variance[{10^24+1,10^24+2,10^24+3}],Variance[{1,2,3}]}',
+    t(
+      'Can a large starting value hide a small spread?',
+      'Un grand décalage peut-il masquer une petite dispersion ?',
+      '大きな基準値で小さなばらつきが隠れる？',
+    ),
+    t(
+      'Adding the same huge offset changes every reading while keeping each distance from the mean. Both variances are ⅔. The batch calculation in puremp can preserve these small differences with exact intermediate sums. If the original sensor already rounded them away, extra precision cannot restore them.',
+      'Ajouter le même grand nombre décale toutes les mesures en gardant les distances à la moyenne. Les deux variances valent ⅔. Le calcul par lot de puremp peut préserver les petits écarts par des sommes intermédiaires exactes. Un arrondi du capteur reste irréversible.',
+      '全観測値に大きな同じ数を足しても平均からの距離は一定で、どちらの分散も ⅔。puremp の一括計算では中間の和を正確に保ち、小さな違いを残せます。センサーがすでに丸めて失った差は復元できません。',
+    ),
+  ),
+  worked(
+    'summaries',
+    3,
+    '{Mean[{0,0}],Mean[{6,6}],Variance[{0,0,6,6}]}',
+    t(
+      'Can two perfectly steady batches vary together?',
+      'Deux lots constants peuvent-ils donner une variance positive ?',
+      'ばらつきのない 2 組をまとめると？',
+    ),
+    t(
+      'Each batch has variance zero. Combined, the mean is 3 and every reading lies three units away. The variance becomes 9. To merge separate streams, keep the counts and means along with each spread. Native StreamingStats and StreamingCovariance use this idea for disjoint groups.',
+      'Chaque lot a une variance nulle. Ensemble, la moyenne vaut 3 et chaque mesure en est distante de trois unités. La variance atteint 9. Pour fusionner des flux distincts, gardons aussi les effectifs et les moyennes. StreamingStats et StreamingCovariance utilisent ce principe pour des groupes disjoints.',
+      '各組の分散は 0 です。合わせると平均は 3、すべての観測値が平均から 3 離れ、分散は 9 になります。別々の流れを合成するには、ばらつきに加えて個数と平均も保存します。StreamingStats と StreamingCovariance は重複しない群にこの考えを使います。',
+    ),
+  ),
+  worked(
+    'summaries',
+    2,
+    '{DistributionFit["Cauchy",{-1,1}],Distribution["Cauchy",{0,1},"PDF",1]^2,Distribution["Cauchy",{3/5,4/5},"PDF",1]*Distribution["Cauchy",{3/5,4/5},"PDF",-1]}',
+    t(
+      'Can two different fits be equally good?',
+      'Deux ajustements différents peuvent-ils se valoir ?',
+      '別の推定値でも同じくらいよく合う？',
+    ),
+    t(
+      'For observations −1 and 1, the Cauchy fits (0,1) and (0.6,0.8) give the same product of densities, about 0.02533. The likelihood alone leaves a choice. With two equally frequent values puremp takes the midpoint and half the range.',
+      'Pour −1 et 1, les ajustements de Cauchy (0,1) et (0,6, 0,8) donnent le même produit de densités, environ 0,02533. La vraisemblance laisse un choix. Pour deux valeurs de même fréquence, puremp prend le milieu et la demi-étendue.',
+      '観測値 −1 と 1 に対し、コーシー分布の母数 (0,1) と (0.6,0.8) はどちらも密度の積が約 0.02533 です。尤度だけでは選べません。2 値が同じ頻度なら puremp は中点と範囲の半分を採用します。',
+    ),
+  ),
+  worked(
+    'diagnostics',
+    3,
+    '{KolmogorovSmirnovTest[{3,3.1,3.2},19,42],AndersonDarlingTest[{3,3.1,3.2},19,42]}',
+    t(
+      'Why can two very different test scores give the same p-value?',
+      'Pourquoi des scores si différents donnent-ils la même valeur p ?',
+      '統計量が大きく違うのに p 値が同じ？',
+    ),
+    t(
+      'Against a fixed standard normal model, none of 19 simulated samples reaches either observed score for its test. Counting the observed sample too gives 1/20 = 0.05, the smallest possible estimate here. More simulations can resolve smaller probabilities.',
+      'Pour une loi normale centrée réduite fixée, aucune des 19 simulations n’atteint le score observé de son test. En comptant aussi l’échantillon observé, on obtient 1/20 = 0,05, le minimum ici. Davantage de simulations permettent de distinguer des probabilités plus petites.',
+      '固定した標準正規分布で 19 回シミュレーションすると、どちらの検定でも観測統計量に届きませんでした。観測標本も数えると 1/20 = 0.05 で、これが今回の最小値です。試行数を増やすとさらに小さな確率を区別できます。',
+    ),
+    '\\hat p=\\frac{1+\\#\\{T_i\\ge T_{\\rm obs}\\}}{1+N}',
+  ),
 ]

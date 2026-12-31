@@ -125,6 +125,10 @@ import interpolation from './components/learn/boards/interpolation'
 import trajectories from './components/learn/boards/trajectories'
 import gradients from './components/learn/boards/gradients'
 
+import approximants from './components/learn/boards/approximants'
+import towers from './components/learn/boards/towers'
+import certificates from './components/learn/boards/certificates'
+
 interface Subject {
   id: string
   title: Text
@@ -288,6 +292,11 @@ export const subjects: Subject[] = [
     id: 'simulation',
     title: text('From measurements to models', 'Des mesures aux modèles', '測定からモデルへ'),
     courses: [interpolation, trajectories, gradients],
+  },
+  {
+    id: 'certification',
+    title: text('Approximation, extensions & proof', 'Approximation, extensions et preuve', '近似・拡大・証明'),
+    courses: [approximants, towers, certificates],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

@@ -7,7 +7,7 @@ import { createServer } from 'vite'
 test('every locked puremp feature has a known scope, with working paths for every taught feature', async (t) => {
   const server = await createServer({
     configFile: false,
-    server: { middlewareMode: true, hmr: false },
+    server: { middlewareMode: true, hmr: false, ws: false },
     optimizeDeps: { noDiscovery: true },
   })
   t.after(() => server.close())
@@ -29,7 +29,7 @@ test('every locked puremp feature has a known scope, with working paths for ever
   const names = new Set(CATEGORIES.flatMap((c) => c.fns.map((f) => f.name)))
   assert.equal(names.size, CATEGORIES.flatMap((c) => c.fns).length, 'duplicate reference anchors')
   assert.equal(new Set(courses.map((c) => c.id)).size, courses.length, 'duplicate course routes')
-  for (const [feature, { course, scope, reference }] of Object.entries(enginePaths)) {
+  for (const [feature, { course, scope, reference, related = [] }] of Object.entries(enginePaths)) {
     if (scope !== 'host') assert.ok(enabled.includes(feature), feature + ' missing from browser')
     if (scope === 'api') {
       assert.ok(['dlog', 'gnfs'].includes(feature), feature)
@@ -37,6 +37,12 @@ test('every locked puremp feature has a known scope, with working paths for ever
     }
     const path = courses.find((c) => c.id === course)
     assert.equal(path?.lessons.length, 3, feature + ' needs three levels')
+    assert.equal(new Set([course, ...related]).size, related.length + 1, feature + ' duplicate course')
+    for (const id of related)
+      assert.ok(
+        courses.some((c) => c.id === id),
+        feature + ' missing course ' + id,
+      )
     if (scope === 'math') assert.ok(names.has(reference), feature + ' reference ' + reference)
   }
   const catalogue = subjects.flatMap((s) => s.courses)
