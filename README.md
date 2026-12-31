@@ -43,11 +43,15 @@ stories through **See it in everyday life**.
 
 The **Courses** page (`#courses`) also offers 96 courses across the 32 paths below.
 Open any chapter directly or filter by subject, level and search terms together.
+When a search matches a step or its explanatory note, the result opens at that
+step. For instance, [how to read a sum](https://karpeleslab.github.io/mathesis/course/fractions/series/?step=3)
+connects the Σ sign to the pieces of a ribbon.
 **Find a course by puremp feature** shows a three-level path and related courses.
 **Find the maths behind a Rust method** accepts names such as `solve_sylvester`
 and leads to the [printer example](https://karpeleslab.github.io/mathesis/course/matrixfunctions/skew/?example=1).
 
-At the end of a chapter, open **Worked examples** to explore related questions.
+Follow the **Next chapter** link at the end of an explanation or keep scrolling.
+Where **Worked examples** is available, open it to explore related questions.
 For example, [how wrong could a rounded answer be?](https://karpeleslab.github.io/mathesis/course/factorizations/stability/?example=3)
 uses a small linear system to bound the error. The share button keeps the question
 in the link. **Open in notebook** lets you change and rerun the calculation.

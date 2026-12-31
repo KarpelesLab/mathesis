@@ -13,7 +13,7 @@ test('every locked puremp feature has a known scope, with working paths for ever
   })
   t.after(() => server.close())
   const { engineVersion, enginePaths } = await server.ssrLoadModule('/src/enginePaths.ts')
-  const { courses, subjects } = await server.ssrLoadModule('/src/courses.ts')
+  const { courses, subjects, nextCourse, connections } = await server.ssrLoadModule('/src/courses.ts')
   const { CATEGORIES } = await server.ssrLoadModule('/src/docs.ts')
   const metadata = JSON.parse(
     execFileSync('cargo', ['metadata', '--locked', '--format-version', '1'], {
@@ -59,6 +59,10 @@ test('every locked puremp feature has a known scope, with working paths for ever
   const catalogue = subjects.flatMap((s) => s.courses)
   const chapters = catalogue.flatMap((c) => c.lessons)
   for (const course of catalogue) {
+    const next = nextCourse(course)
+    assert.ok(catalogue.includes(next), course.id + ' has no next course')
+    assert.notEqual(course, next, course.id + ' recommends itself')
+    assert.ok(!connections(course).includes(next), course.id + ' recommends the same course twice')
     for (const id of course.applicationOf ?? []) {
       const concept = courses.find((c) => c.id === id)
       assert.ok(concept && !concept.applicationOf, course.id + ' links to a missing concept ' + id)

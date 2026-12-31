@@ -317,3 +317,56 @@ attachExamples(courses)
 export function connections(course: Course) {
   return courses.filter((c) => course.applicationOf?.includes(c.id) || c.applicationOf?.includes(course.id))
 }
+
+// Follow a subject's reading order. At the end of a path, pick up an idea
+// from its final chapter instead of moving to an unrelated catalogue entry.
+const continuations = new Map<string, Course>()
+for (const { courses: path } of subjects) {
+  for (let i = 1; i < path.length; i++) continuations.set(path[i - 1].id, path[i])
+}
+const connectionsAcrossPaths: [Course, Course][] = [
+  [headphones, echo],
+  [printing, matrixfunctions],
+  [umbrella, confidence],
+  [bakery, linear],
+  [sorting, bitwise],
+  [pixels, factorizations],
+  [numbers, clocks],
+  [topology, graphs],
+  [drawingCourse, convolution],
+  [bayes, fitting],
+  [symmetry, galois],
+  [numerics, roots],
+  [optimization, gradients],
+  [decimal, bounds],
+  [integral, quadrature],
+  [elliptic, cubes],
+  [lfunctions, euler],
+  [constants, continued],
+  [fitting, diagnostics],
+  [special, bessel],
+  [parallel, graphs],
+  [convolution, echo],
+  [bitwise, wire],
+  [arrivals, distributions],
+  [quadratic, ideals],
+  [integralbasis, numberfields],
+  [classification, regression],
+  [cancellation, bounds],
+  [modes, spectra],
+  [pendulum, integral],
+  [lambert, numerics],
+  [recurrences, series],
+  [cubes, numberfields],
+  [heating, spectra],
+  [iteration, sparse],
+  [periods, lfunctions],
+  [gradients, projection],
+  [certificates, elliptic],
+  [spectra, bessel],
+]
+for (const [from, to] of connectionsAcrossPaths) continuations.set(from.id, to)
+
+export function nextCourse(course: Course) {
+  return continuations.get(course.id)
+}

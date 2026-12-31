@@ -111,6 +111,25 @@ test('a long passage keeps its board through the last example and links to the n
   await board.waitFor()
 })
 
+test('search opens the matching explanation, including notes and drawing steps', async t => {
+  const page = await open(t)
+  const search = page.locator('.filter input')
+  await search.fill('how many dots remain')
+  await page.locator('.topic[href$="/course/sorting/belts/?step=3"]').click()
+  await page.locator('.board[data-lesson="belts"][data-step="2"]').waitFor()
+  await page.locator('.return').click()
+  await search.fill('each term')
+  await page.locator('.topic[href$="/course/fractions/series/?step=3"]').click()
+  assert.match(await page.locator('.passage.active .note').innerText(), /Each term/)
+  await page.locator('.return').click()
+  await search.fill('opposite spins')
+  await page.locator('.topic[href$="/explore/fourier-drawing/?arms=4"]').click()
+  await page.locator('.board[data-step="2"] svg.drawing').waitFor()
+  assert.equal(page.url(), base + 'explore/fourier-drawing/?arms=4')
+  await page.locator('.continue').click()
+  await page.locator('.reader[data-course="convolution"]').waitFor()
+})
+
 test('explore all levels, follow the heart and share the construction', async t => {
   const page = await open(t)
   await page.locator('canvas').waitFor()

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { hrefFor } from '../../routes'
+import { hrefFor, stepQuery } from '../../routes'
 import { connections, courses, subjects } from '../../courses'
 import { text, type Course } from '../../courseTypes'
 import type { Lang } from '../../i18n'
@@ -75,10 +75,18 @@ const filtered = computed(() => {
                 lesson.title[lang.value],
                 lesson.expression,
                 ...lesson.references,
-                ...lesson.steps.flatMap((step) => [step.heading[lang.value], step.body[lang.value]]),
               ].some(matches)
             )
               return [{ title: lesson.title, level: difficulty, href }]
+            // A term defined in a single step should lead to the explanation,
+            // including when the definition is in the note below the equation.
+            const step = lesson.steps.findIndex((item) =>
+              [item.heading, item.body, item.note].some((part) => part && matches(part[lang.value])),
+            )
+            if (step >= 0)
+              return [
+                { title: lesson.steps[step].heading, level: difficulty, href: href + stepQuery(course.id, step) },
+              ]
             return (lesson.examples ?? []).flatMap((example, k) =>
               [example.expression, example.question[lang.value], example.explanation[lang.value]].some(matches)
                 ? [{ title: example.question, level: difficulty, href: href + '?example=' + (k + 1) }]

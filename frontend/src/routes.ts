@@ -24,6 +24,12 @@ export function hrefFor(route: string): string {
   return base + route
 }
 
+// The drawing predates numbered course steps and has bookmarks by arm count.
+export const drawingArms = [1, 2, 4, 8]
+export function stepQuery(course: string, index: number) {
+  return course === 'drawing' ? '?arms=' + drawingArms[index] : '?step=' + (index + 1)
+}
+
 export function currentRoute() {
   const path = location.pathname.slice(base.length).replace(/(?:\/index\.html|\/)$/, '')
   const route = location.hash || (path ? '#' + path : '#courses')
@@ -61,6 +67,6 @@ export function follow(event: MouseEvent) {
     a.hash || (a.pathname === base + heart.path ? heart.route : page ? '#' + page.path.slice(0, -1) : '')
   if (route !== heart.route && !/^#(courses$|course\/|notebook$|docs($|\/))/.test(route)) return false
   event.preventDefault()
-  navigate(route, page && !a.hash ? a.search : '')
+  navigate(route, (page || route === heart.route) && !a.hash ? a.search : '')
   return true
 }

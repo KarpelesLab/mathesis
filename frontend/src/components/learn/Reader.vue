@@ -3,10 +3,10 @@ import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, r
 import { useI18n } from 'vue-i18n'
 import type { Lang } from '../../i18n'
 import { text, type Course, type Step } from '../../courseTypes'
-import { hrefFor } from '../../routes'
+import { drawingArms, hrefFor, stepQuery } from '../../routes'
 import { shareLink } from '../../share'
 import { heart } from '../../drawing'
-import { connections, subjects } from '../../courses'
+import { connections, nextCourse } from '../../courses'
 
 const boards = {
   spectra: defineAsyncComponent(() => import('./boards/SpectraBoard.vue')),
@@ -116,11 +116,7 @@ const behind = text('The maths behind it', 'Les maths derrière cet exemple', '�
 const inUse = text('See it in everyday life', 'Dans la vie quotidienne', '暮らしの中で見る')
 const linked = computed(() => connections(props.course))
 const more = text('Continue with', 'Poursuivre avec', '続けて読む')
-const related = computed(() => {
-  const list = subjects.flatMap((subject) => subject.courses)
-  const i = list.findIndex((c) => c.id === props.course.id)
-  return list[(i + 1) % list.length]
-})
+const related = computed(() => nextCourse(props.course))
 const MathOutput = defineAsyncComponent(() => import('../MathOutput.vue'))
 const props = defineProps<{ course: Course; chapter?: string; query: string; visible: boolean }>()
 const emit = defineEmits<{ insert: [expr: string]; sketch: [] }>()
@@ -264,7 +260,7 @@ function openChapter() {
   measure()
   const q = new URLSearchParams(props.query)
   const start = rows.value.findIndex((r) => r.lesson.id === props.chapter)
-  const initial = props.course.id === 'drawing' ? [1, 2, 4, 8].indexOf(Number(q.get('arms'))) : -1
+  const initial = props.course.id === 'drawing' ? drawingArms.indexOf(Number(q.get('arms'))) : -1
   const n = Number(q.get('step'))
   const offset =
     initial >= 0
@@ -303,11 +299,7 @@ function pause() {
   if (!paused.value) reduced.value = false
 }
 async function share() {
-  const query = row.value.example
-    ? '?example=' + row.value.example
-    : props.course.id === 'drawing'
-      ? '?arms=' + [1, 2, 4, 8][row.value.i]
-      : '?step=' + (row.value.i + 1)
+  const query = row.value.example ? '?example=' + row.value.example : stepQuery(props.course.id, row.value.i)
   const outcome = await shareLink(
     location.origin + url(row.value.lesson.id) + query,
     row.value.item.heading[lang.value],
@@ -490,7 +482,11 @@ onBeforeUnmount(() => {
           <span>{{ (course.applicationOf ? behind : inUse)[lang] }}</span>
           <a v-for="c in linked" :key="c.id" :href="hrefFor('#course/' + c.id)">{{ c.title[lang] }} ↗</a>
         </div>
-        <a class="continue" :href="hrefFor(related.id === 'drawing' ? heart.route : '#course/' + related.id)">
+        <a
+          v-if="related"
+          class="continue"
+          :href="hrefFor(related.id === 'drawing' ? heart.route : '#course/' + related.id)"
+        >
           <span>{{ more[lang] }}</span>
           <strong>{{ related.title[lang] }} →</strong>
           {{ related.subtitle[lang] }}
