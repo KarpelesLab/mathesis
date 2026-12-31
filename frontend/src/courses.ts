@@ -96,6 +96,14 @@ import randomart from './components/learn/boards/randomart'
 import projection from './components/learn/boards/projection'
 import modes from './components/learn/boards/modes'
 
+import bessel from './components/learn/boards/bessel'
+import orthogonal from './components/learn/boards/orthogonal'
+import pendulum from './components/learn/boards/pendulum'
+
+import ideals from './components/learn/boards/ideals'
+import fieldunits from './components/learn/boards/fieldunits'
+import lambert from './components/learn/boards/lambert'
+
 interface Subject {
   id: string
   title: Text
@@ -224,6 +232,16 @@ export const subjects: Subject[] = [
     id: 'patternsdata',
     title: text('Finding patterns in data', 'Reconnaître les motifs', 'データの規則性'),
     courses: [randomart, projection, modes],
+  },
+  {
+    id: 'oscillations',
+    title: text('Oscillations & special functions', 'Oscillations et fonctions spéciales', '振動と特殊関数'),
+    courses: [bessel, orthogonal, pendulum],
+  },
+  {
+    id: 'objects',
+    title: text('Hidden structure', 'Structures cachées', '隠れた構造'),
+    courses: [ideals, fieldunits, lambert],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)

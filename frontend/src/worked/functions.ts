@@ -170,4 +170,70 @@ export default [
       '3と4の対角線は5。両辺に25の平方根の逆数を掛けると対角線が1になります。4と9を算術平均と幾何平均で繰り返し置き換えると、約6.2475にそろいます。',
     ),
   ),
+
+  worked(
+    'constants',
+    1,
+    '{RealFunction["pi",{}],RealFunction["tau",{}],RealFunction["inv_pi",{}],N[InvPi],RealFunction["sqrt_pi",{}]}',
+    t('Can we read a diameter from a tape?', 'Retrouver le diamètre avec un ruban ?', '巻尺から直径を知るには？'),
+    t(
+      'Wrap the tape around a pipe. Circumference divided by diameter gives π, divided by radius gives τ. Multiply a circumference of one metre by 1/π for a diameter near 0.318 m. A square with the area of a unit disk has side √π.',
+      'Entourez un tuyau. Le tour divisé par le diamètre donne π et par le rayon donne τ. Pour un tour de 1 m, multipliez par 1/π pour obtenir environ 0,318 m. Un carré de même aire que le disque unité a pour côté √π.',
+      '管の円周を直径で割るとπ、半径で割るとτ。円周1mに1/πを掛けると直径は約0.318m。単位円と等面積の正方形の辺は√πです。',
+    ),
+  ),
+  worked(
+    'constants',
+    3,
+    '{RealFunction["pi_machin",{}],RealFunction["pi_chudnovsky",{}],PiHexDigits[12],PiHexBlock[4,8]}',
+    t(
+      'How can we compare two recipes for π?',
+      'Comment comparer deux recettes de π ?',
+      'πを求める2つの方法を比べるには？',
+    ),
+    t(
+      'Machin adds small angles. Chudnovsky uses a rapidly converging series for 1/π. Both give the same displayed digits. Switch to base sixteen and skip four fractional digits. The next eight are 6a8885a3, a short cross-check of the indexing.',
+      'Machin additionne de petits angles. Chudnovsky utilise une série rapide pour 1/π. Les chiffres affichés coïncident. En base seize, sautez quatre chiffres après la virgule. Les huit suivants sont 6a8885a3, de quoi vérifier le décalage.',
+      'マチンは小さな角を足し、チュドノフスキーは1/πの収束の速い級数を使います。表示桁は一致します。16進で小数部を4桁飛ばすと次の8桁は6a8885a3で、位置を確認できます。',
+    ),
+  ),
+  worked(
+    'continued',
+    2,
+    '{N[GoldenRatio],RealFunction["golden_ratio",{}],N[Khinchin],RealFunction["khinchin",{}]}',
+    t('What if every tile count is one?', 'Et si chaque quotient vaut un ?', '商がすべて1なら？'),
+    t(
+      'A continued fraction of ones repeats after the first step. Its value solves x=1+1/x, the golden ratio. Its digits have geometric mean 1. For almost every real number, the geometric mean of successive positive digits instead tends to Khinchin’s constant near 2.685.',
+      'Une fraction continue de uns se répète après un pas. Elle vérifie x=1+1/x et donne le nombre d’or. La moyenne géométrique des quotients vaut 1. Pour presque tout réel elle tend vers la constante de Khintchine, proche de 2,685.',
+      '連分数の商がすべて1なら1段先も同じなので x=1+1/x を満たす黄金比です。商の幾何平均は1ですが、ほとんどすべての実数では正の商の幾何平均はヒンチン定数約2.685に近づきます。',
+    ),
+  ),
+  worked(
+    'lfunctions',
+    1,
+    '{N[Apery],RealFunction["apery",{}],Zeta[3],N[Catalan],RealFunction["catalan",{}],RealFunction["polylog",{2,1/2}]}',
+    t('How do we quiet the tail of a sum?', 'Comment atténuer la fin d’une somme ?', '和の後半を小さくするには？'),
+    t(
+      'Sum reciprocal cubes for Apéry’s constant ζ(3). Alternate signs on reciprocal odd squares for Catalan’s constant. The dilogarithm at ½ takes every reciprocal square and halves the weight again at each step, converging to about 0.582.',
+      'Sommez les inverses des cubes pour la constante d’Apéry ζ(3). Alternez les signes sur les carrés impairs inversés pour celle de Catalan. Le dilogarithme en ½ divise encore le poids par deux à chaque carré inversé et tend vers 0,582.',
+      '立方数の逆数和がアペリー定数 ζ(3)。奇数の平方の逆数を交互に足し引きするとカタラン定数。二重対数の½での値は平方の逆数に毎回半減する重みを掛けた和で約0.582です。',
+    ),
+    '\\operatorname{Li}_2(1/2)=\\sum_{k\\ge1}\\frac{2^{-k}}{k^2}',
+  ),
+  worked(
+    'special',
+    1,
+    '{1^1*2^2*3^3*4^4,N[Glaisher],RealFunction["glaisher",{}]}',
+    t(
+      'What if each factor repeats its own number of times?',
+      'Et si chaque facteur se répétait autant de fois que sa valeur ?',
+      '数を自分の数だけ掛けると？',
+    ),
+    t(
+      'Write one 1, two 2s, three 3s and four 4s. Their product is 27648. For large n the hyperfactorial grows so fast that a ratio is easier to track. Divide by the scale below and the ratio approaches the Glaisher–Kinkelin constant, near 1.2824.',
+      'Écrivez un 1, deux 2, trois 3 et quatre 4. Leur produit vaut 27648. Cette hyperfactorielle croît très vite. Divisez par l’échelle ci-dessous et le rapport tend vers la constante de Glaisher–Kinkelin, proche de 1,2824.',
+      '1を1個、2を2個、3を3個、4を4個掛けると27648。超階乗は急増しますが、下の式で割った比はグレイシャー・キンケリン定数約1.2824に近づきます。',
+    ),
+    'n^{n^2/2+n/2+1/12}e^{-n^2/4}',
+  ),
 ]

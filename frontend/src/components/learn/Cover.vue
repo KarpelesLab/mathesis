@@ -57,6 +57,12 @@ const palette: Record<string, string[]> = {
   randomart: ['#21203f', '#6fd1e9', '#fabe92'],
   projection: ['#122c3c', '#7ed9c9', '#ffc482'],
   modes: ['#262139', '#e6a778', '#92a5fb'],
+  bessel: ['#142a3c', '#79e6d0', '#fbc278'],
+  orthogonal: ['#262139', '#fca86f', '#bca7ff'],
+  pendulum: ['#132c39', '#fcc580', '#6aefd3'],
+  ideals: ['#142a3c', '#79e6d0', '#fbc278'],
+  fieldunits: ['#262139', '#fca86f', '#bca7ff'],
+  lambert: ['#132c39', '#fcc580', '#6aefd3'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -1080,6 +1086,79 @@ function mobius(v: number) {
         :points="curve((x) => Math.sin(x / 48) * 12 * (i - 6.5))"
         :stroke="colors[i > 6 ? 1 : 2]"
         stroke-width="2"
+      />
+    </g>
+    <g v-if="id === 'bessel'">
+      <g transform="scale(1.5 .75)">
+        <ellipse
+          v-for="i in 13"
+          :rx="i * 7"
+          :ry="i * 7"
+          :cy="7 * Math.cos(i * 0.75)"
+          :stroke="colors[(i % 2) + 1]"
+          fill="none"
+          stroke-width="2"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'orthogonal'">
+      <polyline
+        v-for="i in 6"
+        :points="curve((x) => (Math.abs(x) > 150 ? 0 : 60 * Math.cos(i * Math.acos(x / 150))))"
+        :stroke="colors[(i % 2) + 1]"
+        stroke-width="2"
+        :opacity="i * 0.15"
+      />
+    </g>
+    <g v-if="id === 'pendulum'">
+      <g
+        v-for="i in 11"
+        :transform="'translate(0 -72) rotate(' + 11 * (i - 6) + ')'"
+        :opacity="0.3 + (0.7 * Math.abs(i - 6)) / 5"
+      >
+        <path d="M0 0V130" :stroke="colors[1]" />
+        <circle cy="130" r="11" :fill="colors[(i % 2) + 1]" />
+      </g>
+    </g>
+    <g v-if="id === 'ideals'">
+      <g v-for="i in 15" :transform="'translate(' + (i - 8) * 20 + ' 0)'">
+        <rect
+          v-for="j in 7"
+          :y="(j - 4) * 20"
+          x="-4"
+          width="8"
+          height="8"
+          :transform="'rotate(0)'"
+          :fill="colors[(i + 2 * j) % 5 === 0 ? 2 : 1]"
+          :opacity="(i + 2 * j) % 5 === 0 ? 1 : 0.35"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'fieldunits'">
+      <g v-for="k in [1, -1]" :transform="'scale(' + k + ' ' + k + ')'">
+        <path d="M8 -81Q8 -22 35 -15T157 -5" :stroke="colors[1]" stroke-width="3" />
+        <circle
+          v-for="(pt, i) in [
+            [9, -65],
+            [17, -30],
+            [35, -15],
+            [76, -8],
+            [144, -5],
+          ]"
+          :cx="pt[0]"
+          :cy="pt[1]"
+          :fill="colors[2]"
+          r="5"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'lambert'">
+      <polyline
+        v-for="i in 5"
+        :points="curve((x) => -20 - (x / 40) * Math.exp(x / 40) * 40 * i)"
+        :stroke="colors[(i % 2) + 1]"
+        stroke-width="2"
+        :opacity="i * 0.19"
       />
     </g>
   </svg>

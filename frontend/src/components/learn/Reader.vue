@@ -9,6 +9,12 @@ import { heart } from '../../drawing'
 import { connections, subjects } from '../../courses'
 
 const boards = {
+  ideals: defineAsyncComponent(() => import('./boards/IdealsBoard.vue')),
+  fieldunits: defineAsyncComponent(() => import('./boards/FieldunitsBoard.vue')),
+  lambert: defineAsyncComponent(() => import('./boards/LambertBoard.vue')),
+  bessel: defineAsyncComponent(() => import('./boards/BesselBoard.vue')),
+  orthogonal: defineAsyncComponent(() => import('./boards/OrthogonalBoard.vue')),
+  pendulum: defineAsyncComponent(() => import('./boards/PendulumBoard.vue')),
   randomart: defineAsyncComponent(() => import('./boards/RandomartBoard.vue')),
   projection: defineAsyncComponent(() => import('./boards/ProjectionBoard.vue')),
   modes: defineAsyncComponent(() => import('./boards/ModesBoard.vue')),
