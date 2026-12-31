@@ -1,9 +1,11 @@
+import functions from './functions'
+import stats from './stats'
 import exact from './exact'
 import type { Course } from '../courseTypes'
 import type { WorkedExample } from './types'
 import arithmetic from './arithmetic'
 
-export const examples: WorkedExample[] = [...exact, ...arithmetic]
+export const examples: WorkedExample[] = [...functions, ...stats, ...exact, ...arithmetic]
 
 export function attachExamples(courses: Course[]) {
   for (const item of examples) {

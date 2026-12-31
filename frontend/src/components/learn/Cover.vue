@@ -51,6 +51,12 @@ const palette: Record<string, string[]> = {
   confidence: ['#162940', '#80e4dd', '#ffd08b'],
   diagnostics: ['#251f3b', '#bbabff', '#ffa17c'],
   classification: ['#10333a', '#75ecd3', '#fbb580'],
+  catenary: ['#19263d', '#72dacc', '#fbb38a'],
+  diffraction: ['#161d3c', '#74c5ff', '#e1a1ff'],
+  cancellation: ['#25203a', '#97ebde', '#f4b179'],
+  randomart: ['#21203f', '#6fd1e9', '#fabe92'],
+  projection: ['#122c3c', '#7ed9c9', '#ffc482'],
+  modes: ['#262139', '#e6a778', '#92a5fb'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -1023,6 +1029,58 @@ function mobius(v: number) {
           :fill="colors[k === 1 ? 1 : 2]"
         />
       </g>
+    </g>
+    <g v-if="id === 'catenary'">
+      <polyline
+        v-for="i in 8"
+        :points="curve((x) => -66 + (Math.cosh(1.6) - Math.cosh(x / 95)) * i * 10)"
+        :stroke="colors[i === 8 ? 2 : 1]"
+        :opacity="0.25 + i * 0.08"
+        stroke-width="3"
+      />
+    </g>
+    <g v-if="id === 'diffraction'">
+      <path
+        v-for="n in 201"
+        :d="'M' + (n - 101) * 1.6 + ' -78v156'"
+        :stroke="gradient"
+        stroke-width="2"
+        :opacity="n === 101 ? 1 : Math.abs((Math.sin((n - 101) / 9) * 9) / (n - 101))"
+      />
+    </g>
+    <g v-if="id === 'cancellation'">
+      <path
+        v-for="i in 39"
+        :d="'M' + (i - 20) * 8 + ' 28v' + (i % 5 ? 14 : 28)"
+        :stroke="colors[1]"
+        stroke-width="2"
+      />
+      <path d="M-150 -44H65M-150 0H82" stroke-width="20" :stroke="gradient" />
+      <path d="M65 -66V18M82 -20V18" :stroke="colors[2]" stroke-width="3" />
+    </g>
+    <g v-if="id === 'randomart'">
+      <circle
+        v-for="i in 104"
+        :cx="144 * Math.cos(i * i * 4.36)"
+        :cy="68 * Math.sin(i * 37.67)"
+        :r="2 + (i % 4)"
+        :fill="colors[1 + (i % 2)]"
+        opacity=".74"
+      />
+    </g>
+    <g v-if="id === 'projection'">
+      <path d="M-150 55L150 -55M-58 23L40 -70" stroke-width="3" :stroke="colors[1]" />
+      <path d="M40 -70L58 -21" stroke-dasharray="5 6" :stroke="colors[2]" stroke-width="2" />
+      <circle cx="40" cy="-70" r="6" :fill="colors[2]" />
+      <circle cx="58" cy="-21" r="6" :fill="colors[1]" />
+    </g>
+    <g v-if="id === 'modes'">
+      <polyline
+        v-for="i in 12"
+        :points="curve((x) => Math.sin(x / 48) * 12 * (i - 6.5))"
+        :stroke="colors[i > 6 ? 1 : 2]"
+        stroke-width="2"
+      />
     </g>
   </svg>
 </template>

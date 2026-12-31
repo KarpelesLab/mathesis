@@ -88,6 +88,14 @@ import confidence from './components/learn/boards/confidence'
 import diagnostics from './components/learn/boards/diagnostics'
 import classification from './components/learn/boards/classification'
 
+import catenary from './components/learn/boards/catenary'
+import diffraction from './components/learn/boards/diffraction'
+import cancellation from './components/learn/boards/cancellation'
+
+import randomart from './components/learn/boards/randomart'
+import projection from './components/learn/boards/projection'
+import modes from './components/learn/boards/modes'
+
 interface Subject {
   id: string
   title: Text
@@ -206,6 +214,16 @@ export const subjects: Subject[] = [
     id: 'predictions',
     title: text('Decisions from data', 'Décider à partir des données', 'データで判断する'),
     courses: [confidence, diagnostics, classification],
+  },
+  {
+    id: 'signals',
+    title: text('Shapes, light & precision', 'Formes, lumière et précision', '形と光と精度'),
+    courses: [catenary, diffraction, cancellation],
+  },
+  {
+    id: 'patternsdata',
+    title: text('Finding patterns in data', 'Reconnaître les motifs', 'データの規則性'),
+    courses: [randomart, projection, modes],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)
