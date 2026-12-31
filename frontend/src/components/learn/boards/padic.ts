@@ -38,6 +38,11 @@ export default {
             'Le chiffre suivant partage chaque tiroir en trois. Si deux chiffres de fin coïncident, la différence est multiple de neuf. La case marquée contient 2, 11 et 20. Ajoutons des zéros à gauche pour rendre visible la fin commune.',
             '次の桁で各引き出しを三つに分けます。下 2 桁が一致するなら差は 9 の倍数。印の付いた小箱には 2、11、20 が入ります。左を 0 で埋めると末尾の一致が見えます。',
           ),
+          note: t(
+            'Read the places from right to left as ones, threes and nines. The label 102 means one nine, no threes and two ones, giving 11.',
+            'De droite à gauche, on lit les unités, les groupes de trois et les groupes de neuf. L’étiquette 102 indique un neuf, aucun trois et deux unités. Cela donne 11.',
+            '右から 1 の位、3 の位、9 の位です。102 は 9 が一つ、3 はなく、1 が二つなので 11 です。',
+          ),
           formula: '2=(002)_3,\\quad11=(102)_3,\\quad20=(202)_3',
         },
       ],

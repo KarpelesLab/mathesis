@@ -39,6 +39,11 @@ export default {
             'Répétons l’échange ou son inverse pour obtenir tout solde pair. Les deux tailles étant paires, aucun solde impair ne convient. L’ensemble des résultats est l’image. ImageBasis donne deux pour unique générateur de base.',
             'この交換を繰り返すか逆にすれば、すべての偶数が作れます。両方とも偶数なので奇数は作れません。この出力の集合が像です。ImageBasis はその基底として 2 を返します。',
           ),
+          note: t(
+            'The letter ℤ stands for all integers, including negative ones and zero. Read 2ℤ as “twice any integer”. This includes a net loss, a gain or no change at all.',
+            'La lettre ℤ désigne les entiers, y compris les négatifs et zéro. On lit 2ℤ comme l’ensemble des doubles de ces entiers. Cela inclut une perte, un gain ou un bilan nul.',
+            'ℤ は負の数や 0 も含む整数全体です。2ℤ は各整数を 2 倍した数の集まりです。減った場合も増えた場合も、変化がない場合も含みます。',
+          ),
           formula: '\\{4a+6b:a,b\\in\\mathbb Z\\}=2\\mathbb Z',
         },
       ],

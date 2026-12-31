@@ -28,9 +28,9 @@ export default {
         {
           heading: t('A brighter setting', 'Une lumière plus forte', '明るくすると'),
           body: t(
-            'At a brighter setting, three of four new labels scan successfully. Call the dim setting zero and the bright one one. Draw a dot for each observed fraction.',
-            'À la lumière plus forte, trois des quatre nouvelles étiquettes passent. Nommons zéro le réglage faible et un le fort. Plaçons un point pour chaque fréquence.',
-            '明るくすると別の 4 枚のうち 3 枚成功。暗い設定を 0、明るい設定を 1 として、観測した割合を点で表します。',
+            'At a brighter setting, three of four new labels scan successfully. That gives 3/4 = 0.75. Label the two settings 0 for dim and 1 for bright. Each dot shows a setting across the page and the fraction read above it.',
+            'Avec plus de lumière, trois des quatre nouvelles étiquettes sont lues, soit 3/4 = 0,75. On note 0 l’éclairage faible et 1 le fort. Chaque point indique en abscisse le réglage et en hauteur la proportion lue.',
+            '明るくすると、新しいラベル 4 枚のうち 3 枚を読めました。成功率は 3/4 = 0.75 です。暗い設定を 0、明るい設定を 1 とし、横に設定、縦に成功率を取って点を打ちます。',
           ),
         },
         {
@@ -39,6 +39,11 @@ export default {
             'Connect the two dots and extend the line. At setting two it predicts 125% success. A useful probability model needs to stay between zero and one for any input.',
             'Relions les points et prolongeons la droite. Au réglage deux, elle prévoit 125 % de réussite. Une probabilité doit rester entre zéro et un pour toute entrée.',
             '2 点を結んで延ばすと設定 2 で成功率は 125%。確率として使うにはどんな入力でも 0 と 1 の間に収まる必要があります。',
+          ),
+          note: t(
+            'One step from dim to bright added 0.75 − 0.25 = 0.50. A straight line adds the same amount again, taking us past 100%.',
+            'Un cran de plus ajoute 0,75 − 0,25 = 0,50. La droite ajoute encore autant au cran suivant, ce qui nous fait dépasser 100 %.',
+            '明るさを 1 段上げると 0.75 − 0.25 = 0.50 増えました。直線なら次も同じだけ増えて 100% を超えます。',
           ),
           formula: '0.25+0.50\\times2=1.25',
         },

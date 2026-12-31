@@ -30,6 +30,11 @@ export default {
             'Les couples possibles remplissent un rectangle. Le bord droit utilise tout le doré et le bord supérieur tout le turquoise. Les fractions de litre sont permises, donc tout l’intérieur compte.',
             '組み合わせは長方形の中に収まります。右辺では金色を、上辺では青緑を全部使います。端数も使えるので内部の点もすべて候補です。',
           ),
+          note: t(
+            'Write x for the gold amount and y for the turquoise. Read 0 ≤ x ≤ 2 as “anywhere from zero to two litres, including both ends”.',
+            'On note x la quantité de peinture dorée et y celle de peinture turquoise. L’écriture 0 ≤ x ≤ 2 permet toutes les quantités de zéro à deux litres, bornes comprises.',
+            '金色の量を x、青緑色の量を y とします。0 ≤ x ≤ 2 は「0 と 2 を含めて、0 リットルから 2 リットルまでのどの量でも」という意味です。',
+          ),
           formula: '0\\le x\\le2,\\qquad0\\le y\\le3',
         },
         {

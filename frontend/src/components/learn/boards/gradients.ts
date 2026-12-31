@@ -25,6 +25,11 @@ export default {
             'On veut six mètres carrés de jardin avec dix mètres de clôture. Essayons quatre mètres de large sur un de profondeur. Deux largeurs et deux profondeurs utilisent toute la clôture. Il manque pourtant deux carrés. Comparons le demi-périmètre à cinq et l’aire à six. Chaque différence avec sa cible est un résidu.',
             '10 m の柵を使って面積 6 m² の長方形の庭を作ります。幅 4 m、奥行き 1 m なら、幅と奥行きが 2 本ずつで柵を使い切ります。でも面積は 2 m² 足りません。周長の半分を 5 と、面積を 6 と比べます。それぞれの目標との差を残差と呼びます。',
           ),
+          note: t(
+            'Use x for width and y for depth. With x = 4 and y = 1, the first entry is 4 + 1 − 5 = 0. The second is 4 × 1 − 6 = −2.',
+            'Notons x la largeur et y la profondeur. Avec x = 4 et y = 1, la première composante vaut 4 + 1 − 5 = 0. La seconde vaut 4 × 1 − 6 = −2.',
+            '幅を x、奥行きを y と書きます。x = 4、y = 1 なら、最初の値は 4 + 1 − 5 = 0、次の値は 4 × 1 − 6 = −2 です。',
+          ),
           formula: 'r=(x+y-5,\\ xy-6)=(0,-2)',
         },
         {
@@ -33,6 +38,11 @@ export default {
             'Slide the right edge out by a tenth of a metre. You add a strip of area 0.1. Move the top edge instead and you add 0.4. The same small move has four times the effect. Dividing each area change by the distance moved gives the partial derivatives.',
             'Décalons le bord droit d’un dixième de mètre. La bande ajoutée a une aire de 0,1. Si l’on déplace plutôt le bord supérieur, on ajoute 0,4. Le même déplacement a quatre fois plus d’effet. En divisant la variation d’aire par le déplacement on obtient les dérivées partielles.',
             '右の辺を 0.1 m 動かすと幅の狭い帯が加わり、面積は 0.1 増えます。上の辺だけなら 0.4 増えます。同じ移動で効果は 4 倍。面積の増加分を動かした距離で割った値がそれぞれの偏微分です。',
+          ),
+          note: t(
+            'The curled ∂ reminds us to move just one edge while keeping the other fixed. For a width change we get 0.1/0.1 = 1, for a depth change 0.4/0.1 = 4.',
+            'Le symbole ∂ rappelle qu’on déplace un seul bord en maintenant l’autre fixe. On trouve 0,1/0,1 = 1 pour la largeur et 0,4/0,1 = 4 pour la profondeur.',
+            '記号 ∂ は、もう一方を固定して一つだけ変えるという目印です。幅を変えると 0.1/0.1 = 1、奥行きを変えると 0.4/0.1 = 4 です。',
           ),
           formula: '\\frac{\\partial(xy)}{\\partial x}=y=1,\\quad\\frac{\\partial(xy)}{\\partial y}=x=4',
         },

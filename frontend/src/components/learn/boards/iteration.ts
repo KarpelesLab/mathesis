@@ -32,6 +32,11 @@ export default {
             'Partons de deux zéros. En utilisant ensemble les anciennes valeurs, on obtient d’abord 0 et 45, puis 22,5 et 45. En répétant, on se rapproche de 30 et 60. Ces tours de calcul n’ont pas de durée physique imposée.',
             'どちらも 0 から始め、前の値だけを使って同時に更新します。最初は 0 と 45、次は 22.5 と 45。繰り返すと 30 と 60 に近づきます。この反復の回数は計算の回数で、実際の経過時間とは別です。',
           ),
+          note: t(
+            'The small k counts rounds. At round two, x uses the previous y = 45 and y still uses the previous x = 0. That is why only one guess changes in this round.',
+            'L’indice k compte les tours. Au deuxième tour, x utilise l’ancien y = 45 et y utilise encore l’ancien x = 0. Voilà pourquoi une seule estimation change cette fois.',
+            '右下の k は更新回数です。2 回目は x に前の y = 45 を使い、y にはまだ前の x = 0 を使います。だから今回は片方の予想だけが変わります。',
+          ),
           formula: '\\binom{x_{k+1}}{y_{k+1}}=\\tfrac12\\binom{y_k}{x_k+90}',
           animated: true,
         },

@@ -21,6 +21,11 @@ export default {
             'Au départ la lampe est éteinte. Chaque pression change son état. Un nombre pair de pressions l’éteint à nouveau. Pour additionner les comptes, seul l’état final importe.',
             '消えた明かりは、押すたびに切り替わり、偶数回で元に戻ります。回数を足すには、最後の状態だけ覚えれば十分です。',
           ),
+          note: t(
+            'Zero means off, one means on. The notation mod 2 keeps the leftover after grouping presses in pairs. Two presses leave zero over.',
+            'Zéro signifie éteint et un signifie allumé. La notation mod 2 garde le reste après avoir regroupé les pressions par paires. Deux pressions ne laissent aucun reste.',
+            '0 は消灯、1 は点灯です。mod 2 は押した回数を 2 回ずつ組にした余りを表します。2 回なら余りは 0 です。',
+          ),
           formula: '1+1\\equiv 0\\pmod 2',
           animated: true,
         },

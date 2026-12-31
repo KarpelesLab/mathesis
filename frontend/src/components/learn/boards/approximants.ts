@@ -21,6 +21,11 @@ export default {
             'Formons un rectangle avec deux mètres de fil. Largeur et hauteur doivent faire un mètre en tout. Si la largeur augmente, la hauteur diminue. Le carré au milieu enferme l’aire maximale.',
             '2 メートルの針金で長方形を作ります。横と縦の合計は 1 メートル。横に広げると縦は短くなり、ちょうど正方形のときに面積が最大です。',
           ),
+          note: t(
+            'The wire goes along two widths and two heights. Half the wire makes one of each. If the width is x metres, the height must be 1 − x.',
+            'Le fil suit deux largeurs et deux hauteurs. Une moitié du fil donne donc une largeur et une hauteur. Si la largeur mesure x mètres, la hauteur vaut 1 − x.',
+            '針金は横と縦を 2 回ずつ通ります。半分で横と縦が 1 本ずつです。横が x メートルなら縦は 1 − x メートルです。',
+          ),
           formula: 'A=x(1-x)',
           animated: true,
         },
@@ -39,6 +44,11 @@ export default {
             'Agree to call the shorter side the width. Start at zero and stop at the square. Each area now picks out one width. Reading this part of the curve backwards means solving a quadratic and choosing the smaller root.',
             'Convenons d’appeler largeur le petit côté. Partons de zéro et arrêtons-nous au carré. Chaque aire indique alors une seule largeur. Lire cette partie à l’envers revient à résoudre une équation du second degré et garder la petite racine.',
             '短い方を横と決めましょう。0 から始めて正方形で止めると、各面積に対し幅は一つです。曲線のこの部分を逆に読むには二次方程式の小さい方の根を選びます。',
+          ),
+          note: t(
+            'From A = x − x² we get 1 − 4A = (1 − 2x)². On our half of the curve, x is at most ½. So 1 − 2x is nonnegative and we can take the positive square root.',
+            'De A = x − x² on tire 1 − 4A = (1 − 2x)². Sur notre moitié de la courbe, x vaut au plus ½. Ainsi 1 − 2x est positif ou nul et on prend la racine carrée positive ou nulle.',
+            'A = x − x² から 1 − 4A = (1 − 2x)² です。この曲線の左半分では x は ½ 以下です。だから 1 − 2x は 0 以上で、0 以上の平方根を選べます。',
           ),
           formula: 'x=\\frac{1-\\sqrt{1-4A}}2',
         },
