@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import katex from 'katex'
 import { courses } from './src/courses'
 import { heart, drawingCourse } from './src/drawing'
 
@@ -8,6 +9,10 @@ const root = 'https://karpeleslab.github.io' + base
 
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+// The static lesson should still explain the notation without JavaScript.
+const equation = (tex?: string) =>
+  tex ? katex.renderToString(tex, { output: 'mathml', displayMode: true, strict: false }) : ''
 
 // GitHub Pages has no SPA rewrites. Emit real documents, including useful
 // metadata for a lesson link before any client-side JavaScript runs.
@@ -79,7 +84,14 @@ function lessonPages(): Plugin {
                     '</h2>' +
                     steps
                       .map(
-                        ({ heading, body }) => '<h3>' + escape(heading.en) + '</h3><p>' + escape(body.en) + '</p>',
+                        ({ heading, body, formula, note }) =>
+                          '<h3>' +
+                          escape(heading.en) +
+                          '</h3><p>' +
+                          escape(body.en) +
+                          '</p>' +
+                          equation(formula) +
+                          (note ? '<p>' + escape(note.en) + '</p>' : ''),
                       )
                       .join('') +
                     (examples ?? [])
@@ -89,7 +101,9 @@ function lessonPages(): Plugin {
                           escape(e.question.en) +
                           '</h3><p>' +
                           escape(e.explanation.en) +
-                          '</p><code>' +
+                          '</p>' +
+                          equation(e.formula) +
+                          '<code>' +
                           escape(e.expression) +
                           '</code>',
                       )

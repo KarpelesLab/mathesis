@@ -8,7 +8,7 @@ const html = computed(() =>
   katex.renderToString(props.tex, {
     displayMode: true,
     throwOnError: false,
-    output: 'html',
+    output: 'htmlAndMathml',
     strict: false,
   }),
 )

@@ -51,6 +51,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+#app:empty {
+  display: none;
+}
+
+noscript math[display='block'] {
+  overflow-x: auto;
+}
+
 #app {
   height: 100%;
 }

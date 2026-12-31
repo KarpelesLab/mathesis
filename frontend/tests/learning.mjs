@@ -130,6 +130,29 @@ test('search opens the matching explanation, including notes and drawing steps',
   await page.locator('.reader[data-course="convolution"]').waitFor()
 })
 
+test('the static lesson includes equations and the explanations that refer to them', async t => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 360, height: 640 } })
+  t.after(() => page.close())
+  await page.goto(base + 'course/fractions/series/')
+  const lesson = page.locator('noscript main')
+  assert.ok((await lesson.locator('math').count()) >= 3)
+  assert.match(await lesson.innerText(), /Each term/)
+  assert.ok((await lesson.locator('h1').boundingBox()).y < 200)
+})
+
+test('the echo clocks start together and shift only when the knock moves with reduced motion', async t => {
+  const page = await open(t)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(base + 'course/echo/phase/')
+  const hands = page.locator('.board svg path[transform^="rotate"]')
+  await hands.first().waitFor()
+  const angles = () => hands.evaluateAll(paths => paths.map(path => path.getAttribute('transform')))
+  assert.deepEqual(await angles(), Array(4).fill('rotate(0)'))
+  await page.getByRole('button', { name: 'Next step' }).click()
+  await page.locator('.board[data-step="1"]').waitFor()
+  assert.deepEqual(await angles(), ['rotate(0)', 'rotate(90)', 'rotate(180)', 'rotate(270)'])
+})
+
 test('explore all levels, follow the heart and share the construction', async t => {
   const page = await open(t)
   await page.locator('canvas').waitFor()
