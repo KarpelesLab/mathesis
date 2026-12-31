@@ -39,6 +39,12 @@ const palette: Record<string, string[]> = {
   continued: ['#142b3d', '#79ddc9', '#ffb568'],
   egyptian: ['#332338', '#fcd687', '#f99386'],
   bitwise: ['#112d35', '#7ddfc7', '#98adff'],
+  summaries: ['#122842', '#77ddcb', '#f5b578'],
+  regression: ['#201d3b', '#b7a3ff', '#f9b87c'],
+  arrivals: ['#142f39', '#6be4d1', '#ffce83'],
+  euler: ['#162c35', '#65dece', '#eec377'],
+  zeta: ['#23213b', '#b3a2ff', '#fcb679'],
+  quadratic: ['#142d40', '#6beed4', '#ffc47d'],
   fractions: ['#122a38', '#6fdbd1', '#ffc47d'],
   numbers: ['#1d2143', '#6adacc', '#b393ff'],
   algebra: ['#2a2039', '#f9be82', '#ee8094'],
@@ -876,6 +882,71 @@ function mobius(v: number) {
           :opacity="bit === '1' ? 1 : 0.13"
         />
       </g>
+    </g>
+    <g v-if="id === 'summaries'">
+      <rect
+        v-for="(h, i) of [1, 3, 2, 5, 7, 6, 4, 3, 2, 1]"
+        :x="i * 28 - 138"
+        :y="60 - h * 18"
+        width="21"
+        :height="h * 18"
+        rx="4"
+        :fill="gradient"
+      />
+      <path d="M-12 75V-75" stroke-width="3" :stroke="colors[2]" />
+    </g>
+    <g v-if="id === 'regression'">
+      <circle
+        v-for="i in 42"
+        :cx="i * 7 - 150"
+        :cy="45 - i * 2.1 + 20 * Math.sin(i * i * 4) + 14 * Math.cos(i * 13)"
+        :fill="colors[1]"
+        r="4"
+      />
+      <path d="M-160 48L160 -48" :stroke="colors[2]" stroke-width="3" />
+    </g>
+    <g v-if="id === 'arrivals'">
+      <g v-for="(x, i) of [-148, -136, -64, -20, -3, 9, 66, 119, 136]" :transform="'translate(' + x + ' 0)'">
+        <path d="M0 -42V42" :stroke="colors[1]" stroke-width="2" />
+        <circle cy="-42" r="5" :fill="colors[2]" />
+      </g>
+      <path
+        d="M-64 26Q-42 6 -20 26M9 26Q38 -8 66 26M-136 26Q-100 -23 -64 26"
+        :stroke="colors[2]"
+        stroke-width="3"
+      />
+    </g>
+    <g v-if="id === 'euler'">
+      <g v-for="j in 5" :transform="'translate(0 ' + (j - 3) * 31 + ')'">
+        <circle
+          v-for="i in 21"
+          :cx="14 * (i - 11)"
+          :r="i % [2, 3, 5, 7, 11][j - 1] ? 3 : 6"
+          :opacity="i % [2, 3, 5, 7, 11][j - 1] ? 0.26 : 1"
+          :fill="colors[1 + (j % 2)]"
+        />
+      </g>
+    </g>
+    <g v-if="id === 'zeta'">
+      <polyline
+        v-for="k in 14"
+        :points="curve((x) => -2300 / (Math.abs(x) < 1 ? 1 : x) + (k - 7) * 4)"
+        :opacity="k / 16"
+        :stroke="colors[1 + (k % 2)]"
+        stroke-width="2"
+      />
+      <path d="M0 -80V80" stroke-dasharray="4 6" stroke="#fff8" />
+    </g>
+    <g v-if="id === 'quadratic'">
+      <g v-for="j in 9" :transform="'translate(0 ' + (j - 5) * 19 + ')'">
+        <circle
+          v-for="i in 15"
+          :cx="19 * (i - 8)"
+          :r="(j - 5) ** 2 + (i - 8) ** 2 === 13 ? 6 : 3"
+          :fill="colors[(j - 5) ** 2 + (i - 8) ** 2 === 13 ? 2 : 1]"
+        />
+      </g>
+      <circle r="68.5" :stroke="colors[2]" stroke-width="2" />
     </g>
   </svg>
 </template>

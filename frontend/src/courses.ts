@@ -72,6 +72,14 @@ import continued from './components/learn/boards/continued'
 import egyptian from './components/learn/boards/egyptian'
 import bitwise from './components/learn/boards/bitwise'
 
+import summaries from './components/learn/boards/summaries'
+import regression from './components/learn/boards/regression'
+import arrivals from './components/learn/boards/arrivals'
+
+import euler from './components/learn/boards/euler'
+import zeta from './components/learn/boards/zeta'
+import quadratic from './components/learn/boards/quadratic'
+
 interface Subject {
   id: string
   title: Text
@@ -170,6 +178,16 @@ export const subjects: Subject[] = [
     id: 'pieces',
     title: text('Fractions & binary patterns', 'Fractions et motifs binaires', '分数とビットの模様'),
     courses: [continued, egyptian, bitwise],
+  },
+  {
+    id: 'processes',
+    title: text('Variation in data', 'Les variations des données', 'データのばらつき'),
+    courses: [summaries, regression, arrivals],
+  },
+  {
+    id: 'zetas',
+    title: text('From primes to zeta functions', 'Des nombres premiers aux fonctions zêta', '素数からゼータ関数へ'),
+    courses: [euler, zeta, quadratic],
   },
 ]
 export const courses = subjects.flatMap((s) => s.courses).filter((c) => c !== drawingCourse)
